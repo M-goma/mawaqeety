@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Test fixture built from the documented YouTube channel Atom feed format. All ids are fake. -->
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UCFAKEFAKEFAKEFAKEFAKE00"/>
+ <id>yt:channel:FAKEFAKEFAKEFAKEFAKE00</id>
+ <yt:channelId>FAKEFAKEFAKEFAKEFAKE00</yt:channelId>
+ <title>Fake Test Channel</title>
+ <link rel="alternate" href="https://www.youtube.com/channel/UCFAKEFAKEFAKEFAKEFAKE00"/>
+ <author>
+  <name>Fake Test Channel</name>
+  <uri>https://www.youtube.com/channel/UCFAKEFAKEFAKEFAKEFAKE00</uri>
+ </author>
+ <published>2015-01-01T00:00:00+00:00</published>
+ <entry>
+  <id>yt:video:FAKEVIDEO01</id>
+  <yt:videoId>FAKEVIDEO01</yt:videoId>
+  <yt:channelId>UCFAKEFAKEFAKEFAKEFAKE00</yt:channelId>
+  <title>درس تجريبي &amp; اختبار &quot;الأول&quot;</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=FAKEVIDEO01"/>
+  <author>
+   <name>Fake Test Channel</name>
+   <uri>https://www.youtube.com/channel/UCFAKEFAKEFAKEFAKEFAKE00</uri>
+  </author>
+  <published>2026-11-20T18:30:00+00:00</published>
+  <updated>2026-11-21T01:02:03+00:00</updated>
+  <media:group>
+   <media:title>درس تجريبي &amp; اختبار &quot;الأول&quot;</media:title>
+   <media:content url="https://www.youtube.com/v/FAKEVIDEO01?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/FAKEVIDEO01/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Fake description &lt;b&gt;one&lt;/b&gt;</media:description>
+   <media:community>
+    <media:starRating count="10" average="5.00" min="1" max="5"/>
+    <media:statistics views="123"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:FAKE-VID_02</id>
+  <yt:videoId>FAKE-VID_02</yt:videoId>
+  <yt:channelId>UCFAKEFAKEFAKEFAKEFAKE00</yt:channelId>
+  <title><![CDATA[Second <fake> lecture]]> &#8211; part &#x32;</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=FAKE-VID_02"/>
+  <published>2026-11-10T08:00:00+00:00</published>
+  <updated>2026-11-10T09:00:00+00:00</updated>
+  <media:group>
+   <media:title>Second fake lecture</media:title>
+   <media:thumbnail url="https://i2.ytimg.com/vi/FAKE-VID_02/hqdefault.jpg" width="480" height="360"/>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:FAKEVIDEO03</id>
+  <yt:videoId>FAKEVIDEO03</yt:videoId>
+  <title>Third fake (no link, no thumbnail)</title>
+  <published>not-a-date</published>
+ </entry>
+</feed>

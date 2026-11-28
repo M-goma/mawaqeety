@@ -26,6 +26,7 @@ import 'qibla_page.dart';
 import 'quiz_page.dart';
 import 'radio_page.dart';
 import 'ramadan_page.dart';
+import 'scholars_page.dart';
 import 'seerah_page.dart';
 import 'stats_page.dart';
 import 'tasbeeh_page.dart';
@@ -84,6 +85,7 @@ List<HomeShortcut> get homeShortcuts => <HomeShortcut>[
   HomeShortcut('zakat', '💰', tr.zakatTitle, () => const ZakatPage()),
   HomeShortcut('hajj', '🕋', tr.hajjTitle, () => const HajjPage()),
   HomeShortcut('atlas', '🗺️', tr.atlasTitle, () => const AtlasPage()),
+  HomeShortcut('scholars', '🎙️', tr.scholarsTitle, () => const ScholarsPage()),
   HomeShortcut('quiz', '🏆', tr.quizTitle, () => const QuizPage()),
   HomeShortcut('stats', '📊', tr.statsTitle, () => const StatsPage()),
   HomeShortcut('adhan_guide', '🔋', tr.batteryTitle, () => const BatteryGuidePage()),

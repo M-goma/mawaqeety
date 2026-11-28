@@ -1361,5 +1361,35 @@
       "name": {}
     }
   },
-  "contentTranslated": "النص العربي مع ترجمة إنجليزية منشورة"
+  "contentTranslated": "النص العربي مع ترجمة إنجليزية منشورة",
+  "scholarsTitle": "علماء ودعاة",
+  "moreScholarsSub": "نبذة عن كل منهم وروابط قنواتهم الرسمية",
+  "scholarsCount": "{count} من العلماء والدعاة",
+  "@scholarsCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "scholarBioSource": "المصدر: {source}",
+  "@scholarBioSource": {
+    "placeholders": {
+      "source": {}
+    }
+  },
+  "scholarOfficialChannel": "القناة الرسمية على يوتيوب",
+  "scholarLatestVideos": "أحدث المقاطع",
+  "scholarLatestFrom": "من موجز قناته الرسمية، وتُفتح في يوتيوب",
+  "scholarVideosError": "تعذّر تحميل أحدث المقاطع. تأكّد من اتصالك بالإنترنت ثم أعد المحاولة.",
+  "scholarVideosCached": "بلا اتصال: آخر قائمة حُمّلت {time}",
+  "@scholarVideosCached": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "scholarNoVideos": "لا توجد مقاطع في موجز القناة الآن.",
+  "scholarNoChannel": "لم نجد له قناة رسمية موثّقة على يوتيوب، فلا نعرض مقاطع.",
+  "scholarOfficialLinks": "الروابط الرسمية",
+  "scholarPlaylists": "سلاسل مختارة",
+  "scholarHasChannel": "قناة رسمية",
+  "scholarsCopyright": "لا يحمّل التطبيق مقاطعهم ولا يعيد نشرها: كل رابط يفتح قنواتهم أو مواقعهم الرسمية."
 }

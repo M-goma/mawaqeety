@@ -14,6 +14,7 @@ import 'occasions_page.dart';
 import 'planner_page.dart';
 import 'quiz_page.dart';
 import 'ramadan_page.dart';
+import 'scholars_page.dart';
 import 'seerah_page.dart';
 import 'settings_page.dart';
 import 'stats_page.dart';
@@ -92,6 +93,7 @@ class MorePage extends StatelessWidget {
           item('🏆', tr.quizTitle, tr.moreQuizSub, const QuizPage()),
           item('📊', tr.statsTitle, tr.moreStatsSub, const StatsPage()),
           item('🗒️', tr.plannerTitle, tr.morePlannerSub, const PlannerPage()),
+          item('🎙️', tr.scholarsTitle, tr.moreScholarsSub, const ScholarsPage()),
         ]),
         band(Icons.tune, tr.moreBandApp),
         grid([

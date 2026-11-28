@@ -8184,6 +8184,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Arabic text, with a published English translation'**
   String get contentTranslated;
+
+  /// No description provided for @scholarsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scholars & Preachers'**
+  String get scholarsTitle;
+
+  /// No description provided for @moreScholarsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'A short bio and their official channels'**
+  String get moreScholarsSub;
+
+  /// No description provided for @scholarsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} scholars & preachers'**
+  String scholarsCount(Object count);
+
+  /// No description provided for @scholarBioSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {source}'**
+  String scholarBioSource(Object source);
+
+  /// No description provided for @scholarOfficialChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Official YouTube channel'**
+  String get scholarOfficialChannel;
+
+  /// No description provided for @scholarLatestVideos.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest videos'**
+  String get scholarLatestVideos;
+
+  /// No description provided for @scholarLatestFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From the official channel\'s feed; they open in YouTube'**
+  String get scholarLatestFrom;
+
+  /// No description provided for @scholarVideosError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the latest videos. Check your internet connection and try again.'**
+  String get scholarVideosError;
+
+  /// No description provided for @scholarVideosCached.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline: the last list loaded {time}'**
+  String scholarVideosCached(Object time);
+
+  /// No description provided for @scholarNoVideos.
+  ///
+  /// In en, this message translates to:
+  /// **'The channel\'s feed has no videos right now.'**
+  String get scholarNoVideos;
+
+  /// No description provided for @scholarNoChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'No verified official YouTube channel was found, so no videos are shown.'**
+  String get scholarNoChannel;
+
+  /// No description provided for @scholarOfficialLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Official links'**
+  String get scholarOfficialLinks;
+
+  /// No description provided for @scholarPlaylists.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected series'**
+  String get scholarPlaylists;
+
+  /// No description provided for @scholarHasChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Official channel'**
+  String get scholarHasChannel;
+
+  /// No description provided for @scholarsCopyright.
+  ///
+  /// In en, this message translates to:
+  /// **'The app does not download or re-host their recordings: every link opens their official channels or websites.'**
+  String get scholarsCopyright;
 }
 
 class _AppLocalizationsDelegate

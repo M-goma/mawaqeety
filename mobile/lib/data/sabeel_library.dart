@@ -18,6 +18,7 @@ import '../data/occasions.dart';
 import '../data/quiz.dart' show QuizRef;
 import '../data/repository.dart';
 import '../data/sabeel.dart';
+import '../data/scholars.dart';
 import '../data/seerah.dart';
 import '../l10n/l10n.dart';
 import '../ui/adhkar_page.dart';
@@ -45,6 +46,7 @@ import '../ui/quiz_page.dart';
 import '../ui/quran_pages.dart';
 import '../ui/radio_page.dart';
 import '../ui/ramadan_page.dart';
+import '../ui/scholars_page.dart';
 import '../ui/seerah_page.dart';
 import '../ui/stats_page.dart';
 import '../ui/tasbeeh_page.dart';
@@ -168,6 +170,7 @@ class SabeelLibrary {
     const LibrarySource('adhkar', 'أذكار الصباح والمساء', _adhkar),
     const LibrarySource('atlas', 'أطلس قصص الأنبياء', _atlas),
     const LibrarySource('hajj', 'دليل الحج والعمرة', _hajj, assets: ['assets/data/hajj.json']),
+    const LibrarySource('scholars', 'علماء ودعاة', _scholars, assets: [ScholarsData.asset]),
     const LibrarySource('features', 'ميزات التطبيق', _features),
   ];
 
@@ -654,6 +657,23 @@ Future<List<LibraryEntry>> _atlas(Repository repo) async {
       ),
   ];
 }
+
+/// علماء ودعاة (assets/data/scholars.json): «ذاكر نايك» or «الشعراوي» opens the scholar's page. Only the
+/// biography (quoted from its named source) is indexed — no religious text.
+Future<List<LibraryEntry>> _scholars(Repository repo) async => [
+      for (final s in (await ScholarsData.load()).list)
+        LibraryEntry(
+          id: 'scholars:${s.id}',
+          section: 'علماء ودعاة',
+          title: s.name.ar,
+          snippet: '${s.title.ar}. ${s.bio.ar}',
+          keywords: '${s.keywords.join(' ')} علماء دعاه داعيه',
+          source: s.bioSource.labelAr,
+          english: '${s.name.en} ${[for (final k in s.keywords) if (SabeelLibrary.isEnglish(k)) k].join(' ')} scholar preacher',
+          englishText: s.bio.en,
+          open: (c) => _push(c, ScholarPage(scholar: s)),
+        ),
+    ];
 
 /// The app's pages as entries, so «كيف أحفظ القرآن» suggests مساعد الحفظ and «حاسبة الزكاة» opens the calculator.
 Future<List<LibraryEntry>> _features(Repository repo) async {
