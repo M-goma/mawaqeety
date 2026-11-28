@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/arabic.dart';
+import '../data/repository.dart' show Reciter;
 import '../main.dart';
 import '../services/quran_downloads.dart';
 import 'theme.dart';
@@ -23,10 +24,10 @@ class _DownloadsPageState extends State<DownloadsPage> {
   }
 
   Future<void> _refreshSizes() async {
-    for (final r in app.repo.reciters) {
-      final n = await app.downloads.sizeOnDisk(r.id);
-      if (n > 0) _sizes[r.id] = n;
-      else _sizes.remove(r.id);
+    for (final id in [...app.repo.reciters.map((r) => r.id), Reciter.englishId]) {
+      final n = await app.downloads.sizeOnDisk(id);
+      if (n > 0) _sizes[id] = n;
+      else _sizes.remove(id);
     }
     if (mounted) setState(() {});
   }
@@ -61,8 +62,13 @@ class _DownloadsPageState extends State<DownloadsPage> {
         listenable: app.downloads,
         builder: (context, _) {
           final current = app.repo.reciter(app.settings.reciterId);
-          final others = app.repo.reciters.where((r) => r.id != current.id && (app.downloads.readyCount(r.id) > 0 ||
-              app.downloads.job(r.id) != null || (_sizes[r.id] ?? 0) > 0));
+          bool saved(String id) =>
+              app.downloads.readyCount(id) > 0 || app.downloads.job(id) != null || (_sizes[id] ?? 0) > 0;
+          final others = app.repo.reciters.where((r) => r.id != current.id && saved(r.id));
+          // The English meanings, when they are played (Settings › التلاوة) or were saved.
+          final english = app.settings.enAudio != 'off' || saved(Reciter.englishId)
+              ? app.repo.reciter(Reciter.englishId)
+              : null;
           if (!app.downloads.supported) {
             return Padding(
               padding: EdgeInsets.all(24),
@@ -85,6 +91,14 @@ class _DownloadsPageState extends State<DownloadsPage> {
             for (final r in others)
               _ReciterCard(id: r.id, name: r.name, isCurrent: false, size: _sizes[r.id],
                   onDelete: () => _confirmDelete(r.id, r.name), onChanged: _refreshSizes),
+            if (english != null) ...[
+              Padding(
+                padding: EdgeInsets.fromLTRB(20, 16, 20, 4),
+                child: Text(tr.enAudioTitle, style: TextStyle(fontWeight: FontWeight.w700)),
+              ),
+              _ReciterCard(id: english.id, name: english.name, isCurrent: false, size: _sizes[english.id],
+                  onDelete: () => _confirmDelete(english.id, english.name), onChanged: _refreshSizes),
+            ],
           ]);
         },
       ),

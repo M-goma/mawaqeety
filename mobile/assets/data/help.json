@@ -1027,6 +1027,47 @@
    ]
   },
   {
+   "id": "en_audio",
+   "group": "quran",
+   "title": "تلاوة الترجمة الإنجليزية (معاني القرآن مسموعة)",
+   "title_en": "English Translation Audio",
+   "where": "الإعدادات › التلاوة › «تلاوة الترجمة الإنجليزية» (أو قائمة اختيار القارئ)",
+   "where_en": "Settings › Recitation › \"English translation audio\" (or the reciter picker)",
+   "steps": [
+    "افتح الإعدادات › التلاوة وانزل إلى «تلاوة الترجمة الإنجليزية».",
+    "اختر «بعد كل آية» لتسمع المعنى بالإنجليزية بعد تلاوة الآية بالعربية، أو «الإنجليزية فقط»، أو «إيقاف».",
+    "شغّل التلاوة من المصحف أو «استمع للآية»؛ تظهر «المعنى بالإنجليزية» في شاشة القفل أثناء تشغيلها.",
+    "الصوت: ترجمة صحيح إنترناشونال بصوت إبراهيم ووك من everyayah.com؛ ولتسمعها دون إنترنت نزّلها من «الاستماع دون إنترنت»."
+   ],
+   "steps_en": [
+    "Open Settings › Recitation and scroll to \"English translation audio\".",
+    "Choose \"After each ayah\" to hear the English meaning after the Arabic recitation, \"English only\", or \"Off\".",
+    "Start the recitation from the Mushaf or \"Listen to the verse\"; the lock screen shows \"English meaning\" while it plays.",
+    "The audio is the Saheeh International translation read by Ibrahim Walk, from everyayah.com; to listen offline, download it from \"Listen offline\"."
+   ],
+   "keywords": [
+    "ترجمة صوتية",
+    "الترجمة الانجليزية",
+    "تلاوة بالانجليزي",
+    "القران بالانجليزي",
+    "معاني القرآن مسموعة",
+    "اسمع الترجمة",
+    "صحيح انترناشونال",
+    "ابراهيم ووك"
+   ],
+   "keywords_en": [
+    "english audio",
+    "english translation audio",
+    "translation recitation",
+    "quran in english",
+    "listen to the meaning",
+    "saheeh international",
+    "ibrahim walk"
+   ],
+   "route": "settings:التلاوة",
+   "covers": []
+  },
+  {
    "id": "downloads",
    "group": "quran",
    "title": "الاستماع دون إنترنت (تنزيل التلاوات)",

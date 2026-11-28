@@ -4734,4 +4734,29 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get contentTranslated => 'النص العربي مع ترجمة إنجليزية منشورة';
+
+  @override
+  String get enAudioTitle => 'تلاوة الترجمة الإنجليزية';
+
+  @override
+  String get enAudioSub => 'استمع لمعنى كل آية بالإنجليزية في مشغّل التلاوة';
+
+  @override
+  String get enAudioOff => 'إيقاف';
+
+  @override
+  String get enAudioAfter => 'بعد كل آية';
+
+  @override
+  String get enAudioOnly => 'الإنجليزية فقط';
+
+  @override
+  String get enAudioVoice => 'صحيح إنترناشونال — بصوت إبراهيم ووك';
+
+  @override
+  String get enAudioTag => 'المعنى بالإنجليزية';
+
+  @override
+  String get enAudioSource =>
+      'ترجمة صحيح إنترناشونال بصوت إبراهيم ووك (everyayah.com). تحتاج إنترنت إلا إذا نزّلتها.';
 }

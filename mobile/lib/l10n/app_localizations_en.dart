@@ -4794,4 +4794,30 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get contentTranslated =>
       'Arabic text, with a published English translation';
+
+  @override
+  String get enAudioTitle => 'English translation audio';
+
+  @override
+  String get enAudioSub =>
+      'Hear the English meaning of each ayah in the recitation player';
+
+  @override
+  String get enAudioOff => 'Off';
+
+  @override
+  String get enAudioAfter => 'After each ayah';
+
+  @override
+  String get enAudioOnly => 'English only';
+
+  @override
+  String get enAudioVoice => 'Saheeh International — read by Ibrahim Walk';
+
+  @override
+  String get enAudioTag => 'English meaning';
+
+  @override
+  String get enAudioSource =>
+      'Saheeh International translation read by Ibrahim Walk (everyayah.com). Needs the internet unless downloaded.';
 }
