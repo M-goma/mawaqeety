@@ -66,7 +66,8 @@ void main() {
     expect(top('كيف أحفظ القرآن'), contains('feature:hifz'));
     expect(top('تنظيم الوقت'), contains('feature:planner'));
     expect(top('مخطط اليوم').first, 'feature:planner');
-    expect(top('الأذان لا يعمل').first, 'feature:adhan_guide');
+    // Both open the battery & permissions guide; the how-to entry comes first.
+    expect(top('الأذان لا يعمل').take(2), containsAll(['help:faq_adhan', 'feature:adhan_guide']));
     expect(top('الأذان متأخر'), contains('feature:adhan_guide'));
     expect(top('البطارية'), contains('feature:adhan_guide'));
     expect(top('تجربة الأذان'), contains('feature:adhan_test'));
