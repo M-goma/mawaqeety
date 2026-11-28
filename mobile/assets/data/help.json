@@ -1753,6 +1753,50 @@
    ]
   },
   {
+   "id": "scholars",
+   "group": "progress",
+   "title": "علماء ودعاة",
+   "title_en": "Scholars & Preachers",
+   "where": "المزيد › علماء ودعاة",
+   "where_en": "More › Scholars & Preachers",
+   "steps": [
+    "اختر العالم أو الداعية لتقرأ نبذة عنه ومصدرها.",
+    "«القناة الرسمية على يوتيوب» أو «الموقع الرسمي» يفتح قناته أو موقعه الرسمي.",
+    "«أحدث المقاطع» تُحمَّل من قناته الرسمية، والمس المقطع ليفتح في يوتيوب؛ وبلا إنترنت تظهر آخر قائمة حُمّلت، و«إعادة المحاولة» تحمّلها من جديد.",
+    "لتضعه على الرئيسية (اختياري): الإعدادات › المظهر › تخصيص الصفحة الرئيسية › الاختصارات › «علماء ودعاة»."
+   ],
+   "steps_en": [
+    "Pick a scholar or preacher to read a short bio and its source.",
+    "\"Official YouTube channel\" or \"Official website\" opens their official channel or website.",
+    "\"Latest videos\" load from their official channel; tap a video to open it in YouTube. Offline, the last loaded list shows, and \"Retry\" loads it again.",
+    "To put it on Home (optional): Settings › Appearance › Customize the Home Page › Shortcuts › \"Scholars & Preachers\"."
+   ],
+   "keywords": [
+    "علماء ودعاة",
+    "العلماء",
+    "الدعاة",
+    "مشايخ",
+    "شيوخ",
+    "فيديوهات الشيوخ",
+    "دروس الشيوخ",
+    "قناة الشيخ",
+    "احدث فيديوهات الشيخ"
+   ],
+   "keywords_en": [
+    "scholars",
+    "preachers",
+    "sheikhs",
+    "lectures",
+    "latest videos",
+    "youtube channel"
+   ],
+   "route": "scholars",
+   "covers": [
+    "more:علماء ودعاة",
+    "shortcut:scholars"
+   ]
+  },
+  {
    "id": "settings",
    "group": "app",
    "img": "settings",

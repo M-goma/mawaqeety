@@ -1,0 +1,152 @@
+{
+ "about": {
+  "ar": "نبذة قصيرة عن كل عالم أو داعية منقولة باختصار من مصدر مذكور، وروابط قنواته ومواقعه الرسمية فقط. لا يحمّل التطبيق مقاطعهم ولا يعيد نشرها: «أحدث المقاطع» تُقرأ من موجز يوتيوب العام لقناته الرسمية وتُفتح في يوتيوب.",
+  "en": "A short biography of each scholar or preacher, condensed from a named source, and links to their official channels and websites only. The app does not download or re-host their recordings: \"Latest videos\" are read from the public YouTube feed of their official channel and open in YouTube.",
+  "how_to_add": "Add one object to \"scholars\": id, name, title, bio (ar + en, with its source), and only links you verified: each with official=true and verified_by (the pages that show it is theirs and official). youtube.channel_id must be the channel's real UC… id; leave youtube null when no official channel is verified. Then nothing else needs changing: the list, the scholar page, «سبيل» and the latest videos all read this file.",
+  "verification": "Checked on 2026-11-28 from web search results of the pages in verified_by (Wikipedia, the person's own page, the channel's own title and description, and YouTube statistics pages that tie a channel id to its handle). A link that could not be tied to the person and shown to be official is not listed."
+ },
+ "scholars": [
+  {
+   "id": "zakir_naik",
+   "name": {"ar": "د. ذاكر نايك", "en": "Dr. Zakir Naik"},
+   "title": {"ar": "داعية ومحاضر في مقارنة الأديان", "en": "Preacher and speaker on comparative religion"},
+   "deceased": false,
+   "bio": {
+    "ar": "ذاكر عبد الكريم نايك (مواليد 18 أكتوبر 1965) داعية وخطيب هندي يركّز على مقارنة الأديان. وهو مؤسس مؤسسة البحث الإسلامي (IRF) وقناة السلام (Peace TV) ورئيسهما، ودرس الطب (بكالوريوس الطب والجراحة) في جامعة مومباي.",
+    "en": "Zakir Abdul Karim Naik (born 18 October 1965) is an Indian Islamic da'i and orator who focuses on comparative religion. He is the founder and president of the Islamic Research Foundation (IRF) and Peace TV, and studied medicine (MBBS) at the University of Mumbai.",
+    "source": {"label_ar": "ويكيبيديا الإنجليزية: Zakir Naik", "label_en": "Wikipedia: Zakir Naik", "url": "https://en.wikipedia.org/wiki/Zakir_Naik"}
+   },
+   "youtube": {
+    "channel_id": "UC3YmP7nqf514I1zh1eVbzrA",
+    "url": "https://www.youtube.com/channel/UC3YmP7nqf514I1zh1eVbzrA",
+    "name": "Dr Zakir Naik (@drzakirchannel)",
+    "official": true,
+    "verified_by": [
+     "https://www.facebook.com/zakirnaik/photos/dr-zakir-naiks-official-youtube-channel-is-herewwwyoutubecomdrzakirchannel/1294407437388766/",
+     "https://en.wikipedia.org/wiki/Zakir_Naik",
+     "https://vidiq.com/youtube-stats/channel/UC3YmP7nqf514I1zh1eVbzrA"
+    ],
+    "note": "His Facebook page announces youtube.com/drzakirchannel as his official YouTube channel; the Wikipedia infobox lists the YouTube channel \"Dr Zakir Naik\" (since 2011); vidIQ ties the handle @drzakirchannel to this channel id."
+   },
+   "links": [
+    {
+     "kind": "website",
+     "url": "https://zakirnaik.com",
+     "label_ar": "الموقع الرسمي",
+     "label_en": "Official website",
+     "official": true,
+     "verified_by": ["https://en.wikipedia.org/wiki/Zakir_Naik"],
+     "note": "Website field of the Wikipedia infobox."
+    }
+   ],
+   "playlists": [],
+   "keywords": ["ذاكر نايك", "زاكر نايك", "ذاكر نايك مقارنة الاديان", "zakir naik"]
+  },
+  {
+   "id": "yusuf_estes",
+   "name": {"ar": "يوسف إستس", "en": "Yusuf Estes"},
+   "title": {"ar": "داعية أمريكي", "en": "American preacher"},
+   "deceased": false,
+   "bio": {
+    "ar": "يوسف إستس (مواليد 1944) داعية ومرشد ديني أمريكي من ولاية تكساس، اعتنق الإسلام عام 1991 بعد أن كان نصرانيًّا. عمل مرشدًا دينيًّا للمسلمين في مكتب السجون الفيدرالي الأمريكي في التسعينيات، وهو مؤسس قناة Guide US TV ورئيسها.",
+    "en": "Yusuf Estes (born 1944) is an American Islamic preacher and chaplain from Texas who converted from Christianity to Islam in 1991. He served as a Muslim chaplain for the United States Bureau of Prisons in the 1990s, and is the founder and president of Guide US TV.",
+    "source": {"label_ar": "ويكيبيديا الإنجليزية: Yusuf Estes", "label_en": "Wikipedia: Yusuf Estes", "url": "https://en.wikipedia.org/wiki/Yusuf_Estes"}
+   },
+   "youtube": null,
+   "links": [
+    {
+     "kind": "website",
+     "url": "https://yusufestes.com",
+     "label_ar": "الموقع الرسمي",
+     "label_en": "Official website",
+     "official": true,
+     "verified_by": ["https://en.wikipedia.org/wiki/Yusuf_Estes"],
+     "note": "Official website listed on Wikipedia. No YouTube channel id could be verified as his official one, so none is listed."
+    }
+   ],
+   "playlists": [],
+   "keywords": ["يوسف استس", "يوسف إستيس", "yusuf estes"]
+  },
+  {
+   "id": "omar_abdelkafy",
+   "name": {"ar": "د. عمر عبد الكافي", "en": "Dr. Omar Abdelkafy"},
+   "title": {"ar": "داعية وكاتب مصري", "en": "Egyptian preacher and writer"},
+   "deceased": false,
+   "bio": {
+    "ar": "عمر عبد الكافي (مواليد 1 مايو 1951 في قرية طلّة بمحافظة المنيا) داعية وكاتب مصري، عُرف بكتبه ودروسه التلفزيونية على قنوات منها اقرأ والرسالة. يحمل الدكتوراه في العلوم الزراعية والماجستير في الفقه المقارن.",
+    "en": "Omar Abd al-Kafi (born 1 May 1951 in Talla, Minya Governorate) is an Egyptian preacher and writer, known for his books and TV lectures on channels such as Iqraa and Al-Resalah. He holds a doctorate in agricultural science and a master's degree in comparative fiqh.",
+    "source": {"label_ar": "ويكيبيديا الإنجليزية: Omar Abd al-Kafi", "label_en": "Wikipedia: Omar Abd al-Kafi", "url": "https://en.wikipedia.org/wiki/Omar_Abd_al-Kafi"}
+   },
+   "youtube": {
+    "channel_id": "UCKUOmGXE9Ytlc2EzpGqimtw",
+    "url": "https://www.youtube.com/channel/UCKUOmGXE9Ytlc2EzpGqimtw",
+    "name": "عمر عبد الكافي (@abdelkafytube)",
+    "official": true,
+    "verified_by": [
+     "https://vidiq.com/youtube-stats/channel/UCKUOmGXE9Ytlc2EzpGqimtw",
+     "https://socialblade.com/youtube/handle/abdelkafytube/achievements",
+     "https://en.wikipedia.org/wiki/Omar_Abd_al-Kafi"
+    ],
+    "note": "The channel's description states it is the official channel of Dr. Omar Abdelkafy (most of his TV programmes, recordings and Friday sermons); Wikipedia mentions his YouTube channel."
+   },
+   "links": [],
+   "playlists": [],
+   "keywords": ["عمر عبد الكافي", "عمر عبدالكافي", "omar abdelkafy", "omar abd al-kafi"]
+  },
+  {
+   "id": "shaarawi",
+   "name": {"ar": "الشيخ محمد متولي الشعراوي", "en": "Sheikh Muhammad Metwally al-Shaarawi"},
+   "title": {"ar": "عالم دين مصري، صاحب «خواطر الشعراوي»", "en": "Egyptian scholar, known for his Quran reflections (Khawatir)"},
+   "deceased": true,
+   "bio": {
+    "ar": "محمد متولي الشعراوي (15 أبريل 1911 – 17 يونيو 1998) عالم دين مصري من قرية دقادوس بمركز ميت غمر، تولّى وزارة الأوقاف المصرية من 1976 إلى 1978. اشتهر بخواطره في تفسير القرآن الكريم بأسلوب مبسّط، وكان أول ظهور له على التلفزيون المصري عام 1973.",
+    "en": "Muhammad Metwally al-Shaarawi (15 April 1911 – 17 June 1998) was an Egyptian Islamic scholar from the village of Daqadus, Mit Ghamr, and Egypt's Minister of Awqaf from 1976 to 1978. He is known for his reflections (Khawatir) explaining the Quran in a simple style, and first appeared on Egyptian television in 1973.",
+    "source": {"label_ar": "ويكيبيديا العربية: محمد متولي الشعراوي", "label_en": "Arabic Wikipedia: Muhammad Metwally al-Shaarawi", "url": "https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D9%85%D8%AF_%D9%85%D8%AA%D9%88%D9%84%D9%8A_%D8%A7%D9%84%D8%B4%D8%B9%D8%B1%D8%A7%D9%88%D9%8A"}
+   },
+   "youtube": null,
+   "links": [],
+   "playlists": [],
+   "keywords": ["الشعراوي", "الشيخ الشعراوي", "محمد متولي الشعراوي", "خواطر الشعراوي", "shaarawi", "sharawi"]
+  },
+  {
+   "id": "samir_mostafa",
+   "name": {"ar": "الشيخ سمير مصطفى", "en": "Sheikh Samir Mostafa"},
+   "title": {"ar": "داعية", "en": "Preacher"},
+   "deceased": false,
+   "bio": {
+    "ar": "لم نجد له ترجمة في مصدر موثوق ننقل عنه، فاكتفينا هنا بقناته على يوتيوب التي تعرّف نفسها بأنها «قناة الشيخ سمير مصطفى الرسمية».",
+    "en": "We found no biography of him in a reliable source to quote, so only his YouTube channel is listed here, which describes itself as \"the official channel of Sheikh Samir Mostafa\".",
+    "source": {"label_ar": "قناة الشيخ سمير مصطفى الرسمية (يوتيوب)", "label_en": "Sheikh Samir Mostafa's official channel (YouTube)", "url": "https://www.youtube.com/@samirmoustafa"}
+   },
+   "youtube": {
+    "channel_id": "UCch6Y4YgssEzMa4Q5zw4xjw",
+    "url": "https://www.youtube.com/channel/UCch6Y4YgssEzMa4Q5zw4xjw",
+    "name": "قناة الشيخ سمير مصطفى الرسمية (@samirmoustafa)",
+    "official": true,
+    "verified_by": [
+     "https://www.youtube.com/channel/UCch6Y4YgssEzMa4Q5zw4xjw",
+     "https://www.youtube.com/@samirmoustafa"
+    ],
+    "note": "The channel's title and description state it is the sheikh's official channel. Other channels with his name (e.g. the volunteer channel @SamirMostafaTV) are not listed."
+   },
+   "links": [],
+   "playlists": [],
+   "keywords": ["سمير مصطفى", "الشيخ سمير مصطفي", "samir mostafa", "samir moustafa"]
+  },
+  {
+   "id": "heweny",
+   "name": {"ar": "الشيخ أبو إسحاق الحويني", "en": "Sheikh Abu Ishaq al-Huwayni"},
+   "title": {"ar": "داعية ومحدّث مصري", "en": "Egyptian preacher and hadith scholar"},
+   "deceased": true,
+   "bio": {
+    "ar": "حجازي محمد يوسف شريف، المعروف بأبي إسحاق الحويني (10 يونيو 1956 – 17 مارس 2025)، داعية وعالم مصري اشتُهر بعلوم الحديث. وُلد في قرية حوين بمحافظة كفر الشيخ وتوفي في الدوحة، وظهر على قنوات إسلامية منها الناس والرحمة والحكمة.",
+    "en": "Hijazi Muhammad Yusuf Sharif, known as Abu Ishaq al-Huwayni (10 June 1956 – 17 March 2025), was an Egyptian Islamic preacher and scholar known mainly for the hadith sciences. He was born in Huwain, Kafr el-Sheikh Governorate, died in Doha, and appeared on Islamic TV channels including Al-Nas, Al-Rahma and Al-Hekma.",
+    "source": {"label_ar": "ويكيبيديا الإنجليزية: Abu Ishaq al-Huwayni", "label_en": "Wikipedia: Abu Ishaq al-Huwayni", "url": "https://en.wikipedia.org/wiki/Abu_Ishaq_al-Huwayni"}
+   },
+   "youtube": null,
+   "links": [],
+   "playlists": [],
+   "keywords": ["الحويني", "ابو اسحاق الحويني", "أبي إسحاق الحويني", "huwayni", "heweny"]
+  }
+ ]
+}

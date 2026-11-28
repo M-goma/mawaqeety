@@ -2865,5 +2865,35 @@
   "enAudioOnly": "English only",
   "enAudioVoice": "Saheeh International — read by Ibrahim Walk",
   "enAudioTag": "English meaning",
-  "enAudioSource": "Saheeh International translation read by Ibrahim Walk (everyayah.com). Needs the internet unless downloaded."
+  "enAudioSource": "Saheeh International translation read by Ibrahim Walk (everyayah.com). Needs the internet unless downloaded.",
+  "scholarsTitle": "Scholars & Preachers",
+  "moreScholarsSub": "A short bio and their official channels",
+  "scholarsCount": "{count} scholars & preachers",
+  "@scholarsCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "scholarBioSource": "Source: {source}",
+  "@scholarBioSource": {
+    "placeholders": {
+      "source": {}
+    }
+  },
+  "scholarOfficialChannel": "Official YouTube channel",
+  "scholarLatestVideos": "Latest videos",
+  "scholarLatestFrom": "From the official channel's feed; they open in YouTube",
+  "scholarVideosError": "Couldn't load the latest videos. Check your internet connection and try again.",
+  "scholarVideosCached": "Offline: the last list loaded {time}",
+  "@scholarVideosCached": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "scholarNoVideos": "The channel's feed has no videos right now.",
+  "scholarNoChannel": "No verified official YouTube channel was found, so no videos are shown.",
+  "scholarOfficialLinks": "Official links",
+  "scholarPlaylists": "Selected series",
+  "scholarHasChannel": "Official channel",
+  "scholarsCopyright": "The app does not download or re-host their recordings: every link opens their official channels or websites."
 }

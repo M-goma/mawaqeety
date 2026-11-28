@@ -4820,4 +4820,59 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get enAudioSource =>
       'Saheeh International translation read by Ibrahim Walk (everyayah.com). Needs the internet unless downloaded.';
+
+  @override
+  String get scholarsTitle => 'Scholars & Preachers';
+
+  @override
+  String get moreScholarsSub => 'A short bio and their official channels';
+
+  @override
+  String scholarsCount(Object count) {
+    return '$count scholars & preachers';
+  }
+
+  @override
+  String scholarBioSource(Object source) {
+    return 'Source: $source';
+  }
+
+  @override
+  String get scholarOfficialChannel => 'Official YouTube channel';
+
+  @override
+  String get scholarLatestVideos => 'Latest videos';
+
+  @override
+  String get scholarLatestFrom =>
+      'From the official channel\'s feed; they open in YouTube';
+
+  @override
+  String get scholarVideosError =>
+      'Couldn\'t load the latest videos. Check your internet connection and try again.';
+
+  @override
+  String scholarVideosCached(Object time) {
+    return 'Offline: the last list loaded $time';
+  }
+
+  @override
+  String get scholarNoVideos => 'The channel\'s feed has no videos right now.';
+
+  @override
+  String get scholarNoChannel =>
+      'No verified official YouTube channel was found, so no videos are shown.';
+
+  @override
+  String get scholarOfficialLinks => 'Official links';
+
+  @override
+  String get scholarPlaylists => 'Selected series';
+
+  @override
+  String get scholarHasChannel => 'Official channel';
+
+  @override
+  String get scholarsCopyright =>
+      'The app does not download or re-host their recordings: every link opens their official channels or websites.';
 }

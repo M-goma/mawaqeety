@@ -4759,4 +4759,58 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get enAudioSource =>
       'ترجمة صحيح إنترناشونال بصوت إبراهيم ووك (everyayah.com). تحتاج إنترنت إلا إذا نزّلتها.';
+
+  @override
+  String get scholarsTitle => 'علماء ودعاة';
+
+  @override
+  String get moreScholarsSub => 'نبذة عن كل منهم وروابط قنواتهم الرسمية';
+
+  @override
+  String scholarsCount(Object count) {
+    return '$count من العلماء والدعاة';
+  }
+
+  @override
+  String scholarBioSource(Object source) {
+    return 'المصدر: $source';
+  }
+
+  @override
+  String get scholarOfficialChannel => 'القناة الرسمية على يوتيوب';
+
+  @override
+  String get scholarLatestVideos => 'أحدث المقاطع';
+
+  @override
+  String get scholarLatestFrom => 'من موجز قناته الرسمية، وتُفتح في يوتيوب';
+
+  @override
+  String get scholarVideosError =>
+      'تعذّر تحميل أحدث المقاطع. تأكّد من اتصالك بالإنترنت ثم أعد المحاولة.';
+
+  @override
+  String scholarVideosCached(Object time) {
+    return 'بلا اتصال: آخر قائمة حُمّلت $time';
+  }
+
+  @override
+  String get scholarNoVideos => 'لا توجد مقاطع في موجز القناة الآن.';
+
+  @override
+  String get scholarNoChannel =>
+      'لم نجد له قناة رسمية موثّقة على يوتيوب، فلا نعرض مقاطع.';
+
+  @override
+  String get scholarOfficialLinks => 'الروابط الرسمية';
+
+  @override
+  String get scholarPlaylists => 'سلاسل مختارة';
+
+  @override
+  String get scholarHasChannel => 'قناة رسمية';
+
+  @override
+  String get scholarsCopyright =>
+      'لا يحمّل التطبيق مقاطعهم ولا يعيد نشرها: كل رابط يفتح قنواتهم أو مواقعهم الرسمية.';
 }
