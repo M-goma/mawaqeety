@@ -3,20 +3,69 @@ import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../core/arabic.dart';
 
 import '../core/methods.dart';
 import '../core/prayer_calculator.dart';
 import '../core/settings.dart';
+import '../data/help.dart' show HelpData;
 import '../main.dart';
 import 'battery_guide_page.dart';
 import 'quran_pages.dart' show ReciterTile;
 import 'home_layout.dart';
 import 'theme.dart';
 
-class SettingsPage extends StatelessWidget {
-  const SettingsPage({super.key});
+class SettingsPage extends StatefulWidget {
+  /// A group to scroll to («الأذان»), from a help entry (route «settings:الأذان»).
+  final String? focus;
+  const SettingsPage({super.key, this.focus});
+
+  /// The groups' titles, in order (help routes «settings:…» and test/help_test.dart use them).
+  static const sections = [
+    'الموقع', 'طريقة الحساب', 'تعديل المواقيت يدويًا (دقائق)', 'التنبيهات', 'الأذان', 'التلاوة', 'المظهر',
+    'النسخ الاحتياطي', 'التحديثات', 'حول التطبيق',
+  ];
+
+  @override
+  State<SettingsPage> createState() => _SettingsPageState();
+}
+
+class _SettingsPageState extends State<SettingsPage> {
+  final _keys = <String, GlobalKey>{};
+
+  /// A group's header, keyed so [SettingsPage.focus] can scroll to it.
+  Widget _h(String text, IconData icon) => _Header(text, icon, key: _keys.putIfAbsent(text, GlobalKey.new));
+
+  @override
+  void initState() {
+    super.initState();
+    final f = widget.focus;
+    if (f == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      // The list builds lazily: step down until the header is built, then bring it to the top.
+      for (var i = 0; i < 12 && mounted; i++) {
+        final c = _keys[f]?.currentContext;
+        if (c != null && c.mounted) {
+          await Scrollable.ensureVisible(c, duration: const Duration(milliseconds: 300));
+          return;
+        }
+        final pos = _scroll.hasClients ? _scroll.position : null;
+        if (pos == null) return;
+        _scroll.jumpTo((pos.pixels + pos.viewportDimension * 0.8).clamp(0, pos.maxScrollExtent));
+        await Future<void>.delayed(const Duration(milliseconds: 16));
+      }
+    });
+  }
+
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,8 +75,8 @@ class SettingsPage extends StatelessWidget {
         final s = app.settings;
         return Scaffold(
           appBar: AppBar(title: const Text('الإعدادات')),
-          body: ListView(padding: const EdgeInsets.only(bottom: 32), children: [
-            const _Header('الموقع', Icons.place_outlined),
+          body: ListView(controller: _scroll, padding: const EdgeInsets.only(bottom: 32), children: [
+            _h('الموقع', Icons.place_outlined),
             Card3D(
               child: ListTile(
                 title: Text(s.place.display, style: const TextStyle(fontWeight: FontWeight.w700)),
@@ -37,7 +86,7 @@ class SettingsPage extends StatelessWidget {
                 onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CityPickerPage())),
               ),
             ),
-            const _Header('طريقة الحساب', Icons.calculate_outlined),
+            _h('طريقة الحساب', Icons.calculate_outlined),
             Card3D(
               child: Column(children: [
                 _Dropdown<MethodId>(
@@ -69,7 +118,7 @@ class SettingsPage extends StatelessWidget {
                 ),
               ]),
             ),
-            const _Header('تعديل المواقيت يدويًا (دقائق)', Icons.tune),
+            _h('تعديل المواقيت يدويًا (دقائق)', Icons.tune),
             Card3D(
               child: Column(children: [
                 for (final p in Prayer.values)
@@ -80,7 +129,7 @@ class SettingsPage extends StatelessWidget {
                   ),
               ]),
             ),
-            const _Header('التنبيهات', Icons.notifications_outlined),
+            _h('التنبيهات', Icons.notifications_outlined),
             Card3D(
               child: Column(children: [
                 for (final p in Prayer.values)
@@ -138,7 +187,7 @@ class SettingsPage extends StatelessWidget {
                 ),
               ]),
             ),
-            const _Header('الأذان', Icons.volume_up_outlined),
+            _h('الأذان', Icons.volume_up_outlined),
             Card3D(
               child: Column(children: [
                 SwitchListTile(
@@ -236,9 +285,9 @@ class SettingsPage extends StatelessWidget {
                 ),
               ]),
             ),
-            const _Header('التلاوة', Icons.record_voice_over_outlined),
+            _h('التلاوة', Icons.record_voice_over_outlined),
             const ReciterTile(margin: EdgeInsets.symmetric(horizontal: 16, vertical: 6)),
-            const _Header('المظهر', Icons.palette_outlined),
+            _h('المظهر', Icons.palette_outlined),
             Card3D(
               child: Column(children: [
                 ListTile(
@@ -280,7 +329,7 @@ class SettingsPage extends StatelessWidget {
                 ),
               ),
             ),
-            const _Header('النسخ الاحتياطي', Icons.backup_outlined),
+            _h('النسخ الاحتياطي', Icons.backup_outlined),
             Card3D(
               child: Column(children: [
                 ListTile(
@@ -297,9 +346,18 @@ class SettingsPage extends StatelessWidget {
                 ),
               ]),
             ),
-            const _Header('التحديثات', Icons.system_update_outlined),
+            _h('التحديثات', Icons.system_update_outlined),
             const _UpdateCard(),
-            const _Header('حول التطبيق', Icons.info_outline),
+            _h('حول التطبيق', Icons.info_outline),
+            Card3D(
+              child: ListTile(
+                leading: const Icon(Icons.privacy_tip_outlined),
+                title: const Text('سياسة الخصوصية'),
+                subtitle: const Text('بياناتك تبقى على جهازك: بلا حسابات ولا إعلانات ولا تتبع', style: TextStyle(fontSize: 12)),
+                trailing: const Icon(Icons.open_in_new, size: 20),
+                onTap: () => launchUrl(Uri.parse(HelpData.privacyUrl), mode: LaunchMode.externalApplication),
+              ),
+            ),
             const Card3D(
               child: Padding(
                 padding: EdgeInsets.all(16),
@@ -324,7 +382,7 @@ class SettingsPage extends StatelessWidget {
 class _Header extends StatelessWidget {
   final String text;
   final IconData icon;
-  const _Header(this.text, this.icon);
+  const _Header(this.text, this.icon, {super.key});
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 6),

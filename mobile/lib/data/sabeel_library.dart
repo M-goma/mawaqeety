@@ -9,6 +9,7 @@ import '../data/atlas.dart';
 import '../data/companions_islam.dart';
 import '../data/fiqh.dart';
 import '../data/ghazawat.dart';
+import '../data/help.dart';
 import '../data/hisn.dart';
 import '../data/hajj.dart';
 import '../data/nasab.dart';
@@ -70,6 +71,11 @@ class LibraryEntry {
   /// Opens the item in its page.
   final void Function(BuildContext context) open;
 
+  /// A help entry («طريقة الاستخدام», from assets/data/help.json): where to find the page and how to use it.
+  final String? where;
+  final List<String> steps;
+  bool get isHelp => id.startsWith('help:');
+
   late final List<String> _titleWords = _words(title + (_extra.isEmpty ? '' : ' $_extra'));
   late final List<String> _textWords = _words(_text);
   late final String _titleKey = Arabic.searchKey(title);
@@ -86,6 +92,8 @@ class LibraryEntry {
     String keywords = '',
     this.source,
     this.feature = false,
+    this.where,
+    this.steps = const [],
   })  : snippet = _short(snippet),
         _text = '$snippet $text',
         _extra = keywords;
@@ -132,6 +140,7 @@ class SabeelLibrary {
 
   // ───────────────────────── The registry: one line per section ─────────────────────────
   static final sources = <LibrarySource>[
+    const LibrarySource('help', 'طريقة الاستخدام', _help, assets: [HelpData.asset]),
     const LibrarySource('fiqh', 'فقه العبادات', _fiqh, assets: ['assets/data/fiqh.json']),
     const LibrarySource('ghazawat', 'غزوات النبي ﷺ', _ghazawat, assets: ['assets/data/ghazawat.json']),
     const LibrarySource('seerah', 'السيرة النبوية', _seerah, assets: ['assets/data/seerah.json']),
@@ -182,7 +191,24 @@ class SabeelLibrary {
       SabeelLibrary([for (final s in sources) ...await s.build(repo)]);
 
   /// Words that only shape the question («متى كانت…», «كم…») besides [Sabeel]'s own.
-  static const _filler = {'كم', 'متي', 'اين', 'كان', 'كانت', 'يكون', 'تكون', 'اعرف', 'ابحث', 'اسال', 'عايزه', 'نبي', 'لي'};
+  static const _filler = {
+    'كم', 'متي', 'اين', 'كان', 'كانت', 'يكون', 'تكون', 'اعرف', 'ابحث', 'اسال', 'عايزه', 'نبي', 'لي',
+    // How-to phrasings («ازاي أغير…», «فين…», «عايز أعرف…»).
+    'ازاي', 'ازاى', 'فين', 'وين', 'ممكن', 'يعني', 'اقدر', 'استطيع', 'عايز', 'محتاج',
+  };
+
+  /// Words that make a question a how-to («ازاي/كيف/فين/طريقة/مش شغال…»): help entries rank first.
+  static const _howToWords = {
+    'ازاي', 'ازاى', 'كيف', 'كيفيه', 'فين', 'اين', 'وين', 'طريقه', 'خطوات', 'مشكله', 'شغال', 'يعمل', 'يشتغل',
+    'بيشتغل', 'مبيشتغلش', 'يشتغلش', 'اشغل', 'اغير', 'اضبط', 'افعل', 'اوقف', 'الغي', 'انزل', 'احمل', 'اضيف',
+    'استخدم', 'استعمل', 'اخصص', 'اعدل', 'اخفي', 'اظهر', 'تفعيل', 'الغاء', 'تغيير', 'تخصيص', 'ضبط',
+  };
+
+  /// True for a how-to question about using the app («ازاي أخصص الرئيسية»، «الأذان مش شغال»).
+  static bool isHowTo(String query) {
+    final words = Arabic.normalize(query).replaceAll(RegExp(r'[؟?،,.:;!«»"()]'), ' ').split(RegExp(r'\s+'));
+    return words.any(_howToWords.contains) || words.contains('مش') || (words.contains('لا') && words.contains('يعمل'));
+  }
 
   /// Entries for [query], best first: a word in the title counts more than in the text; every word must be
   /// found (or all but one for three words or more). [titleOnly] keeps only entries with every word in the title.
@@ -193,6 +219,7 @@ class SabeelLibrary {
     ].where((w) => w.isNotEmpty).toSet().toList();
     if (kw.isEmpty) return LibraryResult.empty;
     final ruling = Sabeel.isRuling(query);
+    final howTo = isHowTo(query);
     final phrase = kw.join(' ');
     final hits = <(int, int, int, LibraryEntry)>[]; // score, in title, order
     for (var i = 0; i < entries.length; i++) {
@@ -213,6 +240,8 @@ class SabeelLibrary {
       if (found < kw.length) score -= 2;
       if (kw.length > 1 && e._titleKey.contains(phrase)) score += 4;
       if (ruling && e.id.startsWith('fiqh:')) score += 3;
+      // How-to questions: the steps first; otherwise the page or text itself before its help.
+      if (e.isHelp) score += howTo ? 8 : -2;
       hits.add((score, inTitle, i, e));
     }
     hits.sort((a, b) => b.$1 != a.$1 ? b.$1.compareTo(a.$1) : a.$3.compareTo(b.$3));
@@ -228,6 +257,23 @@ class SabeelLibrary {
 // ───────────────────────── Sources ─────────────────────────
 
 void _push(BuildContext context, Widget page) => Navigator.push(context, MaterialPageRoute(builder: (_) => page));
+
+/// How to use each page (assets/data/help.json): «ازاي أغير صوت الأذان» shows the steps and opens the page.
+Future<List<LibraryEntry>> _help(Repository repo) async => [
+      for (final h in (await HelpData.load()).entries)
+        LibraryEntry(
+          id: 'help:${h.id}',
+          section: 'طريقة الاستخدام',
+          title: h.title,
+          snippet: h.where,
+          text: h.steps.join(' '),
+          keywords: h.keywords.join(' '),
+          feature: true,
+          where: h.where,
+          steps: h.steps,
+          open: (c) => openHelpRoute(c, h.route),
+        ),
+    ];
 
 Future<List<LibraryEntry>> _fiqh(Repository repo) async => [
       for (final i in (await FiqhData.load()).items)

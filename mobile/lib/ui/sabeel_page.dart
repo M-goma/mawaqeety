@@ -23,7 +23,7 @@ class SabeelPage extends StatefulWidget {
 class _SabeelPageState extends State<SabeelPage> {
   static const examples = [
     'ما حكم المسح على الجوارب؟', 'متى كانت غزوة بدر؟', 'كيف أسلم أبو بكر؟', 'نصاب الزكاة', 'تفسير آية الكرسي',
-    'الكهف 10', 'الصبر', 'حديث إنما الأعمال بالنيات', 'كيف أحفظ القرآن',
+    'الكهف 10', 'الصبر', 'حديث إنما الأعمال بالنيات', 'كيف أحفظ القرآن', 'ازاي أغير صوت الأذان',
   ];
   late final _ctrl = TextEditingController(text: widget.initial ?? '');
   late final Future<Sabeel> _engine = Sabeel.load(app.repo);
@@ -114,7 +114,7 @@ class _SabeelPageState extends State<SabeelPage> {
     if (r.entries.isEmpty) return const [];
     final show = _allLibrary ? r.entries : r.entries.take(SabeelLibrary.shown).toList();
     return [
-      _section(theme, '📚 من محتوى التطبيق'),
+      _section(theme, r.entries.first.isHelp ? '🧭 طريقة الاستخدام' : '📚 من محتوى التطبيق'),
       for (final e in show) _LibraryCard(e),
       if (show.length < r.entries.length)
         Align(
@@ -161,6 +161,7 @@ class _SabeelPageState extends State<SabeelPage> {
               '• حديث: اكتب جزءًا من نصه (إنما الأعمال بالنيات).\n'
               '• من محتوى التطبيق: مسألة فقهية (المسح على الجوارب)، حدث من السيرة أو غزوة (غزوة بدر)، '
               'صحابي (كيف أسلم أبو بكر)، نبي، دعاء، أو ميزة (حاسبة الزكاة، مساعد الحفظ) فتفتحها من النتيجة.\n'
+              '• طريقة الاستخدام: «ازاي أخصص الصفحة الرئيسية»، «الأذان مش شغال»، «فين مواقيت الشهر» فتظهر الخطوات وزر «افتح».\n'
               'يعمل بلا إنترنت، وينقل النصوص من مصادرها كما هي.',
               style: TextStyle(height: 1.8),
             ),
@@ -242,6 +243,58 @@ class _AyahCard extends StatelessWidget {
   }
 }
 
+/// A help entry: where the page is, its numbered steps and «افتح».
+extension on _LibraryCard {
+  Widget _help(BuildContext context, Color hint, Color color) => Card3D(
+        margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 10, 14, 6),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                decoration: BoxDecoration(color: color.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(8)),
+                child: Text(e.section, style: TextStyle(fontSize: 12, color: color, fontWeight: FontWeight.w600)),
+              ),
+            ]),
+            const SizedBox(height: 6),
+            Text(e.title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5, height: 1.5)),
+            if ((e.where ?? '').isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Row(children: [
+                  Icon(Icons.place_outlined, size: 15, color: hint),
+                  const SizedBox(width: 4),
+                  Expanded(child: Text(e.where!, style: TextStyle(fontSize: 12.5, color: hint, height: 1.5))),
+                ]),
+              ),
+            const SizedBox(height: 6),
+            for (final (i, step) in e.steps.indexed)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 2),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Container(
+                    width: 22, height: 22, margin: const EdgeInsetsDirectional.only(end: 8, top: 2),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(color: color.withValues(alpha: 0.2), shape: BoxShape.circle),
+                    child: Text(Arabic.digits(i + 1), style: TextStyle(fontSize: 12, color: color, fontWeight: FontWeight.w700)),
+                  ),
+                  Expanded(child: Text(step, style: const TextStyle(fontSize: 14, height: 1.7))),
+                ]),
+              ),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: FilledButton.tonalIcon(
+                icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                label: const Text('افتح'),
+                onPressed: () => e.open(context),
+              ),
+            ),
+          ]),
+        ),
+      );
+}
+
 /// An entry «من محتوى التطبيق»: its section, title and a short quote; a tap opens it in its page.
 class _LibraryCard extends StatelessWidget {
   final LibraryEntry e;
@@ -250,6 +303,7 @@ class _LibraryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final hint = Theme.of(context).hintColor;
     final color = e.feature ? AppColors.gold : AppColors.emerald;
+    if (e.steps.isNotEmpty) return _help(context, hint, color);
     return Card3D(
       margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
       child: InkWell(
