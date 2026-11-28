@@ -84,7 +84,7 @@ class _PlannerPageState extends State<PlannerPage> with SingleTickerProviderStat
       padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
       child: Row(children: [
         IconButton(
-          icon: const Icon(Icons.chevron_right),
+          icon: ChevronIcon(Icons.chevron_right),
           onPressed: _offset > 0 ? () => setState(() => _offset--) : null,
         ),
         Expanded(
@@ -95,7 +95,7 @@ class _PlannerPageState extends State<PlannerPage> with SingleTickerProviderStat
           ]),
         ),
         IconButton(
-          icon: const Icon(Icons.chevron_left),
+          icon: ChevronIcon(Icons.chevron_left),
           onPressed: _offset < 6 ? () => setState(() => _offset++) : null,
         ),
       ]),
@@ -334,7 +334,7 @@ class _PrayerRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = b.prayer!;
-    final name = friday && p == Prayer.dhuhr ? tr.jumuah : p.nameAr;
+    final name = friday && p == Prayer.dhuhr ? tr.jumuah : p.label;
     return _Rail(
       from: planTime(b.start),
       to: planTime(b.end),
@@ -1021,7 +1021,7 @@ class PlannerHomeCard extends StatelessWidget {
                       child: Text(tr.plannerStart,
                           style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: AppColors.gold)),
                     ),
-                    Icon(Icons.chevron_left, color: theme.hintColor),
+                    ChevronIcon(Icons.chevron_left, color: theme.hintColor),
                   ]),
                 ),
               ),
@@ -1097,7 +1097,7 @@ class PlannerStatsCard extends StatelessWidget {
         ),
         title: Text(st.total == 0 ? tr.plannerNoTasks : tr.plannerDoneOf(Arabic.digits(st.done), planTasks(st.total))),
         subtitle: Text(tr.focusLast7(planDuration(minutes))),
-        trailing: const Icon(Icons.chevron_left),
+        trailing: ChevronIcon(Icons.chevron_left),
         onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PlannerPage(initialTab: 2))),
       ),
     );

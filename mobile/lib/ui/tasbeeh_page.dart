@@ -213,7 +213,7 @@ class TasbeehPage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 10),
-              Text(phrases[_phraseIndex], textAlign: TextAlign.center, style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 30, height: 1.8)),
+              Text(phrases[_phraseIndex], textAlign: TextAlign.center, textDirection: TextDirection.rtl, style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 30, height: 1.8)),
               if (s.tasbeehTarget == -1)
                 Text(tr.afterPrayerStep(Arabic.digits(s.tasbeehStep + 1)), textAlign: TextAlign.center, style: TextStyle(color: AppColors.gold)),
               Text(tr.tapAnywhere, textAlign: TextAlign.center, style: TextStyle(color: Theme.of(context).hintColor, fontSize: 12.5)),

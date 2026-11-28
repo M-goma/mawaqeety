@@ -399,7 +399,7 @@ class _EventSheet extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
-            Expanded(child: Text(tr.surahNameRange(s.name, range), style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700))),
+            Expanded(child: Text(tr.surahNameRange(s.label, range), style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700))),
             TextButton.icon(
               onPressed: () {
                 Navigator.pop(context);

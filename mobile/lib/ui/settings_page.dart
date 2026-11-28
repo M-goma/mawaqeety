@@ -301,7 +301,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   leading: const Icon(Icons.battery_alert_outlined),
                   title: Text(tr.adhanNotWorking),
                   subtitle: Text(tr.adhanNotWorkingSub, style: TextStyle(fontSize: 12)),
-                  trailing: const Icon(Icons.chevron_left),
+                  trailing: ChevronIcon(Icons.chevron_left),
                   onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const BatteryGuidePage())),
                 ),
                 _VoiceTile(label: tr.adhanVoice, id: s.adhanId, fajr: false,
@@ -325,7 +325,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   leading: const Icon(Icons.dashboard_customize_outlined),
                   title: Text(tr.homeCustomizeTitle),
                   subtitle: Text(tr.homeCustomizeSub, style: TextStyle(fontSize: 12)),
-                  trailing: const Icon(Icons.chevron_left),
+                  trailing: ChevronIcon(Icons.chevron_left),
                   onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HomeCustomizePage())),
                 ),
                 _Dropdown<ThemeChoice>(

@@ -495,7 +495,7 @@ class _QuizRoundPageState extends State<QuizRoundPage> {
           child: ListTile(
             title: Text(it.q.question, style: const TextStyle(fontWeight: FontWeight.w600, height: 1.6)),
             subtitle: Text(tr.answerSource(it.options[it.answer], it.q.source), style: TextStyle(color: hint, height: 1.6)),
-            trailing: const Icon(Icons.chevron_left),
+            trailing: ChevronIcon(Icons.chevron_left),
             onTap: () => openQuizSource(context, it.q.ref),
           ),
         ),

@@ -148,7 +148,7 @@ class AdhanTestTile extends StatelessWidget {
       title: Text(tr.testAdhan, style: TextStyle(fontWeight: FontWeight.w700)),
       subtitle: Text(
         voice
-            ? tr.testVoiceSub(AdhanTest.prayer.nameAr)
+            ? tr.testVoiceSub(AdhanTest.prayer.label)
             : (!kIsWeb && defaultTargetPlatform == TargetPlatform.android
                 ? tr.testAdhanSubAndroid
                 : tr.testAdhanSub),

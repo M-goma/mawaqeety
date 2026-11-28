@@ -616,7 +616,7 @@ class _AyatCard extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
             Expanded(
-              child: Text(tr.surahNameRange(s.name, range),
+              child: Text(tr.surahNameRange(s.label, range),
                   style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
             ),
             TextButton.icon(

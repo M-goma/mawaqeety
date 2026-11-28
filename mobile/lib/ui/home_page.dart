@@ -131,7 +131,7 @@ class _HadithOfDay extends StatelessWidget {
                 Row(children: [
                   Text(tr.hadithOfPrayerBadge(app.hadithSlotName), style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700, fontSize: 13.5)),
                   const Spacer(),
-                  Text('${h.col.name} • ${Arabic.digits(h.number)}', style: TextStyle(fontSize: 11.5, color: Theme.of(context).hintColor)),
+                  Text('${h.col.label} • ${Arabic.digits(h.number)}', style: TextStyle(fontSize: 11.5, color: Theme.of(context).hintColor)),
                 ]),
                 const SizedBox(height: 2),
                 Text(h.matn, maxLines: 3, overflow: TextOverflow.ellipsis, textDirection: TextDirection.rtl,

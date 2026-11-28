@@ -64,7 +64,7 @@ class _HadithPageState extends State<HadithPage> {
                   leading: Tile3D(size: 40, child: Text(Arabic.digits(n), style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700))),
                   title: Text(col.bookName(n), style: const TextStyle(fontWeight: FontWeight.w700)),
                   subtitle: Text(hadithCount(col.bookCount(n))),
-                  trailing: const Icon(Icons.chevron_left),
+                  trailing: ChevronIcon(Icons.chevron_left),
                   onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => HadithBookPage(col: col, book: n))),
                 ),
               ),

@@ -144,7 +144,7 @@ class DownloadNotifier {
       final name = repo.reciter(j.reciter).name;
       final pct = (j.progress * 100).round();
       titles.add(tr.downloadingRecitation(name));
-      final s = j.currentSurah > 0 ? tr.surahBullet(repo.surahs[j.currentSurah - 1].name) : '';
+      final s = j.currentSurah > 0 ? tr.surahBullet(repo.surahs[j.currentSurah - 1].label) : '';
       lines.add(tr.recitationProgress(s, Arabic.digits(pct), Arabic.digits(j.doneFiles), Arabic.digits(j.totalFiles)));
       done += j.doneFiles;
       total += j.totalFiles;
@@ -159,7 +159,7 @@ class DownloadNotifier {
     if (stories.downloading) {
       titles.add(tr.downloadingStoriesG(_voices(stories.jobGenders)));
       final p = repo.prophets.where((x) => x.id == stories.currentId).firstOrNull;
-      lines.add(tr.storyProgress(p != null ? tr.storyOfBullet(p.nameAr) : '', Arabic.digits((stories.progress * 100).round())));
+      lines.add(tr.storyProgress(p != null ? tr.storyOfBullet(p.label) : '', Arabic.digits((stories.progress * 100).round())));
       done += stories.doneFiles;
       total += stories.totalFiles;
     }
@@ -247,12 +247,12 @@ class DownloadNotifier {
         for (final e in _quranJobs.entries) {
           final what = e.value.isEmpty
               ? tr.wholeQuran
-              : e.value.length == 1 ? tr.surahName(repo.surahs[e.value.first - 1].name) : tr.nSurahs(Arabic.digits(e.value.length));
+              : e.value.length == 1 ? tr.surahName(repo.surahs[e.value.first - 1].label) : tr.nSurahs(Arabic.digits(e.value.length));
           parts.add(tr.whatByVoice(what, repo.reciter(e.key).name));
         }
         if (_mushafJob) parts.add(tr.mushafPagesCount(Arabic.digits(mushaf.savedCount)));
         if (_storiesJob case (final g, final ids)?) {
-          parts.add(ids == null ? tr.storiesByVoice(_voices(g)) : tr.storyOf(repo.prophets.firstWhere((x) => x.id == ids.first).nameAr));
+          parts.add(ids == null ? tr.storiesByVoice(_voices(g)) : tr.storyOf(repo.prophets.firstWhere((x) => x.id == ids.first).label));
         }
         if (_ghazawatJob != null) parts.add(tr.ghazawatByMazen);
         if (parts.isNotEmpty) {

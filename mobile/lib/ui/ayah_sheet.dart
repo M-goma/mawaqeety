@@ -80,7 +80,7 @@ class AyahSheet extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
             decoration: BoxDecoration(color: AppColors.emerald.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(10)),
-            child: Text(tr.surahAyah(s.name, Arabic.digits(ayah)),
+            child: Text(tr.surahAyah(s.label, Arabic.digits(ayah)),
                 style: TextStyle(color: AppColors.emerald, fontWeight: FontWeight.w700, fontSize: 13)),
           ),
           const Spacer(),

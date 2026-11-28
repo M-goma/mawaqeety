@@ -101,7 +101,7 @@ class _ArbaeenPageState extends State<ArbaeenPage> {
                   subtitle: Text(h.narrator, style: TextStyle(fontSize: 12.5, color: hint)),
                   trailing: done.contains(h.number)
                       ? Icon(Icons.check_circle, color: AppColors.gold)
-                      : const Icon(Icons.chevron_left),
+                      : ChevronIcon(Icons.chevron_left),
                   onTap: () => Navigator.push(
                     context,
                     MaterialPageRoute(

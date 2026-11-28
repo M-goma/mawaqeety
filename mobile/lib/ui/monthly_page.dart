@@ -26,8 +26,8 @@ class _MonthlyPageState extends State<MonthlyPage> {
       appBar: AppBar(
         title: Text(DateFormat('MMMM y', Lang.code).format(_month)),
         actions: [
-          IconButton(icon: const Icon(Icons.chevron_right), onPressed: () => setState(() => _month = DateTime(_month.year, _month.month - 1))),
-          IconButton(icon: const Icon(Icons.chevron_left), onPressed: () => setState(() => _month = DateTime(_month.year, _month.month + 1))),
+          IconButton(icon: ChevronIcon(Icons.chevron_right), onPressed: () => setState(() => _month = DateTime(_month.year, _month.month - 1))),
+          IconButton(icon: ChevronIcon(Icons.chevron_left), onPressed: () => setState(() => _month = DateTime(_month.year, _month.month + 1))),
         ],
       ),
       body: Column(children: [

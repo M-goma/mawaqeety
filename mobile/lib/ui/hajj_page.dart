@@ -168,6 +168,7 @@ class _GuideView extends StatelessWidget {
                             ),
                             Text(
                               tr.stepsInOrder(Arabic.digits(guide.steps.length)),
+                              textDirection: Lang.direction,
                               style: TextStyle(color: AppColors.goldLight, fontSize: 12.5),
                             ),
                           ],
@@ -436,7 +437,7 @@ class _StepTile extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.chevron_left),
+              ChevronIcon(Icons.chevron_left),
             ],
           ),
         ),

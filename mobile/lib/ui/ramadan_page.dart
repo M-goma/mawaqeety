@@ -41,7 +41,7 @@ Widget _hadith(BuildContext context, String text, String ref) => Card3D(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text(text, style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 17, height: 1.9)),
+          Text(text, textDirection: TextDirection.rtl, style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 17, height: 1.9)),
           Text(ref, style: TextStyle(fontSize: 11.5, color: Theme.of(context).hintColor)),
         ]),
       ),

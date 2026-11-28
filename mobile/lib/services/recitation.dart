@@ -113,7 +113,7 @@ class Recitation extends ChangeNotifier implements MediaSource {
     final ps = _player.processingState;
     mc.show(this,
         id: 'quran-$surah-$ayah',
-        title: tr.surahBulletAyah(_repo!.surahs[surah - 1].name, ayah == 0 ? tr.basmala : tr.ayahN(Arabic.digits(ayah))),
+        title: tr.surahBulletAyah(_repo!.surahs[surah - 1].label, ayah == 0 ? tr.basmala : tr.ayahN(Arabic.digits(ayah))),
         subtitle: _reciterName,
         album: tr.quranTitle,
         playing: _player.playing,

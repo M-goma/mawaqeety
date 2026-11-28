@@ -123,14 +123,14 @@ class _AsbabPageState extends State<AsbabPage> {
           child: Text(Arabic.digits(s.number), style: TextStyle(fontSize: 13, color: AppColors.emerald, fontWeight: FontWeight.w700)),
         ),
         title: Row(children: [
-          Flexible(child: Text(tr.surahName(s.name), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16))),
+          Flexible(child: Text(tr.surahName(s.label), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16))),
           const SizedBox(width: 8),
           _typeBadge(s),
         ]),
         subtitle: Text(list.isEmpty ? _ayat(s.verses.length) : tr.asbabSurahInfo(_ayat(s.verses.length), _narrations(list.length))),
         trailing: Row(mainAxisSize: MainAxisSize.min, children: [
           if (list.isNotEmpty) Icon(Icons.auto_stories, size: 18, color: AppColors.gold),
-          const Icon(Icons.chevron_left),
+          ChevronIcon(Icons.chevron_left),
         ]),
         onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => SurahAsbabPage(surah: s, asbab: list))),
       ),
@@ -153,7 +153,7 @@ class SurahAsbabPage extends StatelessWidget {
       (groups[(s.from, s.to)] ??= []).add(s);
     }
     return Scaffold(
-      appBar: AppBar(title: Text(tr.surahName(surah.name))),
+      appBar: AppBar(title: Text(tr.surahName(surah.label))),
       body: ArabicContent(note: true, child: ListView(padding: const EdgeInsets.fromLTRB(0, 6, 0, 24), children: [
         Container(
           margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),

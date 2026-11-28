@@ -275,7 +275,7 @@ class _MushafPageState extends State<MushafPage> {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(18, 6, 18, 2),
                     child: Row(children: [
-                      Text(tr.surahName(surah.name), style: info),
+                      Text(tr.surahName(surah.label), style: info),
                       const Spacer(),
                       Text(tr.juzHizb(Arabic.digits(idx.juzOf(_page)), _quarterLabel(quarter), Arabic.digits(hizb)), style: info),
                     ]),
@@ -678,7 +678,7 @@ class _IndexSheetState extends State<_IndexSheet> {
                   dense: true,
                   selected: idx.surahOf(widget.current) == s.number,
                   leading: Text(Arabic.digits(s.number), style: const TextStyle(fontWeight: FontWeight.w700)),
-                  title: Text(tr.surahName(s.name), style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600)),
+                  title: Text(tr.surahName(s.label), style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600)),
                   trailing: Text(tr.pageShortN(Arabic.digits(idx.pageOf(s.number, 1)))),
                   onTap: () => widget.onGo(idx.pageOf(s.number, 1)),
                 ),
@@ -690,7 +690,7 @@ class _IndexSheetState extends State<_IndexSheet> {
                   selected: idx.juzOf(widget.current) == j,
                   leading: Text(Arabic.digits(j), style: const TextStyle(fontWeight: FontWeight.w700)),
                   title: Text(tr.juzN(Arabic.digits(j)), style: const TextStyle(fontSize: 15.5)),
-                  subtitle: Text(tr.startsAtSurah(app.repo.surahs[idx.surahOf(idx.juzStartPage(j)) - 1].name)),
+                  subtitle: Text(tr.startsAtSurah(app.repo.surahs[idx.surahOf(idx.juzStartPage(j)) - 1].label)),
                   trailing: Text(tr.pageShortJ(Arabic.digits(idx.juzStartPage(j)))),
                   onTap: () => widget.onGo(idx.juzStartPage(j)),
                 ),
@@ -699,7 +699,7 @@ class _IndexSheetState extends State<_IndexSheet> {
               padding: const EdgeInsets.all(24),
               child: Column(children: [
                 Text(tr.pageN(Arabic.digits(_p.round())), style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700)),
-                Text(tr.surahJuz(app.repo.surahs[idx.surahOf(_p.round()) - 1].name, Arabic.digits(idx.juzOf(_p.round())))),
+                Text(tr.surahJuz(app.repo.surahs[idx.surahOf(_p.round()) - 1].label, Arabic.digits(idx.juzOf(_p.round())))),
                 Slider(min: 1, max: 604, divisions: 603, value: _p, onChanged: (v) => setState(() => _p = v)),
                 FilledButton(onPressed: () => widget.onGo(_p.round()), child: Text(tr.goToPage)),
               ]),

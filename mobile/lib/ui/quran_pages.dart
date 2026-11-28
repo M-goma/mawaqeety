@@ -63,9 +63,9 @@ class _QuranIndexPageState extends State<QuranIndexPage> {
                 contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                 leading: const Icon(Icons.menu_book, color: Colors.white, size: 32),
                 title: Text(tr.mushafTitle, style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 16.5)),
-                subtitle: Text(tr.mushafContinue(Arabic.digits(page), app.repo.surahs[idx.surahOf(page) - 1].name),
+                subtitle: Text(tr.mushafContinue(Arabic.digits(page), app.repo.surahs[idx.surahOf(page) - 1].label),
                     style: TextStyle(color: AppColors.heroText)),
-                trailing: const Icon(Icons.chevron_left, color: Colors.white),
+                trailing: ChevronIcon(Icons.chevron_left, color: Colors.white),
                 onTap: () => openMushaf(context, page),
               ),
             ),
@@ -78,7 +78,7 @@ class _QuranIndexPageState extends State<QuranIndexPage> {
                 child: ListTile(
                   leading: Icon(Icons.bookmark, color: AppColors.gold),
                   title: Text(tr.readingPosition, style: TextStyle(fontWeight: FontWeight.w700)),
-                  subtitle: Text(tr.readingPositionSub(app.repo.surahs[last.surah - 1].name, Arabic.digits(last.ayah), Arabic.digits(idx.pageOf(last.surah, last.ayah)))),
+                  subtitle: Text(tr.readingPositionSub(app.repo.surahs[last.surah - 1].label, Arabic.digits(last.ayah), Arabic.digits(idx.pageOf(last.surah, last.ayah)))),
                   trailing: IconButton(
                     tooltip: tr.removeReadingPosition,
                     icon: const Icon(Icons.close),
@@ -110,7 +110,7 @@ class _QuranIndexPageState extends State<QuranIndexPage> {
               for (final s in surahs)
                 ListTile(
                   leading: _NumberBadge(s.number),
-                  title: Text(tr.surahName(s.name), style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
+                  title: Text(tr.surahName(s.label), style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
                   subtitle: Text(tr.surahInfo(s.meccan ? tr.meccan : tr.medinan, Arabic.digits(s.verses.length))),
                   trailing: pageTag(idx.pageOf(s.number, 1)),
                   onTap: () => openMushaf(context, idx.pageOf(s.number, 1)),
@@ -120,7 +120,7 @@ class _QuranIndexPageState extends State<QuranIndexPage> {
                 ListTile(
                   leading: _NumberBadge(j),
                   title: Text(tr.juzN(Arabic.digits(j)), style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
-                  subtitle: Text(tr.juzStarts(app.repo.surahs[idx.juzStart(j).$1 - 1].name, Arabic.digits(idx.juzStart(j).$2))),
+                  subtitle: Text(tr.juzStarts(app.repo.surahs[idx.juzStart(j).$1 - 1].label, Arabic.digits(idx.juzStart(j).$2))),
                   trailing: pageTag(idx.juzStartPage(j)),
                   onTap: () => openReader(context, idx.juzStart(j).$1, idx.juzStart(j).$2),
                 ),
@@ -162,7 +162,7 @@ void showReciterPicker(BuildContext context) {
               leading: Icon(Icons.download_for_offline_outlined, color: AppColors.gold),
               title: Text(tr.offlineListenTitle),
               subtitle: Text(tr.offlineListenSub),
-              trailing: const Icon(Icons.chevron_left),
+              trailing: ChevronIcon(Icons.chevron_left),
               onTap: () {
                 Navigator.pop(c);
                 Navigator.push(context, MaterialPageRoute(builder: (_) => const DownloadsPage()));
@@ -237,8 +237,8 @@ class _QuranSearchPageState extends State<QuranSearchPage> {
             itemBuilder: (c, i) {
               final h = _hits[i];
               return ListTile(
-                title: Text(h.text, style: quranStyle(context, 20).copyWith(height: 1.8)),
-                subtitle: Text(tr.surahAyah(h.surah.name, Arabic.digits(h.ayah)), style: TextStyle(color: AppColors.gold)),
+                title: Text(h.text, textDirection: TextDirection.rtl, style: quranStyle(context, 20).copyWith(height: 1.8)),
+                subtitle: Text(tr.surahAyah(h.surah.label, Arabic.digits(h.ayah)), style: TextStyle(color: AppColors.gold)),
                 onTap: () => openReader(context, h.surah.number, h.ayah),
               );
             },
@@ -265,8 +265,8 @@ class BookmarksPage extends StatelessWidget {
                     for (final b in list)
                       ListTile(
                         title: Text(app.repo.surahs[b.surah - 1].verses[b.ayah - 1],
-                            maxLines: 2, overflow: TextOverflow.ellipsis, style: quranStyle(context, 19).copyWith(height: 1.8)),
-                        subtitle: Text(tr.surahAyah(app.repo.surahs[b.surah - 1].name, Arabic.digits(b.ayah))),
+                            maxLines: 2, overflow: TextOverflow.ellipsis, textDirection: TextDirection.rtl, style: quranStyle(context, 19).copyWith(height: 1.8)),
+                        subtitle: Text(tr.surahAyah(app.repo.surahs[b.surah - 1].label, Arabic.digits(b.ayah))),
                         trailing: IconButton(icon: const Icon(Icons.delete_outline),
                             onPressed: () => app.update((x) => x.bookmarks.remove(b), reschedule: false)),
                         onTap: () => openReader(context, b.surah, b.ayah),
@@ -292,7 +292,7 @@ class ReciterTile extends StatelessWidget {
           leading: const Tile3D(size: 40, child: Text('🎙️', style: TextStyle(fontSize: 19))),
           title: Text(tr.reciter, style: TextStyle(fontWeight: FontWeight.w700)),
           subtitle: Text(app.repo.reciter(app.settings.reciterId).name),
-          trailing: const Icon(Icons.chevron_left),
+          trailing: ChevronIcon(Icons.chevron_left),
           onTap: () => showReciterPicker(context),
         ),
       ),

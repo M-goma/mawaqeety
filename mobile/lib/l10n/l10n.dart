@@ -43,6 +43,27 @@ class Lang {
   }
 }
 
+/// Material chevrons mirror themselves in right-to-left layouts. The Arabic pages use them with that look (a
+/// trailing «forward» chevron_left, month arrows…); in a left-to-right (English) layout the same spots take the other
+/// chevron, so it is the true mirror image of the Arabic one. Right-to-left (Arabic, or Arabic content) is unchanged.
+class ChevronIcon extends StatelessWidget {
+  final IconData icon;
+  final Color? color;
+  final double? size;
+  const ChevronIcon(this.icon, {super.key, this.color, this.size});
+
+  @override
+  Widget build(BuildContext context) {
+    var i = icon;
+    if (Directionality.of(context) == TextDirection.ltr) {
+      if (icon == Icons.chevron_left) i = Icons.chevron_right;
+      if (icon == Icons.chevron_right) i = Icons.chevron_left;
+      if (icon == Icons.chevron_left_rounded) i = Icons.chevron_right_rounded;
+    }
+    return Icon(i, color: color, size: size);
+  }
+}
+
 /// The interface strings in the current language.
 AppLocalizations get tr => Lang._l;
 

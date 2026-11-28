@@ -29,6 +29,9 @@ class HadithCollection {
   final Map<int, int> _bookCounts = {};
   HadithCollection._(this.id, this.name, this.books);
 
+  /// The collection's name in the interface language (Sahih al-Bukhari, Sahih Muslim).
+  String get label => Lang.isAr ? name : (id == 'bukhari' ? tr.bukhari : tr.muslim);
+
   static final Map<String, HadithCollection> _cache = {};
   static const ids = ['bukhari', 'muslim'];
 

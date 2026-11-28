@@ -7,7 +7,9 @@ import 'planner_page.dart';
 import 'theme.dart';
 import '../l10n/l10n.dart';
 
-List<String> get _weekDays => [tr.wdMon, tr.wdTue, tr.wdWed, tr.wdThu, tr.wdFri, tr.wdSat, tr.wdSun];
+List<String> get _weekDays => Lang.isEn
+    ? [tr.wdMonS, tr.wdTueS, tr.wdWedS, tr.wdThuS, tr.wdFriS, tr.wdSatS, tr.wdSunS]
+    : [tr.wdMon, tr.wdTue, tr.wdWed, tr.wdThu, tr.wdFri, tr.wdSat, tr.wdSun];
 List<String> get _months => [tr.mJan, tr.mFeb, tr.mMar, tr.mApr, tr.mMay, tr.mJun, tr.mJul, tr.mAug, tr.mSep, tr.mOct, tr.mNov, tr.mDec];
 
 /// Statistics to encourage completing each day: weekly completion, streaks, how prayers were prayed, the month.

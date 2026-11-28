@@ -64,7 +64,7 @@ class _CalendarPageState extends State<CalendarPage> {
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
           decoration: hero3D(radius: 20),
           child: Row(children: [
-            IconButton(onPressed: () => _go(-1), icon: const Icon(Icons.chevron_right, color: Colors.white)),
+            IconButton(onPressed: () => _go(-1), icon: ChevronIcon(Icons.chevron_right, color: Colors.white)),
             Expanded(
               child: Column(children: [
                 Text(DateFormat('MMMM y', Lang.code).format(first),
@@ -72,7 +72,7 @@ class _CalendarPageState extends State<CalendarPage> {
                 Text(hijriSpan, style: TextStyle(color: AppColors.goldLight, fontSize: 13)),
               ]),
             ),
-            IconButton(onPressed: () => _go(1), icon: const Icon(Icons.chevron_left, color: Colors.white)),
+            IconButton(onPressed: () => _go(1), icon: ChevronIcon(Icons.chevron_left, color: Colors.white)),
           ]),
         ),
         Padding(

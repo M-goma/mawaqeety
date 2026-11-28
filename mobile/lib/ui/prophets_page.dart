@@ -54,7 +54,7 @@ class ProphetsPage extends StatelessWidget {
                             leading: const Tile3D(size: 44, child: Text('🗺️', style: TextStyle(fontSize: 21))),
                             title: Text(tr.prophetsAtlas, style: TextStyle(fontWeight: FontWeight.w700)),
                             subtitle: Text(tr.prophetsAtlasSub),
-                            trailing: const Icon(Icons.chevron_left),
+                            trailing: ChevronIcon(Icons.chevron_left),
                             onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AtlasPage())),
                           ),
                         ),
@@ -73,7 +73,7 @@ class ProphetsPage extends StatelessWidget {
                             style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17)),
                         subtitle: Text(p.title, style: TextStyle(color: AppColors.gold)),
                         trailing: !st.supported || !app.narration.hasRecording(p.id, voice)
-                            ? const Icon(Icons.chevron_left)
+                            ? ChevronIcon(Icons.chevron_left)
                             : saved
                                 ? Tooltip(
                                     message: tr.savedOnPhone,
@@ -112,7 +112,7 @@ class _StoryProgress extends StatelessWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(tr.downloadingStories(voices), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
-            Text(tr.storyProgress(p != null ? tr.storyOfBullet(p.nameAr) : '', Arabic.digits((st.progress * 100).round())),
+            Text(tr.storyProgress(p != null ? tr.storyOfBullet(p.label) : '', Arabic.digits((st.progress * 100).round())),
                 style: TextStyle(color: AppColors.heroText, fontSize: 12.5)),
             const SizedBox(height: 6),
             LinearProgressIndicator(value: st.progress, color: AppColors.gold, backgroundColor: Colors.white24),
@@ -244,7 +244,7 @@ class ProphetPage extends StatelessWidget {
     return ListenableBuilder(
       listenable: app,
       builder: (context, _) => Scaffold(
-        appBar: AppBar(title: Text(p.nameAr), actions: [
+        appBar: AppBar(title: Text(p.label), actions: [
           if (atlasPlaces.any((x) => x.prophets.contains(p.id)))
             IconButton(
               tooltip: tr.storyPlacesMap,
@@ -273,7 +273,7 @@ class ProphetPage extends StatelessWidget {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                      Text(tr.nextStory(next.nameAr),
+                      Text(tr.nextStory(next.label),
                           style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
                       Text(tr.startsInSeconds(Arabic.digits(app.narration.secondsLeft)),
                           style: TextStyle(color: AppColors.heroText, fontSize: 12)),
@@ -441,7 +441,7 @@ class _AyatCard extends StatelessWidget {
               textAlign: TextAlign.justify,
             ),
             const SizedBox(height: 6),
-            Text(tr.surahRange(s.name, Arabic.digits(from), to > from ? '–${Arabic.digits(to)}' : ''),
+            Text(tr.surahRange(s.label, Arabic.digits(from), to > from ? '–${Arabic.digits(to)}' : ''),
                 style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w600)),
             if (a.note.isNotEmpty) Text(a.note, style: TextStyle(color: Theme.of(context).hintColor, fontSize: 13)),
             Align(

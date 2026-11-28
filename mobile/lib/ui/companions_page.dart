@@ -62,7 +62,7 @@ class CompanionsPage extends StatelessWidget {
                   contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
                   title: Text(c.name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16.5)),
                   subtitle: Text('${c.title} • ${c.situations.length == 2 ? tr.twoSituations : tr.nSituations(Arabic.digits(c.situations.length))}'),
-                  trailing: const Icon(Icons.chevron_left),
+                  trailing: ChevronIcon(Icons.chevron_left),
                   onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => CompanionPage(c: c, note: d.note))),
                 ),
               ),

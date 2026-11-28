@@ -135,7 +135,7 @@ class _ReciterCard extends StatelessWidget {
             const SizedBox(height: 4),
             Text(job.cancelled
                 ? tr.stopping
-                : tr.downloadingSurah(app.repo.surahs[(job.currentSurah.clamp(1, 114)) - 1].name, Arabic.digits((job.progress * 100).round())),
+                : tr.downloadingSurah(app.repo.surahs[(job.currentSurah.clamp(1, 114)) - 1].label, Arabic.digits((job.progress * 100).round())),
                 style: const TextStyle(fontSize: 12)),
           ],
           if (err != null && job == null)

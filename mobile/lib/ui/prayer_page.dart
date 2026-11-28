@@ -456,7 +456,7 @@ class SunanCard extends StatelessWidget {
                   ),
               ]),
               const SizedBox(height: 6),
-              Text('«ما من عبدٍ مسلمٍ يصلّي لله كل يومٍ ثنتي عشرة ركعةً تطوعًا غير فريضة إلا بنى الله له بيتًا في الجنة» — صحيح مسلم ٧٢٨',
+              Text('«ما من عبدٍ مسلمٍ يصلّي لله كل يومٍ ثنتي عشرة ركعةً تطوعًا غير فريضة إلا بنى الله له بيتًا في الجنة» — صحيح مسلم ٧٢٨', textDirection: TextDirection.rtl,
                   style: TextStyle(fontSize: 11.5, color: Theme.of(context).hintColor, height: 1.6)),
             ]),
           ),

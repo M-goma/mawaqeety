@@ -57,7 +57,7 @@ class HifzCard extends StatelessWidget {
                     decoration: BoxDecoration(color: AppColors.gold, borderRadius: BorderRadius.circular(10)),
                     child: Text(Arabic.digits(due), style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w700, fontSize: 12.5)),
                   ),
-                const Icon(Icons.chevron_left),
+                ChevronIcon(Icons.chevron_left),
               ]),
               onTap: () => Navigator.push(
                   context, MaterialPageRoute(builder: (_) => HifzPage(tab: due > 0 && !player.active ? 2 : 0))),
@@ -234,7 +234,7 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
               const SizedBox(width: 10),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(tr.surahName(s.name), style: const TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w700)),
+                  Text(tr.surahName(s.label), style: const TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w700)),
                   Text(tr.hifzRangeInfo(_ayat(_range.length), _ayat(s.verses.length), Arabic.digits(store.progress.memorizedIn(s.number))),
                       style: TextStyle(color: AppColors.goldLight, fontSize: 12.5)),
                 ]),
@@ -266,7 +266,7 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
               dense: true,
               selected: s.number == _range.surah,
               leading: Text(Arabic.digits(s.number), style: const TextStyle(fontWeight: FontWeight.w700)),
-              title: Text(tr.surahName(s.name), style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600)),
+              title: Text(tr.surahName(s.label), style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600)),
               subtitle: Text(_ayat(s.verses.length)),
               trailing: store.progress.memorizedIn(s.number) > 0
                   ? Text(tr.memorizedN(Arabic.digits(store.progress.memorizedIn(s.number))), style: TextStyle(color: AppColors.emerald))
@@ -359,7 +359,7 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
               leading: const Tile3D(size: 38, child: Text('🎙️', style: TextStyle(fontSize: 18))),
               title: Text(tr.reciter, style: TextStyle(fontWeight: FontWeight.w700)),
               subtitle: Text(app.repo.reciter(_reciter).name),
-              trailing: const Icon(Icons.chevron_left),
+              trailing: ChevronIcon(Icons.chevron_left),
               onTap: _pickReciter,
             ),
           ]),
@@ -441,7 +441,7 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
           padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Expanded(
-              child: Text('$text ﴿${Arabic.digits(a)}﴾',
+              child: Text('$text ﴿${Arabic.digitsAr(a)}﴾', textDirection: TextDirection.rtl,
                   style: TextStyle(fontFamily: 'AmiriQuran', fontSize: 20, height: 2.1, color: Theme.of(context).colorScheme.onSurface)),
             ),
             if (e != null)
@@ -568,7 +568,7 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
             Row(children: [
               IconButton(
                 tooltip: tr.prevAyah,
-                icon: const Icon(Icons.chevron_right),
+                icon: ChevronIcon(Icons.chevron_right),
                 onPressed: a > _range.from ? () => _goTest(_range.step(a, -1)) : null,
               ),
               Expanded(
@@ -585,7 +585,7 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
               ),
               IconButton(
                 tooltip: tr.nextAyah,
-                icon: const Icon(Icons.chevron_left),
+                icon: ChevronIcon(Icons.chevron_left),
                 onPressed: a < _range.to ? () => _goTest(_range.step(a, 1)) : null,
               ),
             ]),
@@ -598,7 +598,7 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
                 runSpacing: 6,
                 children: [
                   for (var i = 0; i < words.length; i++) word(i),
-                  Text('﴿${Arabic.digits(a)}﴾', style: quran.copyWith(color: AppColors.gold)),
+                  Text('﴿${Arabic.digitsAr(a)}﴾', style: quran.copyWith(color: AppColors.gold)),
                 ],
               ),
             ),
@@ -751,7 +751,7 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
                 final m = p.memorizedIn(n);
                 return ListTile(
                   title: Row(children: [
-                    Text(tr.surahName(s.name), style: const TextStyle(fontWeight: FontWeight.w600)),
+                    Text(tr.surahName(s.label), style: const TextStyle(fontWeight: FontWeight.w600)),
                     const Spacer(),
                     Text('${Arabic.digits(m)} / ${Arabic.digits(s.verses.length)}', style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
                   ]),

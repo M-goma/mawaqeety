@@ -320,7 +320,7 @@ class _LibraryCard extends StatelessWidget {
               ),
               const Spacer(),
               Text(e.feature ? tr.openPage : tr.readInSection, style: TextStyle(fontSize: 12, color: hint)),
-              Icon(Icons.chevron_left_rounded, size: 20, color: hint),
+              ChevronIcon(Icons.chevron_left_rounded, size: 20, color: hint),
             ]),
             const SizedBox(height: 6),
             Text(e.title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5, height: 1.5)),

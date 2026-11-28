@@ -34,7 +34,7 @@ class KhatmaCard extends StatelessWidget {
               leading: const Tile3D(size: 40, child: Text('📖', style: TextStyle(fontSize: 19))),
               title: Text(tr.khatmaTitle2, style: TextStyle(fontWeight: FontWeight.w700)),
               subtitle: Text(tr.khatmaSub),
-              trailing: const Icon(Icons.chevron_left),
+              trailing: ChevronIcon(Icons.chevron_left),
               onTap: open,
             ),
           );

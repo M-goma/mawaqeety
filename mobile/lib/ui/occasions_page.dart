@@ -161,7 +161,7 @@ class _OccasionTile extends StatelessWidget {
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (o.note.isNotEmpty) Text(o.note, style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 16, height: 1.9)),
+          if (o.note.isNotEmpty) Text(o.note, textDirection: TextDirection.rtl, style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 16, height: 1.9)),
           if (o.ref.isNotEmpty) Text(o.ref, style: TextStyle(fontSize: 11.5, color: Theme.of(context).hintColor)),
           if (o.month == 12)
             TextButton.icon(

@@ -122,7 +122,7 @@ class _AtlasPageState extends State<AtlasPage> {
   }
 
   String get _title => widget.prophetId != null
-      ? tr.storyPlaces(app.repo.prophets.firstWhere((p) => p.id == widget.prophetId).nameAr)
+      ? tr.storyPlaces(app.repo.prophets.firstWhere((p) => p.id == widget.prophetId).label)
       : switch (_tab) {
           AtlasTab.prophets => tr.prophetsAtlas,
           AtlasTab.battles => tr.ghazawatOnMap,
@@ -452,7 +452,7 @@ class _AtlasPageState extends State<AtlasPage> {
   // ---------------------------------------------------------------- prophets
 
   String _names(AtlasPlace p) => [
-        for (final id in p.prophets) app.repo.prophets.firstWhere((x) => x.id == id).nameAr,
+        for (final id in p.prophets) app.repo.prophets.firstWhere((x) => x.id == id).label,
       ].join(tr.listSep);
 
   void _show(BuildContext context, AtlasPlace p) {
@@ -485,7 +485,7 @@ class _AtlasPageState extends State<AtlasPage> {
             for (final id in p.prophets)
               ActionChip(
                 avatar: const Icon(Icons.menu_book_outlined, size: 18),
-                label: Text(tr.storyOf(app.repo.prophets.firstWhere((x) => x.id == id).nameAr)),
+                label: Text(tr.storyOf(app.repo.prophets.firstWhere((x) => x.id == id).label)),
                 onPressed: () {
                   Navigator.pop(c);
                   Navigator.push(context, MaterialPageRoute(

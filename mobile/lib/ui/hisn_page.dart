@@ -173,7 +173,7 @@ class _ChapterTile extends StatelessWidget {
                     style: TextStyle(fontSize: 11.5, color: hint)),
               ]),
             ),
-            Icon(Icons.chevron_left, color: hint),
+            ChevronIcon(Icons.chevron_left, color: hint),
           ]),
         ),
       ),
