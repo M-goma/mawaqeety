@@ -53,6 +53,43 @@ List<(int, int)> hifzRound(HifzRange r, int each) => [
         for (var k = 1; k <= (each < 1 ? 1 : each); k++) (a, k),
     ];
 
+/// A place in the repetition: [index] into the round's queue (see [hifzRound]) and the [round] (1-based).
+typedef HifzPos = ({int index, int round});
+
+/// What plays after [p] by itself: the next item of the round, the start of the next round, or null at the end.
+HifzPos? hifzAfter(int queueLength, HifzPos p, int rounds) {
+  if (p.index + 1 < queueLength) return (index: p.index + 1, round: p.round);
+  if (p.round < rounds) return (index: 0, round: p.round + 1);
+  return null;
+}
+
+/// «الآية التالية»: the first repetition of the next ayah; after the last ayah, the start of the next round;
+/// null after the last ayah of the last round.
+HifzPos? hifzNextAyah(List<(int, int)> queue, HifzPos p, int rounds) {
+  if (queue.isEmpty) return null;
+  final ayah = queue[p.index.clamp(0, queue.length - 1)].$1;
+  for (var i = p.index + 1; i < queue.length; i++) {
+    if (queue[i].$1 != ayah) return (index: i, round: p.round);
+  }
+  return p.round < rounds ? (index: 0, round: p.round + 1) : null;
+}
+
+/// «الآية السابقة»: the first repetition of the previous ayah (the last ayah of the previous round when at the
+/// start of a later round); the first ayah again from its first repetition when there is none before it.
+HifzPos hifzPrevAyah(List<(int, int)> queue, HifzPos p) {
+  if (queue.isEmpty) return (index: 0, round: p.round);
+  int startOf(int i) {
+    while (i > 0 && queue[i - 1].$1 == queue[i].$1) {
+      i--;
+    }
+    return i;
+  }
+  final here = startOf(p.index.clamp(0, queue.length - 1));
+  if (here > 0) return (index: startOf(here - 1), round: p.round);
+  if (p.round > 1) return (index: startOf(queue.length - 1), round: p.round - 1);
+  return (index: 0, round: p.round);
+}
+
 /// The review schedule: an ayah is reviewed 1, 3, 7, 14 then every 30 days after it is mastered.
 class HifzSchedule {
   static const intervals = [1, 3, 7, 14, 30];

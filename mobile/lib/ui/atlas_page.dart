@@ -571,7 +571,7 @@ class _BattleListen extends StatelessWidget {
   const _BattleListen(this.b);
   @override
   Widget build(BuildContext context) {
-    final audio = GhazwaAudio.instance;
+    final audio = app.ghazwaAudio;
     return ListenableBuilder(
       listenable: audio,
       builder: (context, _) {

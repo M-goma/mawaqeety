@@ -1,8 +1,5 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
-import 'package:just_audio/just_audio.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -17,88 +14,8 @@ import 'hadith_page.dart';
 import 'mushaf_page.dart';
 import 'theme.dart';
 
-// ---------------------------------------------------------------- audio
-
-/// Plays the recorded narration of a battle (male voice). The files are published later; until then
-/// [missing] holds the ids whose recording could not be loaded.
-class GhazwaAudio extends ChangeNotifier {
-  static final instance = GhazwaAudio._();
-  GhazwaAudio._();
-
-  AudioPlayer? _player;
-  String? currentId;
-  bool loading = false;
-  bool playing = false;
-  final missing = <String>{};
-
-  static String urlOf(String id) => GhazwaDownloads.urlOf(id);
-
-  /// Offline copies; the download itself lives in [GhazwaDownloads] so it can run in the background.
-  GhazwaDownloads get store => app.ghazawat;
-  bool get supported => store.supported;
-  bool isSaved(String id) => store.isSaved(id);
-  Future<void> init() => store.init();
-
-  /// Returns false when the recording is not available (yet).
-  Future<bool> play(String id) async {
-    await stop();
-    // Only one thing plays at a time.
-    try {
-      if (app.narration.speaking) await app.narration.stop();
-      if (app.recitation.active) await app.recitation.stop();
-      if (app.radio.on) await app.radio.stop();
-    } catch (_) {}
-    final p = _player ??= AudioPlayer()
-      ..playerStateStream.listen((s) {
-        final done = s.processingState == ProcessingState.completed;
-        final now = s.playing && !done;
-        if (done) currentId = null;
-        if (now != playing || done) {
-          playing = now;
-          notifyListeners();
-        }
-      });
-    currentId = id;
-    loading = true;
-    notifyListeners();
-    try {
-      final local = await store.localFile(id);
-      if (local != null) {
-        await p.setFilePath(local.path);
-      } else {
-        await p.setUrl(urlOf(id)).timeout(const Duration(seconds: 25));
-        // Keep a copy so it plays offline next time.
-        if (store.supported) unawaited(store.save(id));
-      }
-      loading = false;
-      notifyListeners();
-      unawaited(p.play());
-      return true;
-    } catch (e) {
-      debugPrint('ghazwa audio $id: $e');
-      missing.add(id);
-      currentId = null;
-      loading = false;
-      playing = false;
-      notifyListeners();
-      return false;
-    }
-  }
-
-  Future<void> pause() async => _player?.pause();
-  Future<void> resume() async => _player?.play();
-
-  Future<void> stop() async {
-    await _player?.stop();
-    currentId = null;
-    playing = false;
-    loading = false;
-    notifyListeners();
-  }
-}
-
 /// Plays the narration of the battle [id]; false when the recording is not published yet.
-Future<bool> playGhazwa(String id) => GhazwaAudio.instance.play(id);
+Future<bool> playGhazwa(String id) => app.ghazwaAudio.play(id);
 
 // ---------------------------------------------------------------- list + map
 
@@ -107,7 +24,7 @@ class GhazawatPage extends StatelessWidget {
   const GhazawatPage({super.key});
   @override
   Widget build(BuildContext context) {
-    GhazwaAudio.instance.init();
+    app.ghazwaAudio.init();
     return Scaffold(
       appBar: AppBar(title: const Text('غزوات النبي ﷺ'), actions: [
         IconButton(
@@ -115,7 +32,7 @@ class GhazawatPage extends StatelessWidget {
           icon: const Icon(Icons.map_outlined),
           onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AtlasPage(tab: AtlasTab.battles))),
         ),
-        if (GhazwaAudio.instance.supported)
+        if (app.ghazwaAudio.supported)
           ListenableBuilder(
             listenable: app.ghazawat,
             builder: (context, _) => IconButton(
@@ -494,7 +411,7 @@ class _GhazwaPageState extends State<GhazwaPage> {
   @override
   void initState() {
     super.initState();
-    GhazwaAudio.instance.init();
+    app.ghazwaAudio.init();
   }
 
   Future<List<(GhazwaHadith, Hadith?)>> _loadHadith() async =>
@@ -630,7 +547,7 @@ class _ListenButton extends StatelessWidget {
   const _ListenButton(this.g);
   @override
   Widget build(BuildContext context) {
-    final audio = GhazwaAudio.instance;
+    final audio = app.ghazwaAudio;
     return ListenableBuilder(
       listenable: Listenable.merge([audio, app.ghazawat]),
       builder: (context, _) {

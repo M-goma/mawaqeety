@@ -17,6 +17,9 @@ String _ayat(int n) {
 
 String _days(int n) => n == 1 ? 'يوم' : n == 2 ? 'يومين' : n <= 10 ? '${Arabic.digits(n)} أيام' : '${Arabic.digits(n)} يومًا';
 
+/// «بلا مهلة» / «ثانية» / «ثانيتان» / «٣ ثوانٍ».
+String gapLabel(int n) => n == 0 ? 'بلا مهلة' : n == 1 ? 'ثانية' : n == 2 ? 'ثانيتان' : '${Arabic.digits(n)} ثوانٍ';
+
 String rangeLabel(HifzRange r) {
   final name = app.repo.surahs[r.surah - 1].name;
   return r.from == r.to
@@ -24,39 +27,90 @@ String rangeLabel(HifzRange r) {
       : 'سورة $name • الآيات ${Arabic.digits(r.from)}–${Arabic.digits(r.to)}';
 }
 
-/// The Quran tab's card for the memorization helper (next to the khatma card).
+/// The Quran tab's card for the memorization helper (next to the khatma card), with a «يعمل الآن» bar
+/// while the helper plays in the background.
 class HifzCard extends StatelessWidget {
   const HifzCard({super.key});
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: app.hifz,
+      listenable: Listenable.merge([app.hifz, app.hifzPlayer]),
       builder: (context, _) {
         final p = app.hifz.progress;
         final due = p.dueCount(app.today);
+        final player = app.hifzPlayer;
         final sub = p.entries.isEmpty
             ? 'كرّر الآيات بصوت القارئ، واختبر حفظك، وراجعه في موعده'
             : 'حفظت ${_ayat(p.memorized)}${due > 0 ? ' • ${_ayat(due)} للمراجعة اليوم' : ' • لا مراجعة اليوم'}';
         return Card3D(
           margin: const EdgeInsets.fromLTRB(14, 6, 14, 6),
-          child: ListTile(
-            leading: const Tile3D(size: 40, child: Text('🧠', style: TextStyle(fontSize: 19))),
-            title: const Text('مساعد الحفظ', style: TextStyle(fontWeight: FontWeight.w700)),
-            subtitle: Text(sub),
-            trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-              if (due > 0)
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                  decoration: BoxDecoration(color: AppColors.gold, borderRadius: BorderRadius.circular(10)),
-                  child: Text(Arabic.digits(due), style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w700, fontSize: 12.5)),
-                ),
-              const Icon(Icons.chevron_left),
-            ]),
-            onTap: () => Navigator.push(
-                context, MaterialPageRoute(builder: (_) => HifzPage(tab: due > 0 ? 2 : 0))),
-          ),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            ListTile(
+              leading: const Tile3D(size: 40, child: Text('🧠', style: TextStyle(fontSize: 19))),
+              title: const Text('مساعد الحفظ', style: TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: Text(sub),
+              trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                if (due > 0)
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                    decoration: BoxDecoration(color: AppColors.gold, borderRadius: BorderRadius.circular(10)),
+                    child: Text(Arabic.digits(due), style: const TextStyle(color: Colors.black, fontWeight: FontWeight.w700, fontSize: 12.5)),
+                  ),
+                const Icon(Icons.chevron_left),
+              ]),
+              onTap: () => Navigator.push(
+                  context, MaterialPageRoute(builder: (_) => HifzPage(tab: due > 0 && !player.active ? 2 : 0))),
+            ),
+            if (player.active && player.range != null) HifzNowPlaying(player: player),
+          ]),
         );
       },
+    );
+  }
+}
+
+/// «يعمل الآن»: what the memorization helper is repeating, with pause / stop; tap to return to it.
+class HifzNowPlaying extends StatelessWidget {
+  final HifzPlayer player;
+  const HifzNowPlaying({super.key, required this.player});
+  @override
+  Widget build(BuildContext context) {
+    final r = player.range!;
+    final name = app.repo.surahs[r.surah - 1].name;
+    return InkWell(
+      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(18)),
+      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => HifzPage(initial: r))),
+      child: Container(
+        margin: const EdgeInsets.fromLTRB(10, 0, 10, 10),
+        padding: const EdgeInsets.fromLTRB(10, 4, 4, 4),
+        decoration: BoxDecoration(color: AppColors.goldSoft, borderRadius: BorderRadius.circular(14)),
+        child: Row(children: [
+          Icon(player.waiting ? Icons.hourglass_bottom_rounded : Icons.graphic_eq, color: AppColors.gold, size: 22),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+              Text('يعمل الآن • سورة $name الآية ${Arabic.digits(player.ayah)}',
+                  maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
+              Text(
+                  'التكرار ${Arabic.digits(player.rep)} من ${Arabic.digits(player.each)}'
+                  '${player.rounds > 1 ? ' • الدورة ${Arabic.digits(player.round)} من ${Arabic.digits(player.rounds)}' : ''}',
+                  maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor)),
+            ]),
+          ),
+          IconButton(
+            tooltip: player.playing ? 'إيقاف مؤقت' : 'متابعة',
+            visualDensity: VisualDensity.compact,
+            icon: Icon(player.playing ? Icons.pause_rounded : Icons.play_arrow_rounded),
+            onPressed: player.togglePause,
+          ),
+          IconButton(
+            tooltip: 'إيقاف',
+            visualDensity: VisualDensity.compact,
+            icon: const Icon(Icons.stop_rounded),
+            onPressed: player.stop,
+          ),
+        ]),
+      ),
     );
   }
 }
@@ -98,8 +152,8 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
 
   @override
   void dispose() {
+    // The helper keeps playing after the page is closed (mini-bar on the Quran tab, notification controls).
     player.removeListener(_follow);
-    player.stop();
     _tabs.dispose();
     super.dispose();
   }
@@ -125,7 +179,8 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
     store.change((s) => s.lastRange = r);
   }
 
-  void _play({int? from}) => player.play(_reciter, _range, each: store.each, rounds: store.rounds, startAt: from);
+  void _play({int? from}) => player.play(_reciter, _range,
+      each: store.each, rounds: store.rounds, startAt: from, gap: Duration(seconds: store.gap));
 
   @override
   Widget build(BuildContext context) {
@@ -291,6 +346,14 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
                   ChoiceChip(label: Text(_times(n)), selected: store.rounds == n, onSelected: (_) => _setRounds(n)),
               ]),
             ),
+            label('مهلة بين التكرارات'),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Wrap(spacing: 6, runSpacing: 6, children: [
+                for (final n in HifzStore.gapChoices)
+                  ChoiceChip(label: Text(gapLabel(n)), selected: store.gap == n, onSelected: (_) => _setGap(n)),
+              ]),
+            ),
             const Divider(height: 22),
             ListTile(
               leading: const Tile3D(size: 38, child: Text('🎙️', style: TextStyle(fontSize: 18))),
@@ -319,12 +382,24 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
                           style: TextStyle(color: theme.hintColor, fontSize: 12.5)),
                     ]),
                   ),
+                  IconButton(
+                    tooltip: 'الآية السابقة',
+                    visualDensity: VisualDensity.compact,
+                    icon: const Icon(Icons.skip_next_rounded),
+                    onPressed: player.previousAyah,
+                  ),
                   IconButton.filled(
                     tooltip: player.playing ? 'إيقاف مؤقت' : 'متابعة',
                     icon: Icon(player.playing ? Icons.pause : Icons.play_arrow),
                     onPressed: player.togglePause,
                   ),
-                  IconButton(tooltip: 'إيقاف', icon: const Icon(Icons.stop_rounded), onPressed: player.stop),
+                  IconButton(
+                    tooltip: 'الآية التالية',
+                    visualDensity: VisualDensity.compact,
+                    icon: const Icon(Icons.skip_previous_rounded),
+                    onPressed: player.nextAyah,
+                  ),
+                  IconButton(tooltip: 'إيقاف', visualDensity: VisualDensity.compact, icon: const Icon(Icons.stop_rounded), onPressed: player.stop),
                 ])
               : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   FilledButton.icon(
@@ -385,6 +460,12 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
   void _setEach(int n) {
     store.change((s) => s.each = n);
     if (player.active) _play(from: player.ayah);
+  }
+
+  void _setGap(int n) {
+    store.change((s) => s.gap = n);
+    // Applies from the next repetition, without restarting.
+    if (player.active) player.gap = Duration(seconds: n);
   }
 
   void _setRounds(int n) {

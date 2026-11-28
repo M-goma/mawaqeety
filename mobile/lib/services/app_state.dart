@@ -28,6 +28,7 @@ import 'notification_service.dart';
 import 'planner_store.dart';
 import 'quran_downloads.dart';
 import 'story_downloads.dart';
+import 'ghazwa_audio.dart';
 import 'ghazwa_downloads.dart';
 import 'tracker.dart';
 import 'radio.dart';
@@ -55,6 +56,7 @@ class AppState extends ChangeNotifier {
   final mushafStore = MushafStore();
   final stories = StoryDownloads();
   final ghazawat = GhazwaDownloads();
+  late final ghazwaAudio = GhazwaAudio(ghazawat);
   final tracker = Tracker();
   final planner = PlannerStore();
   final hifz = HifzStore();
@@ -98,26 +100,33 @@ class AppState extends ChangeNotifier {
     narration.onSaved = stories.noteSaved;
     narration.storyOrder = [for (final p in repo.prophets) p.id];
     recitation.downloads = downloads;
-    hifzPlayer.downloads = downloads;
-    hifzPlayer.onStart = () {
-      if (recitation.active) unawaited(recitation.stop());
-      if (narration.speaking) unawaited(narration.stop());
-      if (radio.on) unawaited(radio.stop());
-    };
-    // Only one thing plays at a time: starting the radio stops a recitation or story, and the other way round.
-    radio.onStart = () {
-      if (recitation.active) unawaited(recitation.stop());
-      if (narration.speaking) unawaited(narration.stop());
-      unawaited(hifzPlayer.stop());
-    };
+    hifzPlayer
+      ..downloads = downloads
+      ..surahName = ((s) => repo.surahs[s - 1].name)
+      ..reciterName = ((id) => repo.reciter(id).name)
+      ..onStart = (() => quietExcept(hifzPlayer));
+    ghazwaAudio.onStart = () => quietExcept(ghazwaAudio);
+    // Only one thing plays at a time (stories, recitation, radio, battles, memorization helper):
+    // the radio, the helper and the battles stop the others before they start; a recitation or story
+    // that starts stops them (listeners below).
+    radio.onStart = () => unawaited(quietExcept(radio));
     recitation.addListener(() {
-      if (recitation.playing && radio.on) unawaited(radio.stop());
-      if (recitation.active && hifzPlayer.active) unawaited(hifzPlayer.stop());
+      if (!_quieting && recitation.playing) {
+        if (radio.on) unawaited(radio.stop());
+        if (ghazwaAudio.active) unawaited(ghazwaAudio.stop());
+      }
+      if (!_quieting && recitation.active && hifzPlayer.active) unawaited(hifzPlayer.stop());
       _watchFlip();
     });
     radio.addListener(_watchFlip);
+    hifzPlayer.addListener(_watchFlip);
+    ghazwaAudio.addListener(_watchFlip);
     narration.addListener(() {
-      if (narration.speaking && !narration.paused && radio.on) unawaited(radio.stop());
+      if (!_quieting && narration.speaking && !narration.paused) {
+        if (radio.on) unawaited(radio.stop());
+        if (hifzPlayer.active) unawaited(hifzPlayer.stop());
+        if (ghazwaAudio.active) unawaited(ghazwaAudio.stop());
+      }
       _watchFlip();
     });
     await notifications.init(onTap: (r) {
@@ -347,9 +356,32 @@ class AppState extends ChangeNotifier {
         _lastAutoAdhan = key;
         // Never cut off a recitation, story or the radio the user is listening to:
         // the prayer notification still alerts them, and the in-app adhan is skipped.
-        if (recitation.playing || (narration.speaking && !narration.paused) || radio.playing) continue;
+        if (audioPlaying) continue;
         unawaited(adhan.playFor(p, repo, settings, friday: today.weekday == DateTime.friday));
       }
+    }
+  }
+
+  // ---------------- one audio source at a time ----------------
+  bool _quieting = false;
+
+  /// True while something the user listens to is playing (stories, recitation, radio, battles, memorization).
+  bool get audioPlaying => recitation.playing || (narration.speaking && !narration.paused) || radio.playing ||
+      hifzPlayer.playing || ghazwaAudio.playing;
+
+  /// Stops every audio source except [keep] (null = all of them).
+  Future<void> quietExcept(Object? keep) async {
+    _quieting = true;
+    try {
+      if (!identical(keep, recitation) && recitation.active) await recitation.stop();
+      if (!identical(keep, narration) && narration.speaking) await narration.stop();
+      if (!identical(keep, radio) && radio.on) await radio.stop();
+      if (!identical(keep, hifzPlayer) && hifzPlayer.active) await hifzPlayer.stop();
+      if (!identical(keep, ghazwaAudio) && ghazwaAudio.active) await ghazwaAudio.stop();
+    } catch (e) {
+      debugPrint('stopping audio: $e');
+    } finally {
+      _quieting = false;
     }
   }
 
@@ -358,13 +390,16 @@ class AppState extends ChangeNotifier {
   StreamSubscription<dynamic>? _flip;
 
   void _watchFlip() {
-    final playing = recitation.playing || (narration.speaking && !narration.paused) || radio.on;
+    final playing = recitation.playing || (narration.speaking && !narration.paused) || radio.on ||
+        hifzPlayer.playing || ghazwaAudio.playing;
     final want = !kIsWeb && defaultTargetPlatform == TargetPlatform.android && settings.flipStopsAudio && playing;
     if (want && _flip == null) {
       _flip = _flipEvents.receiveBroadcastStream().listen((_) {
         if (recitation.playing) unawaited(recitation.pause());
         if (narration.speaking && !narration.paused) unawaited(narration.pause());
         if (radio.on) unawaited(radio.stop());
+        if (hifzPlayer.playing) unawaited(hifzPlayer.pause());
+        if (ghazwaAudio.playing) unawaited(ghazwaAudio.pause());
       }, onError: (_) {});
     } else if (!want && _flip != null) {
       unawaited(_flip!.cancel());
@@ -480,9 +515,7 @@ class AppState extends ChangeNotifier {
   Future<void> playAdhanForCurrent() async {
     final st = status();
     final p = st.current ?? Prayer.dhuhr;
-    await recitation.stop();
-    await narration.stop();
-    await radio.stop();
+    await quietExcept(null);
     await adhan.playFor(p, repo, settings);
   }
 

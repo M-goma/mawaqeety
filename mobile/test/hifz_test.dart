@@ -147,4 +147,63 @@ void main() {
     expect(c.each, 3);
     expect(c.progress.of(67, 1)!.due, plus(1));
   });
+
+  group('repetition steps', () {
+    // Ayat 5..7, each twice: (5,1)(5,2)(6,1)(6,2)(7,1)(7,2)
+    final q = hifzRound(const HifzRange(2, 5, 7), 2);
+    HifzPos at(int i, [int r = 1]) => (index: i, round: r);
+
+    test('plays every repetition, then the next round, then stops', () {
+      final seen = <(int, int, int)>[];
+      HifzPos? p = at(0);
+      while (p != null) {
+        seen.add((p.round, q[p.index].$1, q[p.index].$2));
+        p = hifzAfter(q.length, p, 2);
+      }
+      expect(seen.length, 12);
+      expect(seen.first, (1, 5, 1));
+      expect(seen[5], (1, 7, 2));
+      expect(seen[6], (2, 5, 1));
+      expect(seen.last, (2, 7, 2));
+    });
+
+    test('next ayah skips the remaining repetitions and moves into the next round', () {
+      expect(hifzNextAyah(q, at(0), 1), at(2));
+      expect(hifzNextAyah(q, at(1), 1), at(2));
+      expect(hifzNextAyah(q, at(3), 1), at(4));
+      expect(hifzNextAyah(q, at(4), 1), isNull); // last ayah of the last round
+      expect(hifzNextAyah(q, at(5), 3), at(0, 2));
+      expect(hifzNextAyah(const [], at(0), 1), isNull);
+    });
+
+    test('previous ayah goes to its first repetition, across rounds, never before the start', () {
+      expect(hifzPrevAyah(q, at(3)), at(0));
+      expect(hifzPrevAyah(q, at(2)), at(0));
+      expect(hifzPrevAyah(q, at(5)), at(2));
+      expect(hifzPrevAyah(q, at(1)), at(0)); // first ayah: from its start
+      expect(hifzPrevAyah(q, at(0)), at(0));
+      expect(hifzPrevAyah(q, at(1, 2)), at(4, 1)); // start of round 2 -> last ayah of round 1
+      final single = hifzRound(const HifzRange(1, 1, 1), 3);
+      expect(hifzPrevAyah(single, at(2)), at(0));
+      expect(hifzNextAyah(single, at(0), 1), isNull);
+    });
+
+    test('notification title', () {
+      expect(hifzMediaTitle('البقرة', 255, 2, 5), 'مساعد الحفظ • سورة البقرة الآية ٢٥٥ (التكرار ٢/٥)');
+    });
+
+    test('pause between repetitions is saved', () async {
+      SharedPreferences.setMockInitialValues({});
+      final a = HifzStore();
+      await a.load();
+      expect(a.gap, 0);
+      await a.change((s) => s.gap = 2);
+      final b = HifzStore();
+      await b.load();
+      expect(b.gap, 2);
+      final c = HifzStore();
+      await c.importJson({...a.toJson(), 'g': 9});
+      expect(c.gap, 0);
+    });
+  });
 }

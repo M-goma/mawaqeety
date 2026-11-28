@@ -106,3 +106,11 @@ Hadith? pickHadith(HadithCollection col, GhazwaHadith r) {
   }
   return same.first;
 }
+
+/// The battle before (delta −1) or after (+1) [id] in timeline [order], or null at either end.
+String? ghazwaNeighbour(List<String> order, String id, int delta) {
+  final i = order.indexOf(id);
+  final j = i + delta;
+  if (i < 0 || j < 0 || j >= order.length) return null;
+  return order[j];
+}

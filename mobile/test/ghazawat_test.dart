@@ -65,4 +65,19 @@ void main() {
       expect(RegExp(r'[0-9٠-٩\[\]()]').hasMatch(t), isFalse, reason: g.id);
     }
   });
+
+  test('previous / next battle follow the timeline (notification buttons)', () {
+    final order = [for (final g in d.list) g.id];
+    expect(order.first, 'badr');
+    expect(order.take(3), ['badr', 'uhud', 'khandaq']);
+    expect(ghazwaNeighbour(order, 'badr', 1), 'uhud');
+    expect(ghazwaNeighbour(order, 'uhud', -1), 'badr');
+    expect(ghazwaNeighbour(order, 'badr', -1), isNull);
+    expect(ghazwaNeighbour(order, 'tabuk', 1), isNull);
+    expect(ghazwaNeighbour(order, 'hunayn', 1), 'tabuk');
+    expect(ghazwaNeighbour(order, 'unknown', 1), isNull);
+    // Same-year battles keep the order of the data file (stable sort).
+    expect(order.indexOf('khandaq') < order.indexOf('qurayza'), isTrue);
+    expect(order.indexOf('mutah') < order.indexOf('fath') && order.indexOf('fath') < order.indexOf('hunayn'), isTrue);
+  });
 }
