@@ -58,7 +58,7 @@ abstract class PrayerWidgetBase(private val layout: Int, private val large: Bool
 
     private fun load(context: Context): Data {
         val raw = HomeWidgetPlugin.getData(context).getString("mawaqeety_data", null)
-            ?: return Data("", "clock", false, emptyList())
+            ?: return Data("ar", "", "clock", false, emptyList())
         return try {
             val root = JSONObject(raw)
             val days = root.getJSONArray("days")
@@ -76,7 +76,7 @@ abstract class PrayerWidgetBase(private val layout: Int, private val large: Bool
             val accent = colors?.optString("accent")?.takeIf { it.isNotEmpty() }?.let { runCatching { Color.parseColor(it) }.getOrNull() }
             Data(root.optString("lang", "ar"), root.optString("place"), root.optString("style", "clock"), root.optBoolean("use24h", false), list, hero, accent)
         } catch (e: Exception) {
-            Data("", "clock", false, emptyList())
+            Data("ar", "", "clock", false, emptyList())
         }
     }
 
