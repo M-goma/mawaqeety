@@ -1354,5 +1354,12 @@
       "query": {}
     }
   },
-  "sabeelEx11": "الصبر"
+  "sabeelEx11": "الصبر",
+  "translationBy": "الترجمة: {name}",
+  "@translationBy": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "contentTranslated": "النص العربي مع ترجمة إنجليزية منشورة"
 }

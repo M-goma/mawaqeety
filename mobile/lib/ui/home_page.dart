@@ -123,7 +123,7 @@ class _HadithOfDay extends StatelessWidget {
           child: InkWell(
             onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => Scaffold(
                   appBar: AppBar(title: Text(tr.hadithOfPrayer(app.hadithSlotName))),
-                  body: ArabicContent(note: true, child: ListView(padding: const EdgeInsets.only(top: 6), children: [HadithCard(h)])),
+                  body: ArabicContent(note: true, translated: true, child: ListView(padding: const EdgeInsets.only(top: 6), children: [HadithCard(h)])),
                 ))),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
@@ -136,6 +136,7 @@ class _HadithOfDay extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(h.matn, maxLines: 3, overflow: TextOverflow.ellipsis, textDirection: TextDirection.rtl,
                     style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 16, height: 1.9)),
+                if (Lang.isEn) HadithEnglishText(h, maxLines: 3, credit: false),
               ]),
             ),
           ),

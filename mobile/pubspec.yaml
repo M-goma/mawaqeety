@@ -54,6 +54,10 @@ flutter:
     - assets/data/hisn.json
     - assets/data/hadith_bukhari.json.gz
     - assets/data/hadith_muslim.json.gz
+    - assets/data/hadith_bukhari_en.json.gz
+    - assets/data/hadith_muslim_en.json.gz
+    - assets/data/hisn_en.json
+    - assets/data/arbaeen_en.json
     - assets/data/companions.json
     - assets/data/ghazawat.json
     - assets/data/tafsir_muyassar.json.gz

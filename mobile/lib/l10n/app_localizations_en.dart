@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4786,4 +4785,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sabeelEx11 => 'patience';
+
+  @override
+  String translationBy(Object name) {
+    return 'Translation: $name';
+  }
+
+  @override
+  String get contentTranslated =>
+      'Arabic text, with a published English translation';
 }

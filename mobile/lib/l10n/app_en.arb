@@ -2850,5 +2850,12 @@
       "query": {}
     }
   },
-  "sabeelEx11": "patience"
+  "sabeelEx11": "patience",
+  "translationBy": "Translation: {name}",
+  "@translationBy": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "contentTranslated": "Arabic text, with a published English translation"
 }

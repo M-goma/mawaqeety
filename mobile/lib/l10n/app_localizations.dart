@@ -8172,6 +8172,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'patience'**
   String get sabeelEx11;
+
+  /// No description provided for @translationBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation: {name}'**
+  String translationBy(Object name);
+
+  /// No description provided for @contentTranslated.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic text, with a published English translation'**
+  String get contentTranslated;
 }
 
 class _AppLocalizationsDelegate

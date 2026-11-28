@@ -6,6 +6,7 @@ import '../data/hadith.dart';
 import '../main.dart';
 import 'share_card.dart';
 import 'theme.dart';
+import 'translation.dart';
 import '../l10n/l10n.dart';
 
 /// Sahih al-Bukhari and Sahih Muslim only: hadith of the day, the books, search and saved hadiths.
@@ -36,7 +37,7 @@ class _HadithPageState extends State<HadithPage> {
           ),
         ],
       ),
-      body: ArabicContent(note: true, child: FutureBuilder(
+      body: ArabicContent(note: true, translated: true, child: FutureBuilder(
         future: Future.wait([HadithCollection.load('bukhari'), HadithCollection.load(_id)]),
         builder: (context, snap) {
           if (!snap.hasData) return const Center(child: CircularProgressIndicator());
@@ -115,6 +116,7 @@ class HadithCard extends StatelessWidget {
               ]),
               const SizedBox(height: 6),
               SelectableText(full ? h.text : h.matn, style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 18.5, height: 2)),
+              if (Lang.isEn) HadithEnglishText(h),
               const SizedBox(height: 4),
               Row(children: [
                 Flexible(
@@ -142,7 +144,9 @@ class HadithCard extends StatelessWidget {
                   tooltip: tr.copy,
                   icon: const Icon(Icons.copy_rounded, size: 20),
                   onPressed: () {
-                    Clipboard.setData(ClipboardData(text: tr.hadithCopyText(full ? h.text : h.matn, h.col.name, h.number)));
+                    final en = Lang.isEn ? h.english : null;
+                    Clipboard.setData(ClipboardData(
+                        text: tr.hadithCopyText(full ? h.text : h.matn, h.col.name, h.number) + (en == null ? '' : '\n\n$en')));
                     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr.hadithCopied)));
                   },
                 ),
@@ -155,6 +159,29 @@ class HadithCard extends StatelessWidget {
   }
 }
 
+/// The published English of [h] (English interface): Muhsin Khan's al-Bukhari or Siddiqui's Muslim, loaded on first
+/// use ([HadithEnglish]). [maxLines] shortens it (the Home card).
+class HadithEnglishText extends StatelessWidget {
+  final Hadith h;
+  final int? maxLines;
+  final bool credit;
+  const HadithEnglishText(this.h, {super.key, this.maxLines, this.credit = true});
+
+  @override
+  Widget build(BuildContext context) {
+    if (Lang.isAr) return const SizedBox.shrink();
+    final ready = HadithEnglish.cached(h.col.id);
+    Widget show(HadithEnglish? e) {
+      final t = e?.of(h);
+      if (t == null) return const SizedBox.shrink();
+      return EnglishTranslation(t, by: credit ? e!.translator : null, maxLines: maxLines, fontSize: maxLines == null ? 14.5 : 13);
+    }
+
+    if (ready != null) return show(ready);
+    return FutureBuilder(future: HadithEnglish.load(h.col.id), builder: (context, snap) => show(snap.data));
+  }
+}
+
 class HadithBookPage extends StatelessWidget {
   final HadithCollection col;
   final int book;
@@ -164,7 +191,7 @@ class HadithBookPage extends StatelessWidget {
     final list = col.inBook(book);
     return Scaffold(
       appBar: AppBar(title: Text(col.bookName(book))),
-      body: ArabicContent(note: true, child: ListView.builder(
+      body: ArabicContent(note: true, translated: true, child: ListView.builder(
         padding: const EdgeInsets.only(top: 6, bottom: 20),
         itemCount: list.length,
         itemBuilder: (_, i) => HadithCard(list[i]),
@@ -187,7 +214,11 @@ class _HadithSearchPageState extends State<HadithSearchPage> {
 
   Future<void> _run() async {
     final c = await HadithCollection.load(_id);
-    final r = c.search(_q);
+    // English letters only (English interface): search the published English translation.
+    final english = Lang.isEn && RegExp('[a-zA-Z]').hasMatch(_q) && !RegExp('[\u0600-\u06FF]').hasMatch(_q);
+    final r = english
+        ? (await HadithEnglish.load(_id)).search(c, _q.toLowerCase().split(RegExp('[^a-z0-9]+')).where((w) => w.isNotEmpty).toList(), max: 150)
+        : c.search(_q);
     if (mounted) setState(() => _results = r);
   }
 
@@ -237,7 +268,7 @@ class HadithMarksPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(tr.savedHadithsTitle)),
-      body: ArabicContent(note: true, child: ListenableBuilder(
+      body: ArabicContent(note: true, translated: true, child: ListenableBuilder(
         listenable: app,
         builder: (context, _) => FutureBuilder(
           future: Future.wait(app.settings.hadithMarks.map(hadithByKey)),

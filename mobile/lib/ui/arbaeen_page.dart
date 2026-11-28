@@ -8,6 +8,7 @@ import '../data/hadith.dart';
 import 'hadith_page.dart';
 import 'share_card.dart';
 import 'theme.dart';
+import 'translation.dart';
 import '../l10n/l10n.dart';
 
 /// «حفظت ١٢ من ٤٢».
@@ -165,7 +166,7 @@ class _ArbaeenHadithPageState extends State<ArbaeenHadithPage> {
           IconButton(tooltip: tr.next2, icon: const Icon(Icons.chevron_right), onPressed: _i < list.length - 1 ? () => _go(_i + 1) : null),
         ],
       ),
-      body: ArabicContent(note: true, child: PageView.builder(
+      body: ArabicContent(note: true, translated: Lang.isEn, child: PageView.builder(
         controller: _pc,
         itemCount: list.length,
         onPageChanged: (i) => setState(() => _i = i),
@@ -210,6 +211,7 @@ class _HadithView extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             SelectableText(h.text, style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 19, height: 2.05)),
+            if (Arbaeen.englishOf(h.number) case final en?) EnglishTranslation(en, by: Arbaeen.englishBy),
             const SizedBox(height: 6),
             _Chip(h.takhrij, color: AppColors.emerald),
             if (h.grade != null) ...[
@@ -244,7 +246,9 @@ class _HadithView extends StatelessWidget {
                 tooltip: tr.copy,
                 icon: const Icon(Icons.copy_rounded, size: 20),
                 onPressed: () {
-                  Clipboard.setData(ClipboardData(text: '${h.copyText}\n— الأربعون النووية، الحديث ${Arabic.digits(h.number)}'));
+                  final en = Arbaeen.englishOf(h.number);
+                  Clipboard.setData(ClipboardData(
+                      text: '${h.copyText}\n— الأربعون النووية، الحديث ${Arabic.digits(h.number)}${en == null ? '' : '\n\n$en'}'));
                   ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr.hadithCopied)));
                 },
               ),
@@ -346,7 +350,7 @@ class _HadithView extends StatelessWidget {
     nav.push(MaterialPageRoute(
       builder: (_) => Scaffold(
         appBar: AppBar(title: Text('${r.name} • ${Arabic.digits(r.number)}')),
-        body: ArabicContent(note: true, child: ListView(padding: const EdgeInsets.symmetric(vertical: 8), children: [HadithCard(h, title: a.title)])),
+        body: ArabicContent(note: true, translated: true, child: ListView(padding: const EdgeInsets.symmetric(vertical: 8), children: [HadithCard(h, title: a.title)])),
       ),
     ));
   }

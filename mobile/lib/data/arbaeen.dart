@@ -113,8 +113,25 @@ class Arbaeen {
       );
 
   static Arbaeen? _cache;
-  static Future<Arbaeen> load() async =>
-      _cache ??= Arbaeen.fromJson(jsonDecode(await rootBundle.loadString('assets/data/arbaeen.json')) as Map<String, dynamic>);
+  static Future<Arbaeen> load() async {
+    final a = _cache ??= Arbaeen.fromJson(jsonDecode(await rootBundle.loadString('assets/data/arbaeen.json')) as Map<String, dynamic>);
+    if (Lang.isEn && _english == null) {
+      final j = jsonDecode(await rootBundle.loadString(englishAsset)) as Map<String, dynamic>;
+      _englishBy = j['by'] as String;
+      _english = (j['hadiths'] as Map<String, dynamic>).map((k, v) => MapEntry(int.parse(k), v as String));
+    }
+    return a;
+  }
+
+  /// sunnah.com's English of the Forty, numbered 1–42 as arbaeen.json (built by tools/build_translations_en.py).
+  /// Loaded by [load] for the English interface only.
+  static const englishAsset = 'assets/data/arbaeen_en.json';
+  static Map<int, String>? _english;
+  static String _englishBy = '';
+  static String get englishBy => _englishBy;
+
+  /// The English of hadith [n] while the interface is English, else null.
+  static String? englishOf(int n) => Lang.isEn ? (_english ?? const <int, String>{})[n] : null;
 }
 
 /// The hadiths the user has marked as memorised, kept on the device (SharedPreferences key `arbaeen.memorized`).

@@ -1,5 +1,6 @@
 
 import '../core/arabic.dart';
+import '../l10n/l10n.dart';
 import 'hadith.dart';
 import 'repository.dart';
 import 'sabeel_library.dart';
@@ -53,12 +54,16 @@ class Sabeel {
   final Tafsir? englishTafsir;
   Sabeel(this.repo, this.tafsir, this.hadith, [this.library, this.english, this.englishTafsir]);
 
+  /// In the English interface it also loads the published English (Saheeh International, the English Mukhtasar
+  /// and the two Sahihs' English), so English questions find ayat and hadith by their translation.
   static Future<Sabeel> load(Repository repo) async {
     Future<T?> maybe<T>(Future<T> f) => f.then<T?>((x) => x, onError: (_) => null);
-    return Sabeel(repo, await Tafsir.load(), [for (final id in HadithCollection.ids) await HadithCollection.load(id)],
+    final s = Sabeel(repo, await Tafsir.load(), [for (final id in HadithCollection.ids) await HadithCollection.load(id)],
         await SabeelLibrary.load(repo),
         Lang.isEn ? await maybe(QuranTranslation.load()) : null,
         Lang.isEn ? await maybe(Tafsir.load(Tafsir.mukhtasarEn.id)) : null);
+    if (Lang.isEn) await HadithEnglish.loadAll();
+    return s;
   }
 
   /// Well-known names of ayat: (names, surah, from, to, words to find hadith about it).
@@ -127,16 +132,19 @@ class Sabeel {
     final lib = library;
     if (SabeelLibrary.isEnglish(query)) {
       final r = lib?.searchEnglish(query) ?? LibraryResult.empty;
-      // A topic in English («patience»), with the English translation loaded: the ayat whose meaning has it, ranked
-      // like the Arabic search (the translation counts as the ayah, the English Mukhtasar as its tafsir); help
-      // entries that match too come after them.
+      // A how-to question in English ("how do I change the adhan voice"): the help steps only.
+      final howTo = _enHowTo(query) && r.entries.isNotEmpty && r.entries.first.isHelp;
+      // Otherwise hadith found by their published English («intentions» → «إنما الأعمال بالنيات»)…
+      final hs = howTo ? const <Hadith>[] : _hadithEnglish(query);
+      // …and ayat by Saheeh International / the English Mukhtasar («patience»).
       final en = english == null || _enHowTo(query) ? null : _englishAnswer(query);
       if (en != null && en.full > 0) {
-        return en.answer._with(library: LibraryResult(r.entries, strong: false));
+        final a = en.answer;
+        return SabeelAnswer(a.title, a.ayat, hs,
+            ruling: a.ruling, more: a.more, library: LibraryResult(r.entries, strong: false), byKeywords: a.byKeywords);
       }
-      // A how-to question in English ("how do I change the adhan voice"): the help steps, from their English fields.
-      if (r.entries.isNotEmpty) {
-        return SabeelAnswer('', const [], const [], library: r, byKeywords: true);
+      if (r.entries.isNotEmpty || hs.isNotEmpty) {
+        return SabeelAnswer('', const [], hs, library: r, byKeywords: true);
       }
       if (en != null && !en.answer.isEmpty) return en.answer;
     }
@@ -326,6 +334,36 @@ class Sabeel {
       found.addAll(c.search(ws.join(' '), max: 60));
     }
     found.sort((a, b) {
+      final qa = a.hasMatn && a.matn.contains('"') ? 0 : 1, qb = b.hasMatn && b.matn.contains('"') ? 0 : 1;
+      return qa != qb ? qa.compareTo(qb) : a.matn.length.compareTo(b.matn.length);
+    });
+    final seen = <String>{};
+    return [
+      for (final h in found)
+        if (seen.add(_head(h))) h,
+    ].take(max).toList();
+  }
+}
+
+extension on Sabeel {
+  /// Hadith whose published English has every word of an English [query] (English interface only); the Prophet's ﷺ
+  /// own words first, shortest first, as [Sabeel._hadith].
+  List<Hadith> _hadithEnglish(String query, {int max = 8}) {
+    final words = SabeelLibrary.englishKeywords(query);
+    if (words.isEmpty || Lang.isAr) return const [];
+    final found = <Hadith>[];
+    for (final c in hadith) {
+      final e = HadithEnglish.cached(c.id);
+      if (e != null) found.addAll(e.search(c, words, max: 200));
+    }
+    // The words exactly as typed count first («intentions» before «intention»), then as [Sabeel._hadith].
+    final exact = [
+      for (final w in query.toLowerCase().split(RegExp('[^a-z0-9]+')))
+        if (w.length > 2 && words.any(w.startsWith)) RegExp('(^|[^a-z])${RegExp.escape(w)}([^a-z]|\$)'),
+    ];
+    final score = {for (final h in found) h: exact.where((r) => r.hasMatch(h.english!.toLowerCase())).length};
+    found.sort((a, b) {
+      if (score[a] != score[b]) return score[b]!.compareTo(score[a]!);
       final qa = a.hasMatn && a.matn.contains('"') ? 0 : 1, qb = b.hasMatn && b.matn.contains('"') ? 0 : 1;
       return qa != qb ? qa.compareTo(qb) : a.matn.length.compareTo(b.matn.length);
     });

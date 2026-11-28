@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../core/arabic.dart';
 import '../data/asma.dart';
+import '../data/asma_en.dart';
 import '../main.dart';
 import 'share_card.dart';
 import 'theme.dart';
+import 'translation.dart';
 import '../l10n/l10n.dart';
 
 /// Index of the name of the day (a different one each day).
@@ -27,11 +29,15 @@ class _AsmaPageState extends State<AsmaPage> {
     final q = Arabic.normalize(_q);
     final list = [
       for (var i = 0; i < asmaAlHusna.length; i++)
-        if (q.isEmpty || Arabic.normalize(asmaAlHusna[i].$1).contains(q) || Arabic.normalize(asmaAlHusna[i].$2).contains(q)) i,
+        if (q.isEmpty ||
+            Arabic.normalize(asmaAlHusna[i].$1).contains(q) ||
+            Arabic.normalize(asmaAlHusna[i].$2).contains(q) ||
+            (Lang.isEn && _englishHas(i, _q.trim().toLowerCase())))
+          i,
     ];
     return Scaffold(
       appBar: AppBar(title: Text(tr.asmaTitle)),
-      body: ArabicContent(note: true, child: CustomScrollView(slivers: [
+      body: ArabicContent(note: true, translated: Lang.isEn, child: CustomScrollView(slivers: [
         SliverToBoxAdapter(
           child: Container(
             margin: const EdgeInsets.fromLTRB(16, 8, 16, 6),
@@ -41,6 +47,12 @@ class _AsmaPageState extends State<AsmaPage> {
               Text(tr.nameOfDay, style: TextStyle(color: AppColors.heroText, fontSize: 14)),
               Text(dn, style: const TextStyle(fontFamily: 'AmiriQuran', color: Colors.white, fontSize: 36, height: 1.6)),
               Text(dm, style: TextStyle(color: AppColors.goldLight, fontSize: 14.5, height: 1.6)),
+              if (Lang.isEn)
+                Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: Text('${asmaEnglish[today].$1} — ${asmaEnglish[today].$2}',
+                      style: const TextStyle(color: Colors.white, fontSize: 14, height: 1.5)),
+                ),
             ]),
           ),
         ),
@@ -64,7 +76,7 @@ class _AsmaPageState extends State<AsmaPage> {
             crossAxisCount: 3,
             mainAxisSpacing: 8,
             crossAxisSpacing: 8,
-            childAspectRatio: 1.25,
+            childAspectRatio: Lang.isEn ? 1.0 : 1.25,
             children: [
               for (final i in list)
                 Card3D(
@@ -78,6 +90,14 @@ class _AsmaPageState extends State<AsmaPage> {
                         FittedBox(
                           child: Text(asmaAlHusna[i].$1, style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 22, height: 1.7)),
                         ),
+                        if (Lang.isEn)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 8),
+                            child: FittedBox(
+                              child: Text(asmaEnglish[i].$1,
+                                  textDirection: TextDirection.ltr, style: TextStyle(fontSize: 11, color: Theme.of(context).hintColor)),
+                            ),
+                          ),
                       ]),
                     ),
                   ),
@@ -98,6 +118,9 @@ class _AsmaPageState extends State<AsmaPage> {
     );
   }
 
+  static bool _englishHas(int i, String q) =>
+      q.isNotEmpty && (asmaEnglish[i].$1.toLowerCase().contains(q) || asmaEnglish[i].$2.toLowerCase().contains(q));
+
   void _show(BuildContext context, int i) {
     final (n, m, disputed) = asmaAlHusna[i];
     showModalBottomSheet(
@@ -110,6 +133,14 @@ class _AsmaPageState extends State<AsmaPage> {
           Text(n, textAlign: TextAlign.center, style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 40, height: 1.7)),
           const SizedBox(height: 6),
           Text(m, textAlign: TextAlign.center, style: const TextStyle(fontSize: 17, height: 1.8)),
+          if (Lang.isEn) ...[
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: Text(asmaEnglish[i].$1,
+                  textAlign: TextAlign.center, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.gold)),
+            ),
+            Center(child: EnglishTranslation(asmaEnglish[i].$2, by: asmaEnglishSource, fontSize: 16)),
+          ],
           if (disputed)
             Padding(
               padding: const EdgeInsets.only(top: 6),
