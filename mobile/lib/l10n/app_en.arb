@@ -2857,5 +2857,13 @@
       "name": {}
     }
   },
-  "contentTranslated": "Arabic text, with a published English translation"
+  "contentTranslated": "Arabic text, with a published English translation",
+  "enAudioTitle": "English translation audio",
+  "enAudioSub": "Hear the English meaning of each ayah in the recitation player",
+  "enAudioOff": "Off",
+  "enAudioAfter": "After each ayah",
+  "enAudioOnly": "English only",
+  "enAudioVoice": "Saheeh International — read by Ibrahim Walk",
+  "enAudioTag": "English meaning",
+  "enAudioSource": "Saheeh International translation read by Ibrahim Walk (everyayah.com). Needs the internet unless downloaded."
 }

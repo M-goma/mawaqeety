@@ -4,7 +4,6 @@ import '../l10n/l10n.dart';
 import 'hadith.dart';
 import 'repository.dart';
 import 'sabeel_library.dart';
-import '../l10n/l10n.dart';
 import 'tafsir.dart';
 import 'translation.dart';
 

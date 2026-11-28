@@ -107,7 +107,9 @@ class AppState extends ChangeNotifier {
     await hifz.load();
     narration.onSaved = stories.noteSaved;
     narration.storyOrder = [for (final p in repo.prophets) p.id];
-    recitation.downloads = downloads;
+    recitation
+      ..downloads = downloads
+      ..englishMode = (() => settings.enAudio);
     hifzPlayer
       ..downloads = downloads
       ..surahName = ((s) => repo.surahs[s - 1].name)

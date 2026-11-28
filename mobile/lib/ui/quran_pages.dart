@@ -172,6 +172,7 @@ void showReciterPicker(BuildContext context) {
             ),
             const Divider(),
           ],
+          const EnglishAudioTile(),
           for (final r in app.repo.reciters)
             ListTile(
               leading: Icon(r.id == app.settings.reciterId ? Icons.radio_button_checked : Icons.radio_button_off, color: AppColors.emerald),
@@ -316,6 +317,59 @@ class ReciterTile extends StatelessWidget {
           subtitle: Text(app.repo.reciter(app.settings.reciterId).name),
           trailing: ChevronIcon(Icons.chevron_left),
           onTap: () => showReciterPicker(context),
+        ),
+      ),
+    );
+  }
+}
+
+/// «تلاوة الترجمة الإنجليزية»: the English meaning of each ayah (Saheeh International read by Ibrahim Walk) after the
+/// Arabic, or alone (Settings › التلاوة and the reciter picker).
+class EnglishAudioTile extends StatelessWidget {
+  final EdgeInsetsGeometry? margin;
+  const EnglishAudioTile({super.key, this.margin});
+
+  static void _set(String mode) {
+    final rec = app.recitation;
+    final wasActive = rec.active;
+    final (s, at) = (rec.surah, rec.ayah);
+    app.update((x) => x.enAudio = mode, reschedule: false);
+    if (wasActive && s > 0) startQuranRecitation(s, at > 0 ? at : 1);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: app,
+      builder: (context, _) => Card3D(
+        margin: margin ?? const EdgeInsets.fromLTRB(14, 6, 14, 6),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(children: [
+              const Tile3D(size: 40, child: Text('🎧', style: TextStyle(fontSize: 19))),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(tr.enAudioTitle, style: const TextStyle(fontWeight: FontWeight.w700)),
+                  Text(tr.enAudioSub, style: const TextStyle(fontSize: 12)),
+                ]),
+              ),
+            ]),
+            const SizedBox(height: 10),
+            SegmentedButton<String>(
+              segments: [
+                ButtonSegment(value: 'off', label: Text(tr.enAudioOff)),
+                ButtonSegment(value: 'after', label: Text(tr.enAudioAfter)),
+                ButtonSegment(value: 'only', label: Text(tr.enAudioOnly)),
+              ],
+              selected: {app.settings.enAudio},
+              showSelectedIcon: false,
+              onSelectionChanged: (v) => _set(v.first),
+            ),
+            const SizedBox(height: 6),
+            Text(tr.enAudioSource, style: TextStyle(fontSize: 11.5, color: AppColors.gold)),
+          ]),
         ),
       ),
     );

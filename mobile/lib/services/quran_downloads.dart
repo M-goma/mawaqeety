@@ -24,7 +24,8 @@ class DownloadJob {
 }
 
 /// Saves recitations ayah by ayah so they play without internet.
-/// Files: <app support>/quran/<reciter>/<SSSAAA>.mp3, plus done.json with the complete surahs.
+/// Files: <app support>/quran/<folder>/<SSSAAA>.mp3, plus done.json with the complete surahs; <folder> is the
+/// reciter's everyayah.com folder with «/» written «+» (the English meanings: «English+Sahih_Intnl_…»).
 class QuranDownloads extends ChangeNotifier {
   Directory? _root;
   final _done = <String, Set<int>>{};
@@ -41,7 +42,7 @@ class QuranDownloads extends ChangeNotifier {
         if (d is! Directory) continue;
         final f = File('${d.path}/done.json');
         if (await f.exists()) {
-          _done[d.path.split(Platform.pathSeparator).last] = ((jsonDecode(await f.readAsString()) as List).cast<int>()).toSet();
+          _done[reciterOf(d.path.split(Platform.pathSeparator).last)] = ((jsonDecode(await f.readAsString()) as List).cast<int>()).toSet();
         }
       }
     } catch (e) {
@@ -49,12 +50,16 @@ class QuranDownloads extends ChangeNotifier {
     }
   }
 
+  /// The folder on the device for a reciter id (everyayah.com folders like «English/…» become one folder).
+  static String folderOf(String reciter) => reciter.replaceAll('/', '+');
+  static String reciterOf(String folder) => folder.replaceAll('+', '/');
+
   static String _name(int s, int a) => '${s.toString().padLeft(3, '0')}${a.toString().padLeft(3, '0')}.mp3';
 
   /// The saved file for an ayah, or null when it is not on the device.
   String? localPath(String reciter, int surah, int ayah) {
     if (_root == null) return null;
-    final f = File('${_root!.path}/$reciter/${_name(surah, ayah)}');
+    final f = File('${_root!.path}/${folderOf(reciter)}/${_name(surah, ayah)}');
     return f.existsSync() ? f.path : null;
   }
 
@@ -72,7 +77,7 @@ class QuranDownloads extends ChangeNotifier {
 
   Future<int> sizeOnDisk(String reciter) async {
     if (_root == null) return 0;
-    final d = Directory('${_root!.path}/$reciter');
+    final d = Directory('${_root!.path}/${folderOf(reciter)}');
     if (!await d.exists()) return 0;
     var total = 0;
     await for (final f in d.list()) {
@@ -82,7 +87,7 @@ class QuranDownloads extends ChangeNotifier {
   }
 
   Future<void> _saveDone(String reciter) async {
-    final f = File('${_root!.path}/$reciter/done.json');
+    final f = File('${_root!.path}/${folderOf(reciter)}/done.json');
     await f.writeAsString(jsonEncode(_done[reciter]!.toList()..sort()));
   }
 
@@ -90,7 +95,7 @@ class QuranDownloads extends ChangeNotifier {
   Future<void> download(Repository repo, String reciter, {List<int>? surahs}) async {
     if (!supported || jobs.containsKey(reciter)) return;
     _root ??= Directory('${(await getApplicationSupportDirectory()).path}/quran');
-    final dir = Directory('${_root!.path}/$reciter');
+    final dir = Directory('${_root!.path}/${folderOf(reciter)}');
     await dir.create(recursive: true);
     final list = (surahs ?? [for (var i = 1; i <= 114; i++) i]).where((s) => !isReady(reciter, s)).toList();
     final job = DownloadJob(reciter, list)..all = surahs == null;
@@ -185,7 +190,7 @@ class QuranDownloads extends ChangeNotifier {
   Future<void> delete(String reciter) async {
     cancel(reciter);
     if (_root == null) return;
-    final d = Directory('${_root!.path}/$reciter');
+    final d = Directory('${_root!.path}/${folderOf(reciter)}');
     if (await d.exists()) await d.delete(recursive: true);
     _done.remove(reciter);
     lastError.remove(reciter);

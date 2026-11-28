@@ -9,13 +9,35 @@ import 'media_controls.dart';
 import 'quran_downloads.dart';
 import '../l10n/l10n.dart';
 
+/// One file of the recitation queue: an Arabic ayah, or its English meaning ([english]); [basmala] is the
+/// basmala (1:1) played before a surah.
+class RecitationItem {
+  final int surah, ayah;
+  final bool basmala, english;
+  const RecitationItem(this.surah, this.ayah, {this.basmala = false, this.english = false});
+
+  @override
+  bool operator ==(Object o) =>
+      o is RecitationItem && o.surah == surah && o.ayah == ayah && o.basmala == basmala && o.english == english;
+  @override
+  int get hashCode => Object.hash(surah, ayah, basmala, english);
+  @override
+  String toString() => '${english ? 'en' : 'ar'}:$surah:$ayah${basmala ? ':basmala' : ''}';
+}
+
 /// Verse-by-verse Qur'an recitation from everyayah.com, with the current ayah exposed for highlighting.
+/// With Settings › التلاوة › «تلاوة الترجمة الإنجليزية» it also plays the English meaning of each ayah
+/// ([Reciter.englishId]) after the Arabic, or instead of it.
 class Recitation extends ChangeNotifier implements MediaSource {
   final _player = AudioPlayer();
   /// Saved recitations, used instead of the internet when available.
   QuranDownloads? downloads;
-  List<(int, int, bool)> _queue = []; // surah, ayah, isBasmala
+  /// The English audio mode (Settings.enAudio): 'off', 'after' or 'only'.
+  String Function() englishMode = () => 'off';
+  List<RecitationItem> _queue = [];
   int surah = 0, ayah = 0;
+  /// The file playing now is the English meaning.
+  bool english = false;
   bool active = false;
   String? error;
 
@@ -27,9 +49,10 @@ class Recitation extends ChangeNotifier implements MediaSource {
   Recitation() {
     _player.currentIndexStream.listen((i) {
       if (i == null || i >= _queue.length) return;
-      final (s, a, basmala) = _queue[i];
-      surah = basmala ? _queue.last.$1 : s;
-      ayah = basmala ? 0 : a;
+      final q = _queue[i];
+      surah = q.basmala ? _queue.last.surah : q.surah;
+      ayah = q.basmala ? 0 : q.ayah;
+      english = q.english;
       notifyListeners();
       _publish();
     });
@@ -46,26 +69,43 @@ class Recitation extends ChangeNotifier implements MediaSource {
   static String url(String reciter, int surah, int ayah) =>
       'https://everyayah.com/data/$reciter/${surah.toString().padLeft(3, '0')}${ayah.toString().padLeft(3, '0')}.mp3';
 
+  /// The files to play for ayahs [from]..[end] of [surah]: the basmala first when a surah (other than al-Fatiha and
+  /// at-Tawbah) starts from its first ayah, then each ayah in Arabic, followed by its English meaning when [mode] is
+  /// 'after', or the English alone when it is 'only'.
+  static List<RecitationItem> queueFor(int surah, int from, int end, String mode) {
+    final arabic = mode != 'only', en = mode == 'after' || mode == 'only';
+    return [
+      for (final (s, a, b) in [
+        if (from == 1 && surah != 1 && surah != 9) (1, 1, true),
+        for (var a = from; a <= end; a++) (surah, a, false),
+      ]) ...[
+        if (arabic) RecitationItem(s, a, basmala: b),
+        if (en) RecitationItem(s, a, basmala: b, english: true),
+      ],
+    ];
+  }
+
+  /// The everyayah.com folder of an item: the chosen reciter, or the English meanings.
+  static String folderOf(RecitationItem q, String reciter) => q.english ? Reciter.englishId : reciter;
+
   Future<void> play(Repository repo, String reciter, int surah, int from, [int? to]) async {
     final s = repo.surahs[surah - 1];
     _repo = repo;
     _reciterName = repo.reciter(reciter).name;
     final end = (to ?? s.verses.length).clamp(from, s.verses.length);
-    _queue = [
-      if (from == 1 && surah != 1 && surah != 9) (1, 1, true),
-      for (var a = from; a <= end; a++) (surah, a, false),
-    ];
+    _queue = queueFor(surah, from, end, englishMode());
     error = null;
     active = true;
     this.surah = surah;
     ayah = from;
+    english = _queue.first.english;
     notifyListeners();
     try {
       await _player.setAudioSources([
         for (final q in _queue)
-          switch (downloads?.localPath(reciter, q.$1, q.$2)) {
+          switch (downloads?.localPath(folderOf(q, reciter), q.surah, q.ayah)) {
             final String path => AudioSource.file(path),
-            null => AudioSource.uri(Uri.parse(url(reciter, q.$1, q.$2))),
+            null => AudioSource.uri(Uri.parse(url(folderOf(q, reciter), q.surah, q.ayah))),
           }
       ]);
       unawaited(_player.play());
@@ -112,9 +152,10 @@ class Recitation extends ChangeNotifier implements MediaSource {
     }
     final ps = _player.processingState;
     mc.show(this,
-        id: 'quran-$surah-$ayah',
-        title: tr.surahBulletAyah(_repo!.surahs[surah - 1].label, ayah == 0 ? tr.basmala : tr.ayahN(Arabic.digits(ayah))),
-        subtitle: _reciterName,
+        id: 'quran-$surah-$ayah${english ? '-en' : ''}',
+        title: tr.surahBulletAyah(_repo!.surahs[surah - 1].label,
+            '${ayah == 0 ? tr.basmala : tr.ayahN(Arabic.digits(ayah))}${english ? ' · ${tr.enAudioTag}' : ''}'),
+        subtitle: english ? tr.enAudioVoice : _reciterName,
         album: tr.quranTitle,
         playing: _player.playing,
         loading: ps == ProcessingState.loading || ps == ProcessingState.buffering,

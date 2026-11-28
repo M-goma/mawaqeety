@@ -71,6 +71,9 @@ class Settings {
   String palette = 'emerald';
   double quranFontSize = 26;
   String reciterId = 'Minshawy_Murattal_128kbps';
+  /// English audio of the meanings (Saheeh International read by Ibrahim Walk, everyayah.com) in the recitation
+  /// player: 'off', 'after' (after each Arabic ayah) or 'only' (the English alone).
+  String enAudio = 'off';
   String tafsirId = 'muyassar'; // the ayah sheet's tafsir: Tafsir.books (muyassar | saadi | mukhtasar)
   bool continueNextSurah = true;
   String narrationVoice = 'male'; // 'male' | 'female'
@@ -139,7 +142,7 @@ class Settings {
         'adjust': {for (final e in adjust.entries) e.key.name: e.value},
         'notify': {for (final e in notify.entries) e.key.name: e.value},
         'preAlert': preAlertMinutes, 'adhanEnabled': adhanEnabled, 'adhanMode': adhanMode, 'adhanFlip': adhanFlip, 'adhanPower': adhanPower, 'adhanSilent': adhanSilent, 'whiteDaysReminder': whiteDaysReminder, 'flipStopsAudio': flipStopsAudio, 'adhanId': adhanId, 'fajrAdhanId': fajrAdhanId,
-        'hijriAdjust': hijriAdjust, 'use24h': use24h, 'theme': theme.name, 'palette': palette, 'quranFontSize': quranFontSize, 'reciterId': reciterId, 'tafsirId': tafsirId, 'continueNextSurah': continueNextSurah, 'narrationVoice': narrationVoice, 'voiceMale': voiceMale, 'voiceFemale': voiceFemale,
+        'hijriAdjust': hijriAdjust, 'use24h': use24h, 'theme': theme.name, 'palette': palette, 'quranFontSize': quranFontSize, 'reciterId': reciterId, 'enAudio': enAudio, 'tafsirId': tafsirId, 'continueNextSurah': continueNextSurah, 'narrationVoice': narrationVoice, 'voiceMale': voiceMale, 'voiceFemale': voiceFemale,
         'pitchMale': pitchMale, 'pitchFemale': pitchFemale, 'rateMale': rateMale, 'rateFemale': rateFemale,
         'language': language, 'ongoingCountdown': ongoingCountdown, 'widgetStyle': widgetStyle, 'storyAutoplay': storyAutoplay, 'homeSections': homeSections, 'homeShortcuts': homeShortcuts,
         'mushafMode': mushafMode, 'mushafNight': mushafNight, 'mushafDim': mushafDim, 'mushafPage': mushafPage, 'mushafHint': mushafHint, 'wirdGoal': wirdGoal, 'prayerCheck': prayerCheck, 'fridayKahf': fridayKahf, 'fridayHour': fridayHour, 'kahfDay': kahfDay, 'kahfPages': kahfPages, 'hadithFull': hadithFull, 'iconSize': iconSize, 'hadithMarks': hadithMarks, 'tasbeehPhrase': tasbeehPhrase, 'tasbeehTarget': tasbeehTarget, 'tasbeehCustom': tasbeehCustom, 'tasbeehCount': tasbeehCount, 'tasbeehStep': tasbeehStep,
@@ -189,6 +192,7 @@ class Settings {
       if (removed(r.adhanId)) r.adhanId = 'minshawi';
       if (removed(r.fajrAdhanId)) r.fajrAdhanId = 'cairo-fajr';
       if (removed(r.reciterId)) r.reciterId = 'Minshawy_Murattal_128kbps';
+      r.enAudio = const ['after', 'only'].contains(j['enAudio']) ? j['enAudio'] : 'off';
       r.tafsirId = j['tafsirId'] ?? r.tafsirId;
       r.continueNextSurah = j['continueNextSurah'] ?? true;
       r.narrationVoice = j['narrationVoice'] ?? 'male';

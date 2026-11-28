@@ -63,6 +63,11 @@ class Prophet {
 class Reciter {
   final String id, name;
   Reciter(this.id, this.name);
+
+  /// The English audio of the meanings: Saheeh International read by Ibrahim Walk, from everyayah.com
+  /// (`https://everyayah.com/data/English/Sahih_Intnl_Ibrahim_Walk_192kbps/SSSAAA.mp3`). It is not an Arabic
+  /// reciter, so it is kept out of reciters.json and the reciter picker.
+  static const englishId = 'English/Sahih_Intnl_Ibrahim_Walk_192kbps';
 }
 
 class AdhanVoice {
@@ -118,7 +123,9 @@ class Repository {
     reciters = r.map((e) => Reciter(e['id'], e['name'])).toList();
   }
 
-  Reciter reciter(String id) => reciters.firstWhere((r) => r.id == id, orElse: () => reciters.first);
+  Reciter reciter(String id) => id == Reciter.englishId
+      ? Reciter(id, tr.enAudioVoice)
+      : reciters.firstWhere((r) => r.id == id, orElse: () => reciters.first);
 
   AdhanVoice? voice(String id) {
     for (final v in voices) {

@@ -8184,6 +8184,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Arabic text, with a published English translation'**
   String get contentTranslated;
+
+  /// No description provided for @enAudioTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'English translation audio'**
+  String get enAudioTitle;
+
+  /// No description provided for @enAudioSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Hear the English meaning of each ayah in the recitation player'**
+  String get enAudioSub;
+
+  /// No description provided for @enAudioOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get enAudioOff;
+
+  /// No description provided for @enAudioAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After each ayah'**
+  String get enAudioAfter;
+
+  /// No description provided for @enAudioOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'English only'**
+  String get enAudioOnly;
+
+  /// No description provided for @enAudioVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Saheeh International — read by Ibrahim Walk'**
+  String get enAudioVoice;
+
+  /// No description provided for @enAudioTag.
+  ///
+  /// In en, this message translates to:
+  /// **'English meaning'**
+  String get enAudioTag;
+
+  /// No description provided for @enAudioSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Saheeh International translation read by Ibrahim Walk (everyayah.com). Needs the internet unless downloaded.'**
+  String get enAudioSource;
 }
 
 class _AppLocalizationsDelegate
