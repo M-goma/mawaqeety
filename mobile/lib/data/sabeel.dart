@@ -116,7 +116,12 @@ class Sabeel {
     final lib = library;
     if (lib == null) return a;
     // A named ayah or a surah: add only entries that name every word (e.g. «سبب نزول سورة …»).
-    return a._with(library: lib.search(query, titleOnly: !a.byKeywords && !a.isEmpty));
+    final r = lib.search(query, titleOnly: !a.byKeywords && !a.isEmpty);
+    // A how-to question answered by a help entry («ازاي أغير صوت الأذان»): only the steps, no ayat or hadith.
+    if (a.byKeywords && r.entries.isNotEmpty && r.entries.first.isHelp && SabeelLibrary.isHowTo(query)) {
+      return SabeelAnswer('', const [], const [], library: LibraryResult(r.entries, strong: true), byKeywords: true);
+    }
+    return a._with(library: r);
   }
 
   SabeelAnswer _ask(String query) {

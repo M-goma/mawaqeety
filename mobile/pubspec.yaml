@@ -65,6 +65,7 @@ flutter:
     - assets/data/quiz.json
     - assets/data/seerah.json
     - assets/data/hajj.json
+    - assets/data/help.json
     - assets/images/logo.png
     - assets/sounds/chime.wav
     - assets/sounds/alerts/
