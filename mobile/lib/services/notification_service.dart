@@ -159,64 +159,188 @@ class NotificationService {
     if (defaultTargetPlatform != TargetPlatform.android) return;
     try {
       if (!_fullAdhan(app)) {
+        _test = null;
         await _adhan.invokeMethod('cancel');
         return;
       }
-      final s = app.settings;
-      final nowUtc = DateTime.now().toUtc();
-      final items = <Map<String, Object>>[];
-      var id = 0;
-      // A month ahead, so the adhan keeps coming even if the app is not opened for weeks.
-      for (var d = 0; d < 30; d++) {
-        final date = app.today.add(Duration(days: d));
-        final times = app.day(date);
-        for (final p in Prayer.values.where((p) => p.isObligatory && (s.notify[p] ?? false))) {
-          final at = times[p];
-          if (!at.isAfter(nowUtc)) continue;
-          final friday = p == Prayer.dhuhr && date.weekday == DateTime.friday;
-          final name = friday ? 'الجمعة' : p.nameAr;
-          final voice = s.adhanMode == 'voice';
-          final timeText = _fmt(app.local(at), s.use24h);
-          String path;
-          if (voice) {
-            path = await AdhanPlayer.alertFile(p, near: false, friday: friday) ?? '';
-          } else {
-            final v = app.repo.voice(p == Prayer.fajr ? s.fajrAdhanId : s.adhanId) ?? app.repo.voices.first;
-            path = await app.adhan.localPath(v) ?? '';
-          }
-          // Voice alerts: «اقتربت صلاة …» before the time too (the reminder minutes in the settings).
-          if (voice && s.preAlertMinutes > 0) {
-            final pre = at.subtract(Duration(minutes: s.preAlertMinutes));
-            if (pre.isAfter(nowUtc)) {
-              items.add({
-                'id': id++,
-                'at': pre.millisecondsSinceEpoch,
-                'title': 'اقتربت صلاة $name',
-                'body': 'بقي ${Arabic.minutes(s.preAlertMinutes)} • $name $timeText',
-                'path': await AdhanPlayer.alertFile(p, near: true, friday: friday) ?? '',
-                'short': true,
-                'flip': s.adhanFlip,
-                'power': s.adhanPower,
-                'silent': s.adhanSilent,
-              });
-            }
-          }
-          items.add({
-            'id': id++,
-            'at': at.millisecondsSinceEpoch,
-            'title': 'حان الآن موعد صلاة $name',
-            'body': '$name • $timeText • ${s.place.nameAr}',
-            'path': path,
-            'short': voice,
-            'flip': s.adhanFlip,
-            'power': s.adhanPower,
-            'silent': s.adhanSilent,
-          });
-        }
+      final items = await _fullAdhanItems(app);
+      // A test alert («جرّب الأذان بعد دقيقة») rides along until it has played: `schedule` replaces the whole list,
+      // so every re-plan (e.g. when the app is opened again) must keep it.
+      final test = _test;
+      if (test != null && (test['at'] as int) > DateTime.now().millisecondsSinceEpoch) {
+        items.add(test);
+      } else {
+        _test = null;
       }
       await _adhan.invokeMethod('schedule', items);
     } catch (e) {
       debugPrint('full adhan scheduling failed: $e');
+    }
+  }
+
+  /// The pending test alert (Android), kept in every re-plan until its time has passed.
+  Map<String, Object>? _test;
+
+  /// The adhans of the coming month, as sent to the native AdhanAlarms list.
+  Future<List<Map<String, Object>>> _fullAdhanItems(AppState app) async {
+    final s = app.settings;
+    final nowUtc = DateTime.now().toUtc();
+    final items = <Map<String, Object>>[];
+    var id = 0;
+    // A month ahead, so the adhan keeps coming even if the app is not opened for weeks.
+    for (var d = 0; d < 30; d++) {
+      final date = app.today.add(Duration(days: d));
+      final times = app.day(date);
+      for (final p in Prayer.values.where((p) => p.isObligatory && (s.notify[p] ?? false))) {
+        final at = times[p];
+        if (!at.isAfter(nowUtc)) continue;
+        final friday = p == Prayer.dhuhr && date.weekday == DateTime.friday;
+        final name = friday ? 'الجمعة' : p.nameAr;
+        final voice = s.adhanMode == 'voice';
+        final timeText = _fmt(app.local(at), s.use24h);
+        String path;
+        if (voice) {
+          path = await AdhanPlayer.alertFile(p, near: false, friday: friday) ?? '';
+        } else {
+          final v = app.repo.voice(p == Prayer.fajr ? s.fajrAdhanId : s.adhanId) ?? app.repo.voices.first;
+          path = await app.adhan.localPath(v) ?? '';
+        }
+        // Voice alerts: «اقتربت صلاة …» before the time too (the reminder minutes in the settings).
+        if (voice && s.preAlertMinutes > 0) {
+          final pre = at.subtract(Duration(minutes: s.preAlertMinutes));
+          if (pre.isAfter(nowUtc)) {
+            items.add({
+              'id': id++,
+              'at': pre.millisecondsSinceEpoch,
+              'title': 'اقتربت صلاة $name',
+              'body': 'بقي ${Arabic.minutes(s.preAlertMinutes)} • $name $timeText',
+              'path': await AdhanPlayer.alertFile(p, near: true, friday: friday) ?? '',
+              'short': true,
+              'flip': s.adhanFlip,
+              'power': s.adhanPower,
+              'silent': s.adhanSilent,
+            });
+          }
+        }
+        items.add({
+          'id': id++,
+          'at': at.millisecondsSinceEpoch,
+          'title': 'حان الآن موعد صلاة $name',
+          'body': '$name • $timeText • ${s.place.nameAr}',
+          'path': path,
+          'short': voice,
+          'flip': s.adhanFlip,
+          'power': s.adhanPower,
+          'silent': s.adhanSilent,
+        });
+      }
+    }
+    return items;
+  }
+
+  /// «جرّب الأذان بعد دقيقة»: one alert [after] from now through exactly the path of a real prayer, in the current
+  /// mode (full adhan, or Mazen's «حان الآن موعد صلاة …» for [prayer]) with the silent-mode and flip/power settings.
+  /// Android: added to the native adhan list next to the real adhans. Elsewhere: a local notification, and the
+  /// in-app player while the app is open. Returns the moment it should sound.
+  Future<DateTime> scheduleTest(AppState app, Prayer prayer, {Duration after = const Duration(seconds: 60)}) async {
+    final s = app.settings;
+    final friday = prayer == Prayer.dhuhr && app.today.weekday == DateTime.friday;
+    final name = friday ? 'الجمعة' : prayer.nameAr;
+    final voice = s.adhanMode == 'voice';
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android && _fullAdhan(app)) {
+      String path;
+      if (voice) {
+        path = await AdhanPlayer.alertFile(prayer, near: false, friday: friday) ?? '';
+      } else {
+        final v = app.repo.voice(prayer == Prayer.fajr ? s.fajrAdhanId : s.adhanId) ?? app.repo.voices.first;
+        // Downloaded now if needed, so the test plays the real recording (the service falls back to a chime).
+        path = await app.adhan.ensure(v) ?? '';
+      }
+      final items = await _fullAdhanItems(app);
+      // Native alarms are keyed by minute: never share a minute with a real adhan.
+      final used = {for (final i in items) (i['at'] as int) ~/ 60000};
+      var at = DateTime.now().add(after);
+      while (used.contains(at.millisecondsSinceEpoch ~/ 60000)) {
+        at = at.add(const Duration(minutes: 1));
+      }
+      final test = <String, Object>{
+        'id': 999,
+        'at': at.millisecondsSinceEpoch,
+        'title': 'حان الآن موعد صلاة $name',
+        'body': 'تجربة الأذان من سبيل • ${_fmt(app.local(at.toUtc()), s.use24h)}',
+        'path': path,
+        'short': voice,
+        'flip': s.adhanFlip,
+        'power': s.adhanPower,
+        'silent': s.adhanSilent,
+      };
+      _test = test;
+      await _adhan.invokeMethod('schedule', [...items, test]);
+      return at;
+    }
+    // iOS, web (and Android with the adhan off): the prayer notification, plus the in-app adhan while the app is open.
+    final at = DateTime.now().add(after);
+    if (_ok) {
+      try {
+        await _plugin.zonedSchedule(
+          id: 8990,
+          scheduledDate: tz.TZDateTime.from(at.toUtc(), tz.UTC),
+          notificationDetails: _details,
+          androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+          title: 'حان الآن موعد صلاة $name',
+          body: 'تجربة الأذان من سبيل',
+          payload: prayer.name,
+        );
+      } catch (e) {
+        debugPrint('test notification failed: $e');
+      }
+    }
+    if (s.adhanEnabled) {
+      Future.delayed(after, () => app.adhan.playFor(prayer, app.repo, app.settings, friday: friday));
+    }
+    return at;
+  }
+
+  /// Android: whether notifications are allowed for the app (null where unknown).
+  Future<bool?> notificationsEnabled() async {
+    if (!_ok || kIsWeb || defaultTargetPlatform != TargetPlatform.android) return null;
+    try {
+      return await _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.areNotificationsEnabled();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Android: whether the app is exempt from battery optimization («غير مقيّد»); null where unknown.
+  Future<bool?> batteryUnrestricted() async {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return null;
+    try {
+      return await _adhan.invokeMethod<bool>('batteryUnrestricted');
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Android: the phone's maker and model ({manufacturer, brand, model, sdk}); empty elsewhere.
+  Future<Map<String, Object?>> deviceInfo() async {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return const {};
+    try {
+      final m = await _adhan.invokeMethod<Map<Object?, Object?>>('device');
+      return {for (final e in (m ?? const <Object?, Object?>{}).entries) '${e.key}': e.value};
+    } catch (_) {
+      return const {};
+    }
+  }
+
+  /// Android: opens a system settings page: 'app' (the app's info page), 'battery' (the battery optimization list),
+  /// 'notifications' (the app's notification settings) or 'autostart' (the maker's auto-launch / background page
+  /// for [brand], else the app's info page). Returns false if nothing could be opened.
+  Future<bool> openSystemSettings(String page, {String? brand}) async {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return false;
+    try {
+      return await _adhan.invokeMethod<bool>('openSettings', {'page': page, 'brand': brand ?? ''}) ?? false;
+    } catch (_) {
+      return false;
     }
   }
 

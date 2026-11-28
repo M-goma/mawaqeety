@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'arbaeen_page.dart';
 import 'asbab_page.dart';
 import 'asma_page.dart';
+import 'battery_guide_page.dart';
 import 'companions_islam_page.dart';
 import 'fiqh_page.dart';
 import 'ghazawat_page.dart';
@@ -17,6 +18,7 @@ import 'seerah_page.dart';
 import 'settings_page.dart';
 import 'stats_page.dart';
 import 'theme.dart';
+import 'tile_grid.dart';
 import 'zakat_page.dart';
 
 /// "More" tab: statistics, prophets' stories, Qibla and settings.
@@ -25,38 +27,11 @@ class MorePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget item(String icon, String title, String subtitle, Widget page) => Card3D(
-          margin: EdgeInsets.zero,
-          child: InkWell(
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => page)),
-            child: Padding(
-              padding: EdgeInsets.fromLTRB(6, 12 * UiScale.icon, 6, 10 * UiScale.icon),
-              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                Text(icon, style: TextStyle(fontSize: 34 * UiScale.icon, shadows: const [Shadow(color: Colors.black54, blurRadius: 6, offset: Offset(0, 4))])),
-                const SizedBox(height: 8),
-                Text(title, textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5)),
-                const SizedBox(height: 2),
-                Text(subtitle, textAlign: TextAlign.center, maxLines: 2, style: TextStyle(fontSize: 11.5, color: Theme.of(context).hintColor)),
-              ]),
-            ),
-          ),
-        );
-    Widget guide() => Card3D(
-          margin: EdgeInsets.zero,
-          child: InkWell(
-            onTap: () => launchUrl(Uri.parse('https://m-goma.github.io/mawaqeety/guide/'), mode: LaunchMode.externalApplication),
-            child: Padding(
-              padding: EdgeInsets.fromLTRB(6, 12 * UiScale.icon, 6, 10 * UiScale.icon),
-              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                Text('📘', style: TextStyle(fontSize: 34 * UiScale.icon, shadows: const [Shadow(color: Colors.black54, blurRadius: 6, offset: Offset(0, 4))])),
-                const SizedBox(height: 8),
-                const Text('دليل الاستخدام', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5)),
-                const SizedBox(height: 2),
-                Text('شرح مصوّر وفيديو قصير', textAlign: TextAlign.center, style: TextStyle(fontSize: 11.5, color: Theme.of(context).hintColor)),
-              ]),
-            ),
-          ),
-        );
+    TileItem item(String icon, String title, String subtitle, Widget page) =>
+        TileItem(icon, title, () => Navigator.push(context, MaterialPageRoute(builder: (_) => page)), subtitle: subtitle);
+    final guide = TileItem('📘', 'دليل الاستخدام',
+        () => launchUrl(Uri.parse('https://m-goma.github.io/mawaqeety/guide/'), mode: LaunchMode.externalApplication),
+        subtitle: 'شرح مصوّر وفيديو قصير');
     // A band with the group's name, then its tiles two per row.
     Widget band(IconData icon, String title) => Container(
           margin: const EdgeInsets.fromLTRB(14, 18, 14, 10),
@@ -70,15 +45,18 @@ class MorePage extends StatelessWidget {
             ),
           ]),
         );
-    Widget grid(List<Widget> tiles) => GridView.count(
-          crossAxisCount: 2,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
+    // Two per row; names are never cut (two balanced lines if needed) and a row takes its tallest tile's height.
+    Widget grid(List<TileItem> tiles) => TileGrid(
+          items: tiles,
+          columns: 2,
           padding: const EdgeInsets.symmetric(horizontal: 14),
-          mainAxisSpacing: 12,
-          crossAxisSpacing: 12,
-          childAspectRatio: 1.45,
-          children: tiles,
+          spacing: 12,
+          runSpacing: 12,
+          minAspect: 1.45,
+          emojiSize: 34 * UiScale.icon,
+          gap: 8,
+          tilePadding: EdgeInsets.fromLTRB(6, 12 * UiScale.icon, 6, 10 * UiScale.icon),
+          titleStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5),
         );
     return Scaffold(
       appBar: AppBar(title: const Text('المزيد')),
@@ -117,7 +95,8 @@ class MorePage extends StatelessWidget {
         band(Icons.tune, 'التطبيق'),
         grid([
           item('⚙️', 'الإعدادات', 'المدينة والأذان والألوان', const SettingsPage()),
-          guide(),
+          item('🔋', 'الأذان لا يعمل؟', 'جرّب الأذان، وإعدادات البطارية والأذونات', const BatteryGuidePage()),
+          guide,
         ]),
       ]),
     );
