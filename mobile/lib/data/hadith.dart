@@ -19,6 +19,58 @@ class Hadith {
   /// Stable id for bookmarks: collection and position in the data file.
   String get key => '${col.id}:$index';
   String get ref => '${col.name} • ${col.bookName(book)}';
+
+  /// The published English translation of this hadith, once [HadithEnglish.load] has loaded it (English interface).
+  String? get english => HadithEnglish.cached(col.id)?.of(this);
+}
+
+/// The published English of the two Sahihs (Muhammad Muhsin Khan's al-Bukhari, Abdul Hamid Siddiqui's Muslim), from
+/// the same project and rows as the Arabic: `assets/data/hadith_<id>_en.json.gz`, built by
+/// tools/build_translations_en.py — one text per row of `hadith_<id>.json.gz`, with that row's number to check against.
+/// Loaded only when the interface is English; shown under the Arabic, never instead of it.
+class HadithEnglish {
+  final String id, translator, source;
+  final List<int> numbers;
+  final List<String> texts;
+  HadithEnglish._(this.id, this.translator, this.source, this.numbers, this.texts);
+
+  static String asset(String id) => 'assets/data/hadith_${id}_en.json.gz';
+
+  static final Map<String, Future<HadithEnglish>> _loading = {};
+  static final Map<String, HadithEnglish> _loaded = {};
+
+  static HadithEnglish? cached(String id) => _loaded[id];
+
+  static Future<HadithEnglish> load(String id) => _loading[id] ??= () async {
+        final bytes = (await rootBundle.load(asset(id))).buffer.asUint8List();
+        final e = parse(utf8.decode(const GZipDecoder().decodeBytes(bytes)));
+        return _loaded[id] = e;
+      }();
+
+  /// Loads both translations (for «سبيل» and the hadith pages in the English interface).
+  static Future<void> loadAll() => Future.wait([for (final id in HadithCollection.ids) load(id)]);
+
+  static HadithEnglish parse(String json) {
+    final j = jsonDecode(json) as Map<String, dynamic>;
+    return HadithEnglish._(j['id'], j['translator'], j['source'], [for (final n in j['n'] as List) n as int],
+        [for (final t in j['t'] as List) t as String]);
+  }
+
+  /// The English of [h], or null when its row does not line up (a stale or missing translation file).
+  String? of(Hadith h) => h.index < texts.length && numbers[h.index] == h.number ? texts[h.index] : null;
+
+  late final List<String> _lower = [for (final t in texts) t.toLowerCase()];
+
+  /// Rows of [col] whose English has a word starting with each of [words] (lower case), up to [max].
+  List<Hadith> search(HadithCollection col, List<String> words, {int max = 60}) {
+    final out = <Hadith>[];
+    if (words.isEmpty) return out;
+    final res = [for (final w in words) RegExp('(^|[^a-z])${RegExp.escape(w)}')];
+    for (var i = 0; i < col.all.length && i < _lower.length && out.length < max; i++) {
+      if (numbers[i] == col.all[i].number && res.every((r) => r.hasMatch(_lower[i]))) out.add(col.all[i]);
+    }
+    return out;
+  }
 }
 
 /// صحيح البخاري / صحيح مسلم (assets/data/hadith_<id>.json.gz, built by tools/build_hadith.py).

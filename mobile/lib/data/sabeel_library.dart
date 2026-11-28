@@ -5,6 +5,7 @@ import '../data/adhkar.dart';
 import '../data/arbaeen.dart';
 import '../data/asbab.dart';
 import '../data/asma.dart';
+import '../data/asma_en.dart';
 import '../data/atlas.dart';
 import '../data/companions_islam.dart';
 import '../data/fiqh.dart';
@@ -159,11 +160,11 @@ class SabeelLibrary {
     const LibrarySource('companions', 'العشرة المبشرون بالجنة', _companions, assets: ['assets/data/companions.json']),
     const LibrarySource('nasab', 'النسب الشريف', _nasab),
     const LibrarySource('prophets', 'قصص الأنبياء', _prophets, assets: ['assets/data/prophets.json']),
-    const LibrarySource('arbaeen', 'الأربعون النووية', _arbaeen, assets: ['assets/data/arbaeen.json']),
+    const LibrarySource('arbaeen', 'الأربعون النووية', _arbaeen, assets: ['assets/data/arbaeen.json', Arbaeen.englishAsset]),
     const LibrarySource('asbab', 'أسباب النزول', _asbab, assets: ['assets/data/asbab.json']),
     const LibrarySource('asma', 'أسماء الله الحسنى', _asma),
     const LibrarySource('occasions', 'المناسبات والصيام', _occasions),
-    const LibrarySource('hisn', 'حصن المسلم', _hisn, assets: ['assets/data/hisn.json']),
+    const LibrarySource('hisn', 'حصن المسلم', _hisn, assets: ['assets/data/hisn.json', HisnEnglish.asset]),
     const LibrarySource('adhkar', 'أذكار الصباح والمساء', _adhkar),
     const LibrarySource('atlas', 'أطلس قصص الأنبياء', _atlas),
     const LibrarySource('hajj', 'دليل الحج والعمرة', _hajj, assets: ['assets/data/hajj.json']),
@@ -184,8 +185,11 @@ class SabeelLibrary {
     ...tafsirAssets,
     'assets/data/quran.json', 'assets/data/mushaf.json', 'assets/data/mushaf_ayahs.json',
     'assets/data/hadith_bukhari.json.gz', 'assets/data/hadith_muslim.json.gz',
+    // Their published English (English interface): searched by [Sabeel] with the Arabic, not indexed as entries.
+    'assets/data/hadith_bukhari_en.json.gz', 'assets/data/hadith_muslim_en.json.gz',
     'assets/data/quiz.json', 'assets/data/cities.json', 'assets/data/reciters.json', 'assets/data/adhan_voices.json',
     'assets/data/story_audio.json', 'assets/data/QURAN_TEXT_LICENSE.txt', 'assets/data/TAFSIR_SOURCES.txt',
+    'assets/data/TRANSLATIONS_EN.txt',
   };
 
   static Set<String> get coveredAssets => {for (final s in sources) ...s.assets};
@@ -249,6 +253,13 @@ class SabeelLibrary {
         for (final w in s.toLowerCase().split(RegExp(r"[^a-z0-9']+")))
           if (w.isNotEmpty && w != "'") _enStem(w.replaceAll(RegExp(r"^'+|'+$"), '')),
       }.where((w) => w.isNotEmpty).toList();
+
+  /// The words of an English [query] that count (stemmed, without how/the/do…): «hadith about intentions» → [intention].
+  static List<String> englishKeywords(String query) =>
+      {for (final w in _enWords(query)) if (!_enStop.contains(w) && !_enContentStop.contains(w)) w}.toList();
+
+  /// Words that name what is asked for rather than what it says («hadith about patience»).
+  static const _enContentStop = {'hadith', 'hadeeth', 'about', 'say', 'said', 'prophet', 'narration', 'sahih', 'dua', 'supplication'};
 
   /// Help entries for an English how-to [query], best first (a word in the title or keywords counts more than in
   /// the steps; every word must be found, or all but one for three words or more).
@@ -500,6 +511,8 @@ Future<List<LibraryEntry>> _arbaeen(Repository repo) async => [
           snippet: h.text,
           text: '${h.narrator} ${h.benefits.join(' ')}',
           source: h.takhrij,
+          english: Arbaeen.englishOf(h.number) == null ? '' : 'Forty Hadith an-Nawawi ${h.number}',
+          englishText: Arbaeen.englishOf(h.number) ?? '',
           open: (c) => openQuizSource(c, QuizRef('arbaeen', n: h.number)),
         ),
     ];
@@ -521,7 +534,7 @@ Future<List<LibraryEntry>> _asbab(Repository repo) async {
 }
 
 Future<List<LibraryEntry>> _asma(Repository repo) async => [
-      for (final (name, meaning, _) in asmaAlHusna)
+      for (final (i, (name, meaning, _)) in asmaAlHusna.indexed)
         LibraryEntry(
           id: 'asma:$name',
           section: 'أسماء الله الحسنى',
@@ -529,8 +542,25 @@ Future<List<LibraryEntry>> _asma(Repository repo) async => [
           snippet: meaning,
           keywords: 'معنى اسم الله $name',
           open: (c) => _push(c, const AsmaPage()),
+          english: Lang.isEn ? '${_ascii(asmaEnglish[i].$1)} ${asmaEnglish[i].$2}' : '',
+          englishText: Lang.isEn ? 'name of allah meaning' : '',
         ),
     ];
+
+/// «Ar-Raḥmān» → «Ar-Rahman», «Al-`Azīz» → «Al-Aziz»: transliterations as people type them.
+String _ascii(String s) {
+  const from = 'āáâīíūúḥṣḍṭẓĀĪŪḤṢḌṬẒ', to = 'aaaiiuuhsdtzAIUHSDTZ';
+  final b = StringBuffer();
+  for (final c in s.split('')) {
+    final i = from.indexOf(c);
+    if (i >= 0) {
+      b.write(to[i]);
+    } else if (!'`’‘ʿʾ'.contains(c)) {
+      b.write(c);
+    }
+  }
+  return b.toString();
+}
 
 Future<List<LibraryEntry>> _occasions(Repository repo) async => [
       for (final o in occasions)
@@ -568,6 +598,8 @@ Future<List<LibraryEntry>> _hisn(Repository repo) async {
         keywords: 'دعاء ادعيه ذكر اذكار حصن المسلم',
         source: c.items.isEmpty ? Hisn.bookSource : c.items.first.source,
         open: open(c),
+        english: c.titleEn ?? '',
+        englishText: c.titleEn == null ? '' : 'dua duaa supplication invocation dhikr adhkar Hisn al-Muslim Fortress of the Muslim',
       ),
       for (final (i, d) in c.items.indexed)
         LibraryEntry(
@@ -578,6 +610,8 @@ Future<List<LibraryEntry>> _hisn(Repository repo) async {
           text: d.virtue,
           source: d.source,
           open: open(c, d),
+          english: d.english == null ? '' : (c.titleEn ?? ''),
+          englishText: d.english ?? '',
         ),
     ],
   ];

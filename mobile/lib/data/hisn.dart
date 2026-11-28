@@ -46,6 +46,9 @@ class HisnDhikr {
   }
 
   late final String searchKey = Arabic.searchKey(text);
+
+  /// The English of hisnmuslim.com for this dhikr (English interface, after [Hisn.load]); null in «فضل الذكر».
+  String? get english => number == null ? null : Hisn.english?.items[chapter.number]?[number!];
 }
 
 class HisnChapter {
@@ -61,6 +64,12 @@ class HisnChapter {
 
   /// «١٢. دعاء الذهاب إلى المسجد»; «فضل الذكر» has no number in the book.
   String get heading => number == 0 ? title : '${Arabic.digits(number)}. $title';
+
+  /// The chapter's title in hisnmuslim.com's English (English interface, after [Hisn.load]), else null.
+  String? get titleEn => Hisn.english?.titles[number];
+
+  /// The heading in the interface language: «12. Invocation for going to the mosque» in English.
+  String get headingLocal => titleEn == null ? heading : '${Arabic.digits(number)}. $titleEn';
   late final String searchKey = Arabic.searchKey(title);
 }
 
@@ -69,14 +78,39 @@ class HisnTopic {
   const HisnTopic(this.id, this.title, this.emoji);
 }
 
+/// The English of «حصن المسلم» from hisnmuslim.com (assets/data/hisn_en.json, built by
+/// tools/build_translations_en.py, which checks each chapter's dhikr numbers, counts and Arabic against hisn.json):
+/// chapter titles and one text per dhikr number. Loaded only for the English interface.
+class HisnEnglish {
+  static const asset = 'assets/data/hisn_en.json';
+  final String by;
+  final Map<int, String> titles;
+  final Map<int, Map<int, String>> items;
+  const HisnEnglish(this.by, this.titles, this.items);
+
+  factory HisnEnglish.parse(String json) {
+    final j = jsonDecode(json) as Map<String, dynamic>;
+    final ch = (j['chapters'] as Map<String, dynamic>).map((k, v) => MapEntry(int.parse(k), v as Map<String, dynamic>));
+    return HisnEnglish(j['by'] as String, {for (final e in ch.entries) e.key: e.value['title'] as String}, {
+      for (final e in ch.entries)
+        e.key: (e.value['items'] as Map<String, dynamic>).map((k, v) => MapEntry(int.parse(k), v as String)),
+    });
+  }
+}
+
 class Hisn {
   static String bookSource = '';
   static List<HisnTopic> topics = const [];
   static List<HisnChapter> chapters = const [];
 
+  static HisnEnglish? _english;
+
+  /// The English translation, only while the interface is English (loaded by [load]).
+  static HisnEnglish? get english => Lang.isEn ? _english : null;
+
   static Future<void> load() async {
-    if (chapters.isNotEmpty) return;
-    parse(await rootBundle.loadString('assets/data/hisn.json'));
+    if (chapters.isEmpty) parse(await rootBundle.loadString('assets/data/hisn.json'));
+    if (Lang.isEn && _english == null) _english = HisnEnglish.parse(await rootBundle.loadString(HisnEnglish.asset));
   }
 
   static void parse(String json) {
@@ -116,6 +150,7 @@ class Hisn {
 
   /// Chapters whose title has every word of [q], then chapters with a dhikr that has them.
   static List<(HisnChapter, HisnDhikr?)> search(String q) {
+    if (english != null && RegExp('[a-zA-Z]').hasMatch(q) && !RegExp('[\u0600-\u06FF]').hasMatch(q)) return _searchEnglish(q);
     final words = Arabic.searchKey(q).split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
     if (words.isEmpty) return const [];
     final out = <(HisnChapter, HisnDhikr?)>[
@@ -128,5 +163,19 @@ class Hisn {
       }
     }
     return out;
+  }
+
+  /// English letters (English interface): the English chapter titles, then the English adhkar.
+  static List<(HisnChapter, HisnDhikr?)> _searchEnglish(String q) {
+    final words = q.toLowerCase().split(RegExp('[^a-z0-9]+')).where((w) => w.isNotEmpty).toList();
+    if (words.isEmpty) return const [];
+    bool has(String? t) => t != null && words.every(t.toLowerCase().contains);
+    return [
+      for (final c in chapters)
+        if (has(c.titleEn)) (c, null),
+      for (final c in chapters)
+        for (final d in c.items)
+          if (has(d.english)) (c, d),
+    ];
   }
 }

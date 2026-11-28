@@ -4706,4 +4706,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get howToSection => 'طريقة الاستخدام';
+
+  @override
+  String translationBy(Object name) {
+    return 'الترجمة: $name';
+  }
+
+  @override
+  String get contentTranslated => 'النص العربي مع ترجمة إنجليزية منشورة';
 }

@@ -1,0 +1,45 @@
+Sources of the English translations in this folder
+==================================================
+
+Shown only when the interface language is English (Settings › اللغة / Language), always under the Arabic and never
+instead of it. Every text is copied from a published translation; nothing is translated or written for the app.
+Built by tools/build_translations_en.py, which stops when a row does not line up with the app's Arabic data.
+All rights in the translations remain with their translators and publishers; they are shown with attribution, free
+of charge, for non-commercial religious education.
+
+hadith_bukhari_en.json.gz  Sahih al-Bukhari — translated by Dr. Muhammad Muhsin Khan (as on sunnah.com).
+hadith_muslim_en.json.gz   Sahih Muslim — translated by Abdul Hamid Siddiqui (as on sunnah.com). The few rows of the
+                           introduction (al-Muqaddima) carry an English whose translator the dataset does not name.
+                           Dataset: fawazahmed0/hadith-api (public domain, The Unlicense), branch 1, commit
+                           df57907be35291c91ad6a6691180e22ca9920784, editions eng-bukhari / eng-muslim
+                           (https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-bukhari.json, …/eng-muslim.json)
+                           — the same project and rows as the app's Arabic (ara-bukhari / ara-muslim, hadith_<id>.json.gz).
+                           One English text per Arabic row, matched by the source's "hadithnumber". Checked: all 7,580
+                           Bukhari and 7,360 Muslim rows have the same "arabicnumber" and book/hadith "reference" in both
+                           editions and the app number of each row (Muslim: Abdul-Baqi, tools/muslim_numbers.json) is
+                           stored with its English; 38 well-known hadith pairs and 16 random pairs were read side by side
+                           (e.g. al-Bukhari 1, 8, 50, 6018, 7563; Muslim 8, 1907, 2564, 2999).
+
+hisn_en.json               Fortress of the Muslim (Hisn al-Muslim), Sa'id bin Ali bin Wahf al-Qahtani — the official
+                           English of hisnmuslim.com (its JSON API, /api/en/), as dumped in
+                           https://raw.githubusercontent.com/wafaaelmaandy/Hisn-Muslim-Json/master/husn_en.json
+                           (commit d0dcf9d5736ac3bc73b38fe5015b74c081d00d58).
+                           Checked: chapter IDs 1–132 and dhikr IDs are the book's numbers used by hisn.json; every
+                           chapter has the same dhikr numbers in the same order, the same repetition counts and a
+                           matching Arabic text; all 132 chapter titles were read against the Arabic titles and 22
+                           adhkar side by side. Not translated: «فضل الذكر» (not in the API) and chapter 27 (morning and
+                           evening adhkar, shown in the «الأذكار» tab from its own data).
+                           Edits: whitespace; «AA» (the API's ASCII spelling of ʿayn, «rakAAah») → «‘»; chapter titles
+                           start with a capital; dhikr 114 drops the repeated text of dhikr 115; dhikr 185 «If you are
+                           not invited» → «If you are invited» (Arabic «إذا دعي أحدكم فليجب»); title 86 «vocation» →
+                           «Invocation»; title 40 «stricken by in your faith» → «stricken by doubt in your faith»
+                           (Arabic «من أصابه شك في الإيمان»). Duas 133 and 185 take the API's other English field (their
+                           translation; elsewhere that field is a transliteration, which is not shown).
+
+arbaeen_en.json            An-Nawawi's Forty Hadith — the English of sunnah.com (40 Hadith an-Nawawi), dataset
+                           fawazahmed0/hadith-api edition eng-nawawi (same commit as above). The translator is not named
+                           by the dataset. Numbered 1–42 as arbaeen.json; all 42 checked against the hadith titles.
+
+lib/data/asma_en.dart      The Names of Allah (transliteration and meaning) — the English of Jami' at-Tirmidhi 3507
+                           (sunnah.com / Darussalam English; hadith-api edition eng-tirmidhi), the hadith whose list of
+                           the 99 names is the one the app shows, in the same order (all 99 checked against the Arabic).

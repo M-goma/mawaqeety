@@ -1339,5 +1339,12 @@
   "sabeelEx8": "حديث إنما الأعمال بالنيات",
   "sabeelEx9": "كيف أحفظ القرآن",
   "sabeelEx10": "ازاي أغير صوت الأذان",
-  "howToSection": "طريقة الاستخدام"
+  "howToSection": "طريقة الاستخدام",
+  "translationBy": "الترجمة: {name}",
+  "@translationBy": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "contentTranslated": "النص العربي مع ترجمة إنجليزية منشورة"
 }

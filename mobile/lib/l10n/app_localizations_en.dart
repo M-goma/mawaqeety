@@ -4765,4 +4765,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get howToSection => 'How to use';
+
+  @override
+  String translationBy(Object name) {
+    return 'Translation: $name';
+  }
+
+  @override
+  String get contentTranslated =>
+      'Arabic text, with a published English translation';
 }

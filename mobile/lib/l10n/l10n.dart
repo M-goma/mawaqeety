@@ -69,11 +69,12 @@ AppLocalizations get tr => Lang._l;
 
 /// Religious content (Quran, hadith, adhkar, tafsir…) is Arabic: keeps it right-to-left inside English pages.
 ///
-/// With [note] (a page body), the English interface also shows a small «Content is in Arabic» line above it.
+/// With [note] (a page body), the English interface also shows a small «Content is in Arabic» line above it
+/// («Arabic text, with a published English translation» when the page shows one: [translated]).
 class ArabicContent extends StatelessWidget {
   final Widget child;
-  final bool note;
-  const ArabicContent({super.key, required this.child, this.note = false});
+  final bool note, translated;
+  const ArabicContent({super.key, required this.child, this.note = false, this.translated = false});
 
   @override
   Widget build(BuildContext context) {
@@ -88,7 +89,7 @@ class ArabicContent extends StatelessWidget {
         child: Row(children: [
           Icon(Icons.translate, size: 14, color: theme.color?.withValues(alpha: 0.7)),
           const SizedBox(width: 6),
-          Text(tr.contentInArabic, style: TextStyle(fontSize: 12, color: theme.color?.withValues(alpha: 0.7))),
+          Text(translated ? tr.contentTranslated : tr.contentInArabic, style: TextStyle(fontSize: 12, color: theme.color?.withValues(alpha: 0.7))),
         ]),
       ),
       Expanded(child: body),

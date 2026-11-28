@@ -8142,6 +8142,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How to use'**
   String get howToSection;
+
+  /// No description provided for @translationBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation: {name}'**
+  String translationBy(Object name);
+
+  /// No description provided for @contentTranslated.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic text, with a published English translation'**
+  String get contentTranslated;
 }
 
 class _AppLocalizationsDelegate

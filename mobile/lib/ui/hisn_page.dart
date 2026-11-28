@@ -7,6 +7,7 @@ import '../main.dart';
 import 'adhkar_page.dart';
 import 'share_card.dart';
 import 'theme.dart';
+import 'translation.dart';
 import '../l10n/l10n.dart';
 
 /// «حصن المسلم»: the book's chapters, numbered as in the book, with search and a filter by topic.
@@ -35,7 +36,7 @@ class _HisnPageState extends State<HisnPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(tr.hisnTitle)),
-      body: ArabicContent(note: true, child: FutureBuilder(
+      body: ArabicContent(note: true, translated: Lang.isEn, child: FutureBuilder(
         future: Hisn.load(),
         builder: (context, snap) {
           if (Hisn.chapters.isEmpty) return const Center(child: CircularProgressIndicator());
@@ -126,6 +127,7 @@ class _HisnPageState extends State<HisnPage> {
                 Text(c.heading, style: TextStyle(fontSize: 12, color: AppColors.gold, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 4),
                 Text(d.text, maxLines: 3, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, height: 1.7)),
+                if (d.english case final en?) EnglishTranslation(en, maxLines: 2, fontSize: 13, margin: const EdgeInsets.only(top: 2, bottom: 2)),
                 if (d.number != null)
                   Text(tr.dhikrNumber(Arabic.digits(d.number!)), style: TextStyle(fontSize: 11, color: hint)),
               ]),
@@ -166,6 +168,8 @@ class _ChapterTile extends StatelessWidget {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(c.title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14.5)),
+                if (c.titleEn case final en?)
+                  Directionality(textDirection: TextDirection.ltr, child: Text(en, style: TextStyle(fontSize: 12.5, color: AppColors.gold))),
                 Text(
                     c.link == 'adhkar'
                         ? tr.inAdhkarTab
@@ -221,7 +225,7 @@ class _HisnChapterPageState extends State<HisnChapterPage> {
     final hint = Theme.of(context).hintColor;
     return Scaffold(
       appBar: AppBar(
-        title: Text(c.heading, maxLines: 2, style: const TextStyle(fontSize: 17)),
+        title: Text(c.headingLocal, maxLines: 2, style: const TextStyle(fontSize: 17)),
         actions: [
           if (c.items.any((d) => d.count > 1))
             IconButton(
@@ -232,7 +236,7 @@ class _HisnChapterPageState extends State<HisnChapterPage> {
         ],
       ),
       // A Column in a scroll view (not a lazy list) so that [focus] can be scrolled to on any chapter length.
-      body: ArabicContent(note: true, child: SingleChildScrollView(
+      body: ArabicContent(note: true, translated: c.items.any((d) => d.english != null), child: SingleChildScrollView(
         padding: const EdgeInsets.only(top: 6, bottom: 12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           for (final d in c.items)
@@ -310,6 +314,7 @@ class _HisnCard extends StatelessWidget {
                   style: TextStyle(fontSize: size * 0.85, height: 1.9, color: Theme.of(context).colorScheme.onSurface),
                   textAlign: TextAlign.justify),
             ),
+            if (d.english case final en?) EnglishTranslation(en, by: Hisn.english?.by),
             if (d.virtue.isNotEmpty) ...[
               const SizedBox(height: 6),
               Text(d.virtue, style: TextStyle(fontSize: 13, color: AppColors.emerald)),
@@ -324,7 +329,7 @@ class _HisnCard extends StatelessWidget {
                 visualDensity: VisualDensity.compact,
                 icon: Icon(Icons.copy_rounded, size: 18, color: hint),
                 onPressed: () {
-                  Clipboard.setData(ClipboardData(text: '$_plainText\n\n${d.source}'));
+                  Clipboard.setData(ClipboardData(text: '$_plainText\n\n${d.source}${d.english == null ? '' : '\n\n${d.english}'}'));
                   ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr.dhikrCopied)));
                 },
               ),

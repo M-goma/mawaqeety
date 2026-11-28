@@ -2835,5 +2835,12 @@
   "sabeelEx8": "تفسير آية الكرسي",
   "sabeelEx9": "غزوة بدر",
   "sabeelEx10": "الكهف 10",
-  "howToSection": "How to use"
+  "howToSection": "How to use",
+  "translationBy": "Translation: {name}",
+  "@translationBy": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "contentTranslated": "Arabic text, with a published English translation"
 }
