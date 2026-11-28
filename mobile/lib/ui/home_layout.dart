@@ -7,6 +7,7 @@ import 'arbaeen_page.dart';
 import 'asbab_page.dart';
 import 'asma_page.dart';
 import 'atlas_page.dart';
+import 'battery_guide_page.dart';
 import 'calendar_page.dart';
 import 'companions_islam_page.dart';
 import 'companions_page.dart';
@@ -67,7 +68,7 @@ final homeShortcuts = <HomeShortcut>[
   HomeShortcut('seerah', '🕌', 'السيرة النبوية', () => const SeerahPage()),
   HomeShortcut('ghazawat', '⚔️', 'الغزوات', () => const GhazawatPage()),
   HomeShortcut('nasab', '🌳', 'النسب الشريف', () => const NasabPage()),
-  HomeShortcut('companions_islam', '🤝', 'إسلام الصحابة', () => const CompanionsIslamPage()),
+  HomeShortcut('companions_islam', '🤝', 'كيف أسلم الصحابة', () => const CompanionsIslamPage()),
   HomeShortcut('arbaeen', '📜', 'الأربعون النووية', () => const ArbaeenPage()),
   HomeShortcut('fiqh', '⚖️', 'فقه العبادات', () => const FiqhPage()),
   HomeShortcut('asbab', '📖', 'أسباب النزول', () => const AsbabPage()),
@@ -77,13 +78,14 @@ final homeShortcuts = <HomeShortcut>[
   HomeShortcut('radio', '📻', 'إذاعة القرآن', () => const RadioPage()),
   HomeShortcut('ramadan', '🌙', 'رمضان', () => const RamadanPage()),
   HomeShortcut('white_days', '🤍', 'الأيام البيض', () => const WhiteDaysPage()),
-  HomeShortcut('occasions', '🗓️', 'المناسبات', () => const OccasionsPage()),
+  HomeShortcut('occasions', '🗓️', 'المناسبات والصيام', () => const OccasionsPage()),
   HomeShortcut('calendar', '📅', 'التقويم الميلادي', () => const CalendarPage()),
   HomeShortcut('zakat', '💰', 'حاسبة الزكاة', () => const ZakatPage()),
-  HomeShortcut('hajj', '🕋', 'الحج والعمرة', () => const HajjPage()),
+  HomeShortcut('hajj', '🕋', 'دليل الحج والعمرة', () => const HajjPage()),
   HomeShortcut('atlas', '🗺️', 'أطلس الأنبياء', () => const AtlasPage()),
   HomeShortcut('quiz', '🏆', 'مسابقات', () => const QuizPage()),
   HomeShortcut('stats', '📊', 'إحصائياتي', () => const StatsPage()),
+  HomeShortcut('adhan_guide', '🔋', 'الأذان لا يعمل؟', () => const BatteryGuidePage()),
 ];
 
 HomeShortcut? shortcutById(String id) {

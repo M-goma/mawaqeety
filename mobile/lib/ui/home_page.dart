@@ -11,6 +11,7 @@ import 'prayer_page.dart';
 import 'radio_page.dart';
 import 'sabeel_page.dart';
 import 'theme.dart';
+import 'tile_grid.dart';
 
 /// The first tab, on one screen: the next prayer, the radio, today's harvest, al-Kahf on Friday,
 /// and the hadith of the day.
@@ -143,45 +144,21 @@ class _HadithOfDay extends StatelessWidget {
   }
 }
 
-/// The main sections as compact tiles, filling the rest of the home screen.
+/// The main sections as compact tiles, filling the rest of the home screen. Long names wrap onto two balanced lines
+/// (never cut), and each row takes the height of its tallest tile.
 class _Sections extends StatelessWidget {
   const _Sections();
   @override
   Widget build(BuildContext context) {
-    Widget tile(String emoji, String label, Widget page) => Card3D(
-          margin: EdgeInsets.zero,
-          child: InkWell(
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => page)),
-            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Text(emoji, style: const TextStyle(fontSize: 26, shadows: [Shadow(color: Colors.black54, blurRadius: 5, offset: Offset(0, 3))])),
-              const SizedBox(height: 4),
-              Text(label, textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700)),
-            ]),
-          ),
-        );
-    final items = [
-      for (final id in app.settings.homeShortcuts)
-        if (shortcutById(id) case final sc?) tile(sc.emoji, sc.label, sc.page()),
-    ];
-    if (items.isEmpty) return const SizedBox.shrink();
-    // Rows of three.
-    return Padding(
+    return TileGrid(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-      child: Column(children: [
-        for (var r = 0; r < items.length; r += 3) ...[
-          if (r > 0) const SizedBox(height: 8),
-          SizedBox(
-            height: 76,
-            child: Row(children: [
-              for (var i = r; i < r + 3; i++) ...[
-                if (i > r) const SizedBox(width: 10),
-                Expanded(child: i < items.length ? items[i] : const SizedBox.shrink()),
-              ],
-            ]),
-          ),
-        ],
-      ]),
+      columns: 3,
+      minHeight: 76,
+      items: [
+        for (final id in app.settings.homeShortcuts)
+          if (shortcutById(id) case final sc?)
+            TileItem(sc.emoji, sc.label, () => Navigator.push(context, MaterialPageRoute(builder: (_) => sc.page()))),
+      ],
     );
   }
 }

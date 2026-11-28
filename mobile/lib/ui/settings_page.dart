@@ -10,6 +10,7 @@ import '../core/methods.dart';
 import '../core/prayer_calculator.dart';
 import '../core/settings.dart';
 import '../main.dart';
+import 'battery_guide_page.dart';
 import 'quran_pages.dart' show ReciterTile;
 import 'home_layout.dart';
 import 'theme.dart';
@@ -214,6 +215,14 @@ class SettingsPage extends StatelessWidget {
                     onChanged: (v) => app.update((x) => x.flipStopsAudio = v, reschedule: false),
                   ),
                 ],
+                const AdhanTestTile(),
+                ListTile(
+                  leading: const Icon(Icons.battery_alert_outlined),
+                  title: const Text('الأذان لا يعمل أو يتأخر؟'),
+                  subtitle: const Text('فحص الأذونات والبطارية وخطوات نوع هاتفك', style: TextStyle(fontSize: 12)),
+                  trailing: const Icon(Icons.chevron_left),
+                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const BatteryGuidePage())),
+                ),
                 _VoiceTile(label: 'صوت الأذان', id: s.adhanId, fajr: false,
                     onChanged: (v) => app.update((x) => x.adhanId = v, reschedule: false)),
                 _VoiceTile(label: 'أذان الفجر', id: s.fajrAdhanId, fajr: true,

@@ -8,8 +8,11 @@ import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import com.ryanheise.audioservice.AudioServiceActivity
 import io.flutter.embedding.engine.FlutterEngine
+import android.content.ComponentName
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
+import android.os.PowerManager
 import android.os.SystemClock
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
@@ -39,11 +42,82 @@ class MainActivity : AudioServiceActivity() {
                     result.success(null)
                 }
                 "stop" -> { startService(Intent(applicationContext, AdhanService::class.java).setAction(AdhanService.STOP)); result.success(null) }
+                // Battery & permissions guide (الأذان لا يعمل؟).
+                "batteryUnrestricted" -> {
+                    if (Build.VERSION.SDK_INT >= 23) {
+                        val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
+                        result.success(pm.isIgnoringBatteryOptimizations(packageName))
+                    } else result.success(true)
+                }
+                "device" -> result.success(mapOf(
+                    "manufacturer" to Build.MANUFACTURER,
+                    "brand" to Build.BRAND,
+                    "model" to Build.MODEL,
+                    "sdk" to Build.VERSION.SDK_INT))
+                "openSettings" -> {
+                    val page = call.argument<String>("page") ?: "app"
+                    val brand = call.argument<String>("brand") ?: ""
+                    result.success(openSettingsPage(page, brand))
+                }
                 else -> result.notImplemented()
             }
         }
         EventChannel(flutterEngine.dartExecutor.binaryMessenger, "mawaqeety/flip")
             .setStreamHandler(FlipStream(applicationContext))
+    }
+
+    /** Starts [intent]; false if no such page exists on this phone (or it may not be opened). */
+    private fun tryStart(intent: Intent): Boolean = try {
+        startActivity(intent)
+        true
+    } catch (e: Exception) {
+        false
+    }
+
+    private fun appDetails(): Intent =
+        Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))
+
+    /**
+     * Opens a settings page for the battery & permissions guide: "battery" (the battery optimization list),
+     * "notifications" (the app's notification settings), "autostart" (the maker's auto-launch / background page
+     * for [brand]) or "app" (the app's info page, also the fallback of the others).
+     */
+    private fun openSettingsPage(page: String, brand: String): Boolean {
+        when (page) {
+            "battery" -> if (Build.VERSION.SDK_INT >= 23 &&
+                tryStart(Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))) return true
+            "notifications" -> if (Build.VERSION.SDK_INT >= 26 &&
+                tryStart(Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, packageName))) return true
+            "autostart" -> {
+                for (c in autostartPages(brand)) {
+                    if (tryStart(Intent().setComponent(c))) return true
+                }
+            }
+        }
+        return tryStart(appDetails())
+    }
+
+    /** Known auto-launch / background-activity pages of each maker (they differ between system versions). */
+    private fun autostartPages(brand: String): List<ComponentName> = when (brand) {
+        "xiaomi" -> listOf(
+            ComponentName("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity"))
+        "oppo" -> listOf(
+            ComponentName("com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity"),
+            ComponentName("com.coloros.safecenter", "com.coloros.safecenter.startupapp.StartupAppListActivity"),
+            ComponentName("com.oppo.safe", "com.oppo.safe.permission.startup.StartupAppListActivity"))
+        "vivo" -> listOf(
+            ComponentName("com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.BgStartUpManagerActivity"),
+            ComponentName("com.iqoo.secure", "com.iqoo.secure.ui.phoneoptimize.BgStartUpManager"))
+        "huawei" -> listOf(
+            ComponentName("com.huawei.systemmanager", "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity"),
+            ComponentName("com.huawei.systemmanager", "com.huawei.systemmanager.optimize.process.ProtectActivity"))
+        "samsung" -> listOf(
+            ComponentName("com.samsung.android.lool", "com.samsung.android.sm.battery.ui.BatteryActivity"),
+            ComponentName("com.samsung.android.sm", "com.samsung.android.sm.battery.ui.BatteryActivity"))
+        "oneplus" -> listOf(
+            ComponentName("com.oneplus.security", "com.oneplus.security.chainlaunch.view.ChainLaunchAppListActivity"))
+        else -> emptyList()
     }
 }
 
