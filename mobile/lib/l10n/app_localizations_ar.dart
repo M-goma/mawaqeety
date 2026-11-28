@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -4706,4 +4707,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get howToSection => 'طريقة الاستخدام';
+
+  @override
+  String get tafsirMukhtasarEn => 'المختصر (بالإنجليزية)';
+
+  @override
+  String translationSource(Object name) {
+    return 'ترجمة المعاني: $name (Tanzil.net)';
+  }
+
+  @override
+  String get tafsirEnMissing =>
+      'ليس في النسخة الإنجليزية نص لهذه الآية (يفسرها الكتاب مع التي بعدها). اختر «المختصر» لقراءة النص العربي.';
+
+  @override
+  String sabeelResultsFor(Object query) {
+    return 'نتائج «$query»';
+  }
+
+  @override
+  String get sabeelEx11 => 'الصبر';
 }

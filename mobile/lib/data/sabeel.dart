@@ -3,9 +3,12 @@ import '../core/arabic.dart';
 import 'hadith.dart';
 import 'repository.dart';
 import 'sabeel_library.dart';
+import '../l10n/l10n.dart';
 import 'tafsir.dart';
+import 'translation.dart';
 
 export 'tafsir.dart';
+export 'translation.dart';
 
 /// One ayah in an answer, with its tafsir.
 class SabeelAyah {
@@ -44,10 +47,19 @@ class Sabeel {
   final Tafsir tafsir;
   final List<HadithCollection> hadith;
   final SabeelLibrary? library;
-  Sabeel(this.repo, this.tafsir, this.hadith, [this.library]);
+  /// English interface only: the meanings of the Quran (Saheeh International) and المختصر in English, so an English
+  /// query («patience») also finds the ayat; null in Arabic.
+  final QuranTranslation? english;
+  final Tafsir? englishTafsir;
+  Sabeel(this.repo, this.tafsir, this.hadith, [this.library, this.english, this.englishTafsir]);
 
-  static Future<Sabeel> load(Repository repo) async => Sabeel(repo, await Tafsir.load(),
-      [for (final id in HadithCollection.ids) await HadithCollection.load(id)], await SabeelLibrary.load(repo));
+  static Future<Sabeel> load(Repository repo) async {
+    Future<T?> maybe<T>(Future<T> f) => f.then<T?>((x) => x, onError: (_) => null);
+    return Sabeel(repo, await Tafsir.load(), [for (final id in HadithCollection.ids) await HadithCollection.load(id)],
+        await SabeelLibrary.load(repo),
+        Lang.isEn ? await maybe(QuranTranslation.load()) : null,
+        Lang.isEn ? await maybe(Tafsir.load(Tafsir.mukhtasarEn.id)) : null);
+  }
 
   /// Well-known names of ayat: (names, surah, from, to, words to find hadith about it).
   static const named = <(List<String>, int, int, int, String)>[
@@ -113,12 +125,20 @@ class Sabeel {
   /// Answers [query] from the Quran, the tafsir, the two Sahihs and the app's own content ([library]).
   SabeelAnswer ask(String query) {
     final lib = library;
-    // A how-to question in English ("how do I change the adhan voice"): the help steps, from their English fields.
-    if (lib != null && SabeelLibrary.isEnglish(query)) {
-      final r = lib.searchEnglish(query);
+    if (SabeelLibrary.isEnglish(query)) {
+      final r = lib?.searchEnglish(query) ?? LibraryResult.empty;
+      // A topic in English («patience»), with the English translation loaded: the ayat whose meaning has it, ranked
+      // like the Arabic search (the translation counts as the ayah, the English Mukhtasar as its tafsir); help
+      // entries that match too come after them.
+      final en = english == null || _enHowTo(query) ? null : _englishAnswer(query);
+      if (en != null && en.full > 0) {
+        return en.answer._with(library: LibraryResult(r.entries, strong: false));
+      }
+      // A how-to question in English ("how do I change the adhan voice"): the help steps, from their English fields.
       if (r.entries.isNotEmpty) {
         return SabeelAnswer('', const [], const [], library: r, byKeywords: true);
       }
+      if (en != null && !en.answer.isEmpty) return en.answer;
     }
     final a = _ask(query);
     if (lib == null) return a;
@@ -184,6 +204,55 @@ class Sabeel {
   }
 
   List<String> _keywords(String q) => _keywordsIn(q);
+
+  static const _enHowToWords = {
+    'how', 'where', 'setting', 'settings', 'change', 'enable', 'disable', 'turn', 'open', 'use', 'set', 'working',
+    'work', 'download', 'backup', 'restore', 'customize', 'app', 'button', 'notification', 'notifications', 'widget',
+  };
+
+  /// An English question about using the app («how do I…», «adhan not working»): answered from the help only.
+  static bool _enHowTo(String query) => EnglishSearch.words(query).any(_enHowToWords.contains);
+
+  /// Ayat for an English topic, from the English translation (3 points a word) and the English Mukhtasar (1 point):
+  /// every word, or all but one when fewer than five ayat have them all (like [_keywordAnswer]). [full] counts the
+  /// ayat with every word.
+  ({SabeelAnswer answer, int full}) _englishAnswer(String query) {
+    final en = english!, et = englishTafsir;
+    final kw = EnglishSearch.keywords(query);
+    if (kw.isEmpty) return (answer: SabeelAnswer('', const [], const [], byKeywords: true), full: 0);
+    final phrase = EnglishSearch.words(query).join(' ');
+    final full = <(int, int, int)>[], partial = <(int, int, int)>[];
+    for (var s = 1; s <= 114; s++) {
+      final count = repo.surahs[s - 1].verses.length;
+      final tl = et?.lower[s - 1] ?? const <String>[];
+      for (var a = 1; a <= count; a++) {
+        final v = en.lower[s - 1][a - 1];
+        final t = a <= tl.length ? tl[a - 1] : '';
+        var score = 0, found = 0;
+        for (final k in kw) {
+          final inV = EnglishSearch.has(v, k), inT = t.isNotEmpty && EnglishSearch.has(t, k);
+          if (inV || inT) found++;
+          if (inV) score += 3;
+          if (inT) score += 1;
+        }
+        if (found == kw.length) {
+          if (kw.length > 1 && v.contains(phrase)) score += 10;
+          full.add((score, s, a));
+        } else if (kw.length > 1 && found == kw.length - 1) {
+          partial.add((score, s, a));
+        }
+      }
+    }
+    int byScore((int, int, int) x, (int, int, int) y) =>
+        y.$1 != x.$1 ? y.$1.compareTo(x.$1) : (x.$2 * 1000 + x.$3).compareTo(y.$2 * 1000 + y.$3);
+    full.sort(byScore);
+    final scored = full.length >= 5 ? full : [...full, ...(partial..sort(byScore))];
+    final top = scored.take(12).map((e) => _ayah(e.$2, e.$3)).toList();
+    return (
+      answer: SabeelAnswer(tr.sabeelResultsFor(query.trim()), top, const [], more: scored.length > top.length, byKeywords: true),
+      full: full.length,
+    );
+  }
 
   static List<String> _keywordsIn(String q) => [
         for (final w in q.split(' '))

@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../core/arabic.dart';
 import '../core/settings.dart';
 import '../data/repository.dart';
+import '../data/translation.dart';
 import '../main.dart';
+import 'ayah_sheet.dart';
 import 'downloads_page.dart';
 import 'hifz_page.dart';
 import 'khatma_page.dart';
@@ -211,6 +213,23 @@ class _QuranSearchPageState extends State<QuranSearchPage> {
   String _q = '';
 
   @override
+  void initState() {
+    super.initState();
+    if (Lang.isEn) QuranTranslation.load().ignore(); // English words also search the English meanings
+  }
+
+  /// Arabic text searches the Quran; in the English interface, English words search the English meanings (in
+  /// Mushaf order, every word).
+  List<SearchHit> _search(String v) {
+    final en = QuranTranslation.loaded;
+    if (Lang.isEn && en != null && RegExp('[a-zA-Z]').hasMatch(v) && !RegExp('[\u0600-\u06FF]').hasMatch(v)) {
+      if (v.trim().length < 2) return [];
+      return [for (final h in en.search(v).full.take(200)) SearchHit(app.repo.surahs[h.$2 - 1], h.$3)];
+    }
+    return app.repo.searchQuran(v);
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text(tr.quranSearch)),
@@ -222,7 +241,7 @@ class _QuranSearchPageState extends State<QuranSearchPage> {
             decoration: InputDecoration(hintText: tr.quranSearchHint, prefixIcon: Icon(Icons.search)),
             onChanged: (v) => setState(() {
               _q = v;
-              _hits = app.repo.searchQuran(v);
+              _hits = _search(v);
             }),
           ),
         ),
@@ -238,7 +257,10 @@ class _QuranSearchPageState extends State<QuranSearchPage> {
               final h = _hits[i];
               return ListTile(
                 title: Text(h.text, textDirection: TextDirection.rtl, style: quranStyle(context, 20).copyWith(height: 1.8)),
-                subtitle: Text(tr.surahAyah(h.surah.label, Arabic.digits(h.ayah)), style: TextStyle(color: AppColors.gold)),
+                subtitle: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  AyahTranslation(surah: h.surah.number, ayah: h.ayah, fontSize: 13.5, padding: const EdgeInsets.only(bottom: 4)),
+                  Text(tr.surahAyah(h.surah.label, Arabic.digits(h.ayah)), style: TextStyle(color: AppColors.gold)),
+                ]),
                 onTap: () => openReader(context, h.surah.number, h.ayah),
               );
             },

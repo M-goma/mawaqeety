@@ -172,16 +172,22 @@ class SabeelLibrary {
 
   /// The tafsirs and word meanings of the ayah sheet ([Tafsir.books], [WordMeanings.asset]). They are not indexed as
   /// entries: [Sabeel] searches التفسير الميسر itself and quotes the user's chosen tafsir with each ayah it answers,
-  /// and the «tafsir» feature below points to them. `sabeel_library_test` checks this set against [Tafsir.books].
+  /// and the «tafsir» feature below points to them. `tafsir_test` checks this set against [Tafsir.books] (in both
+  /// interface languages: المختصر in English is offered only in English).
   static const tafsirAssets = {
     'assets/data/tafsir_muyassar.json.gz', 'assets/data/tafsir_saadi.json.gz', 'assets/data/tafsir_mukhtasar.json.gz',
-    'assets/data/gharib_muyassar.json.gz',
+    'assets/data/gharib_muyassar.json.gz', 'assets/data/tafsir_mukhtasar_en.json.gz',
   };
+
+  /// The English meanings of the Quran (Saheeh International, [QuranTranslation.asset]): shown under each ayah in
+  /// the English interface and searched by [Sabeel] for English queries, like the Quran text itself.
+  static const translationAssets = {'assets/data/quran_en_sahih.json.gz'};
 
   /// Data assets that are not «content» to quote: the Quran text and tafsirs ([tafsirAssets], quoted by [Sabeel]
   /// with each ayah), the two Sahihs (searched by [Sabeel]), the quiz (made from the sections above) and app data.
   static const notContent = {
     ...tafsirAssets,
+    ...translationAssets,
     'assets/data/quran.json', 'assets/data/mushaf.json', 'assets/data/mushaf_ayahs.json',
     'assets/data/hadith_bukhari.json.gz', 'assets/data/hadith_muslim.json.gz',
     'assets/data/quiz.json', 'assets/data/cities.json', 'assets/data/reciters.json', 'assets/data/adhan_voices.json',

@@ -6,6 +6,7 @@ import '../core/settings.dart';
 import '../data/sabeel.dart';
 import '../data/sabeel_library.dart';
 import '../main.dart';
+import 'ayah_sheet.dart';
 import 'hadith_page.dart';
 import 'mushaf_page.dart';
 import 'share_card.dart';
@@ -26,6 +27,8 @@ class _SabeelPageState extends State<SabeelPage> {
   static List<String> get examples => [
         tr.sabeelEx1, tr.sabeelEx2, tr.sabeelEx3, tr.sabeelEx4, tr.sabeelEx5,
         tr.sabeelEx6, tr.sabeelEx7, tr.sabeelEx8, tr.sabeelEx9, tr.sabeelEx10,
+        // English interface: a topic searched in the English meanings of the Quran.
+        if (Lang.isEn) tr.sabeelEx11,
       ];
   late final _ctrl = TextEditingController(text: widget.initial ?? '');
   late final Future<Sabeel> _engine = Sabeel.load(app.repo);
@@ -188,6 +191,9 @@ class _AyahCard extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           SelectableText('${a.text} ﴿${Arabic.digits(a.ayah)}﴾',
               style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 20, height: 2.1)),
+          // English interface only: the meaning in English under the ayah.
+          AyahTranslation(surah: a.surah.number, ayah: a.ayah, source: true, selectable: true, fontSize: 14.5,
+              padding: const EdgeInsets.only(top: 2)),
           const Divider(height: 14),
           // The user's chosen tafsir (ayah sheet); «سبيل» itself searches التفسير الميسر.
           FutureBuilder<Tafsir>(
@@ -196,11 +202,14 @@ class _AyahCard extends StatelessWidget {
               // Fall back to التفسير الميسر when the chosen book has nothing on this ayah.
               final text = snap.data?.of(a.surah.number, a.ayah) ?? '';
               final t = text.isEmpty ? null : snap.data;
-              return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Text(t?.name ?? tr.tafsirMuyassar,
-                    style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.gold)),
-                SelectableText(t == null ? a.tafsir : text, style: const TextStyle(fontSize: 14.5, height: 1.8)),
-              ]);
+              return Directionality(
+                textDirection: t?.book.en ?? false ? TextDirection.ltr : TextDirection.rtl,
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  Text(t?.name ?? tr.tafsirMuyassar,
+                      style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.gold)),
+                  SelectableText(t == null ? a.tafsir : text, style: const TextStyle(fontSize: 14.5, height: 1.8)),
+                ]),
+              );
             },
           ),
           Row(children: [
@@ -229,7 +238,7 @@ class _AyahCard extends StatelessWidget {
                 var t = await Tafsir.load(app.settings.tafsirId).then<Tafsir?>((t) => t, onError: (_) => null);
                 if (t != null && t.of(a.surah.number, a.ayah).isEmpty) t = null;
                 await Clipboard.setData(ClipboardData(
-                    text: '﴿${a.text}﴾ [${a.surah.name}: ${a.ayah}]\n\n'
+                    text: '﴿${a.text}﴾ [${a.surah.name}: ${a.ayah}]${await translationForCopy(a.surah.number, a.ayah)}\n\n'
                         '${t?.name ?? 'التفسير الميسر'}: ${t?.of(a.surah.number, a.ayah) ?? a.tafsir}'));
                 messenger.showSnackBar(SnackBar(content: Text(tr.ayahTafsirCopied)));
               },

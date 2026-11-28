@@ -1764,8 +1764,8 @@
     }
   },
   "howToAsk": "How do you ask Sabeel?",
-  "howToAskBody": "• How to use the app: ask in English, e.g. \"how do I change the adhan voice\", \"adhan not working\", \"monthly timetable\", and you get the steps with an \"Open\" button.\n• Content (in Arabic): the Quran, tafsir, hadith and the app's sections are in Arabic, so search them in Arabic:\n  – A verse's tafsir: its name (آية الكرسي) or the surah and verse number (الكهف 10).\n  – A topic: one or more words (الصبر، بر الوالدين) to see the verses, their tafsir and hadiths.\n  – A hadith: part of its text (إنما الأعمال بالنيات).\n  – A fiqh question (المسح على الجوارب), an event of the Seerah or a battle (غزوة بدر), a Companion (كيف أسلم أبو بكر), a Prophet or a dua.\nIt works offline, and quotes the texts from their sources as they are.",
-  "sabeelDisclaimer": "Sabeel is an automatic text search, not a mufti. Sources: the Mushaf (Hafs narration), Al-Tafsir Al-Muyassar — King Fahd Glorious Quran Printing Complex, Sahih al-Bukhari and Sahih Muslim, and the app's sections with the sources given in each section.",
+  "howToAskBody": "• How to use the app: ask in English, e.g. \"how do I change the adhan voice\", \"adhan not working\", \"monthly timetable\", and you get the steps with an \"Open\" button.\n• Content (in Arabic): the Quran, tafsir, hadith and the app's sections are in Arabic, so search them in Arabic:\n  – A verse's tafsir: its name (آية الكرسي) or the surah and verse number (الكهف 10).\n  – A topic: one or more words (الصبر، بر الوالدين) to see the verses, their tafsir and hadiths.\n  – A hadith: part of its text (إنما الأعمال بالنيات).\n  – Or a topic in English (patience, mercy): the verses whose English meaning (Saheeh International) has it.\n  – A fiqh question (المسح على الجوارب), an event of the Seerah or a battle (غزوة بدر), a Companion (كيف أسلم أبو بكر), a Prophet or a dua.\nIt works offline, and quotes the texts from their sources as they are.",
+  "sabeelDisclaimer": "Sabeel is an automatic text search, not a mufti. Sources: the Mushaf (Hafs narration), Al-Tafsir Al-Muyassar — King Fahd Glorious Quran Printing Complex, Saheeh International (Tanzil.net) for the English meanings, Sahih al-Bukhari and Sahih Muslim, and the app's sections with the sources given in each section.",
   "tafsirMuyassar": "Al-Tafsir Al-Muyassar",
   "inMushaf": "In the Mushaf",
   "ayahTafsirCopied": "Verse and tafsir copied",
@@ -2835,5 +2835,20 @@
   "sabeelEx8": "تفسير آية الكرسي",
   "sabeelEx9": "غزوة بدر",
   "sabeelEx10": "الكهف 10",
-  "howToSection": "How to use"
+  "howToSection": "How to use",
+  "tafsirMukhtasarEn": "Al-Mukhtasar (English)",
+  "translationSource": "Translation of the meanings: {name} (Tanzil.net)",
+  "@translationSource": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "tafsirEnMissing": "The English edition has no text for this verse (the book explains it together with the next one). Choose Al-Mukhtasar to read the Arabic.",
+  "sabeelResultsFor": "Results for “{query}”",
+  "@sabeelResultsFor": {
+    "placeholders": {
+      "query": {}
+    }
+  },
+  "sabeelEx11": "patience"
 }

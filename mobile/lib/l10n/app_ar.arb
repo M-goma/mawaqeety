@@ -1339,5 +1339,20 @@
   "sabeelEx8": "حديث إنما الأعمال بالنيات",
   "sabeelEx9": "كيف أحفظ القرآن",
   "sabeelEx10": "ازاي أغير صوت الأذان",
-  "howToSection": "طريقة الاستخدام"
+  "howToSection": "طريقة الاستخدام",
+  "tafsirMukhtasarEn": "المختصر (بالإنجليزية)",
+  "translationSource": "ترجمة المعاني: {name} (Tanzil.net)",
+  "@translationSource": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "tafsirEnMissing": "ليس في النسخة الإنجليزية نص لهذه الآية (يفسرها الكتاب مع التي بعدها). اختر «المختصر» لقراءة النص العربي.",
+  "sabeelResultsFor": "نتائج «{query}»",
+  "@sabeelResultsFor": {
+    "placeholders": {
+      "query": {}
+    }
+  },
+  "sabeelEx11": "الصبر"
 }

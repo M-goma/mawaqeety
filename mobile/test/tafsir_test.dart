@@ -118,7 +118,8 @@ void main() {
   });
 
   test('every tafsir asset is attributed and known to «سبيل»', () {
-    final assets = {for (final b in Tafsir.books) b.asset, WordMeanings.asset};
+    // Every book of both interface languages (المختصر in English is offered only in English).
+    final assets = {for (final b in Tafsir.books) b.asset, Tafsir.mukhtasarEn.asset, WordMeanings.asset};
     expect(SabeelLibrary.tafsirAssets, assets);
     expect(SabeelLibrary.notContent.containsAll(assets), isTrue);
     final sources = File('assets/data/TAFSIR_SOURCES.txt').readAsStringSync();

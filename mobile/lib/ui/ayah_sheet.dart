@@ -91,6 +91,7 @@ class AyahSheet extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(18, 8, 18, 4),
         child: AyahWords(surah: surah, ayah: ayah),
       ),
+      AyahTranslation(surah: surah, ayah: ayah, source: true, selectable: true, padding: const EdgeInsets.fromLTRB(18, 0, 18, 8)),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8),
         child: Row(children: [
@@ -98,7 +99,8 @@ class AyahSheet extends StatelessWidget {
             final messenger = ScaffoldMessenger.of(context);
             final t = await Tafsir.load(app.settings.tafsirId).then<Tafsir?>((t) => t, onError: (_) => null);
             await Clipboard.setData(ClipboardData(
-                text: '﴿$text﴾ [${s.name}: $ayah]${t == null || t.of(surah, ayah).isEmpty ? '' : '\n\n${t.name}: ${t.of(surah, ayah)}'}'));
+                text: '﴿$text﴾ [${s.name}: $ayah]${await translationForCopy(surah, ayah)}'
+                    '${t == null || t.of(surah, ayah).isEmpty ? '' : '\n\n${t.name}: ${t.of(surah, ayah)}'}'));
             messenger.showSnackBar(SnackBar(content: Text(tr.ayahTafsirCopied)));
           }),
           action(Icons.share_outlined, tr.share, () => shareAsImage(context, text: '﴿$text﴾', ref: ref)),
@@ -118,6 +120,58 @@ class AyahSheet extends StatelessWidget {
       WordMeaningsCard(surah: surah, ayah: ayah),
       if (extra.isNotEmpty) ...[const SizedBox(height: 4), ...extra],
     ]);
+  }
+}
+
+/// English interface only: `\n\n<meaning> (Saheeh International)` to add to a copied ayah ('' in Arabic).
+Future<String> translationForCopy(int surah, int ayah) async {
+  if (!Lang.isEn) return '';
+  final t = await QuranTranslation.load().then<QuranTranslation?>((t) => t, onError: (_) => null);
+  return t == null ? '' : '\n\n${t.of(surah, ayah)} (${t.name})';
+}
+
+/// English interface only: the ayah's meaning in English (Saheeh International), shown under the Arabic ayah —
+/// never instead of it. Nothing in Arabic. [source] adds the attribution line.
+class AyahTranslation extends StatelessWidget {
+  final int surah, ayah;
+  final double fontSize;
+  final bool source, selectable;
+  final EdgeInsetsGeometry padding;
+  const AyahTranslation({super.key, required this.surah, required this.ayah, this.fontSize = 15, this.source = false,
+      this.selectable = false, this.padding = EdgeInsets.zero});
+
+  @override
+  Widget build(BuildContext context) {
+    if (!Lang.isEn) return const SizedBox.shrink();
+    final loaded = QuranTranslation.loaded;
+    if (loaded != null) return _text(context, loaded);
+    return FutureBuilder<QuranTranslation>(
+      future: QuranTranslation.load(),
+      builder: (c, snap) => snap.data == null ? const SizedBox.shrink() : _text(c, snap.data!),
+    );
+  }
+
+  Widget _text(BuildContext context, QuranTranslation t) {
+    final theme = Theme.of(context);
+    final style = TextStyle(fontSize: fontSize, height: 1.55, color: theme.colorScheme.onSurface.withValues(alpha: 0.87));
+    return Padding(
+      padding: padding,
+      child: Directionality(
+        textDirection: TextDirection.ltr,
+        child: Column(
+          key: const ValueKey('ayah-translation'),
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            selectable ? SelectableText(t.of(surah, ayah), style: style) : Text(t.of(surah, ayah), style: style),
+            if (source)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(tr.translationSource(t.name), style: TextStyle(fontSize: 11.5, color: theme.hintColor)),
+              ),
+          ],
+        ),
+      ),
+    );
   }
 }
 
@@ -247,7 +301,10 @@ class _TafsirCardState extends State<TafsirCard> {
                     : const Padding(padding: EdgeInsets.all(12), child: Center(child: CircularProgressIndicator(strokeWidth: 2.5)));
               }
               final sec = t.sectionOf(widget.surah, widget.ayah);
-              return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              // The English book reads left to right (English interface only).
+              return Directionality(
+                textDirection: t.book.en ? TextDirection.ltr : Directionality.of(c),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(t.name, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: AppColors.emerald)),
                 if (sec != null && sec.grouped)
                   Padding(
@@ -257,15 +314,16 @@ class _TafsirCardState extends State<TafsirCard> {
                   ),
                 const SizedBox(height: 6),
                 if (sec != null)
-                  SelectableText(sec.text, style: const TextStyle(fontSize: 15, height: 1.9))
+                  SelectableText(sec.text, style: TextStyle(fontSize: 15, height: t.book.en ? 1.6 : 1.9))
                 else
-                  Text(tr.noTafsirHere, style: TextStyle(fontSize: 14, color: theme.hintColor)),
+                  Text(t.book.en ? tr.tafsirEnMissing : tr.noTafsirHere, style: TextStyle(fontSize: 14, color: theme.hintColor)),
                 const SizedBox(height: 8),
                 Text(tr.sourceLabel(t.source), style: TextStyle(fontSize: 11.5, color: theme.hintColor)),
                 if (sec?.url != null)
                   SelectableText(sec!.url!.replaceFirst('https://www.', ''),
                       textDirection: TextDirection.ltr, style: TextStyle(fontSize: 11, color: theme.hintColor)),
-              ]);
+              ]),
+              );
             },
           ),
         ]),

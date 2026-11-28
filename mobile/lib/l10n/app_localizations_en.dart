@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -3073,11 +3074,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get howToAskBody =>
-      '• How to use the app: ask in English, e.g. \"how do I change the adhan voice\", \"adhan not working\", \"monthly timetable\", and you get the steps with an \"Open\" button.\n• Content (in Arabic): the Quran, tafsir, hadith and the app\'s sections are in Arabic, so search them in Arabic:\n  – A verse\'s tafsir: its name (آية الكرسي) or the surah and verse number (الكهف 10).\n  – A topic: one or more words (الصبر، بر الوالدين) to see the verses, their tafsir and hadiths.\n  – A hadith: part of its text (إنما الأعمال بالنيات).\n  – A fiqh question (المسح على الجوارب), an event of the Seerah or a battle (غزوة بدر), a Companion (كيف أسلم أبو بكر), a Prophet or a dua.\nIt works offline, and quotes the texts from their sources as they are.';
+      '• How to use the app: ask in English, e.g. \"how do I change the adhan voice\", \"adhan not working\", \"monthly timetable\", and you get the steps with an \"Open\" button.\n• Content (in Arabic): the Quran, tafsir, hadith and the app\'s sections are in Arabic, so search them in Arabic:\n  – A verse\'s tafsir: its name (آية الكرسي) or the surah and verse number (الكهف 10).\n  – A topic: one or more words (الصبر، بر الوالدين) to see the verses, their tafsir and hadiths.\n  – A hadith: part of its text (إنما الأعمال بالنيات).\n  – Or a topic in English (patience, mercy): the verses whose English meaning (Saheeh International) has it.\n  – A fiqh question (المسح على الجوارب), an event of the Seerah or a battle (غزوة بدر), a Companion (كيف أسلم أبو بكر), a Prophet or a dua.\nIt works offline, and quotes the texts from their sources as they are.';
 
   @override
   String get sabeelDisclaimer =>
-      'Sabeel is an automatic text search, not a mufti. Sources: the Mushaf (Hafs narration), Al-Tafsir Al-Muyassar — King Fahd Glorious Quran Printing Complex, Sahih al-Bukhari and Sahih Muslim, and the app\'s sections with the sources given in each section.';
+      'Sabeel is an automatic text search, not a mufti. Sources: the Mushaf (Hafs narration), Al-Tafsir Al-Muyassar — King Fahd Glorious Quran Printing Complex, Saheeh International (Tanzil.net) for the English meanings, Sahih al-Bukhari and Sahih Muslim, and the app\'s sections with the sources given in each section.';
 
   @override
   String get tafsirMuyassar => 'Al-Tafsir Al-Muyassar';
@@ -4765,4 +4766,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get howToSection => 'How to use';
+
+  @override
+  String get tafsirMukhtasarEn => 'Al-Mukhtasar (English)';
+
+  @override
+  String translationSource(Object name) {
+    return 'Translation of the meanings: $name (Tanzil.net)';
+  }
+
+  @override
+  String get tafsirEnMissing =>
+      'The English edition has no text for this verse (the book explains it together with the next one). Choose Al-Mukhtasar to read the Arabic.';
+
+  @override
+  String sabeelResultsFor(Object query) {
+    return 'Results for “$query”';
+  }
+
+  @override
+  String get sabeelEx11 => 'patience';
 }

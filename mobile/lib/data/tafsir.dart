@@ -9,7 +9,9 @@ import '../l10n/l10n.dart';
 /// A tafsir the ayah sheet can show ([Tafsir.books]); the user's choice is `Settings.tafsirId`.
 class TafsirBook {
   final String id, label, asset;
-  const TafsirBook(this.id, this.label, this.asset);
+  /// An English book (left-to-right), offered only when the interface is English.
+  final bool en;
+  const TafsirBook(this.id, this.label, this.asset, {this.en = false});
 }
 
 /// The part of a tafsir that explains an ayah: the book often explains several ayat together ([from]–[to]).
@@ -25,15 +27,20 @@ class TafsirSection {
 /// A bundled tafsir, loaded lazily and once per book ([load] always returns the same instance for an id).
 /// - التفسير الميسر (مجمع الملك فهد): one text per ayah (assets/data/tafsir_muyassar.json.gz, tools/build_tafsir.py);
 /// - تفسير السعدي (islamweb.net, tools/build_tafsir_saadi.py) and المختصر في تفسير القرآن الكريم
-///   (tools/build_tafsirs.py): sections of one or more ayat, as the books group them. Sources in
-///   assets/data/TAFSIR_SOURCES.txt.
+///   (tools/build_tafsirs.py): sections of one or more ayat, as the books group them;
+/// - English interface only: المختصر in English (tools/build_translations.py; 5 ayat have no English text in the
+///   source copy and so no section). Sources in assets/data/TAFSIR_SOURCES.txt.
 class Tafsir {
   static TafsirBook get muyassar => TafsirBook('muyassar', tr.tafsirMuyassarShort, 'assets/data/tafsir_muyassar.json.gz');
   static List<TafsirBook> get books => [
     muyassar,
     TafsirBook('saadi', tr.tafsirSaadi, 'assets/data/tafsir_saadi.json.gz'),
     TafsirBook('mukhtasar', tr.tafsirMukhtasar, 'assets/data/tafsir_mukhtasar.json.gz'),
+    // English interface only: the same book in English (QuranEnc «english_mokhtasar», tools/build_translations.py).
+    if (Lang.isEn) mukhtasarEn,
   ];
+  static TafsirBook get mukhtasarEn =>
+      TafsirBook('mukhtasar_en', tr.tafsirMukhtasarEn, 'assets/data/tafsir_mukhtasar_en.json.gz', en: true);
   static TafsirBook byId(String id) => books.firstWhere((b) => b.id == id, orElse: () => muyassar);
 
   static final _loading = <String, Future<Tafsir>>{};
@@ -50,6 +57,8 @@ class Tafsir {
     for (var s = 0; s < sections.length; s++) [for (final i in _index[s]) i < 0 ? '' : sections[s][i].text]
   ];
   late final List<List<String>> norm = [for (final s in t) [for (final a in s) Arabic.normalize(a)]];
+  /// Lower case, for the English book's search («سبيل» in English).
+  late final List<List<String>> lower = [for (final s in t) [for (final a in s) a.toLowerCase()]];
 
   Tafsir(this.book, this.name, this.source, this.via, this.sections)
       : _index = [for (final secs in sections) _indexOf(secs)];

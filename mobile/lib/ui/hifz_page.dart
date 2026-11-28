@@ -441,8 +441,12 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
           padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Expanded(
-              child: Text('$text ﴿${Arabic.digitsAr(a)}﴾', textDirection: TextDirection.rtl,
-                  style: TextStyle(fontFamily: 'AmiriQuran', fontSize: 20, height: 2.1, color: Theme.of(context).colorScheme.onSurface)),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Text('$text ﴿${Arabic.digitsAr(a)}﴾', textDirection: TextDirection.rtl,
+                    style: TextStyle(fontFamily: 'AmiriQuran', fontSize: 20, height: 2.1, color: Theme.of(context).colorScheme.onSurface)),
+                // English interface only: the meaning of the ayah being recited.
+                if (current) AyahTranslation(surah: surah, ayah: a, fontSize: 13.5, padding: const EdgeInsets.only(bottom: 4)),
+              ]),
             ),
             if (e != null)
               Padding(
