@@ -16,6 +16,7 @@ import 'battery_guide_page.dart';
 import 'quran_pages.dart' show ReciterTile;
 import 'home_layout.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 class SettingsPage extends StatefulWidget {
   /// A group to scroll to («الأذان»), from a help entry (route «settings:الأذان»).
@@ -24,9 +25,25 @@ class SettingsPage extends StatefulWidget {
 
   /// The groups' titles, in order (help routes «settings:…» and test/help_test.dart use them).
   static const sections = [
-    'الموقع', 'طريقة الحساب', 'تعديل المواقيت يدويًا (دقائق)', 'التنبيهات', 'الأذان', 'التلاوة', 'المظهر',
+    'اللغة', 'الموقع', 'طريقة الحساب', 'تعديل المواقيت يدويًا (دقائق)', 'التنبيهات', 'الأذان', 'التلاوة', 'المظهر',
     'النسخ الاحتياطي', 'التحديثات', 'حول التطبيق',
   ];
+
+  /// A group's title in the interface language (the Arabic title is its id).
+  static String sectionLabel(String id) => switch (id) {
+        'اللغة' => tr.langSection,
+        'الموقع' => tr.secLocation,
+        'طريقة الحساب' => tr.secMethod,
+        'تعديل المواقيت يدويًا (دقائق)' => tr.secAdjust,
+        'التنبيهات' => tr.secNotifications,
+        'الأذان' => tr.secAdhan,
+        'التلاوة' => tr.secRecitation,
+        'المظهر' => tr.secAppearance,
+        'النسخ الاحتياطي' => tr.secBackup,
+        'التحديثات' => tr.secUpdates,
+        'حول التطبيق' => tr.secAbout,
+        _ => id,
+      };
 
   @override
   State<SettingsPage> createState() => _SettingsPageState();
@@ -74,8 +91,23 @@ class _SettingsPageState extends State<SettingsPage> {
       builder: (context, _) {
         final s = app.settings;
         return Scaffold(
-          appBar: AppBar(title: const Text('الإعدادات')),
+          appBar: AppBar(title: Text(tr.settingsTitle)),
           body: ListView(controller: _scroll, padding: const EdgeInsets.only(bottom: 32), children: [
+            _h('اللغة', Icons.translate),
+            Card3D(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: SegmentedButton<String>(
+                  segments: [
+                    ButtonSegment(value: 'ar', label: Text(tr.langArabic)),
+                    ButtonSegment(value: 'en', label: Text(tr.langEnglish)),
+                  ],
+                  selected: {s.language},
+                  showSelectedIcon: false,
+                  onSelectionChanged: (v) => app.update((x) => x.language = v.first),
+                ),
+              ),
+            ),
             _h('الموقع', Icons.place_outlined),
             Card3D(
               child: ListTile(
@@ -90,30 +122,30 @@ class _SettingsPageState extends State<SettingsPage> {
             Card3D(
               child: Column(children: [
                 _Dropdown<MethodId>(
-                  label: 'الطريقة',
+                  label: tr.calcMethod,
                   value: s.method,
-                  items: {for (final m in CalculationMethod.all) m.id: m.nameAr},
+                  items: {for (final m in CalculationMethod.all) m.id: m.label},
                   onChanged: (v) => app.update((x) => x.method = v),
                 ),
                 _Dropdown<AsrMadhab>(
-                  label: 'العصر',
+                  label: tr.asr,
                   value: s.madhab,
-                  items: const {AsrMadhab.shafii: 'الجمهور (الشافعي والمالكي والحنبلي)', AsrMadhab.hanafi: 'الحنفي'},
+                  items: {AsrMadhab.shafii: tr.madhabShafii, AsrMadhab.hanafi: tr.madhabHanafi},
                   onChanged: (v) => app.update((x) => x.madhab = v),
                 ),
                 _Dropdown<HighLatitudeRule>(
-                  label: 'خطوط العرض العليا',
+                  label: tr.highLatitudes,
                   value: s.highLat,
-                  items: const {
-                    HighLatitudeRule.angleBased: 'حسب الزاوية (موصى به)',
-                    HighLatitudeRule.oneSeventh: 'سُبع الليل',
-                    HighLatitudeRule.middleOfNight: 'منتصف الليل',
-                    HighLatitudeRule.none: 'بدون',
+                  items: {
+                    HighLatitudeRule.angleBased: tr.highLatAngle,
+                    HighLatitudeRule.oneSeventh: tr.highLatSeventh,
+                    HighLatitudeRule.middleOfNight: tr.highLatMiddle,
+                    HighLatitudeRule.none: tr.none,
                   },
                   onChanged: (v) => app.update((x) => x.highLat = v),
                 ),
                 ListTile(
-                  title: const Text('تعديل التاريخ الهجري'),
+                  title: Text(tr.hijriAdjust),
                   trailing: _Stepper(value: s.hijriAdjust, min: -2, max: 2, onChanged: (v) => app.update((x) => x.hijriAdjust = v)),
                 ),
               ]),
@@ -124,7 +156,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 for (final p in Prayer.values)
                   ListTile(
                     dense: true,
-                    title: Text(p.nameAr),
+                    title: Text(p.label),
                     trailing: _Stepper(value: s.adjust[p] ?? 0, min: -30, max: 30, onChanged: (v) => app.update((x) => x.adjust[p] = v)),
                   ),
               ]),
@@ -135,44 +167,44 @@ class _SettingsPageState extends State<SettingsPage> {
                 for (final p in Prayer.values)
                   SwitchListTile(
                     dense: true,
-                    title: Text('تنبيه ${p.nameAr}'),
+                    title: Text(tr.prayerAlert(p.label)),
                     value: s.notify[p] ?? false,
                     onChanged: (v) => app.update((x) => x.notify[p] = v),
                   ),
                 if (Theme.of(context).platform == TargetPlatform.android)
                   SwitchListTile(
-                    title: const Text('إشعار دائم بالوقت المتبقي للصلاة القادمة'),
-                    subtitle: const Text('عدّاد تنازلي في شريط الإشعارات، بدون صوت', style: TextStyle(fontSize: 12)),
+                    title: Text(tr.ongoingCountdown),
+                    subtitle: Text(tr.ongoingCountdownSub, style: TextStyle(fontSize: 12)),
                     value: s.ongoingCountdown,
                     onChanged: (v) => app.update((x) => x.ongoingCountdown = v),
                   ),
                 if (Theme.of(context).platform == TargetPlatform.android)
                   SwitchListTile(
-                    title: const Text('سؤال «هل صليت؟» بعد كل صلاة'),
-                    subtitle: const Text('بعد الأذان بنصف ساعة، تسجّل صلاتك من الإشعار مباشرة لإحصائياتك', style: TextStyle(fontSize: 12)),
+                    title: Text(tr.prayerCheck),
+                    subtitle: Text(tr.prayerCheckSub, style: TextStyle(fontSize: 12)),
                     value: s.prayerCheck,
                     onChanged: (v) => app.update((x) => x.prayerCheck = v),
                   ),
                 SwitchListTile(
-                  title: const Text('تذكير سورة الكهف يوم الجمعة'),
-                  subtitle: const Text('ليلة الجمعة بعد المغرب، وصباح الجمعة، بزر «اقرأ الآن»', style: TextStyle(fontSize: 12)),
+                  title: Text(tr.kahfReminder),
+                  subtitle: Text(tr.kahfReminderSub, style: TextStyle(fontSize: 12)),
                   value: s.fridayKahf,
                   onChanged: (v) => app.update((x) => x.fridayKahf = v),
                 ),
                 SwitchListTile(
-                  title: const Text('تذكير ساعة الاستجابة يوم الجمعة'),
-                  subtitle: const Text('قبل المغرب بساعة', style: TextStyle(fontSize: 12)),
+                  title: Text(tr.fridayHourReminder),
+                  subtitle: Text(tr.fridayHourSub, style: TextStyle(fontSize: 12)),
                   value: s.fridayHour,
                   onChanged: (v) => app.update((x) => x.fridayHour = v),
                 ),
                 if (Theme.of(context).platform == TargetPlatform.android)
                   _Dropdown<String>(
-                    label: 'شكل الأداة على الشاشة الرئيسية',
+                    label: tr.widgetStyle,
                     value: s.widgetStyle,
-                    items: const {
-                      'clock': 'الساعة + عدّاد بجوار الصلاة القادمة',
-                      'cell': 'الساعة + عدّاد داخل خانة الصلاة',
-                      'countdown': 'عدّاد كبير (الشكل السابق)',
+                    items: {
+                      'clock': tr.widgetClock,
+                      'cell': tr.widgetCell,
+                      'countdown': tr.widgetCountdown,
                     },
                     onChanged: (v) async {
                       await app.update((x) => x.widgetStyle = v, reschedule: false);
@@ -180,9 +212,9 @@ class _SettingsPageState extends State<SettingsPage> {
                     },
                   ),
                 _Dropdown<int>(
-                  label: 'التذكير قبل الصلاة',
+                  label: tr.preAlert,
                   value: s.preAlertMinutes,
-                  items: const {0: 'بدون تذكير', 5: '5 دقائق', 10: '10 دقائق', 15: '15 دقيقة', 20: '20 دقيقة', 30: '30 دقيقة'},
+                  items: {0: tr.preAlertOff, 5: tr.min5, 10: tr.min10, 15: tr.min15, 20: tr.min20, 30: tr.min30},
                   onChanged: (v) => app.update((x) => x.preAlertMinutes = v),
                 ),
               ]),
@@ -191,9 +223,9 @@ class _SettingsPageState extends State<SettingsPage> {
             Card3D(
               child: Column(children: [
                 SwitchListTile(
-                  title: Text(Theme.of(context).platform == TargetPlatform.android ? 'الأذان أو التنبيه الصوتي في وقت كل صلاة' : 'تشغيل الأذان عند دخول الوقت والتطبيق مفتوح'),
+                  title: Text(Theme.of(context).platform == TargetPlatform.android ? tr.adhanAndroid : tr.adhanWeb),
                   subtitle: Theme.of(context).platform == TargetPlatform.android
-                      ? const Text('حتى لو كان التطبيق مغلقًا. لا يقطع تلاوة أو إذاعة تستمع إليها', style: TextStyle(fontSize: 12))
+                      ? Text(tr.adhanAndroidSub, style: TextStyle(fontSize: 12))
                       : null,
                   value: s.adhanEnabled,
                   // Android: re-plan the native adhans.
@@ -203,12 +235,12 @@ class _SettingsPageState extends State<SettingsPage> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                    const Text('عند دخول وقت الصلاة', style: TextStyle(fontWeight: FontWeight.w600)),
+                    Text(tr.atPrayerTime, style: TextStyle(fontWeight: FontWeight.w600)),
                     const SizedBox(height: 8),
                     SegmentedButton<String>(
-                      segments: const [
-                        ButtonSegment(value: 'full', icon: Icon(Icons.mosque_outlined), label: Text('الأذان كاملًا')),
-                        ButtonSegment(value: 'voice', icon: Icon(Icons.record_voice_over_outlined), label: Text('تنبيه صوتي')),
+                      segments: [
+                        ButtonSegment(value: 'full', icon: Icon(Icons.mosque_outlined), label: Text(tr.adhanFull)),
+                        ButtonSegment(value: 'voice', icon: Icon(Icons.record_voice_over_outlined), label: Text(tr.voiceAlert)),
                       ],
                       selected: {s.adhanMode},
                       onSelectionChanged: s.adhanEnabled ? (v) => app.update((x) => x.adhanMode = v.first) : null,
@@ -217,15 +249,15 @@ class _SettingsPageState extends State<SettingsPage> {
                       const SizedBox(height: 8),
                       Text(
                         s.preAlertMinutes > 0
-                            ? 'بصوت مازن: «اقتربت صلاة الظهر» قبل الوقت بـ${Arabic.minutes(s.preAlertMinutes)}، ثم «حان الآن موعد صلاة الظهر» عند دخوله.'
-                            : 'بصوت مازن: «حان الآن موعد صلاة الظهر» عند دخول الوقت. اضبط «التذكير قبل الصلاة» ليقول أيضًا «اقتربت صلاة الظهر».',
+                            ? tr.voiceAlertDescPre(Arabic.minutes(s.preAlertMinutes))
+                            : tr.voiceAlertDesc,
                         style: TextStyle(fontSize: 12.5, height: 1.6, color: Theme.of(context).hintColor),
                       ),
                       Align(
                         alignment: AlignmentDirectional.centerStart,
                         child: TextButton.icon(
                           icon: const Icon(Icons.play_circle_outline),
-                          label: const Text('استمع للتنبيه'),
+                          label: Text(tr.listenAlert),
                           onPressed: () async {
                             await app.adhan.playAlert(Prayer.dhuhr, near: true);
                             await Future.delayed(const Duration(milliseconds: 2600));
@@ -239,27 +271,27 @@ class _SettingsPageState extends State<SettingsPage> {
                 if (Theme.of(context).platform == TargetPlatform.android) ...[
                   SwitchListTile(
                     secondary: const Icon(Icons.volume_off_outlined),
-                    title: const Text('الأذان حتى والهاتف صامت'),
-                    subtitle: const Text('يعمل بصوت المنبّه؛ اضبط مستواه من إعدادات الصوت', style: TextStyle(fontSize: 12)),
+                    title: Text(tr.adhanSilent),
+                    subtitle: Text(tr.adhanSilentSub, style: TextStyle(fontSize: 12)),
                     value: s.adhanSilent,
                     onChanged: s.adhanEnabled ? (v) => app.update((x) => x.adhanSilent = v) : null,
                   ),
                   SwitchListTile(
                     secondary: const Text('📱', style: TextStyle(fontSize: 22)),
-                    title: const Text('إسكات الأذان بقلب الهاتف على وجهه'),
+                    title: Text(tr.adhanFlip),
                     value: s.adhanFlip,
                     onChanged: s.adhanEnabled ? (v) => app.update((x) => x.adhanFlip = v) : null,
                   ),
                   SwitchListTile(
                     secondary: const Icon(Icons.power_settings_new),
-                    title: const Text('إسكات الأذان بزر التشغيل (Power)'),
+                    title: Text(tr.adhanPower),
                     value: s.adhanPower,
                     onChanged: s.adhanEnabled ? (v) => app.update((x) => x.adhanPower = v) : null,
                   ),
                   SwitchListTile(
                     secondary: const Icon(Icons.menu_book_outlined),
-                    title: const Text('قلب الهاتف يوقف التلاوة والقصص والإذاعة'),
-                    subtitle: const Text('زر التشغيل لا يوقفها، لتستمع والشاشة مطفأة', style: TextStyle(fontSize: 12)),
+                    title: Text(tr.flipStopsAudio),
+                    subtitle: Text(tr.flipStopsAudioSub, style: TextStyle(fontSize: 12)),
                     value: s.flipStopsAudio,
                     onChanged: (v) => app.update((x) => x.flipStopsAudio = v, reschedule: false),
                   ),
@@ -267,20 +299,19 @@ class _SettingsPageState extends State<SettingsPage> {
                 const AdhanTestTile(),
                 ListTile(
                   leading: const Icon(Icons.battery_alert_outlined),
-                  title: const Text('الأذان لا يعمل أو يتأخر؟'),
-                  subtitle: const Text('فحص الأذونات والبطارية وخطوات نوع هاتفك', style: TextStyle(fontSize: 12)),
+                  title: Text(tr.adhanNotWorking),
+                  subtitle: Text(tr.adhanNotWorkingSub, style: TextStyle(fontSize: 12)),
                   trailing: const Icon(Icons.chevron_left),
                   onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const BatteryGuidePage())),
                 ),
-                _VoiceTile(label: 'صوت الأذان', id: s.adhanId, fajr: false,
+                _VoiceTile(label: tr.adhanVoice, id: s.adhanId, fajr: false,
                     onChanged: (v) => app.update((x) => x.adhanId = v, reschedule: false)),
-                _VoiceTile(label: 'أذان الفجر', id: s.fajrAdhanId, fajr: true,
+                _VoiceTile(label: tr.fajrAdhan, id: s.fajrAdhanId, fajr: true,
                     onChanged: (v) => app.update((x) => x.fajrAdhanId = v, reschedule: false)),
-                const Padding(
+                Padding(
                   padding: EdgeInsets.fromLTRB(16, 0, 16, 12),
                   child: Text(
-                      'يصل إشعار بنغمة قصيرة عند دخول كل صلاة حتى لو كان التطبيق مغلقًا. اضغط على الإشعار لسماع الأذان كاملًا. '
-                      'أنظمة الهواتف لا تسمح بتشغيل صوت إشعار أطول من 30 ثانية.',
+                      tr.webAdhanNote,
                       style: TextStyle(fontSize: 12)),
                 ),
               ]),
@@ -292,35 +323,35 @@ class _SettingsPageState extends State<SettingsPage> {
               child: Column(children: [
                 ListTile(
                   leading: const Icon(Icons.dashboard_customize_outlined),
-                  title: const Text('تخصيص الصفحة الرئيسية'),
-                  subtitle: const Text('اختر الأقسام والاختصارات ورتّبها كما تحب', style: TextStyle(fontSize: 12)),
+                  title: Text(tr.homeCustomizeTitle),
+                  subtitle: Text(tr.homeCustomizeSub, style: TextStyle(fontSize: 12)),
                   trailing: const Icon(Icons.chevron_left),
                   onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HomeCustomizePage())),
                 ),
                 _Dropdown<ThemeChoice>(
-                  label: 'الوضع',
+                  label: tr.themeMode,
                   value: s.theme,
-                  items: const {ThemeChoice.dark: 'ليلي', ThemeChoice.light: 'نهاري', ThemeChoice.system: 'حسب الجهاز'},
+                  items: {ThemeChoice.dark: tr.themeDark, ThemeChoice.light: tr.themeLight, ThemeChoice.system: tr.themeSystem},
                   onChanged: (v) => app.update((x) => x.theme = v, reschedule: false),
                 ),
                 _PalettePicker(
                   selected: s.palette,
                   onChanged: (id) => app.update((x) => x.palette = id, reschedule: false).then((_) => app.widgets.update(app)),
                 ),
-                SwitchListTile(title: const Text('نظام 24 ساعة'), value: s.use24h,
+                SwitchListTile(title: Text(tr.use24h), value: s.use24h,
                     onChanged: (v) => app.update((x) => x.use24h = v)),
               ]),
             ),
             Card3D(
               child: ListTile(
-                title: const Text('حجم العرض (الخط والأيقونات والبطاقات)'),
+                title: Text(tr.displaySize),
                 subtitle: Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: SegmentedButton<int>(
-                    segments: const [
-                      ButtonSegment(value: 0, label: Text('صغير')),
-                      ButtonSegment(value: 1, label: Text('متوسط')),
-                      ButtonSegment(value: 2, label: Text('كبير')),
+                    segments: [
+                      ButtonSegment(value: 0, label: Text(tr.sizeSmall)),
+                      ButtonSegment(value: 1, label: Text(tr.sizeMedium)),
+                      ButtonSegment(value: 2, label: Text(tr.sizeLarge)),
                     ],
                     selected: {s.iconSize},
                     showSelectedIcon: false,
@@ -334,14 +365,14 @@ class _SettingsPageState extends State<SettingsPage> {
               child: Column(children: [
                 ListTile(
                   leading: const Icon(Icons.upload_file),
-                  title: const Text('حفظ نسخة احتياطية'),
-                  subtitle: const Text('إحصائياتك وإعداداتك في ملف واحد، احفظه أو أرسله لنفسك', style: TextStyle(fontSize: 12)),
+                  title: Text(tr.backupSave),
+                  subtitle: Text(tr.backupSaveSub, style: TextStyle(fontSize: 12)),
                   onTap: () => exportBackup(context),
                 ),
                 ListTile(
                   leading: const Icon(Icons.restore),
-                  title: const Text('استعادة نسخة احتياطية'),
-                  subtitle: const Text('من ملف حفظته من قبل (يستبدل البيانات الحالية)', style: TextStyle(fontSize: 12)),
+                  title: Text(tr.backupRestore),
+                  subtitle: Text(tr.backupRestoreSub, style: TextStyle(fontSize: 12)),
                   onTap: () => importBackup(context),
                 ),
               ]),
@@ -352,22 +383,17 @@ class _SettingsPageState extends State<SettingsPage> {
             Card3D(
               child: ListTile(
                 leading: const Icon(Icons.privacy_tip_outlined),
-                title: const Text('سياسة الخصوصية'),
-                subtitle: const Text('بياناتك تبقى على جهازك: بلا حسابات ولا إعلانات ولا تتبع', style: TextStyle(fontSize: 12)),
+                title: Text(tr.privacyPolicy),
+                subtitle: Text(tr.privacySub, style: TextStyle(fontSize: 12)),
                 trailing: const Icon(Icons.open_in_new, size: 20),
                 onTap: () => launchUrl(Uri.parse(HelpData.privacyUrl), mode: LaunchMode.externalApplication),
               ),
             ),
-            const Card3D(
+            Card3D(
               child: Padding(
                 padding: EdgeInsets.all(16),
                 child: Text(
-                  'سبيل – رفيق المسلم (من مواقيتي)\n\n'
-                  'المواقيت تُحسب على جهازك دون إنترنت بنفس محرك برنامج الكمبيوتر.\n'
-                  'نص القرآن الكريم: الرسم العثماني من موسوعة القرآن الكريم (quranenc.com) عبر مشروع quran-json – رخصة CC BY-SA 4.0.\n'
-                  'صفحات المصحف: مصحف المدينة النبوية (رواية حفص) من مجمع الملك فهد لطباعة المصحف الشريف، عبر مشروع Quran-PNG على GitHub.\n'
-                  'خط المصحف: Amiri Quran (OFL). تسجيلات الأذان من مجموعة عامة على GitHub وحقوقها لأصحابها.\n'
-                  'قصص الأنبياء مستندة إلى القرآن الكريم والسنة الصحيحة؛ نرحب بملاحظات أهل العلم.',
+                  tr.aboutText,
                   style: TextStyle(height: 1.7, fontSize: 13),
                 ),
               ),
@@ -389,7 +415,7 @@ class _Header extends StatelessWidget {
         child: Row(children: [
           Icon(icon, color: AppColors.gold, size: 20),
           const SizedBox(width: 8),
-          Text(text, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+          Text(SettingsPage.sectionLabel(text), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
         ]),
       );
 }
@@ -440,7 +466,7 @@ class _VoiceTile extends StatelessWidget {
     final playing = app.adhan.playingId == id;
     return ListTile(
       title: Text(label),
-      subtitle: Text(v?.nameAr ?? '-', style: TextStyle(color: AppColors.gold)),
+      subtitle: Text(v?.label ?? '-', style: TextStyle(color: AppColors.gold)),
       onTap: () async {
         final picked = await Navigator.push<String>(context, MaterialPageRoute(builder: (_) => VoicePickerPage(selected: id, fajrFirst: fajr)));
         if (picked != null) onChanged(picked);
@@ -468,15 +494,15 @@ class _VoicePickerPageState extends State<VoicePickerPage> {
   Widget build(BuildContext context) {
     var voices = app.repo.voices.toList();
     if (widget.fajrFirst) voices = [...voices.where((v) => v.fajr), ...voices.where((v) => !v.fajr)];
-    if (_q.isNotEmpty) voices = voices.where((v) => v.nameAr.contains(_q)).toList();
+    if (_q.isNotEmpty) voices = voices.where((v) => (v.nameAr.contains(_q) || v.nameEn.toLowerCase().contains(_q.toLowerCase()))).toList();
     return ListenableBuilder(
       listenable: app.adhan,
       builder: (context, _) => Scaffold(
-        appBar: AppBar(title: Text(widget.fajrFirst ? 'اختيار أذان الفجر' : 'اختيار صوت الأذان')),
+        appBar: AppBar(title: Text(widget.fajrFirst ? tr.chooseFajrAdhan : tr.chooseAdhan)),
         body: Column(children: [
           Padding(
             padding: const EdgeInsets.all(12),
-            child: TextField(decoration: const InputDecoration(hintText: 'ابحث باسم المؤذن', prefixIcon: Icon(Icons.search)),
+            child: TextField(decoration: InputDecoration(hintText: tr.searchMuezzin, prefixIcon: Icon(Icons.search)),
                 onChanged: (v) => setState(() => _q = v.trim())),
           ),
           Expanded(
@@ -488,8 +514,8 @@ class _VoicePickerPageState extends State<VoicePickerPage> {
                 return ListTile(
                   leading: Icon(v.id == widget.selected ? Icons.radio_button_checked : Icons.radio_button_off,
                       color: v.id == widget.selected ? AppColors.emerald : null),
-                  title: Text(v.nameAr),
-                  subtitle: v.fajr ? Text('أذان الفجر', style: TextStyle(color: AppColors.gold, fontSize: 12)) : null,
+                  title: Text(v.label),
+                  subtitle: v.fajr ? Text(tr.fajrAdhan, style: TextStyle(color: AppColors.gold, fontSize: 12)) : null,
                   trailing: IconButton(
                     icon: Icon(playing ? Icons.stop_circle_outlined : Icons.play_circle_outline),
                     onPressed: () => playing ? app.adhan.stop() : app.adhan.play(v),
@@ -523,7 +549,7 @@ class _CityPickerPageState extends State<CityPickerPage> {
   Widget build(BuildContext context) {
     final List<Place> results = app.repo.searchCities(_q);
     return Scaffold(
-      appBar: AppBar(title: const Text('اختيار المدينة')),
+      appBar: AppBar(title: Text(tr.chooseCity)),
       body: Column(children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
@@ -539,14 +565,14 @@ class _CityPickerPageState extends State<CityPickerPage> {
                     if (err == null) Navigator.pop(context);
                   },
             icon: _busy ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.my_location),
-            label: const Text('تحديد موقعي تلقائيًا'),
+            label: Text(tr.locateMe),
           ),
         ),
         if (_error != null) Padding(padding: const EdgeInsets.all(8), child: Text(_error!, style: const TextStyle(color: Colors.redAccent))),
         Padding(
           padding: const EdgeInsets.all(12),
           child: TextField(
-            decoration: const InputDecoration(hintText: 'ابحث عن مدينة أو دولة', prefixIcon: Icon(Icons.search)),
+            decoration: InputDecoration(hintText: tr.searchCity, prefixIcon: Icon(Icons.search)),
             onChanged: (v) => setState(() => _q = v),
           ),
         ),
@@ -557,9 +583,9 @@ class _CityPickerPageState extends State<CityPickerPage> {
               final p = results[i];
               return ListTile(
                 leading: Icon(Icons.location_city, color: AppColors.emerald),
-                title: Text(p.nameAr),
-                subtitle: Text(p.countryAr),
-                trailing: Text(p.nameEn, style: TextStyle(color: Theme.of(context).hintColor, fontSize: 12)),
+                title: Text(p.nameLabel),
+                subtitle: Text(p.countryLabel),
+                trailing: Text(Lang.isEn ? p.nameAr : p.nameEn, style: TextStyle(color: Theme.of(context).hintColor, fontSize: 12)),
                 onTap: () async {
                   await app.setPlace(p);
                   if (context.mounted) Navigator.pop(context);
@@ -597,21 +623,21 @@ class _UpdateCardState extends State<_UpdateCard> {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text('الإصدار الحالي: $_version', textDirection: TextDirection.rtl),
+            Text(tr.currentVersion(_version)),
             const SizedBox(height: 10),
             FilledButton.icon(
               style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(46)),
               onPressed: _busy
                   ? null
                   : () async {
-                      setState(() { _busy = true; _status = 'جارٍ البحث عن تحديثات...'; });
+                      setState(() { _busy = true; _status = tr.checkingUpdates; });
                       final r = await app.updater.check();
                       if (mounted) setState(() { _busy = false; _status = r.message; });
                     },
               icon: _busy
                   ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
                   : const Icon(Icons.system_update),
-              label: const Text('البحث عن تحديثات'),
+              label: Text(tr.checkUpdates),
             ),
             if (_status.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Text(_status, style: TextStyle(color: AppColors.gold))),
           ]),
@@ -633,9 +659,9 @@ class _PalettePicker extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Text('الألوان', style: TextStyle(fontWeight: FontWeight.w600)),
+          Text(tr.colors, style: TextStyle(fontWeight: FontWeight.w600)),
           const Spacer(),
-          Text(current.nameAr, style: TextStyle(color: AppColors.gold)),
+          Text(current.name, style: TextStyle(color: AppColors.gold)),
         ]),
         const SizedBox(height: 10),
         GridView.count(
@@ -647,7 +673,7 @@ class _PalettePicker extends StatelessWidget {
           children: [
             for (final p in palettes)
               Tooltip(
-                message: p.nameAr,
+                message: p.name,
                 child: InkWell(
                   borderRadius: BorderRadius.circular(40),
                   onTap: () => onChanged(p.id),
@@ -682,10 +708,10 @@ Future<void> exportBackup(BuildContext context) async {
     await SharePlus.instance.share(ShareParams(
       files: [XFile.fromData(utf8.encode(app.exportBackup()), mimeType: 'application/json', name: name)],
       fileNameOverrides: [name],
-      subject: 'نسخة احتياطية من سبيل',
+      subject: tr.backupShareTitle,
     ));
   } catch (e) {
-    messenger.showSnackBar(const SnackBar(content: Text('تعذّر حفظ النسخة')));
+    messenger.showSnackBar(SnackBar(content: Text(tr.backupFailed)));
   }
 }
 
@@ -698,17 +724,17 @@ Future<void> importBackup(BuildContext context) async {
   final ok = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
-      title: const Text('استعادة النسخة؟'),
-      content: const Text('ستُستبدل إحصائياتك وإعداداتك الحالية ببيانات الملف.'),
+      title: Text(tr.restoreQ),
+      content: Text(tr.restoreWarn),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('إلغاء')),
-        FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('استعادة')),
+        TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr.cancel)),
+        FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(tr.restore)),
       ],
     ),
   );
   if (ok != true) return;
   final done = await app.importBackup(utf8.decode(bytes, allowMalformed: true));
-  messenger.showSnackBar(SnackBar(content: Text(done ? 'تمت الاستعادة' : 'هذا الملف ليس نسخة احتياطية من سبيل')));
+  messenger.showSnackBar(SnackBar(content: Text(done ? tr.restored : tr.notABackup)));
 }
 
 
@@ -717,27 +743,27 @@ class BackupPage extends StatelessWidget {
   const BackupPage({super.key});
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('النسخ الاحتياطي')),
+        appBar: AppBar(title: Text(SettingsPage.sectionLabel('النسخ الاحتياطي'))),
         body: ListView(padding: const EdgeInsets.only(top: 8), children: [
           Card3D(
             child: Column(children: [
               ListTile(
                 leading: const Icon(Icons.upload_file),
-                title: const Text('حفظ نسخة احتياطية'),
-                subtitle: const Text('إحصائياتك وإعداداتك في ملف واحد، احفظه أو أرسله لنفسك', style: TextStyle(fontSize: 12)),
+                title: Text(tr.backupSave),
+                subtitle: Text(tr.backupSaveSub, style: TextStyle(fontSize: 12)),
                 onTap: () => exportBackup(context),
               ),
               ListTile(
                 leading: const Icon(Icons.restore),
-                title: const Text('استعادة نسخة احتياطية'),
-                subtitle: const Text('من ملف حفظته من قبل (يستبدل البيانات الحالية)', style: TextStyle(fontSize: 12)),
+                title: Text(tr.backupRestore),
+                subtitle: Text(tr.backupRestoreSub, style: TextStyle(fontSize: 12)),
                 onTap: () => importBackup(context),
               ),
             ]),
           ),
           Padding(
             padding: const EdgeInsets.all(20),
-            child: Text('احفظ نسخة قبل تغيير هاتفك أو حذف التطبيق، ثم استعدها على الهاتف الجديد.',
+            child: Text(tr.backupHint,
                 style: TextStyle(fontSize: 12.5, color: Theme.of(context).hintColor, height: 1.6)),
           ),
         ]),

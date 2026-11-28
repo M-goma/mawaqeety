@@ -8,6 +8,7 @@ import 'package:intl/intl.dart' show DateFormat;
 import '../core/prayer_calculator.dart';
 import '../ui/theme.dart' show paletteById;
 import 'app_state.dart';
+import '../l10n/l10n.dart';
 
 /// Feeds the Android home-screen widgets with the prayer timeline of the coming days.
 /// The widgets pick the next prayer and count down by themselves (see PrayerWidgets.kt).
@@ -23,7 +24,7 @@ class WidgetService {
       String fmt(DateTime t) {
         if (s.use24h) return '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
         final h = t.hour % 12 == 0 ? 12 : t.hour % 12;
-        return '$h:${t.minute.toString().padLeft(2, '0')} ${t.hour < 12 ? 'ص' : 'م'}';
+        return '$h:${t.minute.toString().padLeft(2, '0')} ${t.hour < 12 ? tr.am : tr.pm}';
       }
 
       final days = <Map<String, dynamic>>[];
@@ -32,12 +33,12 @@ class WidgetService {
         final times = app.day(date);
         days.add({
           'd': DateFormat('yyyy-MM-dd').format(date),
-          'g': DateFormat('EEEE d MMMM', 'ar').format(date),
+          'g': DateFormat('EEEE d MMMM', Lang.code).format(date),
           'h': app.hijri(date),
           'p': [
             for (final p in Prayer.values)
               {
-                'n': p == Prayer.dhuhr && date.weekday == DateTime.friday ? 'الجمعة' : p.nameAr,
+                'n': p == Prayer.dhuhr && date.weekday == DateTime.friday ? tr.jumuah : p.label,
                 't': times[p].millisecondsSinceEpoch,
                 'l': fmt(app.local(times[p])),
               }
@@ -45,7 +46,7 @@ class WidgetService {
         });
       }
       await HomeWidget.saveWidgetData<String>(_key, jsonEncode({
-        'place': s.place.nameAr, 'style': s.widgetStyle, 'use24h': s.use24h, 'days': days,
+        'lang': Lang.code, 'place': s.place.nameLabel, 'style': s.widgetStyle, 'use24h': s.use24h, 'days': days,
         // The widget follows the colour chosen in the app.
         'colors': {'hero': [for (final c in paletteById(s.palette).hero) _hex(c)], 'accent': _hex(paletteById(s.palette).accent)},
       }));

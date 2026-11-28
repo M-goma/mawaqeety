@@ -18,6 +18,7 @@ import '../data/quiz.dart' show QuizRef;
 import '../data/repository.dart';
 import '../data/sabeel.dart';
 import '../data/seerah.dart';
+import '../l10n/l10n.dart';
 import '../ui/adhkar_page.dart';
 import '../ui/asbab_page.dart';
 import '../ui/asma_page.dart';
@@ -76,6 +77,12 @@ class LibraryEntry {
   final List<String> steps;
   bool get isHelp => id.startsWith('help:');
 
+  /// English words of a help entry (title_en + keywords_en, and where_en + steps_en with a lower weight), so
+  /// «سبيل» answers how-to questions typed in English ("how do I change the adhan voice").
+  late final List<String> _enTitleWords = SabeelLibrary._enWords(_enTitle);
+  late final List<String> _enTextWords = SabeelLibrary._enWords(_enText);
+  final String _enTitle, _enText;
+
   late final List<String> _titleWords = _words(title + (_extra.isEmpty ? '' : ' $_extra'));
   late final List<String> _textWords = _words(_text);
   late final String _titleKey = Arabic.searchKey(title);
@@ -94,9 +101,13 @@ class LibraryEntry {
     this.feature = false,
     this.where,
     this.steps = const [],
+    String english = '',
+    String englishText = '',
   })  : snippet = _short(snippet),
         _text = '$snippet $text',
-        _extra = keywords;
+        _extra = keywords,
+        _enTitle = english,
+        _enText = englishText;
 
   static String _short(String s) {
     final t = s.replaceAll(RegExp(r'\s+'), ' ').trim();
@@ -181,6 +192,9 @@ class SabeelLibrary {
 
   static Future<SabeelLibrary>? _loading;
 
+  /// Drops the index (after a language switch: the help entries are built in the interface language).
+  static void reset() => _loading = null;
+
   /// Builds the index once (lazily, on the first question) and shares it.
   static Future<SabeelLibrary> load(Repository repo) => _loading ??= _build(repo).catchError((Object e) {
         _loading = null;
@@ -208,6 +222,62 @@ class SabeelLibrary {
   static bool isHowTo(String query) {
     final words = Arabic.normalize(query).replaceAll(RegExp(r'[؟?،,.:;!«»"()]'), ' ').split(RegExp(r'\s+'));
     return words.any(_howToWords.contains) || words.contains('مش') || (words.contains('لا') && words.contains('يعمل'));
+  }
+
+  /// True for a query in English letters only (an English how-to question): it searches the help's English fields.
+  static bool isEnglish(String query) =>
+      RegExp('[a-zA-Z]').hasMatch(query) && !RegExp('[\u0600-\u06FF]').hasMatch(query);
+
+  static const _enStop = {
+    'how', 'do', 'does', 'did', 'i', 'can', 'could', 'the', 'a', 'an', 'to', 'my', 'me', 'is', 'are', 'am', 'where',
+    'what', 'which', 'in', 'on', 'of', 'for', 'it', 'its', 'and', 'or', 'with', 'from', 'this', 'that', 'there', 'please',
+    'app', 'sabeel', 'want', 'wanna', 'need', 'should', 'would', 'will', 'you', 'your', 'not', 'don\'t', 'doesn\'t', 'isn\'t',
+    'cant', 'can\'t', 'dont', 'doesnt', 'isnt', 'why', 'when', 'way', 'find', 'get', 'make', 'be', 'at', 'by', 'any', 'some',
+  };
+
+  /// Lower-case English words, minus a plural/-ing/-ed ending («voices» → «voice», «working» → «work»).
+  static String _enStem(String w) {
+    if (w.endsWith("'s")) w = w.substring(0, w.length - 2);
+    if (w.length > 5 && w.endsWith('ing')) return w.substring(0, w.length - 3);
+    if (w.length > 4 && w.endsWith('ed')) return w.substring(0, w.length - 2);
+    if (w.length > 4 && w.endsWith('es') && !w.endsWith('ses')) return w.substring(0, w.length - 1);
+    if (w.length > 3 && w.endsWith('s') && !w.endsWith('ss')) return w.substring(0, w.length - 1);
+    return w;
+  }
+
+  static List<String> _enWords(String s) => {
+        for (final w in s.toLowerCase().split(RegExp(r"[^a-z0-9']+")))
+          if (w.isNotEmpty && w != "'") _enStem(w.replaceAll(RegExp(r"^'+|'+$"), '')),
+      }.where((w) => w.isNotEmpty).toList();
+
+  /// Help entries for an English how-to [query], best first (a word in the title or keywords counts more than in
+  /// the steps; every word must be found, or all but one for three words or more).
+  LibraryResult searchEnglish(String query) {
+    final kw = [for (final w in _enWords(query)) if (!_enStop.contains(w)) w].toSet().toList();
+    if (kw.isEmpty) return LibraryResult.empty;
+    bool has(List<String> words, String k) => k.length <= 2 ? words.contains(k) : words.any((w) => w.startsWith(k));
+    final hits = <(int, int, LibraryEntry)>[];
+    for (var i = 0; i < entries.length; i++) {
+      final e = entries[i];
+      if (e._enTitle.isEmpty) continue;
+      var score = 0, found = 0;
+      for (final k in kw) {
+        if (has(e._enTitleWords, k)) {
+          score += e._enTitleWords.contains(k) ? 4 : 3;
+          found++;
+        } else if (has(e._enTextWords, k)) {
+          score += 1;
+          found++;
+        }
+      }
+      final need = kw.length >= 3 ? kw.length - 1 : kw.length;
+      if (found < need) continue;
+      if (found < kw.length) score -= 2;
+      if (kw.length > 1 && e._enTitle.toLowerCase().contains(kw.join(' '))) score += 4;
+      hits.add((score, i, e));
+    }
+    hits.sort((a, b) => b.$1 != a.$1 ? b.$1.compareTo(a.$1) : a.$2.compareTo(b.$2));
+    return LibraryResult([for (final h in hits.take(maxResults)) h.$3], strong: hits.isNotEmpty);
   }
 
   /// Entries for [query], best first: a word in the title counts more than in the text; every word must be
@@ -263,14 +333,17 @@ Future<List<LibraryEntry>> _help(Repository repo) async => [
       for (final h in (await HelpData.load()).entries)
         LibraryEntry(
           id: 'help:${h.id}',
-          section: 'طريقة الاستخدام',
-          title: h.title,
-          snippet: h.where,
-          text: h.steps.join(' '),
-          keywords: h.keywords.join(' '),
+          section: tr.howToSection,
+          title: h.titleL,
+          snippet: h.whereL,
+          // Arabic words always match (also in English); the English fields answer English questions.
+          text: '${h.where} ${h.steps.join(' ')}',
+          keywords: '${h.title} ${h.keywords.join(' ')}',
+          english: '${h.titleEn} ${h.keywordsEn.join(' ')}',
+          englishText: '${h.whereEn} ${h.stepsEn.join(' ')}',
           feature: true,
-          where: h.where,
-          steps: h.steps,
+          where: h.whereL,
+          steps: h.stepsL,
           open: (c) => openHelpRoute(c, h.route),
         ),
     ];

@@ -1,0 +1,2839 @@
+{
+  "@@locale": "en",
+  "update": "Update",
+  "tabHome": "Home",
+  "tabPrayer": "Prayer Times",
+  "tabQuran": "Quran",
+  "tabAdhkar": "Adhkar",
+  "tabMore": "More",
+  "appTitle": "Sabeel – The Muslim's Companion",
+  "appName": "Sabeel",
+  "appTagline": "The Muslim's Companion",
+  "am": "AM",
+  "pm": "PM",
+  "moreGuide": "User Guide",
+  "moreGuideSub": "Illustrated guide and a short video",
+  "moreBandSeerah": "Seerah",
+  "seerahTitle": "The Prophet's Seerah",
+  "moreSeerahSub": "From his birth to his passing, on a timeline",
+  "moreGhazawat": "The Prophet's Battles ﷺ",
+  "moreGhazawatSub": "Badr, Uhud, the Trench, the Conquest of Makkah…",
+  "nasabTitle": "The Noble Lineage",
+  "moreNasabSub": "The Prophet's ﷺ lineage and where the Ten's lineages meet it",
+  "companionsIslamTitle": "How the Companions Embraced Islam",
+  "moreCompanionsIslamSub": "How the Ten Promised Paradise embraced Islam",
+  "moreBandHadith": "Hadith & Fiqh",
+  "arbaeenTitle": "An-Nawawi's Forty Hadith",
+  "moreArbaeenSub": "Concise sayings with their lessons, and track your memorization",
+  "fiqhTitle": "Fiqh of Worship",
+  "moreFiqhSub": "From the fatwas of IslamWeb, Al-Azhar and Dar al-Ifta",
+  "moreBandQuran": "Quran & Creed",
+  "asbabTitle": "Reasons for Revelation",
+  "moreAsbabSub": "The authentic ones from Bukhari and Muslim; Makki and Madani",
+  "asmaTitle": "The Most Beautiful Names of Allah",
+  "moreAsmaSub": "Ninety-nine names with their meanings",
+  "moreBandSeasons": "Seasons & Worship",
+  "ramadan": "Ramadan",
+  "moreRamadanSub": "Fasting, Taraweeh and Tahajjud",
+  "whiteDays": "The White Days",
+  "moreWhiteDaysSub": "The 13th, 14th and 15th of every month",
+  "occasionsTitle": "Occasions & Fasting",
+  "moreOccasionsSub": "Arafah, Ashura, the two Eids, Mondays and Thursdays",
+  "zakatTitle": "Zakat Calculator",
+  "moreZakatSub": "Money, gold and silver",
+  "hajjTitle": "Hajj & Umrah Guide",
+  "moreHajjSub": "Step by step, with the duas, miqats and map",
+  "moreBandLearn": "Learn & Track Your Progress",
+  "quizTitle": "Quizzes",
+  "moreQuizSub": "Short questions from the app's content, with sources",
+  "statsTitle": "My Statistics",
+  "moreStatsSub": "Your prayers, adhkar and daily wird",
+  "plannerTitle": "Day Planner",
+  "morePlannerSub": "Your tasks, arranged around the prayers automatically",
+  "moreBandApp": "App",
+  "settingsTitle": "Settings",
+  "moreSettingsSub": "City, adhan and colors",
+  "batteryTitle": "Adhan not working?",
+  "moreBatterySub": "Test the adhan, battery settings and permissions",
+  "salam": "Assalamu Alaikum",
+  "askSabeel": "Ask Sabeel",
+  "askSabeelSub": "A verse, hadith, ruling, battle… from the app's content",
+  "hadithOfPrayer": "{hadithSlotName} Hadith",
+  "@hadithOfPrayer": {
+    "placeholders": {
+      "hadithSlotName": {}
+    }
+  },
+  "hadithOfPrayerBadge": "✦ {hadithSlotName} Hadith",
+  "@hadithOfPrayerBadge": {
+    "placeholders": {
+      "hadithSlotName": {}
+    }
+  },
+  "secPrayer": "Next prayer and countdown",
+  "secRadio": "Holy Quran Radio",
+  "secHarvest": "Today's Harvest",
+  "secPlanner": "Today's tasks (from the Day Planner)",
+  "secKahf": "Al-Kahf reminder on Friday",
+  "secHadith": "Prayer hadith",
+  "secShortcuts": "Shortcuts",
+  "prophetsTitle": "Stories of the Prophets",
+  "companionsTitle": "The Ten Promised Paradise",
+  "hadithTitle": "Hadith",
+  "hisnTitle": "Hisn al-Muslim",
+  "tasbeehTitle": "Tasbeeh",
+  "qiblaTitle": "Qibla",
+  "ghazawatTitle": "The Battles",
+  "hifzTitle": "Memorization Helper",
+  "khatmaTitle": "Daily Wird & Khatma",
+  "radioTitle": "Quran Radio",
+  "calendarTitle": "Gregorian Calendar",
+  "atlasTitle": "Atlas of the Prophets",
+  "homeCustomizeTitle": "Customize the Home Page",
+  "resetDefault": "Default",
+  "sections": "Sections",
+  "homeSectionsHint": "Turn on what you want to see, and drag ☰ to reorder.",
+  "shortcutsCount": "Shortcuts ({count} of {maxShortcuts})",
+  "@shortcutsCount": {
+    "placeholders": {
+      "count": {},
+      "maxShortcuts": {}
+    }
+  },
+  "homeShortcutsHint": "Choose the pages you want on Home; they appear in the order you pick them.",
+  "shortcutsMax": "At most 9 shortcuts; remove one first",
+  "stopAdhan": "Stop the adhan",
+  "monthlyTitle": "Monthly Timetable",
+  "jumuah": "Jumu'ah",
+  "webNoNotifications": "Note: the web version doesn't send background notifications. For adhan alerts use the Android app or the desktop program.",
+  "next": "Next",
+  "now": "Now",
+  "logPrayer": "＋ Log your prayer",
+  "disableAlert": "Turn off the alert",
+  "enableAlert": "Turn on the alert",
+  "howDidYouPray": "{name} prayer — how did you pray it?",
+  "@howDidYouPray": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "prayerStreak": "🔥 Well done! {streak} days in a row of all five prayers.",
+  "@prayerStreak": {
+    "placeholders": {
+      "streak": {}
+    }
+  },
+  "allPrayersDone": "You completed all five prayers today. May Allah accept from you 🤍",
+  "unlog": "Remove the log",
+  "dataOnDevice": "Your data is stored on your device only",
+  "prayersLeft": "{prayersDone} prayers",
+  "@prayersLeft": {
+    "placeholders": {
+      "prayersDone": {}
+    }
+  },
+  "morningAdhkar": "Morning Adhkar",
+  "eveningAdhkar": "Evening Adhkar",
+  "wird": "Wird",
+  "percent": "{x}%",
+  "@percent": {
+    "placeholders": {
+      "x": {}
+    }
+  },
+  "statsLink": "My Statistics ›",
+  "dayComplete": "You completed your day. May Allah accept from you 🤍",
+  "remaining": "Left: {left}",
+  "@remaining": {
+    "placeholders": {
+      "left": {}
+    }
+  },
+  "prayersOfFive": "🕌 {prayersDone}/5",
+  "@prayersOfFive": {
+    "placeholders": {
+      "prayersDone": {}
+    }
+  },
+  "morningShort": "☀️ Morning",
+  "eveningShort": "🌙 Evening",
+  "kahfFriday": "Surat al-Kahf — Friday",
+  "kahfDone": "✓ Done. May Allah accept from you",
+  "kahfStart": "Tap to start reading",
+  "kahfContinue": "Continue where you left off",
+  "nextPrayer": "Next Prayer",
+  "timeLeft": "Time left",
+  "sunnahPrayers": "Sunnah & Voluntary Prayers",
+  "adhanMayBeLate": "The adhan may be late or not work",
+  "exactAlarmHint": "Allow the app \"Alarms & reminders\" so it calls the adhan exactly on time, even in battery-saver mode.",
+  "allowNow": "Allow now",
+  "listSep": ", ",
+  "calcMethod": "Method",
+  "asr": "Asr",
+  "madhabShafii": "Majority (Shafi'i, Maliki, Hanbali)",
+  "madhabHanafi": "Hanafi",
+  "highLatitudes": "High latitudes",
+  "highLatAngle": "Angle-based (recommended)",
+  "highLatSeventh": "One-seventh of the night",
+  "highLatMiddle": "Middle of the night",
+  "none": "None",
+  "hijriAdjust": "Hijri date adjustment",
+  "prayerAlert": "{nameAr} alert",
+  "@prayerAlert": {
+    "placeholders": {
+      "nameAr": {}
+    }
+  },
+  "ongoingCountdown": "Persistent notification with the time left to the next prayer",
+  "ongoingCountdownSub": "A silent countdown in the notification bar",
+  "prayerCheck": "Ask \"Did you pray?\" after each prayer",
+  "prayerCheckSub": "Half an hour after the adhan; log your prayer right from the notification for your statistics",
+  "kahfReminder": "Surat al-Kahf reminder on Friday",
+  "kahfReminderSub": "Thursday night after Maghrib and Friday morning, with a \"Read now\" button",
+  "fridayHourReminder": "Reminder of the hour of response on Friday",
+  "fridayHourSub": "One hour before Maghrib",
+  "widgetStyle": "Home-screen widget style",
+  "widgetClock": "Clock + countdown next to the next prayer",
+  "widgetCell": "Clock + countdown inside the prayer cell",
+  "widgetCountdown": "Big countdown (previous style)",
+  "preAlert": "Reminder before the prayer",
+  "preAlertOff": "No reminder",
+  "min5": "5 minutes",
+  "min10": "10 minutes",
+  "min15": "15 minutes",
+  "min20": "20 minutes",
+  "min30": "30 minutes",
+  "adhanAndroid": "Adhan or voice alert at each prayer time",
+  "adhanWeb": "Play the adhan at prayer time while the app is open",
+  "adhanAndroidSub": "Even when the app is closed. It doesn't interrupt a recitation or radio you're listening to",
+  "atPrayerTime": "When the prayer time begins",
+  "adhanFull": "Full adhan",
+  "voiceAlert": "Voice alert",
+  "voiceAlertDescPre": "In Mazen's voice (Arabic): \"The Dhuhr prayer is near\" {preAlertMinutes} before the time, then \"It is now time for the Dhuhr prayer\" when it begins.",
+  "@voiceAlertDescPre": {
+    "placeholders": {
+      "preAlertMinutes": {}
+    }
+  },
+  "voiceAlertDesc": "In Mazen's voice (Arabic): \"It is now time for the Dhuhr prayer\" when it begins. Set \"Reminder before the prayer\" to also hear \"The Dhuhr prayer is near\".",
+  "listenAlert": "Listen to the alert",
+  "adhanSilent": "Adhan even when the phone is silent",
+  "adhanSilentSub": "Uses the alarm volume; set it in the sound settings",
+  "adhanFlip": "Silence the adhan by turning the phone face down",
+  "adhanPower": "Silence the adhan with the power button",
+  "flipStopsAudio": "Turning the phone over stops recitations, stories and the radio",
+  "flipStopsAudioSub": "The power button doesn't stop them, so you can listen with the screen off",
+  "adhanNotWorking": "Adhan not working or late?",
+  "adhanNotWorkingSub": "Check permissions, battery and the steps for your phone model",
+  "adhanVoice": "Adhan voice",
+  "fajrAdhan": "Fajr adhan",
+  "webAdhanNote": "A notification with a short tone arrives at each prayer time even if the app is closed. Tap it to hear the full adhan. Phone systems don't allow a notification sound longer than 30 seconds.",
+  "homeCustomizeSub": "Choose and arrange the sections and shortcuts",
+  "themeMode": "Mode",
+  "themeDark": "Dark",
+  "themeLight": "Light",
+  "themeSystem": "System",
+  "use24h": "24-hour clock",
+  "displaySize": "Display size (text, icons and cards)",
+  "sizeSmall": "Small",
+  "sizeMedium": "Medium",
+  "sizeLarge": "Large",
+  "backupSave": "Save a backup",
+  "backupSaveSub": "Your statistics and settings in one file; save it or send it to yourself",
+  "backupRestore": "Restore a backup",
+  "backupRestoreSub": "From a file you saved before (replaces the current data)",
+  "privacyPolicy": "Privacy policy",
+  "privacySub": "Your data stays on your device: no accounts, no ads, no tracking",
+  "aboutText": "Sabeel – The Muslim's Companion (from Mawaqeety)\n\nPrayer times are calculated on your device without internet, with the same engine as the desktop program.\nQuran text: the Uthmani script from the Noble Quran Encyclopedia (quranenc.com) via the quran-json project – CC BY-SA 4.0 license.\nMushaf pages: the Madinah Mushaf (Hafs narration) from the King Fahd Glorious Quran Printing Complex, via the Quran-PNG project on GitHub.\nMushaf font: Amiri Quran (OFL). Adhan recordings from a public collection on GitHub; rights belong to their owners.\nThe stories of the Prophets are based on the Quran and the authentic Sunnah; we welcome notes from scholars.",
+  "chooseFajrAdhan": "Choose the Fajr adhan",
+  "chooseAdhan": "Choose the adhan voice",
+  "searchMuezzin": "Search by muezzin name",
+  "chooseCity": "Choose a city",
+  "locateMe": "Detect my location automatically",
+  "searchCity": "Search for a city or country",
+  "currentVersion": "Current version: {version}",
+  "@currentVersion": {
+    "placeholders": {
+      "version": {}
+    }
+  },
+  "checkingUpdates": "Checking for updates...",
+  "checkUpdates": "Check for updates",
+  "colors": "Colors",
+  "backupShareTitle": "Sabeel backup",
+  "backupFailed": "Couldn't save the backup",
+  "restoreQ": "Restore the backup?",
+  "restoreWarn": "Your current statistics and settings will be replaced with the file's data.",
+  "cancel": "Cancel",
+  "restore": "Restore",
+  "restored": "Restored",
+  "notABackup": "This file isn't a Sabeel backup",
+  "backupHint": "Save a backup before changing your phone or deleting the app, then restore it on the new phone.",
+  "startOver": "Start over",
+  "adhkarDone": "You completed the {morning}. May Allah accept from you 🤍",
+  "@adhkarDone": {
+    "placeholders": {
+      "morning": {}
+    }
+  },
+  "shareAsImage": "Share as image",
+  "repeatCount": "Repeat: {count}",
+  "@repeatCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "repeatOnce": "Once",
+  "pageShort": "p. {page}",
+  "@pageShort": {
+    "placeholders": {
+      "page": {}
+    }
+  },
+  "quranTitle": "The Noble Quran",
+  "searchAyat": "Search the verses",
+  "offlineListen": "Listen and read offline",
+  "bookmarks": "Bookmarks",
+  "mushafTitle": "The Mushaf",
+  "mushafContinue": "Continue from page {page} • Surah {name}",
+  "@mushafContinue": {
+    "placeholders": {
+      "page": {},
+      "name": {}
+    }
+  },
+  "readingPosition": "Reading position",
+  "readingPositionSub": "Surah {name} • Verse {ayah} (page {ayah2})",
+  "@readingPositionSub": {
+    "placeholders": {
+      "name": {},
+      "ayah": {},
+      "ayah2": {}
+    }
+  },
+  "removeReadingPosition": "Remove the reading position",
+  "surahs": "Surahs",
+  "juzs": "Juz'",
+  "searchSurah": "Search for a surah by name or number",
+  "surahName": "Surah {name}",
+  "@surahName": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "surahInfo": "{meccan} • {count} verses",
+  "@surahInfo": {
+    "placeholders": {
+      "meccan": {},
+      "count": {}
+    }
+  },
+  "meccan": "Makki",
+  "medinan": "Madani",
+  "juzN": "Juz' {j}",
+  "@juzN": {
+    "placeholders": {
+      "j": {}
+    }
+  },
+  "juzStarts": "Starts at Surah {name} • verse {j}",
+  "@juzStarts": {
+    "placeholders": {
+      "name": {},
+      "j": {}
+    }
+  },
+  "chooseReciter": "Choose the reciter",
+  "offlineListenTitle": "Listen offline",
+  "offlineListenSub": "Download the Mushaf or surahs to the phone",
+  "quranSearch": "Search the Quran",
+  "quranSearchHint": "Type a word (without diacritics)",
+  "moreThan200": "More than 200 results",
+  "resultsCount": "{count} results",
+  "@resultsCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "surahAyah": "Surah {name} • Verse {ayah}",
+  "@surahAyah": {
+    "placeholders": {
+      "name": {},
+      "ayah": {}
+    }
+  },
+  "noBookmarks": "No bookmarks yet.\nTap any verse while reading to add a bookmark.",
+  "reciter": "Reciter",
+  "hisnSearch": "Search the chapters and adhkar",
+  "all": "All",
+  "fromBook": "From the book «{bookSource}», with its chapter and dhikr numbering.",
+  "@fromBook": {
+    "placeholders": {
+      "bookSource": {}
+    }
+  },
+  "noResults": "No results",
+  "dhikrNumber": "Dhikr no. {number}",
+  "@dhikrNumber": {
+    "placeholders": {
+      "number": {}
+    }
+  },
+  "inAdhkarTab": "In the \"Adhkar\" tab",
+  "oneDhikr": "1 dhikr",
+  "twoDhikr": "2 adhkar",
+  "adhkarPlural": "adhkar",
+  "adhkarPlural2": "adhkar",
+  "takhrij": "Sources: {sourcesText}",
+  "@takhrij": {
+    "placeholders": {
+      "sourcesText": {}
+    }
+  },
+  "fromBookTap": "From the book «{bookSource}»\nTap a dhikr to count it.",
+  "@fromBookTap": {
+    "placeholders": {
+      "bookSource": {}
+    }
+  },
+  "dhikrN": "Dhikr {number}",
+  "@dhikrN": {
+    "placeholders": {
+      "number": {}
+    }
+  },
+  "copy": "Copy",
+  "dhikrCopied": "Dhikr copied",
+  "customDhikr": "Custom dhikr",
+  "typeDhikr": "Type the dhikr",
+  "add": "Add",
+  "dailyTasbeehGoal": "Your daily tasbeeh goal",
+  "goalHint": "e.g. 500 (type 0 to turn it off)",
+  "save": "Save",
+  "resetCounter": "Reset the counter",
+  "n33": "33",
+  "n100": "100",
+  "free": "Free",
+  "afterPrayerSeq": "After prayer 33+33+34",
+  "ofTarget": "of {target}",
+  "@ofTarget": {
+    "placeholders": {
+      "target": {}
+    }
+  },
+  "freeCount": "Free count",
+  "afterPrayerStep": "Step {tasbeehStep} of 3 • Tasbeeh after prayer",
+  "@afterPrayerStep": {
+    "placeholders": {
+      "tasbeehStep": {}
+    }
+  },
+  "tapAnywhere": "Tap the circle or anywhere on the screen",
+  "today": "Today",
+  "thisMonth": "This month",
+  "allTime": "All-time total",
+  "dailyWird": "Your daily wird",
+  "notSet": "Not set",
+  "wirdDone": "✓ You completed your wird today. May Allah accept from you",
+  "palEmerald": "Emerald & Gold",
+  "palRoyal": "Royal Blue",
+  "palViolet": "Night Violet",
+  "palMaroon": "Maroon",
+  "palDesert": "Desert Sand",
+  "palTurquoise": "Turquoise",
+  "palAmoled": "Charcoal Black",
+  "palSunset": "Sunset",
+  "palOlive": "Olive",
+  "palSilver": "Silver",
+  "palMocha": "Mocha",
+  "palLatte": "Latte",
+  "palCocoa": "Cocoa",
+  "palCaramel": "Caramel",
+  "palRose": "Dusty Rose",
+  "palMint": "Mint",
+  "palNavy": "Navy",
+  "palLavender": "Lavender",
+  "fajr": "Fajr",
+  "sunrise": "Sunrise",
+  "dhuhr": "Dhuhr",
+  "maghrib": "Maghrib",
+  "isha": "Isha",
+  "hMuharram": "Muharram",
+  "hSafar": "Safar",
+  "hRabi1": "Rabi' al-Awwal",
+  "hRabi2": "Rabi' al-Akhir",
+  "hJumada1": "Jumada al-Ula",
+  "hJumada2": "Jumada al-Akhirah",
+  "hRajab": "Rajab",
+  "hShaban": "Sha'ban",
+  "hShawwal": "Shawwal",
+  "hDhulQadah": "Dhu al-Qa'dah",
+  "hDhulHijjah": "Dhu al-Hijjah",
+  "hijriSuffix": "AH",
+  "hijriDate": "{day} {month} {year} AH",
+  "@hijriDate": {
+    "placeholders": {
+      "day": {},
+      "month": {},
+      "year": {}
+    }
+  },
+  "minuteOne": "1 minute",
+  "minutesN": "{n} minutes",
+  "@minutesN": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "pageOne": "1 page",
+  "pagesN": "{n} pages",
+  "@pagesN": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "langSection": "Language / اللغة",
+  "langArabic": "العربية (Arabic)",
+  "langEnglish": "English",
+  "contentInArabic": "Content is in Arabic",
+  "locationOff": "Location services are turned off on this device",
+  "locationDenied": "Location access was not allowed",
+  "locationFailed": "Couldn't determine the location",
+  "chPrayerTimes": "Prayer times",
+  "chPrayerTimesDesc": "Alert when the prayer time begins",
+  "chPreAlert": "Reminder before the prayer",
+  "chPreAlertDesc": "Reminder before the time begins",
+  "chCountdown": "Time left to the prayer",
+  "chCountdownDesc": "Persistent notification showing the countdown to the next prayer",
+  "sunriseAt": "Sunrise • {use24h}",
+  "@sunriseAt": {
+    "placeholders": {
+      "use24h": {}
+    }
+  },
+  "prayerAt": "{nameAr} prayer • {use24h}",
+  "@prayerAt": {
+    "placeholders": {
+      "nameAr": {},
+      "use24h": {}
+    }
+  },
+  "countdownTitle": "Time left to the next prayer • {nameAr}",
+  "@countdownTitle": {
+    "placeholders": {
+      "nameAr": {}
+    }
+  },
+  "prayerNear": "{name} prayer is near",
+  "@prayerNear": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "preAlertBody": "{preAlertMinutes} left • {name} {timeText}",
+  "@preAlertBody": {
+    "placeholders": {
+      "preAlertMinutes": {},
+      "name": {},
+      "timeText": {}
+    }
+  },
+  "prayerTimeNow": "It is now time for the {name} prayer",
+  "@prayerTimeNow": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "adhanTestAt": "Adhan test from Sabeel • {use24h}",
+  "@adhanTestAt": {
+    "placeholders": {
+      "use24h": {}
+    }
+  },
+  "adhanTest": "Adhan test from Sabeel",
+  "leftToSunrise": "{left} left until sunrise",
+  "@leftToSunrise": {
+    "placeholders": {
+      "left": {}
+    }
+  },
+  "leftToPrayer": "{left} left until {name}",
+  "@leftToPrayer": {
+    "placeholders": {
+      "left": {},
+      "name": {}
+    }
+  },
+  "sunriseNow": "It is sunrise time",
+  "whiteDaysTomorrow": "Tomorrow is the first of the White Days",
+  "whiteDaysBody": "Fasting the 13th, 14th and 15th of {m} is a Sunnah the Prophet ﷺ recommended",
+  "@whiteDaysBody": {
+    "placeholders": {
+      "m": {}
+    }
+  },
+  "tomorrowOccasion": "Tomorrow is {name}",
+  "@tomorrowOccasion": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "tomorrowOccasion2": "Tomorrow: {name}",
+  "@tomorrowOccasion2": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "tomorrowMonday": "Tomorrow is Monday",
+  "tomorrowThursday": "Tomorrow is Thursday",
+  "monThuBody": "Fasting Mondays and Thursdays is from the Sunnah of the Prophet ﷺ",
+  "khatmaNotifTitle": "📖 Your Quran wird today",
+  "khatmaNotifBody": "{pages} • open the Mushaf and continue your khatma",
+  "@khatmaNotifBody": {
+    "placeholders": {
+      "pages": {}
+    }
+  },
+  "chPlannerDesc": "Reminders of today's tasks, your plan and its summary",
+  "taskNow": "Time for your task • {time} • {minutes}",
+  "@taskNow": {
+    "placeholders": {
+      "time": {},
+      "minutes": {}
+    }
+  },
+  "taskSoon": "Starts in {remind} • {time}",
+  "@taskSoon": {
+    "placeholders": {
+      "remind": {},
+      "time": {}
+    }
+  },
+  "planTitle": "🗒️ Your day's plan: {n}",
+  "@planTitle": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "planBody": "Open the Day Planner to see your schedule between the prayers",
+  "daySummaryTitle": "📋 Your day's summary",
+  "daySummaryBody": "You completed {done} of {total}{minutes}",
+  "@daySummaryBody": {
+    "placeholders": {
+      "done": {},
+      "total": {},
+      "minutes": {}
+    }
+  },
+  "focusMinutes": " • {minutes} of focus",
+  "@focusMinutes": {
+    "placeholders": {
+      "minutes": {}
+    }
+  },
+  "daySummaryHint": "Review what you did today, and plan tomorrow",
+  "taskOne": "1 task",
+  "taskTwo": "2 tasks",
+  "tasksFew": "{n} tasks",
+  "@tasksFew": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "tasksMany": "{n} tasks",
+  "@tasksMany": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "chFriday": "Friday reminder",
+  "chFridayDesc": "Surat al-Kahf and the hour of response on Friday",
+  "readNow": "Read now",
+  "remindInHour": "Remind me in an hour",
+  "kahfNotifTitle": "📖 Don't forget Surat al-Kahf",
+  "fridayNightBegan": "Friday night has begun. {kahfBody}",
+  "@fridayNightBegan": {
+    "placeholders": {
+      "kahfBody": {}
+    }
+  },
+  "fridayHourTitle": "🤲 The hour of response",
+  "fridayHourBody": "The last hour of Friday: make plenty of dua and send blessings upon the Prophet ﷺ.",
+  "didYouPray": "Did you pray?",
+  "chPrayerCheckDesc": "A question after each prayer to log it in your statistics",
+  "prayedMosque": "🕌 At the mosque",
+  "prayedJamaah": "👥 In congregation",
+  "prayedAlone": "🧍 Alone",
+  "didYouPrayName": "Did you pray {nameAr}? 🤍",
+  "@didYouPrayName": {
+    "placeholders": {
+      "nameAr": {}
+    }
+  },
+  "logToComplete": "Log your prayer to complete today's statistics.",
+  "upToDate": "You're using the latest version.",
+  "updateOnPlay": "A new version is available on Google Play.",
+  "updatingPlay": "Updating from Google Play...",
+  "updateCheckFailedNet": "Couldn't check for updates. Make sure you're connected to the internet.",
+  "updateAvailableSabeel": "A new version of Sabeel is available.",
+  "downloadingLatest": "Downloading the latest version...",
+  "downloadingUpdate": "Downloading the update. Open the file when it finishes and tap \"Install\".",
+  "updateAvailable": "A new version is available.",
+  "updateCheckFailed": "Couldn't check for updates.",
+  "adhanSilenceHint": "Turn the phone face down or press the power button to silence the adhan.",
+  "wdMon": "Monday",
+  "wdTue": "Tuesday",
+  "wdWed": "Wednesday",
+  "wdThu": "Thursday",
+  "wdFri": "Friday",
+  "wdSat": "Saturday",
+  "wdSun": "Sunday",
+  "durMin": "{m} min",
+  "@durMin": {
+    "placeholders": {
+      "m": {}
+    }
+  },
+  "durHours": "{h} h",
+  "@durHours": {
+    "placeholders": {
+      "h": {}
+    }
+  },
+  "durHoursMin": "{h} h {r} min",
+  "@durHoursMin": {
+    "placeholders": {
+      "h": {},
+      "r": {}
+    }
+  },
+  "plannerSettings": "Planner settings",
+  "plannerSchedule": "Schedule",
+  "plannerTasks": "Tasks",
+  "plannerSummary": "Summary",
+  "newTask": "New task",
+  "tomorrow": "Tomorrow",
+  "plannerDaySpan": "From {dayStart} to {dayEnd} • prayers are reserved",
+  "@plannerDaySpan": {
+    "placeholders": {
+      "dayStart": {},
+      "dayEnd": {}
+    }
+  },
+  "plannerArranged": "Your day is arranged around the prayers",
+  "arrangeMyDay": "Arrange my day",
+  "plannerEmpty": "No tasks for this day yet.\nAdd a task and the planner will place it in your free time between the prayers.",
+  "swipeTaskHint": "Swipe a task to complete or delete it",
+  "quickTaskHint": "Add a quick task…",
+  "details": "Details",
+  "prayerName": "{name} prayer",
+  "@prayerName": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "freeTime": "Free time • {from}  ({from2} – {to})",
+  "@freeTime": {
+    "placeholders": {
+      "from": {},
+      "from2": {},
+      "to": {}
+    }
+  },
+  "atStart": "At the start",
+  "minBefore": "{remind} min before",
+  "@minBefore": {
+    "placeholders": {
+      "remind": {}
+    }
+  },
+  "postponedFromYesterday": "↩ Postponed from yesterday",
+  "conflicts": "⚠ Conflicts with a prayer or a task",
+  "notDone": "Not done",
+  "markDone": "Done",
+  "delete": "Delete",
+  "dropIt": "Drop it",
+  "taskDeleted": "Deleted «{title}»",
+  "@taskDeleted": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "undo": "Undo",
+  "didNotFit": "Didn't fit today ({count})",
+  "@didNotFit": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "moveToTomorrow": "Move it to tomorrow",
+  "percentR": "{ratio}%",
+  "@percentR": {
+    "placeholders": {
+      "ratio": {}
+    }
+  },
+  "noTasksToday": "No tasks today yet",
+  "doneOfTotal": "You completed {done} of {total}",
+  "@doneOfTotal": {
+    "placeholders": {
+      "done": {},
+      "total": {}
+    }
+  },
+  "focusToday": "⏱ {minutes} of focus today",
+  "@focusToday": {
+    "placeholders": {
+      "minutes": {}
+    }
+  },
+  "focusWeek": "📅 {weekMinutes} in the last 7 days",
+  "@focusWeek": {
+    "placeholders": {
+      "weekMinutes": {}
+    }
+  },
+  "doneThisWeek": "✅ {weekDone} completed this week",
+  "@doneThisWeek": {
+    "placeholders": {
+      "weekDone": {}
+    }
+  },
+  "weekProgress": "This week's progress",
+  "weekProgressSub": "The share of tasks completed each day, with focus minutes below",
+  "todayByPriority": "Today's tasks by priority",
+  "plannerPrivacy": "Tasks are stored on your device only, and included in the backup.",
+  "minutesShort": "{minutes}m",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {}
+    }
+  },
+  "editTask": "Edit task",
+  "taskTitle": "Task title",
+  "expectedDuration": "Expected duration",
+  "custom": "Custom",
+  "minutesCountLabel": "Number of minutes",
+  "minuteUnit": "min",
+  "priority": "Priority",
+  "category": "Category",
+  "time": "Time",
+  "automatic": "Automatic",
+  "fixedTime": "Fixed time",
+  "startsEnds": "Starts {fixed}, ends {minutes}",
+  "@startsEnds": {
+    "placeholders": {
+      "fixed": {},
+      "minutes": {}
+    }
+  },
+  "autoPlaceHint": "The planner puts it in the first free slot that fits between the prayers",
+  "reminder": "Reminder",
+  "noReminder": "No reminder",
+  "minBeforeR": "{r} min before",
+  "@minBeforeR": {
+    "placeholders": {
+      "r": {}
+    }
+  },
+  "notes": "Notes",
+  "optional": "Optional",
+  "dayStart": "Start of the day",
+  "fromFajrAt": "From Fajr ({fajr})",
+  "@fromFajrAt": {
+    "placeholders": {
+      "fajr": {}
+    }
+  },
+  "fromFajr": "From Fajr",
+  "dayEnd": "End of the day (bedtime)",
+  "prayerBuffer": "Time for each prayer: {buffer}",
+  "@prayerBuffer": {
+    "placeholders": {
+      "buffer": {}
+    }
+  },
+  "jumuahBuffer": "Jumu'ah prayer: {jumuaBuffer}",
+  "@jumuahBuffer": {
+    "placeholders": {
+      "jumuaBuffer": {}
+    }
+  },
+  "carryOver": "Carry unfinished tasks over to tomorrow",
+  "taskReminders": "Task reminders",
+  "taskRemindersSub": "According to the reminder you choose for each task",
+  "morningPlan": "Your day's plan after Fajr",
+  "eveningSummary": "Your day's summary after Isha",
+  "plannerStart": "Start planning your day around the prayers",
+  "todayTasksCard": "🗒️ Today's tasks",
+  "plannerCardCount": "{done}/{total} • Day Planner ›",
+  "@plannerCardCount": {
+    "placeholders": {
+      "done": {},
+      "total": {}
+    }
+  },
+  "allTasksDone": "You completed all of today's tasks. May Allah bless your time 🤍",
+  "leftoverHint": "What's left didn't fit today: move it to tomorrow",
+  "nextLabel": "Next",
+  "plannerNoTasks": "Day Planner: no tasks today",
+  "plannerDoneOf": "Day Planner: {done} of {total}",
+  "@plannerDoneOf": {
+    "placeholders": {
+      "done": {},
+      "total": {}
+    }
+  },
+  "focusLast7": "{minutes} of focus in the last 7 days",
+  "@focusLast7": {
+    "placeholders": {
+      "minutes": {}
+    }
+  },
+  "timesOnce": "once",
+  "timesTwice": "twice",
+  "timesFew": "{n} times",
+  "@timesFew": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "timesMany": "{n} times",
+  "@timesMany": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "ayahOne": "1 verse",
+  "ayahTwo": "2 verses",
+  "ayatFew": "{n} verses",
+  "@ayatFew": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "ayatMany": "{n} verses",
+  "@ayatMany": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "dayOne": "1 day",
+  "dayTwo": "2 days",
+  "daysFew": "{n} days",
+  "@daysFew": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "daysMany": "{n} days",
+  "@daysMany": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "noPause": "No pause",
+  "secondOne": "1 second",
+  "secondTwo": "2 seconds",
+  "secondsN": "{n} seconds",
+  "@secondsN": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "surahAyahFrom": "Surah {name} • verse {from}",
+  "@surahAyahFrom": {
+    "placeholders": {
+      "name": {},
+      "from": {}
+    }
+  },
+  "surahAyatRange": "Surah {name} • verses {from}–{to}",
+  "@surahAyatRange": {
+    "placeholders": {
+      "name": {},
+      "from": {},
+      "to": {}
+    }
+  },
+  "hifzSub": "Repeat the verses in the reciter's voice, test your memorization and review it on time",
+  "hifzMemorized": "Memorized {memorized}{due}",
+  "@hifzMemorized": {
+    "placeholders": {
+      "memorized": {},
+      "due": {}
+    }
+  },
+  "hifzDueToday": " • {due} to review today",
+  "@hifzDueToday": {
+    "placeholders": {
+      "due": {}
+    }
+  },
+  "hifzNoReview": " • no review today",
+  "hifzPlaying": "Playing • Surah {name} verse {ayah}",
+  "@hifzPlaying": {
+    "placeholders": {
+      "name": {},
+      "ayah": {}
+    }
+  },
+  "hifzRepeat": "Repetition {rep} of {each}{rounds}",
+  "@hifzRepeat": {
+    "placeholders": {
+      "rep": {},
+      "each": {},
+      "rounds": {}
+    }
+  },
+  "hifzRound": " • round {player} of {rounds}",
+  "@hifzRound": {
+    "placeholders": {
+      "player": {},
+      "rounds": {}
+    }
+  },
+  "pause": "Pause",
+  "resume": "Resume",
+  "stop": "Stop",
+  "hifzRepeatTab": "Repeat",
+  "hifzTestTab": "Test yourself",
+  "hifzProgressTab": "Progress",
+  "hifzRangeInfo": "{count} of {count2} • memorized {number}",
+  "@hifzRangeInfo": {
+    "placeholders": {
+      "count": {},
+      "count2": {},
+      "number": {}
+    }
+  },
+  "fromAyah": "From verse",
+  "toAyah": "To verse",
+  "chooseSurah": "Choose the surah",
+  "memorizedN": "Memorized {number}",
+  "@memorizedN": {
+    "placeholders": {
+      "number": {}
+    }
+  },
+  "repeatEachAyah": "Repeat each verse",
+  "thenWholeRange": "Then repeat the whole passage",
+  "pauseBetween": "Pause between repetitions",
+  "ayahN": "Verse {ayah}",
+  "@ayahN": {
+    "placeholders": {
+      "ayah": {}
+    }
+  },
+  "prevAyah": "Previous verse",
+  "nextAyah": "Next verse",
+  "startRepeat": "Start repeating",
+  "hifzEachHint": "Each verse {each}, then the next{rounds} • tap a verse to start from it",
+  "@hifzEachHint": {
+    "placeholders": {
+      "each": {},
+      "rounds": {}
+    }
+  },
+  "hifzWholeTimes": ", and the whole passage {rounds}",
+  "@hifzWholeTimes": {
+    "placeholders": {
+      "rounds": {}
+    }
+  },
+  "hifzReciter": "Memorization reciter",
+  "statusNew": "New",
+  "needsReview": "Needs review",
+  "dueToday": "Memorized • due for review today",
+  "dueIn": "Memorized • review in {inDays}",
+  "@dueIn": {
+    "placeholders": {
+      "inDays": {}
+    }
+  },
+  "hideAll": "Hide all",
+  "firstLetters": "First letter of each word",
+  "ayahOfRange": "Verse {a} ({from} of {count})",
+  "@ayahOfRange": {
+    "placeholders": {
+      "a": {},
+      "from": {},
+      "count": {}
+    }
+  },
+  "listenAyah": "Listen to the verse",
+  "nextWord": "Next word",
+  "showAyah": "Show the verse",
+  "mastered": "Mastered",
+  "hideAgain": "Hide it again",
+  "hifzTestHint": "Recite the verse from memory, and tap any word to reveal it if you get stuck. Then rate yourself: \"Mastered\" puts it on the review schedule (after 1 day, then 3, 7, 14, then every 30 days), and \"Needs review\" keeps it in today's list.",
+  "rangeDone": "You completed {range} • may Allah bless you",
+  "@rangeDone": {
+    "placeholders": {
+      "range": {}
+    }
+  },
+  "hifzMemorizedTotal": "Memorized {memorized}",
+  "@hifzMemorizedTotal": {
+    "placeholders": {
+      "memorized": {}
+    }
+  },
+  "hifzOfTotal": "of {x} verses • in {count} {count2}",
+  "@hifzOfTotal": {
+    "placeholders": {
+      "x": {},
+      "count": {},
+      "count2": {}
+    }
+  },
+  "surahsWord": "surahs",
+  "surahWord": "surahs",
+  "noReviewToday": "No review today",
+  "dueTodayCount": "{dueCount} to review today{weakCount}",
+  "@dueTodayCount": {
+    "placeholders": {
+      "dueCount": {},
+      "weakCount": {}
+    }
+  },
+  "weakCount": " • {weakCount} of them need review",
+  "@weakCount": {
+    "placeholders": {
+      "weakCount": {}
+    }
+  },
+  "forReviewToday": "To review today",
+  "notStarted": "Not started yet",
+  "reviewDone": "You finished today's review",
+  "hifzEmpty": "Choose a passage, repeat it, then test yourself and rate your memorization so it appears here when it's due for review.",
+  "hifzEmptyDue": "Verses appear here when they're due for review.",
+  "review": "Review",
+  "hifzBySurah": "Your memorization by surah",
+  "hifzScheduleNote": "Review schedule: a verse is reviewed 1 day after you master it, then after 3 days, then 7, 14, then every 30 days. If you rate it \"Needs review\" it goes back to the start of the schedule.",
+  "enableAdhanFirst": "Turn on \"Adhan or voice alert at each prayer time\" first, then test",
+  "preparingTest": "Preparing the test…",
+  "hide": "Hide",
+  "didYouHear": "Did you hear the adhan?",
+  "didYouHearSub": "If it didn't play on time with the app closed and the screen off, your phone's battery saver is most likely stopping it.",
+  "no": "No",
+  "yes": "Yes",
+  "adhanWorks": "Alhamdulillah, the adhan works on your phone ✓",
+  "testInClose": "The test will play in {left} seconds — close the app and turn off the screen",
+  "@testInClose": {
+    "placeholders": {
+      "left": {}
+    }
+  },
+  "testIn": "The test will play in {left} seconds",
+  "@testIn": {
+    "placeholders": {
+      "left": {}
+    }
+  },
+  "testNow": "Test time…",
+  "testAdhan": "Test the adhan in a minute",
+  "testVoiceSub": "The alert \"It is now time for the {nameAr} prayer\" with your current settings, exactly as at prayer time",
+  "@testVoiceSub": {
+    "placeholders": {
+      "nameAr": {}
+    }
+  },
+  "testAdhanSubAndroid": "The adhan with your current settings (silent mode, flip and power button), exactly as at prayer time",
+  "testAdhanSub": "The adhan with your current settings, exactly as at prayer time",
+  "brandSamsung": "Samsung",
+  "samsung1": "Settings → Apps → Sabeel → Battery → choose \"Unrestricted\".",
+  "samsung2": "Settings → Device care → Battery → Background usage limits: remove Sabeel from \"Sleeping apps\" and \"Deep sleeping apps\", and add it to \"Never sleeping apps\".",
+  "samsung3": "Turn off \"Put unused apps to sleep\" if present.",
+  "samsungOpen": "Open Samsung's battery settings",
+  "brandXiaomi": "Xiaomi / Redmi / POCO",
+  "xiaomi1": "Settings → Apps → Manage apps → Sabeel → turn on \"Autostart\".",
+  "xiaomi2": "On the same page: Battery saver → choose \"No restrictions\".",
+  "xiaomi3": "Other permissions: allow \"Display pop-up windows while running in the background\" and \"Lock screen\".",
+  "xiaomi4": "Open recent apps and pull Sabeel's card down to lock it 🔒 so the system doesn't close it.",
+  "openAutostart": "Open the autostart page",
+  "brandOppo": "OPPO / realme",
+  "oppo1": "Settings → Apps → App management → Sabeel → Battery usage: turn on \"Allow background activity\" and \"Allow auto launch\".",
+  "oppo2": "Settings → Battery → More settings: turn off \"Optimize standby\" if possible.",
+  "lockRecent": "Lock Sabeel in recent apps 🔒.",
+  "brandVivo": "vivo / iQOO",
+  "vivo1": "Settings → Battery → Background power consumption: choose Sabeel → \"Allow high background power consumption\".",
+  "vivo2": "iManager → App manager → Autostart: turn on Sabeel.",
+  "openBackgroundPage": "Open the background-running page",
+  "brandHuawei": "Huawei / Honor",
+  "huawei1": "Settings → Battery → App launch → Sabeel: turn off \"Manage automatically\".",
+  "huawei2": "In the window that appears, turn on all three: Auto-launch, Secondary launch and Run in background.",
+  "openAppLaunch": "Open the app launch page",
+  "brandOneplus": "OnePlus",
+  "oneplus1": "Settings → Battery → Battery optimization → All apps → Sabeel → \"Don't optimize\".",
+  "oneplus2": "Settings → Apps → Sabeel → Battery usage: turn on \"Allow background activity\".",
+  "openSettingsManually": "Open the phone settings manually and follow the steps",
+  "recheck": "Check again",
+  "batteryPermissions": "Battery & permissions",
+  "batteryIntro": "Battery savers can stop the adhan while the app is closed. Check the following, then test the adhan again.",
+  "check": "Check",
+  "adhanEnabledInApp": "The adhan is turned on in the app",
+  "adhanEnabledHow": "Settings → Adhan → \"Adhan or voice alert at each prayer time\".",
+  "enable": "Turn on",
+  "notificationsAllowed": "Notifications are allowed",
+  "notificationsWhy": "Without them the adhan notification and its stop button don't appear.",
+  "open": "Open",
+  "exactAlarms": "Alarms & reminders (to the exact minute)",
+  "exactAlarmsWhy": "Without it the adhan may be minutes late or blocked by the system.",
+  "allow": "Allow",
+  "batteryUnrestricted": "Battery: unrestricted (not optimized)",
+  "batteryUnrestrictedHow": "On the page that opens: choose \"All apps\", then Sabeel → \"Don't optimize\" or \"Unrestricted\".",
+  "adhanWhenSilent": "Adhan while the phone is silent",
+  "on": "On",
+  "off": "Off",
+  "adhanSilentOnHint": "Uses the alarm volume: make sure the \"Alarm\" volume in the sound settings isn't zero.",
+  "adhanSilentOffHint": "In silent or vibrate mode only the notification appears, without sound.",
+  "yourPhone": "Your phone: {maker} {model}",
+  "@yourPhone": {
+    "placeholders": {
+      "maker": {},
+      "model": {}
+    }
+  },
+  "stepsByPhone": "Steps by phone model",
+  "stepsForYourPhone": "Steps for your phone",
+  "mostPhones": "Most phones: Settings → Apps → Sabeel → Battery → \"Unrestricted\". If your phone is one of the following, follow its steps too.",
+  "otherModels": "Other models",
+  "batteryFooter": "These same settings also fix the \"Day Planner\" reminders and the \"prayer is near\" voice alert, since they use the same adhan alarms. After setting them, tap \"Test the adhan in a minute\", close the app and turn off the screen.",
+  "ready": "Ready",
+  "needsSetup": "Needs setting",
+  "cannotCheck": "Can't be checked on this device",
+  "appInfo": "App info",
+  "quizLoadFailed": "Couldn't load the quizzes: {error}",
+  "@quizLoadFailed": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "timer": "Timer",
+  "secondsPerQuestion": "{seconds} seconds per question",
+  "@secondsPerQuestion": {
+    "placeholders": {
+      "seconds": {}
+    }
+  },
+  "mixed": "Mixed",
+  "mixedSub": "Questions from all sections",
+  "quizHeader": "Sabeel Quizzes",
+  "quizHeaderSub": "{roundSize} questions per round, each answer with its source in the app",
+  "@quizHeaderSub": {
+    "placeholders": {
+      "roundSize": {}
+    }
+  },
+  "rounds": "Rounds",
+  "accuracyPct": "{accuracy}%",
+  "@accuracyPct": {
+    "placeholders": {
+      "accuracy": {}
+    }
+  },
+  "accuracy": "Correct",
+  "dayStreak": "Day streak",
+  "longestStreak": "Longest streak",
+  "quizCatInfo": "{desc} • {count} questions",
+  "@quizCatInfo": {
+    "placeholders": {
+      "desc": {},
+      "count": {}
+    }
+  },
+  "notPlayed": "Not played",
+  "bestScore": "Best {best}/{roundSize}",
+  "@bestScore": {
+    "placeholders": {
+      "best": {},
+      "roundSize": {}
+    }
+  },
+  "result": "Result",
+  "quizNamed": "Quiz: {name}",
+  "@quizNamed": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "questionOf": "Question {i} of {count}",
+  "@questionOf": {
+    "placeholders": {
+      "i": {},
+      "count": {}
+    }
+  },
+  "runStreak": "🔥 {run} in a row",
+  "@runStreak": {
+    "placeholders": {
+      "run": {}
+    }
+  },
+  "optionLetters": "ABCD",
+  "correctAnswer": "Well done! Correct answer",
+  "timeUp": "Time's up",
+  "wrongAnswer": "Incorrect answer",
+  "theCorrectAnswer": "The correct answer: {answer}",
+  "@theCorrectAnswer": {
+    "placeholders": {
+      "answer": {}
+    }
+  },
+  "sourceLabel": "Source: {source}",
+  "@sourceLabel": {
+    "placeholders": {
+      "source": {}
+    }
+  },
+  "readMore": "Read more",
+  "next2": "Next",
+  "scoreExcellent": "Masha'Allah! An excellent score",
+  "scoreVeryGood": "Well done, a very good score",
+  "scoreGood": "Good, and it grows with review",
+  "scoreLow": "No problem, review the sources and try again",
+  "quizNamedQ": "Quiz «{name}»",
+  "@quizNamedQ": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "newRecord": "🏆 New record",
+  "best": "Best",
+  "longestRun": "Longest run",
+  "anotherRound": "Another round",
+  "shareResult": "Share the result",
+  "shareQuizTitle": "Sabeel Quizzes • {name}",
+  "@shareQuizTitle": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "shareQuizBody": "{stars}{stars2}\nI answered {score} of {total} questions",
+  "@shareQuizBody": {
+    "placeholders": {
+      "stars": {},
+      "stars2": {},
+      "score": {},
+      "total": {}
+    }
+  },
+  "shareQuizSub": "Questions from the app's content with their sources",
+  "reviewMissed": "Review what you missed",
+  "answerSource": "Answer: {answer}\n{source}",
+  "@answerSource": {
+    "placeholders": {
+      "answer": {},
+      "source": {}
+    }
+  },
+  "umrah": "Umrah",
+  "hajj": "Hajj",
+  "ihramMiqats": "Ihram & Miqats",
+  "map": "Map",
+  "dataLoadFailed": "Couldn't load the data",
+  "stepsInOrder": "{count} steps in order",
+  "@stepsInOrder": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "doneNofCount": "Done {n} of {count}",
+  "@doneNofCount": {
+    "placeholders": {
+      "n": {},
+      "count": {}
+    }
+  },
+  "clear": "Clear",
+  "collectedOn": "{note}\nCollected on {replaceAll}.",
+  "@collectedOn": {
+    "placeholders": {
+      "note": {},
+      "replaceAll": {}
+    }
+  },
+  "clearChecklistQ": "Clear the checklist?",
+  "clearChecklistWarn": "All the marks of {name} will be removed.",
+  "@clearChecklistWarn": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "hajjPhaseUmrah": "Before the days of Hajj: Umrah",
+  "hajjPhaseTarwiyah": "Day of Tarwiyah • 8 Dhu al-Hijjah",
+  "hajjPhaseArafah": "Day of Arafah and the night at Muzdalifah • 9 Dhu al-Hijjah",
+  "hajjPhaseNahr": "Day of Sacrifice • 10 Dhu al-Hijjah",
+  "hajjPhaseTashreeq": "Days of Tashreeq • 11–13 Dhu al-Hijjah",
+  "beforeTravel": "Before traveling",
+  "rukunWajibSunnah": "Pillar, obligation and Sunnah",
+  "khilaf": "Differing views",
+  "khilafNote": "Scholars differ on the ruling of this step; what is given is the majority view or the strongest view according to the source.",
+  "nusukTypes": "Types of rites: Tamattu', Qiran, Ifrad",
+  "nusukTypesSub": "The guide follows Tamattu', noting the differences",
+  "bestKhilaf": "Scholars differ on which is best",
+  "hadyRequired": "Must offer a sacrifice (hady)",
+  "noHady": "No sacrifice (hady) required",
+  "wajib": "Obligatory",
+  "previous": "Previous",
+  "issueKhilaf": "Scholars differ on this issue",
+  "onTheMap": "{name} on the map",
+  "@onTheMap": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "miqatsOnMap": "The miqats on the map",
+  "whatToDo": "What to do",
+  "forQiranIfrad": "For Qiran and Ifrad",
+  "duasEvidence": "Adhkar, duas and evidence",
+  "commonMistakes": "Common mistakes",
+  "checklist": "Checklist",
+  "sources": "Sources",
+  "quranRef": "The Noble Quran • {surah} {ayah}",
+  "@quranRef": {
+    "placeholders": {
+      "surah": {},
+      "ayah": {}
+    }
+  },
+  "fullHadith": "The full hadith",
+  "takhrijTitle": "Sources",
+  "hadithNotFound": "Couldn't find the hadith.",
+  "sBaqarah": "Al-Baqarah",
+  "sMaidah": "Al-Ma'idah",
+  "sHajj": "Al-Hajj",
+  "sFath": "Al-Fath",
+  "surahN": "Surah {n}",
+  "@surahN": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "ihramProhibitions": "Prohibitions of Ihram",
+  "permitted": "Permitted",
+  "miqatsPlaces": "The miqats (places)",
+  "miqatFor": "For {forWhom} • about {km} km from Makkah",
+  "@miqatFor": {
+    "placeholders": {
+      "forWhom": {},
+      "km": {}
+    }
+  },
+  "latLngApprox": "{lat}° N, {lng}° E{approx}",
+  "@latLngApprox": {
+    "placeholders": {
+      "lat": {},
+      "lng": {},
+      "approx": {}
+    }
+  },
+  "approx": " (approximate)",
+  "onMap": "On the map",
+  "hajjBag": "The pilgrim's bag",
+  "mashairMap": "Map of the holy sites and miqats",
+  "miqatName": "Miqat {name}",
+  "@miqatName": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "mashair": "Holy sites",
+  "miqatsMadinah": "Miqats and Madinah",
+  "satellite": "Satellite",
+  "toVisit": "To visit",
+  "ofMashair": "One of the holy sites",
+  "latLng": "{lat}° N, {lng}° E",
+  "@latLng": {
+    "placeholders": {
+      "lat": {},
+      "lng": {}
+    }
+  },
+  "forWhom": "For {forWhom}",
+  "@forWhom": {
+    "placeholders": {
+      "forWhom": {}
+    }
+  },
+  "toneCream": "Cream paper",
+  "toneWhite": "White",
+  "toneNavy": "Night navy",
+  "toneBrown": "Night brown",
+  "toneCharcoal": "Night charcoal",
+  "mushafHint": "Long-press any verse to read its tafsir, listen to it or bookmark it",
+  "readingPosRemoved": "Reading position removed",
+  "readingPosSavedPage": "Reading position saved: page {page}",
+  "@readingPosSavedPage": {
+    "placeholders": {
+      "page": {}
+    }
+  },
+  "listenFromPageStart": "Listen from the start of the page",
+  "saveReadingPosHere": "Save the reading position here",
+  "removePageBookmark": "Remove the page bookmark",
+  "addPageBookmark": "Bookmark the page",
+  "listenFromAyah": "Listen from this verse",
+  "readingPosSaved": "Reading position saved",
+  "removeBookmark": "Remove the bookmark",
+  "addAyahBookmark": "Bookmark the verse",
+  "juzHizb": "Juz' {page} • {quarter}Hizb {hizb}",
+  "@juzHizb": {
+    "placeholders": {
+      "page": {},
+      "quarter": {},
+      "hizb": {}
+    }
+  },
+  "quarterOf": "quarter of ",
+  "halfOf": "half of ",
+  "threeQuartersOf": "three quarters of ",
+  "back": "Back",
+  "index": "Index",
+  "saveReadingPos": "Save the reading position",
+  "listen": "Listen",
+  "appearanceBrightness": "Appearance & brightness",
+  "basmala": "Basmala",
+  "ayahShort": "Verse {ayah}",
+  "@ayahShort": {
+    "placeholders": {
+      "ayah": {}
+    }
+  },
+  "pageLoadFailed": "Couldn't load page {page}\nMake sure you're connected to the internet",
+  "@pageLoadFailed": {
+    "placeholders": {
+      "page": {}
+    }
+  },
+  "retry": "Retry",
+  "mushafColors": "Mushaf colors",
+  "mushafAutoDesc": "Day: cream paper • Night: {label} (follows the app's mode)",
+  "@mushafAutoDesc": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "mushafDimPct": "{mushafDim}%",
+  "@mushafDimPct": {
+    "placeholders": {
+      "mushafDim": {}
+    }
+  },
+  "pageBrightness": "Page brightness (doesn't change the phone's brightness)",
+  "pages": "Pages",
+  "pageShortN": "p. {number}",
+  "@pageShortN": {
+    "placeholders": {
+      "number": {}
+    }
+  },
+  "startsAtSurah": "Starts at Surah {name}",
+  "@startsAtSurah": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "pageShortJ": "p. {j}",
+  "@pageShortJ": {
+    "placeholders": {
+      "j": {}
+    }
+  },
+  "pageN": "Page {p}",
+  "@pageN": {
+    "placeholders": {
+      "p": {}
+    }
+  },
+  "surahJuz": "Surah {name} • Juz' {p}",
+  "@surahJuz": {
+    "placeholders": {
+      "name": {},
+      "p": {}
+    }
+  },
+  "goToPage": "Go to page",
+  "prophetsAtlas": "Atlas of the Prophets' Stories",
+  "downloadStoriesOffline": "Download the stories to listen offline",
+  "storiesComingSoon": "The stories will be added soon",
+  "prophetsAtlasSub": "The stories' places on the map: Makkah, Jerusalem, Egypt, Madyan…",
+  "savedOnPhone": "Saved on the phone",
+  "downloadThisStory": "Download this story",
+  "andSep": " and ",
+  "downloadingStories": "Downloading the stories in {voices}'s voice",
+  "@downloadingStories": {
+    "placeholders": {
+      "voices": {}
+    }
+  },
+  "storyProgress": "{nameAr}{progress}%",
+  "@storyProgress": {
+    "placeholders": {
+      "nameAr": {},
+      "progress": {}
+    }
+  },
+  "storyOfBullet": "Story of {nameAr} • ",
+  "@storyOfBullet": {
+    "placeholders": {
+      "nameAr": {}
+    }
+  },
+  "storiesSaved": "{saved} of {male} stories saved",
+  "@storiesSaved": {
+    "placeholders": {
+      "saved": {},
+      "male": {}
+    }
+  },
+  "megabytes": "{mb} MB",
+  "@megabytes": {
+    "placeholders": {
+      "mb": {}
+    }
+  },
+  "storiesDownloadHint": "25 recorded stories. Downloading over Wi-Fi is recommended; the download continues if you leave the app.",
+  "voiceMaleNabil": "Male voice (Nabil)",
+  "voiceFemaleAreen": "Female voice (Areen)",
+  "bothVoices": "Both voices",
+  "downloadAllStories": "Download all the stories",
+  "deleteSavedStories": "Delete the saved stories",
+  "deleteSavedStoriesWarn": "The story recordings will be deleted from the phone; you can download them again at any time.",
+  "storyPlacesMap": "The story's places on the map",
+  "nextStory": "Next story: {nameAr}",
+  "@nextStory": {
+    "placeholders": {
+      "nameAr": {}
+    }
+  },
+  "startsInSeconds": "Starts in {secondsLeft} seconds",
+  "@startsInSeconds": {
+    "placeholders": {
+      "secondsLeft": {}
+    }
+  },
+  "stopReading": "Stop reading",
+  "listenStory": "Listen to the story",
+  "male": "Male",
+  "female": "Female",
+  "autoplayOn": "Autoplay on: the next story starts when the current one ends",
+  "autoplayOff": "Autoplay turned off",
+  "recordedVoice": "🎙 Recorded in {narrationVoice}'s voice",
+  "@recordedVoice": {
+    "placeholders": {
+      "narrationVoice": {}
+    }
+  },
+  "voiceSettings": "Voice settings",
+  "fromQuranAyat": "From the verses of the Noble Quran",
+  "lessons": "Lessons",
+  "surahRange": "Surah {name} ({from}{to})",
+  "@surahRange": {
+    "placeholders": {
+      "name": {},
+      "from": {},
+      "to": {}
+    }
+  },
+  "listenRecitation": "Listen to the recitation",
+  "maleSuffix": " • male",
+  "femaleSuffix": " • female",
+  "storyVoiceSettings": "Story reading voice settings",
+  "maleVoice": "Male voice",
+  "femaleVoice": "Female voice",
+  "deviceVoice": "Voice from the device voices",
+  "oneArabicVoice": "Your device has one Arabic voice. For more voices (including male voices): Settings → Text-to-speech → Google engine → Install voice data → Arabic.",
+  "pitch": "Pitch",
+  "pitchDeep": "Deep",
+  "pitchHigh": "High",
+  "pitchNormal": "Normal",
+  "deeper": "Deeper",
+  "higher": "Higher",
+  "readingSpeed": "Reading speed",
+  "slower": "Slower",
+  "faster": "Faster",
+  "tryIt": "Try it",
+  "restoreDefaults": "Restore the default settings",
+  "mJan": "January",
+  "mFeb": "February",
+  "mMar": "March",
+  "mApr": "April",
+  "mMay": "May",
+  "mJun": "June",
+  "mJul": "July",
+  "mAug": "August",
+  "mSep": "September",
+  "mOct": "October",
+  "mNov": "November",
+  "mDec": "December",
+  "last7Days": "Last 7 days",
+  "fivePrayerDays": "Days with all five prayers",
+  "fajrInMosque": "Fajr at the mosque",
+  "completeDays": "Complete days",
+  "completeDaysSub": "The five prayers + morning and evening adhkar + your tasbeeh wird",
+  "loggedPrayers": "Your logged prayers ({total} prayers)",
+  "@loggedPrayers": {
+    "placeholders": {
+      "total": {}
+    }
+  },
+  "logPrayersHint": "Log your prayers from the Prayer Times tab to see them here.",
+  "percentT": "{total}%",
+  "@percentT": {
+    "placeholders": {
+      "total": {}
+    }
+  },
+  "tasbeehCount": "{today} tasbeeh",
+  "@tasbeehCount": {
+    "placeholders": {
+      "today": {}
+    }
+  },
+  "sunanOf": "{sunan} of {count} Sunnah prayers",
+  "@sunanOf": {
+    "placeholders": {
+      "sunan": {},
+      "count": {}
+    }
+  },
+  "sunanSub": "The regular Sunnahs, Duha and Witr",
+  "readFromMushaf": "Read from the Mushaf",
+  "statsPrivacy": "Your data is stored on your device only, and is never sent anywhere.",
+  "dayWord": "day",
+  "daysInRow": "days in a row",
+  "memorizedOf": "Memorized {n} of {total}",
+  "@memorizedOf": {
+    "placeholders": {
+      "n": {},
+      "total": {}
+    }
+  },
+  "arbaeenIntro": "Forty-two hadiths compiled by An-Nawawi (d. 676 AH), known as \"the Forty\" by approximation.",
+  "arbaeenSourceNote": "The text is from a vocalized edition of the Forty (the hadith-json repository), checked in full against the Dar al-Minhaj edition (OpenITI copy) and the wording of the two Sahihs included in the app, with differences corrected. The lessons are quoted verbatim from Ibn Rajab al-Hanbali's «Jami' al-'Ulum wal-Hikam» in the Islamic Library on IslamWeb, with a link for each hadith.",
+  "hadithNum": "Hadith {number}",
+  "@hadithNum": {
+    "placeholders": {
+      "number": {}
+    }
+  },
+  "arbaeenShareTitle": "An-Nawawi's Forty • {number} • {takhrij}",
+  "@arbaeenShareTitle": {
+    "placeholders": {
+      "number": {},
+      "takhrij": {}
+    }
+  },
+  "narratedBy": "Narrated by {narrator}",
+  "@narratedBy": {
+    "placeholders": {
+      "narrator": {}
+    }
+  },
+  "gradeByNawawi": "Its grade according to An-Nawawi: {grade}",
+  "@gradeByNawawi": {
+    "placeholders": {
+      "grade": {}
+    }
+  },
+  "nawawiSaid": "An-Nawawi said",
+  "memorizedThis": "I memorized this hadith",
+  "hadithCopied": "Hadith copied",
+  "chainDiscussed": "Its chain has been discussed",
+  "inSahihayn": "In the two Sahihs",
+  "originInSahihayn": "Its origin is in the two Sahihs",
+  "sahihaynNumbering": "With Muhammad Fu'ad Abd al-Baqi's numbering for Sahih Muslim and the well-known numbering for Sahih al-Bukhari; the wording may differ slightly from An-Nawawi's.",
+  "hadithLessons": "Lessons from the hadith",
+  "ibnRajabSource": "Ibn Rajab, Jami' al-'Ulum wal-Hikam — IslamWeb",
+  "hadithOpenFailed": "Couldn't open the hadith",
+  "sabeelAppBar": "Sabeel — ask about a verse, hadith or ruling",
+  "sabeelHint": "e.g. how do I change the adhan voice, تفسير آية الكرسي, غزوة بدر",
+  "fiqhDisclaimer": "Your question is about a religious ruling: these are texts and quotes from published fatwas with their sources, for information only — not a fatwa for your case. Ask scholars or the Dar al-Ifta in your country.",
+  "sabeelNoResult": "No results. Try a word from the verse or hadith (in Arabic), or the surah name and verse number (e.g. البقرة 255).",
+  "sabeelAyatHeader": "📖 Verses and their tafsir (Al-Tafsir Al-Muyassar)",
+  "sabeelMoreResults": "There are more results; add a word to narrow the search.",
+  "sabeelHadithHeader": "📜 From the authentic hadiths (Bukhari and Muslim)",
+  "sabeelHowToHeader": "🧭 How to use the app",
+  "sabeelLibraryHeader": "📚 From the app's content",
+  "moreCount": "More ({count})",
+  "@moreCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "howToAsk": "How do you ask Sabeel?",
+  "howToAskBody": "• How to use the app: ask in English, e.g. \"how do I change the adhan voice\", \"adhan not working\", \"monthly timetable\", and you get the steps with an \"Open\" button.\n• Content (in Arabic): the Quran, tafsir, hadith and the app's sections are in Arabic, so search them in Arabic:\n  – A verse's tafsir: its name (آية الكرسي) or the surah and verse number (الكهف 10).\n  – A topic: one or more words (الصبر، بر الوالدين) to see the verses, their tafsir and hadiths.\n  – A hadith: part of its text (إنما الأعمال بالنيات).\n  – A fiqh question (المسح على الجوارب), an event of the Seerah or a battle (غزوة بدر), a Companion (كيف أسلم أبو بكر), a Prophet or a dua.\nIt works offline, and quotes the texts from their sources as they are.",
+  "sabeelDisclaimer": "Sabeel is an automatic text search, not a mufti. Sources: the Mushaf (Hafs narration), Al-Tafsir Al-Muyassar — King Fahd Glorious Quran Printing Complex, Sahih al-Bukhari and Sahih Muslim, and the app's sections with the sources given in each section.",
+  "tafsirMuyassar": "Al-Tafsir Al-Muyassar",
+  "inMushaf": "In the Mushaf",
+  "ayahTafsirCopied": "Verse and tafsir copied",
+  "openBtn": "Open",
+  "openPage": "Open the page",
+  "readInSection": "Read in its section",
+  "dayOneR": "1 day",
+  "dayTwoR": "2 days",
+  "nightOne": "1 night",
+  "nightTwo": "2 nights",
+  "nightsFew": "{n} nights",
+  "@nightsFew": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "nightsMany": "{n} nights",
+  "@nightsMany": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "ramadanYear": "Ramadan {hYear} AH",
+  "@ramadanYear": {
+    "placeholders": {
+      "hYear": {}
+    }
+  },
+  "dayOfLen": "Day {hDay} of {len}",
+  "@dayOfLen": {
+    "placeholders": {
+      "hDay": {},
+      "len": {}
+    }
+  },
+  "ramadanNextYear": "Ramadan {nextYear} AH",
+  "@ramadanNextYear": {
+    "placeholders": {
+      "nextYear": {}
+    }
+  },
+  "inDaysLeft": "{inDays} left",
+  "@inDaysLeft": {
+    "placeholders": {
+      "inDays": {}
+    }
+  },
+  "startsApprox": "Starts around {nextStart}",
+  "@startsApprox": {
+    "placeholders": {
+      "nextStart": {}
+    }
+  },
+  "qiyam": "Night prayer",
+  "fastedToday": "I fasted today",
+  "taraweeh": "Taraweeh prayer",
+  "didntPray": "I didn't pray",
+  "rakahsN": "{r} rak'ahs",
+  "@rakahsN": {
+    "placeholders": {
+      "r": {}
+    }
+  },
+  "qiyamTahajjud": "I prayed at night (Tahajjud)",
+  "thisMonthN": "This month: {qiyamMonth}",
+  "@thisMonthN": {
+    "placeholders": {
+      "qiyamMonth": {}
+    }
+  },
+  "ramadanStats": "Ramadan {shownYear} AH statistics",
+  "@ramadanStats": {
+    "placeholders": {
+      "shownYear": {}
+    }
+  },
+  "fastDays": "Fasting days",
+  "taraweehNights": "Taraweeh nights\n{rakahs} rak'ahs",
+  "@taraweehNights": {
+    "placeholders": {
+      "rakahs": {}
+    }
+  },
+  "tahajjudNights": "Tahajjud nights",
+  "ramadanLegend": "🍽️ Fast  •  🕌 Taraweeh  •  ✨ Tahajjud  •  Gold frame: the last ten nights",
+  "nextWhiteDays": "The next White Days",
+  "startsToday": "Start today",
+  "afterDays": "In {inDays}",
+  "@afterDays": {
+    "placeholders": {
+      "inDays": {}
+    }
+  },
+  "didYouFast": "{d} • did you fast it?",
+  "@didYouFast": {
+    "placeholders": {
+      "d": {}
+    }
+  },
+  "remindEveningBefore": "Remind me the evening before",
+  "remindEveningBeforeSub": "The night before each set of White Days",
+  "statsYear": "{hYear} AH statistics • {total}",
+  "@statsYear": {
+    "placeholders": {
+      "hYear": {},
+      "total": {}
+    }
+  },
+  "onAtlas": "On the atlas",
+  "downloadGhazawatOffline": "Download the battles to listen offline",
+  "dataLoadFailedE": "Couldn't load the data: {error}",
+  "@dataLoadFailedE": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "downloadingGhazawat": "Downloading the battles • {doneFiles} of {totalFiles}",
+  "@downloadingGhazawat": {
+    "placeholders": {
+      "doneFiles": {},
+      "totalFiles": {}
+    }
+  },
+  "ghazawatDownloadHint": "{count} battles in Mazen's voice (Arabic), about {totalMB} MB. Downloading over Wi-Fi is recommended.",
+  "@ghazawatDownloadHint": {
+    "placeholders": {
+      "count": {},
+      "totalMB": {}
+    }
+  },
+  "noGhazawatSaved": "No battles saved yet",
+  "savedNofCount": "Saved {n} of {count}",
+  "@savedNofCount": {
+    "placeholders": {
+      "n": {},
+      "count": {}
+    }
+  },
+  "allGhazawatSaved": "All the battles are saved",
+  "downloadAllGhazawat": "Download all the battles",
+  "downloadRest": "Download the rest",
+  "deleteSavedGhazawat": "Delete the saved battles",
+  "deleteSavedGhazawatWarn": "The battle recordings will be deleted from the phone; you can download them again at any time.",
+  "yearAH": "{year} AH",
+  "@yearAH": {
+    "placeholders": {
+      "year": {}
+    }
+  },
+  "truceNotBattle": "A truce, not a battle",
+  "muslims": "The Muslims",
+  "opposingSide": "Opposing side",
+  "otherSide": "The other side",
+  "outcome": "Outcome",
+  "location": "Location",
+  "fromQuran": "From the Noble Quran",
+  "fromSahihayn": "From the two Sahihs",
+  "datesRefs": "References for dates and numbers",
+  "datesNote": "Dates and numbers follow the best-known view among the Seerah scholars; historians may differ.",
+  "audioSoon": "Audio recording coming soon",
+  "listenShort": "Listen",
+  "surahNameRange": "Surah {name} {range}",
+  "@surahNameRange": {
+    "placeholders": {
+      "name": {},
+      "range": {}
+    }
+  },
+  "seerahSourceNote": "We relied on the Encyclopedia of the Prophet's Seerah in the Islamic Library on IslamWeb, and on the fatwas of IslamWeb, Ibn Baz and IslamQA, which quote Ibn Hisham's Seerah, Al-Bidayah wan-Nihayah, Ar-Raheeq Al-Makhtum and Zad al-Ma'ad. Each event links to its sources.",
+  "eventsWord": "events",
+  "stagesWord": "stages",
+  "yearsWord": "years",
+  "eventsCount": "{count} events",
+  "@eventsCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "mostKnownView": "Best-known view",
+  "ayahWord": "Verse",
+  "approxPlace": " (approximate location)",
+  "mostKnownViewColon": "Best-known view: ",
+  "readBattle": "Read the battle",
+  "agreedPart": "The agreed-upon part",
+  "maternalLineage": "His ﷺ lineage on his mother's side",
+  "familyTree": "Family tree",
+  "familyTreeHint": "Tap any name to read about him, or choose a Companion to see where his lineage meets.",
+  "aboveAdnan": "… Above Adnan the genealogists differ, and there is no disagreement that he is a descendant of Isma'il son of Ibrahim, peace be upon them.",
+  "tenMeeting": "Where the lineages of the Ten Promised Paradise meet",
+  "tenMeetingSub": "All of them are from Quraysh, and each one's lineage meets the Prophet's ﷺ at one of his ancestors.",
+  "nasabChainInfo": "From Muhammad ﷺ to Adnan • {count} forefathers",
+  "@nasabChainInfo": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "messengerOfAllah": "The Messenger of Allah",
+  "hisFather": "His father ﷺ",
+  "quraysh": "Quraysh",
+  "motherMeets": "Where his mother's ﷺ lineage meets",
+  "meetsHere": "Meets here: {name}",
+  "@meetsHere": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "radiyAllah": "{name} (may Allah be pleased with him)",
+  "@radiyAllah": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "meetsProphetAt": "Meets the Prophet ﷺ at:",
+  "nasabSourceNote": "The chain of lineage as given by Al-Bukhari in the chapter on the Prophet's ﷺ mission; the notes on the forefathers are summarized from Ibn Hajar's commentary on that chapter in Fath al-Bari, and what is introduced with \"it was said\" is among the views he quotes from linguists and genealogists. Where the Companions' lineages meet is taken from Fath al-Bari, Siyar A'lam an-Nubala' and Ibn Hisham's Seerah.",
+  "storyPlaces": "Places of the story of {nameAr}",
+  "@storyPlaces": {
+    "placeholders": {
+      "nameAr": {}
+    }
+  },
+  "ghazawatOnMap": "The Prophet's ﷺ battles on the map",
+  "seerahPlaces": "Places of the Seerah",
+  "prophetsWord": "Prophets",
+  "ghazawatWord": "Battles",
+  "seerahWord": "Seerah",
+  "sourceSurah": "Source: Surah {source}",
+  "@sourceSurah": {
+    "placeholders": {
+      "source": {}
+    }
+  },
+  "storyOf": "Story of {nameAr}",
+  "@storyOf": {
+    "placeholders": {
+      "nameAr": {}
+    }
+  },
+  "date": "Date",
+  "place": "Place",
+  "placeApprox": "{place} — the location on the map is approximate",
+  "@placeApprox": {
+    "placeholders": {
+      "place": {}
+    }
+  },
+  "asbabMethodNote": "Here we limited ourselves to the narrations of Sahih al-Bukhari and Sahih Muslim that state the verse was revealed about a specific event (\"so it was revealed\", \"so Allah revealed\", \"it was revealed about…\") and mention the verse itself. A verse may have another authentic reason outside the two Sahihs, a single verse may have several reasons, and some scholars hold that a Companion's saying \"it was revealed about such-and-such\" may mean tafsir rather than a reason. The Makki/Madani classification follows the Madinah Mushaf (King Fahd Complex); some surahs are disputed among scholars.",
+  "narrationOne": "1 narration",
+  "narrationTwo": "2 narrations",
+  "narrationsFew": "{n} narrations",
+  "@narrationsFew": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "narrationsMany": "{n} narrations",
+  "@narrationsMany": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "asbabFullTitle": "Reasons for Revelation, Makki and Madani",
+  "meccanSurah": "Makki surah",
+  "medinanSurah": "Madani surah",
+  "sahihNarration": "Authentic narration",
+  "asbabHeader": "Reasons for revelation from Sahih al-Bukhari and Muslim in {count} surahs",
+  "@asbabHeader": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "hasSabab": "Has an authentic reason for revelation",
+  "asbabSurahInfo": "{count} • {count2} about the reason for revelation",
+  "@asbabSurahInfo": {
+    "placeholders": {
+      "count": {},
+      "count2": {}
+    }
+  },
+  "asbabSurahInfo2": "{meccan} • {count} • its order in the Mushaf {number}",
+  "@asbabSurahInfo2": {
+    "placeholders": {
+      "meccan": {},
+      "count": {},
+      "number": {}
+    }
+  },
+  "noSababHere": "No narration about it in the two Sahihs among what's collected here",
+  "asbabCountSahihayn": "{count} about the reason for revelation from the two Sahihs",
+  "@asbabCountSahihayn": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "noSababNote": "We didn't find a narration in Sahih al-Bukhari or Sahih Muslim stating a reason for the revelation of a verse of this surah and mentioning it. That doesn't mean it has none: most of the Quran was revealed without a specific occasion, and a reason may be authentic outside the two Sahihs.",
+  "pageTwo": "2 pages",
+  "pagesFew": "{n} pages",
+  "@pagesFew": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "aWeek": "a week",
+  "aMonth": "a month",
+  "twoMonths": "two months",
+  "dDays": "{d} days",
+  "@dDays": {
+    "placeholders": {
+      "d": {}
+    }
+  },
+  "khatmaTitle2": "Daily Wird & Khatma",
+  "khatmaSub": "Set your khatma's duration and we'll work out your daily wird",
+  "yourWirdToday": "Your wird today",
+  "onPlan": "You're on plan • khatma {mushafPages}%",
+  "@onPlan": {
+    "placeholders": {
+      "mushafPages": {}
+    }
+  },
+  "behindPlan": "{left} left to catch up with your plan",
+  "@behindPlan": {
+    "placeholders": {
+      "left": {}
+    }
+  },
+  "khatmaInfo": "Khatma in {khatmaDays} • day {khatmaDay}",
+  "@khatmaInfo": {
+    "placeholders": {
+      "khatmaDays": {},
+      "khatmaDay": {}
+    }
+  },
+  "reachedPage": "You've reached page {khatmaPage}",
+  "@reachedPage": {
+    "placeholders": {
+      "khatmaPage": {}
+    }
+  },
+  "khatmaDailyInfo": "Your daily wird {khatmaDaily} • needed by today: page {khatmaTarget}",
+  "@khatmaDailyInfo": {
+    "placeholders": {
+      "khatmaDaily": {},
+      "khatmaTarget": {}
+    }
+  },
+  "continueFromPage": "Continue from page {next}",
+  "@continueFromPage": {
+    "placeholders": {
+      "next": {}
+    }
+  },
+  "khatmaIntro": "Choose the khatma's duration; we'll work out each day's wird and follow your progress automatically from the Mushaf pages you read.",
+  "changeDuration": "Change the duration (starts a new khatma)",
+  "khatmaDuration": "Khatma duration",
+  "khatmasDone": "Khatmas completed",
+  "pagesToday": "Pages today",
+  "pagesWeek": "Pages this week",
+  "remindWird": "Remind me of my wird every day",
+  "remindWirdSub": "Half an hour after the Fajr prayer",
+  "stopPlan": "Stop the plan",
+  "khatmaNote": "A page counts as read when you open it in the Mushaf. The khatma is complete when you reach the last page after reading the Mushaf in order.",
+  "newKhatmaQ": "A new khatma?",
+  "newKhatmaWarn": "A new khatma in {days} will start from the first page.",
+  "@newKhatmaWarn": {
+    "placeholders": {
+      "days": {}
+    }
+  },
+  "start": "Start",
+  "gigabytes": "{e9} GB",
+  "@gigabytes": {
+    "placeholders": {
+      "e9": {}
+    }
+  },
+  "megabytesE": "{e6} MB",
+  "@megabytesE": {
+    "placeholders": {
+      "e6": {}
+    }
+  },
+  "deleteRecitations": "Delete the saved recitations",
+  "deleteRecitationsWarn": "What you downloaded in {name}'s voice will be deleted from the phone. You can download it again at any time.",
+  "@deleteRecitationsWarn": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "downloadsAppOnly": "Downloading is available in the Android and iPhone app.",
+  "downloadsIntro": "Download the whole Mushaf or selected surahs to listen without an internet connection. Downloading over Wi-Fi is recommended, keeping the app open until it finishes.",
+  "otherRecitations": "Other saved recitations",
+  "currentReciter": "Current reciter",
+  "fullMushafSaved": "The whole Mushaf is saved on the phone",
+  "savedSurahs": "Saved: {ready} of 114 surahs",
+  "@savedSurahs": {
+    "placeholders": {
+      "ready": {}
+    }
+  },
+  "spaceUsed": "Space used: {size}",
+  "@spaceUsed": {
+    "placeholders": {
+      "size": {}
+    }
+  },
+  "stopping": "Stopping…",
+  "downloadingSurah": "Downloading Surah {name} • {progress}%",
+  "@downloadingSurah": {
+    "placeholders": {
+      "name": {},
+      "progress": {}
+    }
+  },
+  "downloadFullMushaf": "Download the whole Mushaf (≈ {id})",
+  "@downloadFullMushaf": {
+    "placeholders": {
+      "id": {}
+    }
+  },
+  "completeDownload": "Complete the download",
+  "mushafPagesForReading": "Mushaf pages for reading",
+  "mushafPagesSaved": "The whole Mushaf is saved on the phone (604 pages).",
+  "mushafPagesProgress": "Saved {savedCount} of 604 pages • the full size is about 66 MB",
+  "@mushafPagesProgress": {
+    "placeholders": {
+      "savedCount": {}
+    }
+  },
+  "downloadWholeMushaf": "Download the whole Mushaf",
+  "deletePages": "Delete the pages",
+  "decimalSep": ".",
+  "enterPriceFirst": "Enter the price of a gram of {bySilver} first",
+  "@enterPriceFirst": {
+    "placeholders": {
+      "bySilver": {}
+    }
+  },
+  "silver": "silver",
+  "gold24": "24k gold",
+  "zakatDue": "Zakat due",
+  "belowNisab": "Your wealth hasn't reached the nisab",
+  "zakatTotal": "Your zakatable wealth: {total} • Nisab: {nisab}",
+  "@zakatTotal": {
+    "placeholders": {
+      "total": {},
+      "nisab": {}
+    }
+  },
+  "pricesToday": "Today's prices (per gram)",
+  "gold24k": "24k gold",
+  "pureSilver": "Pure silver",
+  "nisabGold": "Nisab by gold (85 grams)",
+  "nisabSilver": "By silver (595 grams)",
+  "heldYear": "Your wealth held for a full lunar year",
+  "cash": "Cash (in hand, in the bank and savings)",
+  "debtsOwed": "Debts owed to you that you expect to be repaid",
+  "tradeGoods": "Value of trade goods (merchandise for sale)",
+  "goldSilverGrams": "Gold and silver (in grams)",
+  "k24": "24k",
+  "k21": "21k",
+  "k18": "18k",
+  "silverCap": "Silver",
+  "deducted": "Deducted",
+  "debtsDue": "Debts you owe that are due now",
+  "howCalculated": "How is it calculated?",
+  "zakatHow": "• Zakat is due when wealth reaches the nisab and a full Hijri year has passed over it.\n• It is a quarter of a tenth (2.5%) of the total zakatable wealth.\n• Gold is converted to its 24k equivalent and valued at today's price.\n• «ليس فيما دون خمس أواقٍ صدقة» — Sahih al-Bukhari 1405, Sahih Muslim 979.",
+  "zakatDisclaimer": "An approximate calculation to help you. Scholars differ about gold jewelry in use; in special cases ask scholars or the Dar al-Ifta.",
+  "sahihHadiths": "Authentic Hadiths",
+  "search": "Search",
+  "savedHadiths": "Saved",
+  "bukhari": "Sahih al-Bukhari",
+  "muslim": "Sahih Muslim",
+  "booksCount": "Books ({count})",
+  "@booksCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "sahihaynIntro": "By scholarly consensus the two Sahihs are the most authentic hadith books. The full Arabic text with the standard hadith numbers.",
+  "hadithText": "Hadith text",
+  "withIsnad": "With the chain",
+  "removeSaved": "Remove from saved",
+  "hadithCopyText": "{matn}\n\n[{name}, no. {number}]",
+  "@hadithCopyText": {
+    "placeholders": {
+      "matn": {},
+      "name": {},
+      "number": {}
+    }
+  },
+  "searchHadith": "Search the hadiths",
+  "searchHadithHint": "Type one or more words (in Arabic), e.g. الكلمة الطيبة",
+  "bukhariShort": "Bukhari",
+  "muslimShort": "Muslim",
+  "noResultsFound": "No results found",
+  "first150": " (first 150)",
+  "savedHadithsTitle": "Saved Hadiths",
+  "noSavedHadiths": "You haven't saved any hadiths yet. Tap 🔖 on any hadith to save it.",
+  "sixShawwal": "Six days of Shawwal",
+  "mondayFast": "Monday fast",
+  "thursdayFast": "Thursday fast",
+  "inTwoDays": "In 2 days",
+  "inNDaysFew": "In {n} days",
+  "@inNDaysFew": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "inNDaysMany": "In {n} days",
+  "@inNDaysMany": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "occasionsFullTitle": "Occasions & Sunnah Fasts",
+  "nextOccasion": "Next occasion",
+  "todayIs": "Today: {fastToday}",
+  "@todayIs": {
+    "placeholders": {
+      "fastToday": {}
+    }
+  },
+  "didYouFastToday": "Did you fast today?",
+  "fastedThisYear": "Voluntary fasts this Hijri year: {count} {count2}",
+  "@fastedThisYear": {
+    "placeholders": {
+      "count": {},
+      "count2": {}
+    }
+  },
+  "daysWord": "days",
+  "daysWord2": "days",
+  "monThuFast": "Monday & Thursday fasts",
+  "remindOccasions": "Remind me of occasions and fasting days",
+  "remindOccasionsSub": "Arafah, Ashura, Tasu'a and others, the evening before",
+  "remindMonThu": "Remind me to fast Mondays and Thursdays",
+  "hijriAstroNote": "Dates are by astronomical calculation and may differ by a day from the moon sighting in your country; you can adjust them in Settings (Hijri date adjustment).",
+  "hajjStepByStep": "Hajj & Umrah guide, step by step",
+  "wdSatS": "Sat",
+  "wdSunS": "Sun",
+  "wdMonS": "Mon",
+  "wdTueS": "Tue",
+  "wdWedS": "Wed",
+  "wdThuS": "Thu",
+  "wdFriS": "Fri",
+  "newYear": "New Year",
+  "startOfMonth": "Start of {hMonth}",
+  "@startOfMonth": {
+    "placeholders": {
+      "hMonth": {}
+    }
+  },
+  "hijriMonthYear": "{hMonth} {hYear} AH",
+  "@hijriMonthYear": {
+    "placeholders": {
+      "hMonth": {},
+      "hYear": {}
+    }
+  },
+  "hijriMonthsYear": "{hMonth} – {hMonth2} {hYear} AH",
+  "@hijriMonthsYear": {
+    "placeholders": {
+      "hMonth": {},
+      "hMonth2": {},
+      "hYear": {}
+    }
+  },
+  "backToToday": "Back to today",
+  "inThisMonth": "This month",
+  "hijriCalcNote": "The Hijri date is by astronomical calculation; you can adjust it by a day or two in Settings according to the moon sighting in your country.",
+  "startOfPrefix": "Start of ",
+  "noOccasionToday": "No occasion on this day",
+  "compassDenied": "Compass access wasn't allowed. Allow access to \"Motion & Orientation\" and try again.",
+  "noCompassBrowser": "No compass sensor is available on this device or browser.",
+  "noCompassPhone": "This phone has no compass sensor.",
+  "compass": "Compass",
+  "qiblaDirection": "Qibla direction",
+  "qiblaInfo": "The Qibla is {q}° from north • distance to Makkah {km} km",
+  "@qiblaInfo": {
+    "placeholders": {
+      "q": {},
+      "km": {}
+    }
+  },
+  "startCompass": "Start the compass",
+  "iphoneMotionHint": "On iPhone the browser will ask for \"Motion & Orientation\" permission; tap \"Allow\".",
+  "alignNorthHint": "Point the north in the drawing to true north; the arrow points to the Qibla.",
+  "facingQibla": "You're facing the Qibla ✓",
+  "turnRight": "Turn right {turn}°",
+  "@turnRight": {
+    "placeholders": {
+      "turn": {}
+    }
+  },
+  "turnLeft": "Turn left {turn}°",
+  "@turnLeft": {
+    "placeholders": {
+      "turn": {}
+    }
+  },
+  "lowAccuracy": "Low compass accuracy: move the phone in a figure 8 several times, away from metal and electrical devices.",
+  "layFlat": "Lay the phone flat on a level surface for the most accurate direction.",
+  "northShort": "N",
+  "eastShort": "E",
+  "southShort": "S",
+  "westShort": "W",
+  "mosque": "Mosque",
+  "noMosquesFound": "We didn't find any mosques on the map around you",
+  "mosquesLoadFailed": "Couldn't load the mosques, make sure you're connected to the internet",
+  "meters": "{m} m",
+  "@meters": {
+    "placeholders": {
+      "m": {}
+    }
+  },
+  "kilometers": "{m} km",
+  "@kilometers": {
+    "placeholders": {
+      "m": {}
+    }
+  },
+  "goldLineKaaba": "The gold line points to the Kaaba • {q}° from north",
+  "@goldLineKaaba": {
+    "placeholders": {
+      "q": {}
+    }
+  },
+  "myLocation": "My location",
+  "mapCityWeb": "The map is at your city's location; allow the browser to detect your location for more accuracy.",
+  "mapCity": "The map is at your city's location; turn on location for more accuracy.",
+  "nearbyMosques": "Nearby mosques",
+  "refreshMosques": "Refresh the mosques",
+  "osmNote": "Mosque data is from OpenStreetMap and may not include every mosque.",
+  "connecting": "Connecting…",
+  "live": "Live",
+  "tapToListen": "Tap to listen",
+  "radio": "Radio",
+  "offline": "Offline",
+  "radioBackground": "Works in the background and on the lock screen",
+  "sleepTimer": "⏲  Sleep timer",
+  "afterLeft": "In {left}",
+  "@afterLeft": {
+    "placeholders": {
+      "left": {}
+    }
+  },
+  "min152": "15 minutes",
+  "min302": "30 minutes",
+  "oneHour": "1 hour",
+  "radioNote": "The radio doesn't stop when notifications arrive. If the connection drops it reconnects by itself.",
+  "pageAyah": "Page {ayah}",
+  "@pageAyah": {
+    "placeholders": {
+      "ayah": {}
+    }
+  },
+  "share": "Share",
+  "bookmarkAyah": "Bookmark this verse",
+  "gharibSource": "Al-Muyassar fi Gharib al-Quran — King Fahd Complex",
+  "ok": "OK",
+  "tafsir": "Tafsir",
+  "tafsirLoadFailed": "Couldn't load the tafsir",
+  "tafsirTogether": "Tafsir of verses {from}–{to} together",
+  "@tafsirTogether": {
+    "placeholders": {
+      "from": {},
+      "to": {}
+    }
+  },
+  "noTafsirHere": "This source has no comment on this verse.",
+  "wordMeanings": "Word meanings",
+  "wordsSource": "Source: {name} — {source}. Only what two copies of it agree on is shown.",
+  "@wordsSource": {
+    "placeholders": {
+      "name": {},
+      "source": {}
+    }
+  },
+  "fiqhShortTitle": "Concise Fiqh of Worship",
+  "noMatchingIssue": "No matching issue; try another word.",
+  "collectedFrom": "Collected on {replaceAll} from: {name}.",
+  "@collectedFrom": {
+    "placeholders": {
+      "replaceAll": {},
+      "name": {}
+    }
+  },
+  "fiqhCount": "{count} issues on purification, prayer, fasting, zakat and Hajj",
+  "@fiqhCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "fiqhSearchHint": "Search (in Arabic): التيمم، القصر، زكاة الذهب…",
+  "islamweb": "IslamWeb",
+  "darIfta": "Egyptian Dar al-Ifta",
+  "readFullFatwa": "Read the full fatwa",
+  "tenBiographies": "The Ten Promised Paradise • {count} biographies",
+  "@tenBiographies": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "byAbuBakr": "{count} through Abu Bakr's invitation",
+  "@byAbuBakr": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "withBukhariHadith": "{count} with a hadith from Al-Bukhari",
+  "@withBukhariHadith": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "aboutSources": "About the sources",
+  "ageWhenMuslim": "His age when he embraced Islam: {age}",
+  "@ageWhenMuslim": {
+    "placeholders": {
+      "age": {}
+    }
+  },
+  "historiansDiffer": "Historians differ about it",
+  "bukhariN": "Sahih al-Bukhari {number}",
+  "@bukhariN": {
+    "placeholders": {
+      "number": {}
+    }
+  },
+  "tenPromised": "The Ten Promised Paradise",
+  "twoSituations": "2 stories",
+  "nSituations": "{count} stories",
+  "@nSituations": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "nameOfDay": "Name of the day",
+  "searchNameMeaning": "Search for a name or meaning",
+  "asmaNote": "«إن لله تسعةً وتسعين اسمًا، مائةً إلا واحدًا، من أحصاها دخل الجنة» — Sahih al-Bukhari 2736, Sahih Muslim 2677.\nThis list is the well-known one in Jami' at-Tirmidhi, and scholars differ on which names it includes. Paired names (Al-Qabid Al-Basit, Al-Khafid Ar-Rafi', Al-Mu'izz Al-Mudhill, Ad-Darr An-Nafi', Al-Mu'ti Al-Mani') are mentioned together. The meanings are summarized from scholars' explanations as on IslamQA and Ibn Baz's website.",
+  "asmaDisputed": "Scholars differ on counting it among the Names; the meaning is established for Allah the Exalted",
+  "fromAsma": "From the Most Beautiful Names of Allah",
+  "shareFailed": "Couldn't share",
+  "downloads": "Downloads",
+  "downloadsChannelDesc": "Progress of downloading recitations, Mushaf pages and stories",
+  "downloadingRecitation": "Downloading the recitation • {name}",
+  "@downloadingRecitation": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "surahBullet": "Surah {name} • ",
+  "@surahBullet": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "recitationProgress": "{s}{pct}% ({doneFiles} of {totalFiles} verses)",
+  "@recitationProgress": {
+    "placeholders": {
+      "s": {},
+      "pct": {},
+      "doneFiles": {},
+      "totalFiles": {}
+    }
+  },
+  "downloadingMushafPages": "Downloading the Mushaf pages",
+  "pagesProgress": "{pages} of {pageCount} pages",
+  "@pagesProgress": {
+    "placeholders": {
+      "pages": {},
+      "pageCount": {}
+    }
+  },
+  "downloadingStoriesG": "Downloading the Prophets' stories • {jobGenders}",
+  "@downloadingStoriesG": {
+    "placeholders": {
+      "jobGenders": {}
+    }
+  },
+  "downloadingGhazawatMazen": "Downloading the Prophet's ﷺ battles • Mazen",
+  "ghazwaProgress": "{n}{progress}%",
+  "@ghazwaProgress": {
+    "placeholders": {
+      "n": {},
+      "progress": {}
+    }
+  },
+  "downloading": "Downloading",
+  "downloadPaused": "Download paused",
+  "downloadPausedBody": "What's downloaded is saved on the phone, and the download continues where it stopped.",
+  "downloadStopped": "Download stopped",
+  "wholeQuran": "The whole Quran",
+  "nSurahs": "{count} surahs",
+  "@nSurahs": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "whatByVoice": "{what} in {name}'s voice",
+  "@whatByVoice": {
+    "placeholders": {
+      "what": {},
+      "name": {}
+    }
+  },
+  "mushafPagesCount": "Mushaf pages ({savedCount} pages)",
+  "@mushafPagesCount": {
+    "placeholders": {
+      "savedCount": {}
+    }
+  },
+  "storiesByVoice": "The Prophets' stories in {g}'s voice",
+  "@storiesByVoice": {
+    "placeholders": {
+      "g": {}
+    }
+  },
+  "ghazawatByMazen": "The Prophet's ﷺ battles in Mazen's voice",
+  "downloadComplete": "✓ Download complete",
+  "readyOffline": "{parts} ready offline.",
+  "@readyOffline": {
+    "placeholders": {
+      "parts": {}
+    }
+  },
+  "downloadsDone": "Downloads completed",
+  "downloadsDoneDesc": "Alert when recitations or Mushaf pages finish downloading",
+  "resumeDownload": "Resume download",
+  "areen": "Areen",
+  "nabil": "Nabil",
+  "storyPlayFailed": "Couldn't play the story. Make sure you're connected to the internet the first time you listen to it.",
+  "noArabicVoice": "There's no Arabic voice on the device. Install one from the phone settings → Language → Text-to-speech.",
+  "ttsFailed": "Couldn't start speech on this device.",
+  "alayhiSalam": "(peace be upon him)",
+  "storyTitleHonor": "Story of {storyTitle} {honor}",
+  "@storyTitleHonor": {
+    "placeholders": {
+      "storyTitle": {},
+      "honor": {}
+    }
+  },
+  "byVoiceParts": "In {gender}'s voice{parts}",
+  "@byVoiceParts": {
+    "placeholders": {
+      "gender": {},
+      "parts": {}
+    }
+  },
+  "partOf": " • part {part} of {parts}",
+  "@partOf": {
+    "placeholders": {
+      "part": {},
+      "parts": {}
+    }
+  },
+  "logNone": "Not logged",
+  "logMosque": "Congregation at the mosque",
+  "logJamaah": "Congregation",
+  "logAlone": "Alone",
+  "logQada": "Made up",
+  "logJamaahLong": "Congregation (at home or work)",
+  "logAloneLong": "Alone, on time",
+  "logQadaLong": "Made up (after the time ended)",
+  "sunnahFajr": "Sunnah of Fajr",
+  "sunnahDhuhr": "Sunnah of Dhuhr",
+  "sunnahMaghrib": "Sunnah of Maghrib",
+  "sunnahIsha": "Sunnah of Isha",
+  "duha": "Duha",
+  "witr": "Witr",
+  "sunnahFajrSub": "2 rak'ahs before Fajr",
+  "sunnahDhuhrSub": "4 before Dhuhr and 2 after",
+  "sunnahMaghribSub": "2 rak'ahs after Maghrib",
+  "sunnahIshaSub": "2 rak'ahs after Isha",
+  "duhaSub": "2 rak'ahs or more",
+  "witrSub": "1 rak'ah or more",
+  "fromCairo": "From Cairo",
+  "radioConnectFailed": "Couldn't connect to the radio. Check the internet and try again.",
+  "radioReconnecting": "Connection lost… reconnecting",
+  "cityLive": "{city} • Live",
+  "@cityLive": {
+    "placeholders": {
+      "city": {}
+    }
+  },
+  "recitationFailed": "Couldn't play the recitation. Make sure you're connected to the internet, or download the surah to listen offline.",
+  "surahBulletAyah": "Surah {name} • {ayah}",
+  "@surahBulletAyah": {
+    "placeholders": {
+      "name": {},
+      "ayah": {}
+    }
+  },
+  "hifzMediaTitle": "Memorization helper • Surah {surahName} verse {ayah} (repetition {rep}/{each})",
+  "@hifzMediaTitle": {
+    "placeholders": {
+      "surahName": {},
+      "ayah": {},
+      "rep": {},
+      "each": {}
+    }
+  },
+  "roundOf": "Round {x} of {rounds}",
+  "@roundOf": {
+    "placeholders": {
+      "x": {},
+      "rounds": {}
+    }
+  },
+  "ghazawatMazen": "The Prophet's Battles ﷺ • Mazen",
+  "gigabytesMb": "{mb} GB",
+  "@gigabytesMb": {
+    "placeholders": {
+      "mb": {}
+    }
+  },
+  "quranDownloadFailed": "Some verses couldn't be downloaded. Check the internet and try again; the download continues where it stopped.",
+  "mediaChannel": "Recitation & Prophets' stories",
+  "mediaChannelDesc": "Control the recitation and stories from notifications and the lock screen",
+  "ghazwaDownloadFailed": "{failed} battles couldn't be downloaded. Check the connection and try again.",
+  "@ghazwaDownloadFailed": {
+    "placeholders": {
+      "failed": {}
+    }
+  },
+  "mushafDownloadFailed": "Some Mushaf pages couldn't be downloaded. Check the connection and try again; what's downloaded is saved.",
+  "storyDownloadFailed": "{failed} story parts couldn't be downloaded. Check the connection and try again.",
+  "@storyDownloadFailed": {
+    "placeholders": {
+      "failed": {}
+    }
+  },
+  "prioUrgentImportant": "Important & urgent",
+  "prioImportant": "Important, not urgent",
+  "prioUrgent": "Urgent, not important",
+  "prioNormal": "Normal",
+  "catWork": "Work",
+  "catStudy": "Study",
+  "catFamily": "Family",
+  "catWorship": "Worship",
+  "catPersonal": "Personal",
+  "tafsirMuyassarShort": "Al-Muyassar",
+  "tafsirSaadi": "As-Sa'di",
+  "tafsirMukhtasar": "Al-Mukhtasar",
+  "bookN": "Book {n}",
+  "@bookN": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "hadithOne": "1 hadith",
+  "hadithTwo": "2 hadiths",
+  "hadithsFew": "{n} hadiths",
+  "@hadithsFew": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "hadithsMany": "{n} hadiths",
+  "@hadithsMany": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "ceYear": "{ceApprox}{ce} CE",
+  "@ceYear": {
+    "placeholders": {
+      "ceApprox": {},
+      "ce": {}
+    }
+  },
+  "about": "about ",
+  "yearAH2": "{hy} AH",
+  "@yearAH2": {
+    "placeholders": {
+      "hy": {}
+    }
+  },
+  "justBeforeHijra": "Shortly before the Hijra",
+  "yearBH": "{hy} BH",
+  "@yearBH": {
+    "placeholders": {
+      "hy": {}
+    }
+  },
+  "inYearAH": "In {hy} AH",
+  "@inYearAH": {
+    "placeholders": {
+      "hy": {}
+    }
+  },
+  "yearBeforeHijra": "A year before the Hijra",
+  "twoYearsBeforeHijra": "Two years before the Hijra",
+  "nYearsBeforeHijra": "{n} years before the Hijra",
+  "@nYearsBeforeHijra": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "nYearsBeforeHijra2": "{n} years before the Hijra",
+  "@nYearsBeforeHijra2": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "hisBirthday": "The day of his ﷺ birth",
+  "hisAge": "His ﷺ age: {age} {age2}",
+  "@hisAge": {
+    "placeholders": {
+      "age": {},
+      "age2": {}
+    }
+  },
+  "yearsWord2": "years",
+  "ayahFrom": "Verse {from}",
+  "@ayahFrom": {
+    "placeholders": {
+      "from": {}
+    }
+  },
+  "ayatFromTo": "Verses {from}–{to}",
+  "@ayatFromTo": {
+    "placeholders": {
+      "from": {},
+      "to": {}
+    }
+  },
+  "occHijriNewYear": "Islamic New Year",
+  "occHijriNewYearSub": "The start of a new Hijri year",
+  "occTasua": "Fasting Tasu'a",
+  "occMuslim1134": "Sahih Muslim 1134",
+  "occAshura": "Fasting Ashura",
+  "occMuslim1162": "Sahih Muslim 1162",
+  "occRamadanStart": "Start of Ramadan",
+  "occRamadanSub": "The month of fasting, night prayer and the Quran",
+  "occLastTen": "The last ten nights and Laylat al-Qadr",
+  "occBukhari2017": "Sahih al-Bukhari 2017",
+  "occEidFitr": "Eid al-Fitr",
+  "occMuslim1138": "Sahih Muslim 1138",
+  "occMuslim1164": "Sahih Muslim 1164",
+  "occDhulHijjah10": "The first ten days of Dhu al-Hijjah",
+  "occBukhari969": "Sahih al-Bukhari 969",
+  "occArafah": "Fasting the Day of Arafah",
+  "occEidAdha": "Eid al-Adha",
+  "occTashreeq": "The Days of Tashreeq",
+  "occMuslim1141": "Sahih Muslim 1141",
+  "certNass": "Established by the text",
+  "certMufassirin": "View of most exegetes",
+  "certHistorians": "View of some historians",
+  "secLocation": "Location",
+  "secMethod": "Calculation Method",
+  "secAdjust": "Manual Time Adjustments (minutes)",
+  "secNotifications": "Notifications",
+  "secAdhan": "Adhan",
+  "secRecitation": "Recitation",
+  "secAppearance": "Appearance",
+  "secBackup": "Backup",
+  "secUpdates": "Updates",
+  "secAbout": "About",
+  "sabeelEx1": "how do I change the adhan voice",
+  "sabeelEx2": "adhan not working",
+  "sabeelEx3": "how do I customize the home page",
+  "sabeelEx4": "monthly timetable",
+  "sabeelEx5": "backup",
+  "sabeelEx6": "change the city",
+  "sabeelEx7": "download for offline",
+  "sabeelEx8": "تفسير آية الكرسي",
+  "sabeelEx9": "غزوة بدر",
+  "sabeelEx10": "الكهف 10",
+  "howToSection": "How to use"
+}

@@ -13,6 +13,7 @@ import '../main.dart';
 import '../services/compass/web_compass.dart';
 import 'qibla_map.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 class QiblaPage extends StatefulWidget {
   const QiblaPage({super.key});
@@ -61,8 +62,8 @@ class _QiblaPageState extends State<QiblaPage> {
     if (!mounted) return;
     if (r != 'ok') {
       setState(() => _error = r == 'denied'
-          ? 'لم يُسمح باستخدام البوصلة. اسمح بالوصول إلى «الحركة والاتجاه» ثم أعد المحاولة.'
-          : 'لا يتوفر حسّاس بوصلة في هذا الجهاز أو المتصفح.');
+          ? tr.compassDenied
+          : tr.noCompassBrowser);
       return;
     }
     setState(() {
@@ -77,7 +78,7 @@ class _QiblaPageState extends State<QiblaPage> {
         waited += 80;
         if (waited > 4000 && _heading == null) {
           _webTimer?.cancel();
-          setState(() => _error = 'لا يتوفر حسّاس بوصلة في هذا الجهاز أو المتصفح.');
+          setState(() => _error = tr.noCompassBrowser);
         }
         return;
       }
@@ -101,7 +102,7 @@ class _QiblaPageState extends State<QiblaPage> {
           _accuracy = (l[1] as num).toInt();
         });
         _checkAligned();
-      }, onError: (_) => setState(() => _error = 'لا يحتوي هذا الهاتف على حسّاس بوصلة.'));
+      }, onError: (_) => setState(() => _error = tr.noCompassPhone));
     }
   }
 
@@ -135,9 +136,9 @@ class _QiblaPageState extends State<QiblaPage> {
     final modes = Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: SegmentedButton<bool>(
-        segments: const [
-          ButtonSegment(value: false, label: Text('البوصلة'), icon: Icon(Icons.explore_outlined)),
-          ButtonSegment(value: true, label: Text('الخريطة'), icon: Icon(Icons.map_outlined)),
+        segments: [
+          ButtonSegment(value: false, label: Text(tr.compass), icon: Icon(Icons.explore_outlined)),
+          ButtonSegment(value: true, label: Text(tr.map), icon: Icon(Icons.map_outlined)),
         ],
         selected: {_mapMode},
         showSelectedIcon: false,
@@ -146,7 +147,7 @@ class _QiblaPageState extends State<QiblaPage> {
     );
     if (_mapMode) {
       return Scaffold(
-        appBar: AppBar(title: const Text('اتجاه القبلة')),
+        appBar: AppBar(title: Text(tr.qiblaDirection)),
         body: Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
           child: Column(children: [modes, const Expanded(child: QiblaMap())]),
@@ -154,12 +155,12 @@ class _QiblaPageState extends State<QiblaPage> {
       );
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('اتجاه القبلة')),
+      appBar: AppBar(title: Text(tr.qiblaDirection)),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         modes,
         Text(p.display, textAlign: TextAlign.center, style: TextStyle(color: AppColors.gold, fontSize: 15)),
         const SizedBox(height: 4),
-        Text('القبلة على بُعد ${Arabic.digits(q.round())}° من الشمال • المسافة إلى مكة ${Arabic.digits(km.round())} كم',
+        Text(tr.qiblaInfo(Arabic.digits(q.round()), Arabic.digits(km.round())),
             textAlign: TextAlign.center, style: const TextStyle(fontSize: 13)),
         const SizedBox(height: 20),
         _Compass3D(
@@ -179,14 +180,14 @@ class _QiblaPageState extends State<QiblaPage> {
             FilledButton.icon(
               onPressed: _startWebCompass,
               icon: const Icon(Icons.explore),
-              label: Text(_error == null ? 'تشغيل البوصلة' : 'إعادة المحاولة'),
+              label: Text(_error == null ? tr.startCompass : tr.retry),
             ),
             const SizedBox(height: 8),
-            const Text('على الآيفون سيطلب المتصفح إذن «الحركة والاتجاه»؛ اضغط «سماح».',
+            Text(tr.iphoneMotionHint,
                 textAlign: TextAlign.center, style: TextStyle(fontSize: 12)),
           ])
         else if (!_live)
-          const Text('وجّه الشمال في الرسم نحو الشمال الحقيقي، والسهم يشير إلى القبلة.', textAlign: TextAlign.center)
+          Text(tr.alignNorthHint, textAlign: TextAlign.center)
         else if (_error != null)
           Text(_error!, textAlign: TextAlign.center)
         else if (_heading == null)
@@ -200,23 +201,23 @@ class _QiblaPageState extends State<QiblaPage> {
             ),
             child: Text(
               _aligned
-                  ? 'أنت تتجه إلى القبلة ✓'
+                  ? tr.facingQibla
                   : turn > 0
-                      ? 'استدر يمينًا ${Arabic.digits(turn.round())}°'
-                      : 'استدر يسارًا ${Arabic.digits((-turn).round())}°',
+                      ? tr.turnRight(Arabic.digits(turn.round()))
+                      : tr.turnLeft(Arabic.digits((-turn).round())),
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: _aligned ? AppColors.emerald : null),
             ),
           ),
           if (_accuracy < 2)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(top: 12),
-              child: Text('دقة البوصلة منخفضة: حرّك الهاتف على شكل الرقم 8 عدة مرات، وابتعد عن المعادن والأجهزة الكهربائية.',
+              child: Text(tr.lowAccuracy,
                   textAlign: TextAlign.center, style: TextStyle(fontSize: 13)),
             ),
         ],
         const SizedBox(height: 16),
-        const Text('ضع الهاتف أفقيًا على سطح مستوٍ للحصول على أدق اتجاه.',
+        Text(tr.layFlat,
             textAlign: TextAlign.center, style: TextStyle(fontSize: 12)),
       ]),
     );
@@ -340,7 +341,7 @@ class _FacePainter extends CustomPainter {
           TextStyle(fontFamily: 'Cairo', fontSize: r * 0.075, color: ink.withValues(alpha: 0.6)));
     }
     // Full Arabic cardinal names.
-    const names = {0: 'شمال', 90: 'شرق', 180: 'جنوب', 270: 'غرب'};
+    final names = {0: tr.northShort, 90: tr.eastShort, 180: tr.southShort, 270: tr.westShort};
     names.forEach((d, t) {
       _label(canvas, t, _at(c, d.toDouble(), r - 46), d.toDouble(), TextStyle(
         fontFamily: 'Cairo', fontWeight: FontWeight.w700, fontSize: r * (d == 0 ? 0.13 : 0.11),

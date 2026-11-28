@@ -5,16 +5,17 @@ import '../main.dart';
 import '../services/app_state.dart';
 import 'mushaf_page.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 const _plans = [7, 10, 15, 20, 30, 60];
 
 String _pages(int n) {
-  if (n == 1) return 'صفحة واحدة';
-  if (n == 2) return 'صفحتان';
-  return n >= 3 && n <= 10 ? '${Arabic.digits(n)} صفحات' : '${Arabic.digits(n)} صفحة';
+  if (n == 1) return tr.pageOne;
+  if (n == 2) return tr.pageTwo;
+  return n >= 3 && n <= 10 ? tr.pagesFew(Arabic.digits(n)) : tr.pagesN(Arabic.digits(n));
 }
 
-String _planLabel(int d) => d == 7 ? 'أسبوع' : d == 30 ? 'شهر' : d == 60 ? 'شهران' : '${Arabic.digits(d)} يومًا';
+String _planLabel(int d) => d == 7 ? tr.aWeek : d == 30 ? tr.aMonth : d == 60 ? tr.twoMonths : tr.dDays(Arabic.digits(d));
 
 /// The Quran tab's card: today's wird and the khatma progress.
 class KhatmaCard extends StatelessWidget {
@@ -31,8 +32,8 @@ class KhatmaCard extends StatelessWidget {
             margin: const EdgeInsets.fromLTRB(14, 6, 14, 6),
             child: ListTile(
               leading: const Tile3D(size: 40, child: Text('📖', style: TextStyle(fontSize: 19))),
-              title: const Text('ورد القرآن والختمة', style: TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: const Text('حدّد مدة ختمتك ونحسب لك ورد كل يوم'),
+              title: Text(tr.khatmaTitle2, style: TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: Text(tr.khatmaSub),
               trailing: const Icon(Icons.chevron_left),
               onTap: open,
             ),
@@ -52,7 +53,7 @@ class KhatmaCard extends StatelessWidget {
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Row(children: [
-                      const Text('وردك اليوم', style: TextStyle(fontWeight: FontWeight.w700)),
+                      Text(tr.yourWirdToday, style: TextStyle(fontWeight: FontWeight.w700)),
                       const Spacer(),
                       Text('${Arabic.digits(today)} / ${Arabic.digits(daily)}', style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
                     ]),
@@ -62,8 +63,8 @@ class KhatmaCard extends StatelessWidget {
                       child: LinearProgressIndicator(value: s.khatmaPage / AppState.mushafPages, minHeight: 6),
                     ),
                     const SizedBox(height: 3),
-                    Text(left == 0 ? 'أنت على الخطة • الختمة ${Arabic.digits((s.khatmaPage * 100 / AppState.mushafPages).round())}٪'
-                        : 'باقي ${_pages(left)} لتلحق بخطتك',
+                    Text(left == 0 ? tr.onPlan(Arabic.digits((s.khatmaPage * 100 / AppState.mushafPages).round()))
+                        : tr.behindPlan(_pages(left)),
                         style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor)),
                   ]),
                 ),
@@ -93,7 +94,7 @@ class KhatmaPage extends StatelessWidget {
           week += app.tracker.day(app.today.subtract(Duration(days: i))).pages;
         }
         return Scaffold(
-          appBar: AppBar(title: const Text('ورد القرآن والختمة')),
+          appBar: AppBar(title: Text(tr.khatmaTitle2)),
           body: ListView(padding: const EdgeInsets.only(bottom: 24), children: [
             Container(
               margin: const EdgeInsets.fromLTRB(16, 8, 16, 6),
@@ -101,9 +102,9 @@ class KhatmaPage extends StatelessWidget {
               decoration: hero3D(radius: 22),
               child: active
                   ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text('ختمة في ${_planLabel(s.khatmaDays)} • اليوم ${Arabic.digits(app.khatmaDay)}',
+                      Text(tr.khatmaInfo(_planLabel(s.khatmaDays), Arabic.digits(app.khatmaDay)),
                           style: TextStyle(color: AppColors.heroText, fontSize: 14)),
-                      Text('وصلت إلى صفحة ${Arabic.digits(s.khatmaPage)}',
+                      Text(tr.reachedPage(Arabic.digits(s.khatmaPage)),
                           style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w700)),
                       const SizedBox(height: 8),
                       ClipRRect(
@@ -112,27 +113,27 @@ class KhatmaPage extends StatelessWidget {
                             color: AppColors.goldLight, backgroundColor: Colors.white24),
                       ),
                       const SizedBox(height: 6),
-                      Text('وردك اليومي ${_pages(app.khatmaDaily)} • المطلوب حتى اليوم: صفحة ${Arabic.digits(app.khatmaTarget)}',
+                      Text(tr.khatmaDailyInfo(_pages(app.khatmaDaily), Arabic.digits(app.khatmaTarget)),
                           style: TextStyle(color: AppColors.goldLight, fontSize: 12.5)),
                       const SizedBox(height: 10),
                       FilledButton.icon(
                         icon: const Icon(Icons.menu_book),
-                        label: Text('أكمل من صفحة ${Arabic.digits(next)}'),
+                        label: Text(tr.continueFromPage(Arabic.digits(next))),
                         onPressed: () => openMushaf(context, next),
                       ),
                     ])
-                  : const Row(children: [
+                  : Row(children: [
                       Text('📖', style: TextStyle(fontSize: 38)),
                       SizedBox(width: 14),
                       Expanded(
-                        child: Text('اختر مدة الختمة، فنحسب ورد كل يوم، ونتابع تقدّمك تلقائيًا من صفحات المصحف التي تقرؤها.',
+                        child: Text(tr.khatmaIntro,
                             style: TextStyle(color: Colors.white, height: 1.7)),
                       ),
                     ]),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
-              child: Text(active ? 'تغيير المدة (يبدأ ختمة جديدة)' : 'مدة الختمة', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+              child: Text(active ? tr.changeDuration : tr.khatmaDuration, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -149,9 +150,9 @@ class KhatmaPage extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Row(children: [
-                _stat(context, '🏁', Arabic.digits(s.khatmaDone), 'ختمات أتممتها'),
-                _stat(context, '📄', Arabic.digits(app.pagesToday), 'صفحات اليوم'),
-                _stat(context, '📅', Arabic.digits(week), 'صفحات الأسبوع'),
+                _stat(context, '🏁', Arabic.digits(s.khatmaDone), tr.khatmasDone),
+                _stat(context, '📄', Arabic.digits(app.pagesToday), tr.pagesToday),
+                _stat(context, '📅', Arabic.digits(week), tr.pagesWeek),
               ]),
             ),
             Card3D(
@@ -159,22 +160,22 @@ class KhatmaPage extends StatelessWidget {
               child: Column(children: [
                 SwitchListTile(
                   secondary: const Icon(Icons.notifications_active_outlined),
-                  title: const Text('ذكّرني بوردي كل يوم'),
-                  subtitle: const Text('بعد صلاة الفجر بنصف ساعة', style: TextStyle(fontSize: 12)),
+                  title: Text(tr.remindWird),
+                  subtitle: Text(tr.remindWirdSub, style: TextStyle(fontSize: 12)),
                   value: s.khatmaReminder,
                   onChanged: active ? (v) => app.update((x) => x.khatmaReminder = v) : null,
                 ),
                 if (active)
                   ListTile(
                     leading: const Icon(Icons.stop_circle_outlined),
-                    title: const Text('إيقاف الخطة'),
+                    title: Text(tr.stopPlan),
                     onTap: () => app.stopKhatma(),
                   ),
               ]),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
-              child: Text('تُحسب الصفحة مقروءة حين تفتحها في المصحف. وتكتمل الختمة عند بلوغ آخر صفحة بعد قراءة المصحف بالترتيب.',
+              child: Text(tr.khatmaNote,
                   style: TextStyle(fontSize: 12, color: theme.hintColor, height: 1.6)),
             ),
           ]),
@@ -191,11 +192,11 @@ class KhatmaPage extends StatelessWidget {
     showDialog(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('ختمة جديدة؟'),
-        content: Text('ستبدأ ختمة جديدة في ${_planLabel(days)} من الصفحة الأولى.'),
+        title: Text(tr.newKhatmaQ),
+        content: Text(tr.newKhatmaWarn(_planLabel(days))),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c), child: const Text('إلغاء')),
-          FilledButton(onPressed: () { Navigator.pop(c); app.startKhatma(days); }, child: const Text('ابدأ')),
+          TextButton(onPressed: () => Navigator.pop(c), child: Text(tr.cancel)),
+          FilledButton(onPressed: () { Navigator.pop(c); app.startKhatma(days); }, child: Text(tr.start)),
         ],
       ),
     );

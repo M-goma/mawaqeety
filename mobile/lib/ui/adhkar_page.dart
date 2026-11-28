@@ -7,6 +7,7 @@ import '../data/adhkar.dart';
 import '../main.dart';
 import 'share_card.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 class AdhkarPage extends StatefulWidget {
   const AdhkarPage({super.key});
@@ -60,22 +61,22 @@ class _AdhkarPageState extends State<AdhkarPage> {
     final finished = counts.where((c) => c == 0).length;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('الأذكار'),
+        title: Text(tr.tabAdhkar),
         actions: [
           IconButton(
-            tooltip: 'البدء من جديد',
+            tooltip: tr.startOver,
             icon: const Icon(Icons.restart_alt),
             onPressed: () => setState(() => _left.remove(_morning)),
           ),
         ],
       ),
-      body: Column(children: [
+      body: ArabicContent(note: true, child: Column(children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
           child: SegmentedButton<bool>(
-            segments: const [
-              ButtonSegment(value: true, icon: Icon(Icons.wb_sunny_outlined), label: Text('أذكار الصباح')),
-              ButtonSegment(value: false, icon: Icon(Icons.nights_stay_outlined), label: Text('أذكار المساء')),
+            segments: [
+              ButtonSegment(value: true, icon: Icon(Icons.wb_sunny_outlined), label: Text(tr.morningAdhkar)),
+              ButtonSegment(value: false, icon: Icon(Icons.nights_stay_outlined), label: Text(tr.eveningAdhkar)),
             ],
             selected: {_morning},
             onSelectionChanged: (v) => setState(() => _morning = v.first),
@@ -104,7 +105,7 @@ class _AdhkarPageState extends State<AdhkarPage> {
               if (i == items.length) {
                 return Padding(
                   padding: const EdgeInsets.all(20),
-                  child: Text('أتممت ${_morning ? 'أذكار الصباح' : 'أذكار المساء'}، تقبّل الله منك 🤍',
+                  child: Text(tr.adhkarDone(_morning ? tr.morningAdhkar : tr.eveningAdhkar),
                       textAlign: TextAlign.center, style: TextStyle(fontSize: 17, color: AppColors.emerald, fontWeight: FontWeight.w700)),
                 );
               }
@@ -112,7 +113,7 @@ class _AdhkarPageState extends State<AdhkarPage> {
             },
           ),
         ),
-      ]),
+      ])),
     );
   }
 }
@@ -168,14 +169,14 @@ class _DhikrCard extends StatelessWidget {
               Row(children: [
                 Expanded(child: Text(dhikr.source, style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor))),
                 IconButton(
-                  tooltip: 'مشاركة كصورة',
+                  tooltip: tr.shareAsImage,
                   visualDensity: VisualDensity.compact,
                   icon: Icon(Icons.share_outlined, size: 19, color: Theme.of(context).hintColor),
                   onPressed: () => shareAsImage(context,
                       text: body.map((s) => (s as TextSpan).text ?? '').join().trim(), ref: dhikr.source,
-                      title: morning ? 'أذكار الصباح' : 'أذكار المساء'),
+                      title: morning ? tr.morningAdhkar : tr.eveningAdhkar),
                 ),
-                Text(dhikr.count > 1 ? 'التكرار: ${Arabic.digits(dhikr.count)}' : 'مرة واحدة',
+                Text(dhikr.count > 1 ? tr.repeatCount(Arabic.digits(dhikr.count)) : tr.repeatOnce,
                     style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor)),
                 const SizedBox(width: 10),
                 Container(

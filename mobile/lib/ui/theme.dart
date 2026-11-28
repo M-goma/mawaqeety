@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
+
 /// A colour style. Each one works in both night and day modes.
 class Palette {
   final String id, nameAr;
@@ -12,6 +14,15 @@ class Palette {
     required this.primary, required this.accent, required this.accentLight, required this.heroText, required this.hero,
     this.lightBase, this.lightCard, this.lightAccent,
   });
+
+  /// The palette's name in the interface language.
+  String get name => switch (id) {
+        'emerald' => tr.palEmerald, 'royal' => tr.palRoyal, 'violet' => tr.palViolet, 'maroon' => tr.palMaroon,
+        'desert' => tr.palDesert, 'turquoise' => tr.palTurquoise, 'amoled' => tr.palAmoled, 'sunset' => tr.palSunset,
+        'olive' => tr.palOlive, 'silver' => tr.palSilver, 'mocha' => tr.palMocha, 'latte' => tr.palLatte,
+        'cocoa' => tr.palCocoa, 'caramel' => tr.palCaramel, 'rose' => tr.palRose, 'mint' => tr.palMint,
+        'navy' => tr.palNavy, 'lavender' => tr.palLavender, _ => nameAr,
+      };
 
   Color get accentSoft => accent.withValues(alpha: 0.2);
   Color get border => Color.lerp(surface, primary, 0.18)!;

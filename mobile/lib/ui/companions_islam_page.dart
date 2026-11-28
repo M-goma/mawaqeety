@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../core/arabic.dart';
 import '../data/companions_islam.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 /// كيف أسلم الصحابة: how and when each of the ten promised Paradise embraced Islam, with sources.
 class CompanionsIslamPage extends StatelessWidget {
@@ -14,8 +15,8 @@ class CompanionsIslamPage extends StatelessWidget {
     final hint = Theme.of(context).hintColor;
     const list = CompanionsIslam.list;
     return Scaffold(
-      appBar: AppBar(title: const Text('كيف أسلم الصحابة')),
-      body: ListView(
+      appBar: AppBar(title: Text(tr.companionsIslamTitle)),
+      body: ArabicContent(note: true, child: ListView(
         padding: const EdgeInsets.only(bottom: 28),
         children: [
           Container(
@@ -33,8 +34,8 @@ class CompanionsIslamPage extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
-                            'كيف أسلم الصحابة',
+                          Text(
+                            tr.companionsIslamTitle,
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 23,
@@ -43,7 +44,7 @@ class CompanionsIslamPage extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            'العشرة المبشرون بالجنة • ${Arabic.digits(list.length)} سِيَر',
+                            tr.tenBiographies(Arabic.digits(list.length)),
                             style: TextStyle(color: AppColors.goldLight, fontSize: 13),
                           ),
                         ],
@@ -58,8 +59,8 @@ class CompanionsIslamPage extends StatelessWidget {
                   spacing: 6,
                   runSpacing: 6,
                   children: [
-                    _HeroStat('${Arabic.digits(list.where((c) => c.by.contains('أبي بكر')).length)} بدعوة أبي بكر'),
-                    _HeroStat('${Arabic.digits(list.where((c) => c.hadith != null).length)} بحديث من البخاري'),
+                    _HeroStat(tr.byAbuBakr(Arabic.digits(list.where((c) => c.by.contains('أبي بكر')).length))),
+                    _HeroStat(tr.withBukhariHadith(Arabic.digits(list.where((c) => c.hadith != null).length))),
                   ],
                 ),
               ],
@@ -72,7 +73,7 @@ class CompanionsIslamPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'عن المصادر',
+                  tr.aboutSources,
                   style: TextStyle(fontWeight: FontWeight.w700, color: hint),
                 ),
                 const SizedBox(height: 4),
@@ -81,7 +82,7 @@ class CompanionsIslamPage extends StatelessWidget {
             ),
           ),
         ],
-      ),
+      )),
     );
   }
 }
@@ -131,7 +132,7 @@ class _Entry extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('${c.name} رضي الله عنه', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+                      Text(tr.radiyAllah(c.name), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                       Text(
                         c.by,
                         style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700, fontSize: 12.5),
@@ -150,8 +151,8 @@ class _Entry extends StatelessWidget {
                 spacing: 6,
                 runSpacing: 4,
                 children: [
-                  _Pill(icon: Icons.cake_outlined, text: 'عمره حين أسلم: ${c.age}'),
-                  if (c.ageDisputed) const _Pill(text: 'اختلف فيه المؤرخون', muted: true),
+                  _Pill(icon: Icons.cake_outlined, text: tr.ageWhenMuslim(c.age ?? '')),
+                  if (c.ageDisputed) _Pill(text: tr.historiansDiffer, muted: true),
                 ],
               ),
             ],
@@ -170,7 +171,7 @@ class _Entry extends StatelessWidget {
                     Text(c.hadith!.text, style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 15.5, height: 1.9)),
                     const SizedBox(height: 2),
                     Text(
-                      'صحيح البخاري ${Arabic.digits(c.hadith!.number)}',
+                      tr.bukhariN(Arabic.digits(c.hadith!.number)),
                       style: TextStyle(fontSize: 12, color: AppColors.emerald, fontWeight: FontWeight.w700),
                     ),
                   ],

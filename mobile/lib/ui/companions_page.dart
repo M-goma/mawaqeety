@@ -5,6 +5,7 @@ import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/arabic.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 /// The ten companions promised Paradise: a short life and situations from the two Sahihs.
 class Companion {
@@ -36,8 +37,8 @@ class CompanionsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('العشرة المبشرون بالجنة')),
-      body: FutureBuilder(
+      appBar: AppBar(title: Text(tr.tenPromised)),
+      body: ArabicContent(note: true, child: FutureBuilder(
         future: CompanionsData.load(),
         builder: (context, snap) {
           final d = snap.data;
@@ -60,14 +61,14 @@ class CompanionsPage extends StatelessWidget {
                 child: ListTile(
                   contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 4),
                   title: Text(c.name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16.5)),
-                  subtitle: Text('${c.title} • ${c.situations.length == 2 ? 'موقفان' : '${Arabic.digits(c.situations.length)} مواقف'}'),
+                  subtitle: Text('${c.title} • ${c.situations.length == 2 ? tr.twoSituations : tr.nSituations(Arabic.digits(c.situations.length))}'),
                   trailing: const Icon(Icons.chevron_left),
                   onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => CompanionPage(c: c, note: d.note))),
                 ),
               ),
           ]);
         },
-      ),
+      )),
     );
   }
 }
@@ -81,13 +82,13 @@ class CompanionPage extends StatelessWidget {
     final hint = Theme.of(context).hintColor;
     return Scaffold(
       appBar: AppBar(title: Text(c.name)),
-      body: ListView(padding: const EdgeInsets.fromLTRB(0, 6, 0, 24), children: [
+      body: ArabicContent(note: true, child: ListView(padding: const EdgeInsets.fromLTRB(0, 6, 0, 24), children: [
         Container(
           margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
           padding: const EdgeInsets.all(18),
           decoration: hero3D(radius: 22),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('${c.name} رضي الله عنه', style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w700,
+            Text(tr.radiyAllah(c.name), style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w700,
                 shadows: [Shadow(color: Colors.black54, blurRadius: 6, offset: Offset(0, 3))])),
             Text(c.title, style: TextStyle(color: AppColors.goldLight, fontWeight: FontWeight.w600)),
             const SizedBox(height: 10),
@@ -118,7 +119,7 @@ class CompanionPage extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: Text(note, textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: hint)),
         ),
-      ]),
+      ])),
     );
   }
 }

@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../core/arabic.dart';
 import '../main.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 const tasbeehPhrases = [
   'سُبْحَانَ اللهِ',
@@ -66,11 +67,11 @@ class TasbeehPage extends StatelessWidget {
     final text = await showDialog<String>(
       context: context,
       builder: (d) => AlertDialog(
-        title: const Text('ذكر خاص'),
-        content: TextField(controller: c, autofocus: true, decoration: const InputDecoration(hintText: 'اكتب الذكر')),
+        title: Text(tr.customDhikr),
+        content: TextField(controller: c, autofocus: true, decoration: InputDecoration(hintText: tr.typeDhikr)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(d), child: const Text('إلغاء')),
-          FilledButton(onPressed: () => Navigator.pop(d, c.text.trim()), child: const Text('إضافة')),
+          TextButton(onPressed: () => Navigator.pop(d), child: Text(tr.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(d, c.text.trim()), child: Text(tr.add)),
         ],
       ),
     );
@@ -88,15 +89,15 @@ class TasbeehPage extends StatelessWidget {
     final v = await showDialog<int>(
       context: context,
       builder: (d) => AlertDialog(
-        title: const Text('وردك اليومي من التسبيح'),
+        title: Text(tr.dailyTasbeehGoal),
         content: TextField(
           controller: c,
           keyboardType: TextInputType.number,
-          decoration: const InputDecoration(hintText: 'مثلًا ٥٠٠ (اكتب ٠ لإلغائه)'),
+          decoration: InputDecoration(hintText: tr.goalHint),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(d), child: const Text('إلغاء')),
-          FilledButton(onPressed: () => Navigator.pop(d, int.tryParse(Arabic.latinDigits(c.text.trim()))), child: const Text('حفظ')),
+          TextButton(onPressed: () => Navigator.pop(d), child: Text(tr.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(d, int.tryParse(Arabic.latinDigits(c.text.trim()))), child: Text(tr.save)),
         ],
       ),
     );
@@ -117,7 +118,7 @@ class TasbeehPage extends StatelessWidget {
         final month = app.tracker.tasbeehBetween(first, app.today);
         final goal = s.wirdGoal;
         Widget chip(String label, bool on, VoidCallback onTap, {VoidCallback? onLong}) => Padding(
-              padding: const EdgeInsets.only(left: 6, bottom: 6),
+              padding: const EdgeInsetsDirectional.only(end: 6, bottom: 6),
               child: GestureDetector(
                 onLongPress: onLong,
                 child: ChoiceChip(label: Text(label), selected: on, onSelected: (_) => onTap()),
@@ -125,9 +126,9 @@ class TasbeehPage extends StatelessWidget {
             );
         return Scaffold(
           appBar: AppBar(
-            title: const Text('السبحة'),
+            title: Text(tr.tasbeehTitle),
             actions: [
-              IconButton(tooltip: 'تصفير العدّاد', icon: const Icon(Icons.restart_alt), onPressed: _reset),
+              IconButton(tooltip: tr.resetCounter, icon: const Icon(Icons.restart_alt), onPressed: _reset),
             ],
           ),
           body: GestureDetector(
@@ -149,13 +150,13 @@ class TasbeehPage extends StatelessWidget {
                             x.tasbeehPhrase = 0;
                           }, reschedule: false)),
                 Padding(
-                  padding: const EdgeInsets.only(left: 6, bottom: 6),
-                  child: ActionChip(avatar: const Icon(Icons.add, size: 18), label: const Text('ذكر خاص'), onPressed: () => _addPhrase(context)),
+                  padding: const EdgeInsetsDirectional.only(end: 6, bottom: 6),
+                  child: ActionChip(avatar: const Icon(Icons.add, size: 18), label: Text(tr.customDhikr), onPressed: () => _addPhrase(context)),
                 ),
               ]),
               const SizedBox(height: 4),
               Wrap(children: [
-                for (final (t, label) in const [(33, '٣٣'), (100, '١٠٠'), (0, 'حر'), (-1, 'بعد الصلاة ٣٣+٣٣+٣٤')])
+                for (final (t, label) in [(33, tr.n33), (100, tr.n100), (0, tr.free), (-1, tr.afterPrayerSeq)])
                   chip(label, s.tasbeehTarget == t, () => app.update((x) {
                         x.tasbeehTarget = t;
                         x.tasbeehCount = 0;
@@ -203,7 +204,7 @@ class TasbeehPage extends StatelessWidget {
                           Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                             Text(Arabic.digits(count), style: const TextStyle(color: Colors.white, fontSize: 68, fontWeight: FontWeight.w700, height: 1.1,
                                 shadows: [Shadow(color: Color(0x80000000), blurRadius: 8, offset: Offset(0, 4))])),
-                            Text(target > 0 ? 'من ${Arabic.digits(target)}' : 'عدّ حر', style: TextStyle(color: AppColors.heroText)),
+                            Text(target > 0 ? tr.ofTarget(Arabic.digits(target)) : tr.freeCount, style: TextStyle(color: AppColors.heroText)),
                           ]),
                         ]),
                       ),
@@ -214,13 +215,13 @@ class TasbeehPage extends StatelessWidget {
               const SizedBox(height: 10),
               Text(phrases[_phraseIndex], textAlign: TextAlign.center, style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 30, height: 1.8)),
               if (s.tasbeehTarget == -1)
-                Text('الخطوة ${Arabic.digits(s.tasbeehStep + 1)} من ٣ • تسبيح ما بعد الصلاة', textAlign: TextAlign.center, style: TextStyle(color: AppColors.gold)),
-              Text('اضغط على الدائرة أو في أي مكان بالشاشة', textAlign: TextAlign.center, style: TextStyle(color: Theme.of(context).hintColor, fontSize: 12.5)),
+                Text(tr.afterPrayerStep(Arabic.digits(s.tasbeehStep + 1)), textAlign: TextAlign.center, style: TextStyle(color: AppColors.gold)),
+              Text(tr.tapAnywhere, textAlign: TextAlign.center, style: TextStyle(color: Theme.of(context).hintColor, fontSize: 12.5)),
               const SizedBox(height: 14),
               Row(children: [
-                _Stat('اليوم', today),
-                _Stat('هذا الشهر', month),
-                _Stat('مجموعك كله', app.tracker.tasbeehBetween(DateTime(2020), app.today)),
+                _Stat(tr.today, today),
+                _Stat(tr.thisMonth, month),
+                _Stat(tr.allTime, app.tracker.tasbeehBetween(DateTime(2020), app.today)),
               ]),
               const SizedBox(height: 10),
               Card3D(
@@ -231,11 +232,11 @@ class TasbeehPage extends StatelessWidget {
                     padding: const EdgeInsets.all(14),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Row(children: [
-                        const Text('وردك اليومي', style: TextStyle(fontWeight: FontWeight.w700)),
+                        Text(tr.dailyWird, style: TextStyle(fontWeight: FontWeight.w700)),
                         const SizedBox(width: 6),
                         Icon(Icons.edit_outlined, size: 16, color: Theme.of(context).hintColor),
                         const Spacer(),
-                        Text(goal > 0 ? '${Arabic.digits(today)} / ${Arabic.digits(goal)}' : 'غير محدد',
+                        Text(goal > 0 ? '${Arabic.digits(today)} / ${Arabic.digits(goal)}' : tr.notSet,
                             style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
                       ]),
                       if (goal > 0) ...[
@@ -247,7 +248,7 @@ class TasbeehPage extends StatelessWidget {
                         if (today >= goal)
                           Padding(
                             padding: const EdgeInsets.only(top: 6),
-                            child: Text('✓ أتممت وردك اليوم، تقبّل الله منك', style: TextStyle(color: AppColors.emerald, fontWeight: FontWeight.w600)),
+                            child: Text(tr.wirdDone, style: TextStyle(color: AppColors.emerald, fontWeight: FontWeight.w600)),
                           ),
                       ],
                     ]),

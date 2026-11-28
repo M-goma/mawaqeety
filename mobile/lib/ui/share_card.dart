@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 /// Draws an ayah, hadith or dhikr on a card in the app's colours and shares it as a picture.
 Future<void> shareAsImage(BuildContext context, {required String text, String ref = '', String title = ''}) async {
@@ -17,7 +18,7 @@ Future<void> shareAsImage(BuildContext context, {required String text, String re
       text: ref.isEmpty ? text : '$text\n[$ref]',
     ));
   } catch (e) {
-    messenger.showSnackBar(const SnackBar(content: Text('تعذّرت المشاركة')));
+    messenger.showSnackBar(SnackBar(content: Text(tr.shareFailed)));
   }
 }
 
@@ -39,7 +40,7 @@ Future<Uint8List> renderCard({required String text, String ref = '', String titl
       TextPainter(text: TextSpan(text: s, style: st), textDirection: TextDirection.rtl, textAlign: TextAlign.center)..layout(maxWidth: maxW);
 
   final head = title.isEmpty ? null : tp(title, TextStyle(fontFamily: 'Cairo', fontWeight: FontWeight.w700, fontSize: 40, color: p.accentLight), w - 2 * pad);
-  final foot = tp('سبيل – رفيق المسلم', TextStyle(fontFamily: 'Cairo', fontWeight: FontWeight.w700, fontSize: 34, color: Colors.white.withValues(alpha: 0.85)), w);
+  final foot = tp(tr.appTitle, TextStyle(fontFamily: 'Cairo', fontWeight: FontWeight.w700, fontSize: 34, color: Colors.white.withValues(alpha: 0.85)), w);
   final refP = ref.isEmpty ? null : tp(ref, TextStyle(fontFamily: 'Cairo', fontSize: 32, color: p.accentLight), w - 2 * pad);
 
   // The largest font size that fits.

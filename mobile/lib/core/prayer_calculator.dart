@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../l10n/l10n.dart';
 import 'methods.dart';
 
 enum Prayer { fajr, sunrise, dhuhr, asr, maghrib, isha }
@@ -7,6 +8,12 @@ enum Prayer { fajr, sunrise, dhuhr, asr, maghrib, isha }
 extension PrayerX on Prayer {
   bool get isObligatory => this != Prayer.sunrise;
   String get nameAr => const ['الفجر', 'الشروق', 'الظهر', 'العصر', 'المغرب', 'العشاء'][index];
+
+  /// The prayer's name in the interface language (Fajr, Sunrise, Dhuhr…).
+  String get label => [tr.fajr, tr.sunrise, tr.dhuhr, tr.asr, tr.maghrib, tr.isha][index];
+
+  /// [label], with Jumu'ah for Dhuhr on a Friday.
+  String labelOn(DateTime day) => this == Prayer.dhuhr && day.weekday == DateTime.friday ? tr.jumuah : label;
 }
 
 /// Times of one local calendar day. Instants are UTC; convert for display with the location's zone.

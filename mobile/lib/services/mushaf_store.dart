@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
 import '../data/mushaf.dart';
+import '../l10n/l10n.dart';
 
 /// Mushaf page images: kept on the device after the first view, or all at once for offline reading.
 /// Files: <app support>/mushaf/<NNN>.png
@@ -144,7 +145,7 @@ class MushafStore extends ChangeNotifier {
     }
     downloading = false;
     bundleDone = bundleTotal = 0;
-    if (failed > 0 && !_cancel) error = 'تعذّر تنزيل بعض صفحات المصحف. تأكد من الاتصال ثم أعد المحاولة؛ ما نُزِّل محفوظ.';
+    if (failed > 0 && !_cancel) error = tr.mushafDownloadFailed;
     notifyListeners();
   }
 

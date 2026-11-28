@@ -8,9 +8,10 @@ import '../data/hadith.dart';
 import 'hadith_page.dart';
 import 'share_card.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 /// «حفظت ١٢ من ٤٢».
-String memorizedLabel(int n, int total) => 'حفظت ${Arabic.digits(n)} من ${Arabic.digits(total)}';
+String memorizedLabel(int n, int total) => tr.memorizedOf(Arabic.digits(n), Arabic.digits(total));
 
 /// الأربعون النووية: the 42 hadiths with an-Nawawi's takhrij, links to the two Sahihs, benefits from
 /// Ibn Rajab's commentary and a «memorised» tick per hadith.
@@ -37,8 +38,8 @@ class _ArbaeenPageState extends State<ArbaeenPage> {
   Widget build(BuildContext context) {
     final hint = Theme.of(context).hintColor;
     return Scaffold(
-      appBar: AppBar(title: const Text('الأربعون النووية')),
-      body: FutureBuilder(
+      appBar: AppBar(title: Text(tr.arbaeenTitle)),
+      body: ArabicContent(note: true, child: FutureBuilder(
         future: _load,
         builder: (context, snap) {
           final d = snap.data;
@@ -63,7 +64,7 @@ class _ArbaeenPageState extends State<ArbaeenPage> {
                   ),
                 Text('— ${book.aboutSource}', style: TextStyle(color: AppColors.heroText, fontSize: 12)),
                 const SizedBox(height: 8),
-                Text('اثنان وأربعون حديثًا جمعها النووي (ت ٦٧٦هـ)، وجرى عليها اسم «الأربعين» تغليبًا.',
+                Text(tr.arbaeenIntro,
                     style: TextStyle(color: AppColors.heroText, fontSize: 12.5, height: 1.7)),
                 const SizedBox(height: 14),
                 Row(children: [
@@ -72,7 +73,7 @@ class _ArbaeenPageState extends State<ArbaeenPage> {
                   Text(memorizedLabel(done.length, total),
                       style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
                   const Spacer(),
-                  Text('${Arabic.digits((done.length * 100 / total).round())}٪', style: TextStyle(color: AppColors.heroText, fontSize: 12)),
+                  Text(tr.percentT(Arabic.digits((done.length * 100 / total).round())), style: TextStyle(color: AppColors.heroText, fontSize: 12)),
                 ]),
                 const SizedBox(height: 6),
                 ClipRRect(
@@ -117,15 +118,14 @@ class _ArbaeenPageState extends State<ArbaeenPage> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
               child: Text(
-                'النص من نسخة مشكولة للأربعين (مستودع hadith-json)، قوبل كاملًا على طبعة دار المنهاج (نسخة OpenITI) وعلى ألفاظ الصحيحين المرفقة في التطبيق، وصُحّحت الفروق. '
-                'الفوائد مقتبسة بنصها من «جامع العلوم والحكم» لابن رجب الحنبلي في المكتبة الإسلامية بموقع إسلام ويب، مع رابط كل حديث.',
+                tr.arbaeenSourceNote,
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 11.5, color: hint, height: 1.7),
               ),
             ),
           ]);
         },
-      ),
+      )),
     );
   }
 }
@@ -159,13 +159,13 @@ class _ArbaeenHadithPageState extends State<ArbaeenHadithPage> {
     return Scaffold(
       appBar: AppBar(
         // chevron icons mirror in RTL: «السابق» shows → and «التالي» shows ←.
-        title: Text('الحديث ${_ordinal(list[_i].number)}'),
+        title: Text(tr.hadithNum(_ordinal(list[_i].number))),
         actions: [
-          IconButton(tooltip: 'السابق', icon: const Icon(Icons.chevron_left), onPressed: _i > 0 ? () => _go(_i - 1) : null),
-          IconButton(tooltip: 'التالي', icon: const Icon(Icons.chevron_right), onPressed: _i < list.length - 1 ? () => _go(_i + 1) : null),
+          IconButton(tooltip: tr.previous, icon: const Icon(Icons.chevron_left), onPressed: _i > 0 ? () => _go(_i - 1) : null),
+          IconButton(tooltip: tr.next2, icon: const Icon(Icons.chevron_right), onPressed: _i < list.length - 1 ? () => _go(_i + 1) : null),
         ],
       ),
-      body: PageView.builder(
+      body: ArabicContent(note: true, child: PageView.builder(
         controller: _pc,
         itemCount: list.length,
         onPageChanged: (i) => setState(() => _i = i),
@@ -174,7 +174,7 @@ class _ArbaeenHadithPageState extends State<ArbaeenHadithPage> {
           memorized: widget.memorized().contains(list[i].number),
           onToggle: (v) => setState(() => widget.onToggle(list[i].number, v)),
         ),
-      ),
+      )),
     );
   }
 }
@@ -188,7 +188,7 @@ class _HadithView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hint = Theme.of(context).hintColor;
-    final ref = 'الأربعون النووية • ${Arabic.digits(h.number)} • ${h.takhrij}';
+    final ref = tr.arbaeenShareTitle(Arabic.digits(h.number), h.takhrij);
     return ListView(padding: const EdgeInsets.fromLTRB(0, 6, 0, 28), children: [
       Container(
         margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
@@ -200,7 +200,7 @@ class _HadithView extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(h.title, style: const TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w700, height: 1.4)),
-              Text('رواية ${h.narrator}', style: TextStyle(color: AppColors.goldLight, fontSize: 12.5)),
+              Text(tr.narratedBy(h.narrator), style: TextStyle(color: AppColors.goldLight, fontSize: 12.5)),
             ]),
           ),
         ]),
@@ -214,7 +214,7 @@ class _HadithView extends StatelessWidget {
             _Chip(h.takhrij, color: AppColors.emerald),
             if (h.grade != null) ...[
               const SizedBox(height: 6),
-              Align(alignment: AlignmentDirectional.centerStart, child: _Chip('درجته عند النووي: ${h.grade}', color: AppColors.gold)),
+              Align(alignment: AlignmentDirectional.centerStart, child: _Chip(tr.gradeByNawawi(h.grade ?? ''), color: AppColors.gold)),
             ],
             if (h.extra case final e?) ...[
               const SizedBox(height: 12),
@@ -225,7 +225,7 @@ class _HadithView extends StatelessWidget {
             ],
             if (h.note case final n?) ...[
               const SizedBox(height: 12),
-              Text('قال النووي', style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700, fontSize: 13)),
+              Text(tr.nawawiSaid, style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700, fontSize: 13)),
               Text(n, style: const TextStyle(fontSize: 14, height: 1.8)),
             ],
             const SizedBox(height: 4),
@@ -236,20 +236,20 @@ class _HadithView extends StatelessWidget {
                   onTap: () => onToggle(!memorized),
                   child: Row(children: [
                     Checkbox(value: memorized, onChanged: (v) => onToggle(v ?? false)),
-                    const Flexible(child: Text('حفظت هذا الحديث', style: TextStyle(fontWeight: FontWeight.w600))),
+                    Flexible(child: Text(tr.memorizedThis, style: TextStyle(fontWeight: FontWeight.w600))),
                   ]),
                 ),
               ),
               IconButton(
-                tooltip: 'نسخ',
+                tooltip: tr.copy,
                 icon: const Icon(Icons.copy_rounded, size: 20),
                 onPressed: () {
                   Clipboard.setData(ClipboardData(text: '${h.copyText}\n— الأربعون النووية، الحديث ${Arabic.digits(h.number)}'));
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('نُسخ الحديث')));
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr.hadithCopied)));
                 },
               ),
               IconButton(
-                tooltip: 'مشاركة كصورة',
+                tooltip: tr.shareAsImage,
                 icon: const Icon(Icons.share_outlined, size: 20),
                 onPressed: () => shareAsImage(context, text: h.text, ref: ref, title: h.title),
               ),
@@ -265,7 +265,7 @@ class _HadithView extends StatelessWidget {
               Row(children: [
                 Icon(Icons.info_outline, size: 18, color: AppColors.gold),
                 const SizedBox(width: 6),
-                Text('في إسناده كلام', style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
+                Text(tr.chainDiscussed, style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
               ]),
               const SizedBox(height: 6),
               Text('قال ابن رجب: «$n».', style: const TextStyle(fontSize: 14, height: 1.8)),
@@ -280,7 +280,7 @@ class _HadithView extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text(h.sahih.isNotEmpty ? 'في الصحيحين' : 'أصله في الصحيحين', style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
+              Text(h.sahih.isNotEmpty ? tr.inSahihayn : tr.originInSahihayn, style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
               const SizedBox(height: 8),
               Wrap(spacing: 8, runSpacing: 8, children: [
                 for (final r in [...h.sahih, ...h.related])
@@ -291,7 +291,7 @@ class _HadithView extends StatelessWidget {
                   ),
               ]),
               const SizedBox(height: 6),
-              Text('بترقيم محمد فؤاد عبد الباقي لصحيح مسلم، والترقيم المشهور لصحيح البخاري؛ وقد يختلف اللفظ يسيرًا عن لفظ النووي.',
+              Text(tr.sahihaynNumbering,
                   style: TextStyle(fontSize: 11.5, color: hint, height: 1.6)),
             ]),
           ),
@@ -304,7 +304,7 @@ class _HadithView extends StatelessWidget {
               Row(children: [
                 Icon(Icons.lightbulb_outline, size: 18, color: AppColors.gold),
                 const SizedBox(width: 6),
-                Text('من فوائد الحديث', style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700, fontSize: 16)),
+                Text(tr.hadithLessons, style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700, fontSize: 16)),
               ]),
               const SizedBox(height: 8),
               for (final b in h.benefits)
@@ -325,7 +325,7 @@ class _HadithView extends StatelessWidget {
                   child: TextButton.icon(
                     style: TextButton.styleFrom(visualDensity: VisualDensity.compact, padding: EdgeInsets.zero),
                     icon: const Icon(Icons.open_in_new, size: 16),
-                    label: const Text('ابن رجب، جامع العلوم والحكم — إسلام ويب', style: TextStyle(fontSize: 12.5)),
+                    label: Text(tr.ibnRajabSource, style: TextStyle(fontSize: 12.5)),
                     onPressed: () => launchUrl(Uri.parse(u), mode: LaunchMode.externalApplication),
                   ),
                 ),
@@ -340,13 +340,13 @@ class _HadithView extends StatelessWidget {
     final messenger = ScaffoldMessenger.of(context);
     final Hadith? h = await r.resolve();
     if (h == null) {
-      messenger.showSnackBar(const SnackBar(content: Text('تعذّر فتح الحديث')));
+      messenger.showSnackBar(SnackBar(content: Text(tr.hadithOpenFailed)));
       return;
     }
     nav.push(MaterialPageRoute(
       builder: (_) => Scaffold(
         appBar: AppBar(title: Text('${r.name} • ${Arabic.digits(r.number)}')),
-        body: ListView(padding: const EdgeInsets.symmetric(vertical: 8), children: [HadithCard(h, title: a.title)]),
+        body: ArabicContent(note: true, child: ListView(padding: const EdgeInsets.symmetric(vertical: 8), children: [HadithCard(h, title: a.title)])),
       ),
     ));
   }

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/arabic.dart';
+import '../l10n/l10n.dart';
 
 /// «حصن المسلم» (assets/data/hisn.json, built by tools/build_hisn.py): the book's chapters, numbered as in the
 /// book, with each dhikr's text, repetition count, virtue, the book's takhrij and grading.
@@ -21,7 +22,7 @@ class HisnRef {
   final String col, key;
   final int number;
   const HisnRef(this.col, this.number, this.key);
-  String get label => '${col == 'bukhari' ? 'البخاري' : 'مسلم'} ${Arabic.digits(number)}';
+  String get label => '${col == 'bukhari' ? tr.bukhariShort : tr.muslimShort} ${Arabic.digits(number)}';
 }
 
 class HisnDhikr {
@@ -39,7 +40,7 @@ class HisnDhikr {
   /// so a volume/page such as «٤/٢٠٨٣» stays one run in right-to-left text.
   String get source {
     final b = StringBuffer(takhrij.isEmpty ? Hisn.bookSource : Arabic.digits(takhrij));
-    if (refs.isNotEmpty) b.write(' (${refs.map((r) => r.label).join('، ')})');
+    if (refs.isNotEmpty) b.write(' (${refs.map((r) => r.label).join(tr.listSep)})');
     if (grade.isNotEmpty) b.write(' — $grade');
     return b.toString();
   }

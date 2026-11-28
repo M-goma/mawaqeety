@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../core/arabic.dart';
 import '../main.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 /// Zakat on money, gold, silver and trade goods (2.5% once the nisab is reached and a Hijri year has passed).
 class ZakatPage extends StatefulWidget {
@@ -20,7 +21,7 @@ class _ZakatPageState extends State<ZakatPage> {
 
   static String _fmtIn(double v) => v > 0 ? (v == v.roundToDouble() ? v.toInt().toString() : v.toString()) : '';
 
-  double _v(TextEditingController c) => double.tryParse(Arabic.latinDigits(c.text).replaceAll(',', '').replaceAll('٫', '.').trim()) ?? 0;
+  double _v(TextEditingController c) => double.tryParse(Arabic.latinDigits(c.text).replaceAll(',', '').replaceAll(tr.decimalSep, '.').trim()) ?? 0;
 
   @override
   void dispose() {
@@ -59,22 +60,22 @@ class _ZakatPageState extends State<ZakatPage> {
         );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('حاسبة الزكاة')),
+      appBar: AppBar(title: Text(tr.zakatTitle)),
       body: ListView(padding: const EdgeInsets.only(bottom: 28), children: [
         Container(
           margin: const EdgeInsets.fromLTRB(16, 8, 16, 6),
           padding: const EdgeInsets.all(18),
           decoration: hero3D(radius: 22),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(!ready ? 'أدخل سعر جرام ${bySilver ? 'الفضة' : 'الذهب عيار ٢٤'} أولًا' : due ? 'الزكاة الواجبة' : 'لم يبلغ مالك النصاب',
+            Text(!ready ? tr.enterPriceFirst(bySilver ? tr.silver : tr.gold24) : due ? tr.zakatDue : tr.belowNisab,
                 style: TextStyle(color: AppColors.heroText, fontSize: 14)),
             Text(due ? _money(total * 0.025) : '—', style: const TextStyle(color: Colors.white, fontSize: 34, fontWeight: FontWeight.w700)),
             if (ready)
-              Text('مالك الزكوي: ${_money(total < 0 ? 0 : total)} • النصاب: ${_money(nisab)}',
+              Text(tr.zakatTotal(_money(total < 0 ? 0 : total), _money(nisab)),
                   style: TextStyle(color: AppColors.goldLight, fontSize: 12.5)),
           ]),
         ),
-        section('الأسعار اليوم (لكل جرام)'),
+        section(tr.pricesToday),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
           child: Row(children: [
@@ -83,7 +84,7 @@ class _ZakatPageState extends State<ZakatPage> {
                 controller: _gold,
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 onChanged: (_) { setState(() {}); app.update((x) => x.goldPrice = _v(_gold), reschedule: false); },
-                decoration: InputDecoration(labelText: 'الذهب عيار ٢٤', isDense: true, border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))),
+                decoration: InputDecoration(labelText: tr.gold24k, isDense: true, border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))),
               ),
             ),
             const SizedBox(width: 10),
@@ -92,7 +93,7 @@ class _ZakatPageState extends State<ZakatPage> {
                 controller: _silverP,
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 onChanged: (_) { setState(() {}); app.update((x) => x.silverPrice = _v(_silverP), reschedule: false); },
-                decoration: InputDecoration(labelText: 'الفضة الخالصة', isDense: true, border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))),
+                decoration: InputDecoration(labelText: tr.pureSilver, isDense: true, border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))),
               ),
             ),
           ]),
@@ -100,47 +101,44 @@ class _ZakatPageState extends State<ZakatPage> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           child: SegmentedButton<bool>(
-            segments: const [
-              ButtonSegment(value: false, label: Text('النصاب بالذهب (٨٥ جرامًا)')),
-              ButtonSegment(value: true, label: Text('بالفضة (٥٩٥ جرامًا)')),
+            segments: [
+              ButtonSegment(value: false, label: Text(tr.nisabGold)),
+              ButtonSegment(value: true, label: Text(tr.nisabSilver)),
             ],
             selected: {bySilver},
             showSelectedIcon: false,
             onSelectionChanged: (v) => setState(() => app.update((x) => x.nisabSilver = v.first, reschedule: false)),
           ),
         ),
-        section('أموالك التي حال عليها الحول'),
-        field('cash', 'النقود (في اليد والبنك والمدخرات)'),
-        field('owed', 'ديون لك يُرجى سدادها'),
-        field('trade', 'قيمة عروض التجارة (البضاعة المعدّة للبيع)'),
-        section('الذهب والفضة (بالجرام)'),
+        section(tr.heldYear),
+        field('cash', tr.cash),
+        field('owed', tr.debtsOwed),
+        field('trade', tr.tradeGoods),
+        section(tr.goldSilverGrams),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Row(children: [
-            Expanded(child: field('g24', 'عيار ٢٤')),
-            Expanded(child: field('g21', 'عيار ٢١')),
-            Expanded(child: field('g18', 'عيار ١٨')),
+            Expanded(child: field('g24', tr.k24)),
+            Expanded(child: field('g21', tr.k21)),
+            Expanded(child: field('g18', tr.k18)),
           ]),
         ),
-        field('silver', 'الفضة'),
-        section('يُخصم'),
-        field('debts', 'ديون عليك حالّة (مستحقة الآن)'),
+        field('silver', tr.silverCap),
+        section(tr.deducted),
+        field('debts', tr.debtsDue),
         Card3D(
           margin: const EdgeInsets.fromLTRB(16, 14, 16, 4),
           child: Padding(
             padding: const EdgeInsets.all(14),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('كيف تُحسب؟', style: TextStyle(fontWeight: FontWeight.w700)),
+              Text(tr.howCalculated, style: TextStyle(fontWeight: FontWeight.w700)),
               const SizedBox(height: 6),
               Text(
-                '• تجب الزكاة إذا بلغ المال النصاب وحال عليه حول هجري كامل.\n'
-                '• مقدارها ربع العشر (٢٫٥٪) من مجموع المال الزكوي.\n'
-                '• يُحوَّل الذهب إلى ما يعادله من عيار ٢٤ ثم يُقوَّم بسعر اليوم.\n'
-                '• «ليس فيما دون خمس أواقٍ صدقة» — صحيح البخاري ١٤٠٥، صحيح مسلم ٩٧٩.',
+                tr.zakatHow,
                 style: TextStyle(height: 1.8, fontSize: 13, color: theme.textTheme.bodyMedium?.color),
               ),
               const SizedBox(height: 6),
-              Text('حساب تقريبي للإعانة. وفي ذهب الزينة المستعمل خلاف بين العلماء، وفي الحالات الخاصة اسأل أهل العلم أو دار الإفتاء.',
+              Text(tr.zakatDisclaimer,
                   style: TextStyle(fontSize: 12, color: theme.hintColor, height: 1.6)),
             ]),
           ),

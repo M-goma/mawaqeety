@@ -17,6 +17,7 @@ import 'quran_downloads.dart';
 import 'ghazwa_downloads.dart';
 import 'story_downloads.dart';
 import 'tracker.dart';
+import '../l10n/l10n.dart';
 
 /// Buttons in a notification that do not open the app run in a separate isolate;
 /// they forward the button id to the app through this port.
@@ -116,8 +117,8 @@ class DownloadNotifier {
   }
 
   AndroidNotificationDetails _progressDetails(int done, int total) => AndroidNotificationDetails(
-        'downloads_v1', 'التنزيلات',
-        channelDescription: 'تقدّم تنزيل التلاوات وصفحات المصحف والقصص',
+        'downloads_v1', tr.downloads,
+        channelDescription: tr.downloadsChannelDesc,
         importance: Importance.low,
         priority: Priority.low,
         playSound: false,
@@ -130,9 +131,9 @@ class DownloadNotifier {
         progress: done,
         indeterminate: total == 0,
         category: AndroidNotificationCategory.progress,
-        actions: const [
-          AndroidNotificationAction('dl_pause', 'إيقاف مؤقت', cancelNotification: false),
-          AndroidNotificationAction('dl_cancel', 'إلغاء', cancelNotification: false),
+        actions: [
+          AndroidNotificationAction('dl_pause', tr.pause, cancelNotification: false),
+          AndroidNotificationAction('dl_cancel', tr.cancel, cancelNotification: false),
         ],
       );
 
@@ -142,34 +143,34 @@ class DownloadNotifier {
     for (final j in quran.jobs.values) {
       final name = repo.reciter(j.reciter).name;
       final pct = (j.progress * 100).round();
-      titles.add('جارٍ تنزيل التلاوة • $name');
-      final s = j.currentSurah > 0 ? 'سورة ${repo.surahs[j.currentSurah - 1].name} • ' : '';
-      lines.add('$s${Arabic.digits(pct)}٪ (${Arabic.digits(j.doneFiles)} من ${Arabic.digits(j.totalFiles)} آية)');
+      titles.add(tr.downloadingRecitation(name));
+      final s = j.currentSurah > 0 ? tr.surahBullet(repo.surahs[j.currentSurah - 1].name) : '';
+      lines.add(tr.recitationProgress(s, Arabic.digits(pct), Arabic.digits(j.doneFiles), Arabic.digits(j.totalFiles)));
       done += j.doneFiles;
       total += j.totalFiles;
     }
     if (mushaf.downloading) {
-      titles.add('جارٍ تنزيل صفحات المصحف');
+      titles.add(tr.downloadingMushafPages);
       final pages = (mushaf.savedProgress * MushafIndex.pageCount).round();
-      lines.add('${Arabic.digits(pages)} من ${Arabic.digits(MushafIndex.pageCount)} صفحة');
+      lines.add(tr.pagesProgress(Arabic.digits(pages), Arabic.digits(MushafIndex.pageCount)));
       done += pages;
       total += MushafIndex.pageCount;
     }
     if (stories.downloading) {
-      titles.add('جارٍ تنزيل قصص الأنبياء • ${_voices(stories.jobGenders)}');
+      titles.add(tr.downloadingStoriesG(_voices(stories.jobGenders)));
       final p = repo.prophets.where((x) => x.id == stories.currentId).firstOrNull;
-      lines.add('${p != null ? 'قصة ${p.nameAr} • ' : ''}${Arabic.digits((stories.progress * 100).round())}٪');
+      lines.add(tr.storyProgress(p != null ? tr.storyOfBullet(p.nameAr) : '', Arabic.digits((stories.progress * 100).round())));
       done += stories.doneFiles;
       total += stories.totalFiles;
     }
     if (ghazawat.downloading) {
-      titles.add('جارٍ تنزيل غزوات النبي ﷺ • مازن');
+      titles.add(tr.downloadingGhazawatMazen);
       final n = ghazawat.currentName;
-      lines.add('${n.isNotEmpty ? '$n • ' : ''}${Arabic.digits((ghazawat.progress * 100).round())}٪');
+      lines.add(tr.ghazwaProgress(n.isNotEmpty ? '$n • ' : '', Arabic.digits((ghazawat.progress * 100).round())));
       done += ghazawat.doneFiles;
       total += ghazawat.totalFiles;
     }
-    return (titles.isEmpty ? 'جارٍ التنزيل' : titles.first, lines.join('\n'), done, total);
+    return (titles.isEmpty ? tr.downloading : titles.first, lines.join('\n'), done, total);
   }
 
   Future<void> _start() async {
@@ -223,8 +224,8 @@ class DownloadNotifier {
     String? title, body;
     var withResume = false;
     if (_paused) {
-      title = 'التنزيل متوقف مؤقتًا';
-      body = 'ما نُزِّل محفوظ على الهاتف، ويكمل التنزيل من حيث توقف.';
+      title = tr.downloadPaused;
+      body = tr.downloadPausedBody;
       withResume = true;
     } else {
       final errors = [
@@ -238,25 +239,25 @@ class DownloadNotifier {
           (_storiesJob != null && stories.wasCancelled) ||
           (_ghazawatJob != null && ghazawat.wasCancelled);
       if (errors.isNotEmpty) {
-        title = 'توقّف التنزيل';
+        title = tr.downloadStopped;
         body = errors.first;
         withResume = true;
       } else if (!cancelled) {
         final parts = <String>[];
         for (final e in _quranJobs.entries) {
           final what = e.value.isEmpty
-              ? 'القرآن كاملًا'
-              : e.value.length == 1 ? 'سورة ${repo.surahs[e.value.first - 1].name}' : '${Arabic.digits(e.value.length)} سورة';
-          parts.add('$what بصوت ${repo.reciter(e.key).name}');
+              ? tr.wholeQuran
+              : e.value.length == 1 ? tr.surahName(repo.surahs[e.value.first - 1].name) : tr.nSurahs(Arabic.digits(e.value.length));
+          parts.add(tr.whatByVoice(what, repo.reciter(e.key).name));
         }
-        if (_mushafJob) parts.add('صفحات المصحف (${Arabic.digits(mushaf.savedCount)} صفحة)');
+        if (_mushafJob) parts.add(tr.mushafPagesCount(Arabic.digits(mushaf.savedCount)));
         if (_storiesJob case (final g, final ids)?) {
-          parts.add(ids == null ? 'قصص الأنبياء بصوت ${_voices(g)}' : 'قصة ${repo.prophets.firstWhere((x) => x.id == ids.first).nameAr}');
+          parts.add(ids == null ? tr.storiesByVoice(_voices(g)) : tr.storyOf(repo.prophets.firstWhere((x) => x.id == ids.first).nameAr));
         }
-        if (_ghazawatJob != null) parts.add('غزوات النبي ﷺ بصوت مازن');
+        if (_ghazawatJob != null) parts.add(tr.ghazawatByMazen);
         if (parts.isNotEmpty) {
-          title = '✓ اكتمل التنزيل';
-          body = '${parts.join('، ')} جاهز دون إنترنت.';
+          title = tr.downloadComplete;
+          body = tr.readyOffline(parts.join(tr.listSep));
         }
       }
     }
@@ -276,13 +277,13 @@ class DownloadNotifier {
         payload: payload,
         notificationDetails: NotificationDetails(
           android: AndroidNotificationDetails(
-            'downloads_done_v1', 'اكتمال التنزيلات',
-            channelDescription: 'تنبيه عند انتهاء تنزيل التلاوات أو صفحات المصحف',
+            'downloads_done_v1', tr.downloadsDone,
+            channelDescription: tr.downloadsDoneDesc,
             importance: Importance.defaultImportance,
             priority: Priority.defaultPriority,
             styleInformation: BigTextStyleInformation(body ?? ''),
             actions: withResume
-                ? const [AndroidNotificationAction('dl_resume', 'متابعة التنزيل', showsUserInterface: true)]
+                ? [AndroidNotificationAction('dl_resume', tr.resumeDownload, showsUserInterface: true)]
                 : null,
           ),
         ),
@@ -324,7 +325,7 @@ class DownloadNotifier {
   }
 }
 
-String _voices(List<String> g) => g.map((x) => x == 'female' ? 'عرين' : 'نبيل').join(' و');
+String _voices(List<String> g) => g.map((x) => x == 'female' ? tr.areen : tr.nabil).join(tr.andSep);
 
 extension on AndroidNotificationDetails {
   /// Same details, with the multi-line body shown in full.

@@ -4,6 +4,7 @@ import '../core/arabic.dart';
 import '../main.dart';
 import '../services/quran_downloads.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 /// Download recitations to listen without internet.
 class DownloadsPage extends StatefulWidget {
@@ -31,18 +32,18 @@ class _DownloadsPageState extends State<DownloadsPage> {
   }
 
   static String _mb(int bytes) => bytes >= 1e9
-      ? '${Arabic.digits((bytes / 1e9).toStringAsFixed(1))} جيجابايت'
-      : '${Arabic.digits((bytes / 1e6).round())} ميجابايت';
+      ? tr.gigabytes(Arabic.digits((bytes / 1e9).toStringAsFixed(1)))
+      : tr.megabytesE(Arabic.digits((bytes / 1e6).round()));
 
   Future<void> _confirmDelete(String id, String name) async {
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('حذف التلاوات المحفوظة'),
-        content: Text('سيُحذف ما نزّلته بصوت $name من الهاتف. يمكنك تنزيله مرة أخرى في أي وقت.'),
+        title: Text(tr.deleteRecitations),
+        content: Text(tr.deleteRecitationsWarn(name)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('إلغاء')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('حذف')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(tr.delete)),
         ],
       ),
     );
@@ -55,7 +56,7 @@ class _DownloadsPageState extends State<DownloadsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('الاستماع دون إنترنت')),
+      appBar: AppBar(title: Text(tr.offlineListenTitle)),
       body: ListenableBuilder(
         listenable: app.downloads,
         builder: (context, _) {
@@ -63,24 +64,23 @@ class _DownloadsPageState extends State<DownloadsPage> {
           final others = app.repo.reciters.where((r) => r.id != current.id && (app.downloads.readyCount(r.id) > 0 ||
               app.downloads.job(r.id) != null || (_sizes[r.id] ?? 0) > 0));
           if (!app.downloads.supported) {
-            return const Padding(
+            return Padding(
               padding: EdgeInsets.all(24),
-              child: Text('التنزيل متاح في تطبيق أندرويد وآيفون.', textAlign: TextAlign.center),
+              child: Text(tr.downloadsAppOnly, textAlign: TextAlign.center),
             );
           }
           return ListView(padding: const EdgeInsets.only(bottom: 24), children: [
-            const Padding(
+            Padding(
               padding: EdgeInsets.fromLTRB(20, 8, 20, 8),
-              child: Text('نزّل المصحف كاملًا أو سورًا محددة لتستمع إليها دون اتصال بالإنترنت. '
-                  'يُفضَّل التنزيل عبر Wi-Fi مع إبقاء التطبيق مفتوحًا حتى ينتهي.', style: TextStyle(fontSize: 13)),
+              child: Text(tr.downloadsIntro, style: TextStyle(fontSize: 13)),
             ),
             const _MushafPagesCard(),
             _ReciterCard(id: current.id, name: current.name, isCurrent: true, size: _sizes[current.id],
                 onDelete: () => _confirmDelete(current.id, current.name), onChanged: _refreshSizes),
             if (others.isNotEmpty)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.fromLTRB(20, 16, 20, 4),
-                child: Text('تلاوات أخرى محفوظة', style: TextStyle(fontWeight: FontWeight.w700)),
+                child: Text(tr.otherRecitations, style: TextStyle(fontWeight: FontWeight.w700)),
               ),
             for (final r in others)
               _ReciterCard(id: r.id, name: r.name, isCurrent: false, size: _sizes[r.id],
@@ -116,16 +116,16 @@ class _ReciterCard extends StatelessWidget {
                 color: ready == 114 ? AppColors.emerald : AppColors.gold),
             const SizedBox(width: 10),
             Expanded(child: Text(name, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700))),
-            if (isCurrent) Text('القارئ الحالي', style: TextStyle(fontSize: 12, color: AppColors.gold)),
+            if (isCurrent) Text(tr.currentReciter, style: TextStyle(fontSize: 12, color: AppColors.gold)),
           ]),
           const SizedBox(height: 8),
           Text(
             ready == 114
-                ? 'المصحف كامل محفوظ على الهاتف'
-                : 'المحفوظ: ${Arabic.digits(ready)} من ١١٤ سورة',
+                ? tr.fullMushafSaved
+                : tr.savedSurahs(Arabic.digits(ready)),
             style: const TextStyle(fontSize: 13),
           ),
-          if (size != null) Text('المساحة المستخدمة: ${_DownloadsPageState._mb(size!)}', style: const TextStyle(fontSize: 13)),
+          if (size != null) Text(tr.spaceUsed(_DownloadsPageState._mb(size!)), style: const TextStyle(fontSize: 13)),
           if (job != null) ...[
             const SizedBox(height: 10),
             ClipRRect(
@@ -134,8 +134,8 @@ class _ReciterCard extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(job.cancelled
-                ? 'جارٍ الإيقاف…'
-                : 'جارٍ تنزيل سورة ${app.repo.surahs[(job.currentSurah.clamp(1, 114)) - 1].name} • ${Arabic.digits((job.progress * 100).round())}٪',
+                ? tr.stopping
+                : tr.downloadingSurah(app.repo.surahs[(job.currentSurah.clamp(1, 114)) - 1].name, Arabic.digits((job.progress * 100).round())),
                 style: const TextStyle(fontSize: 12)),
           ],
           if (err != null && job == null)
@@ -143,7 +143,7 @@ class _ReciterCard extends StatelessWidget {
           const SizedBox(height: 12),
           Row(children: [
             if (job != null)
-              Expanded(child: OutlinedButton.icon(onPressed: () => d.cancel(id), icon: const Icon(Icons.pause), label: const Text('إيقاف')))
+              Expanded(child: OutlinedButton.icon(onPressed: () => d.cancel(id), icon: const Icon(Icons.pause), label: Text(tr.stop)))
             else if (ready < 114)
               Expanded(
                 child: FilledButton.icon(
@@ -152,13 +152,13 @@ class _ReciterCard extends StatelessWidget {
                     await onChanged();
                   },
                   icon: const Icon(Icons.download),
-                  label: Text(ready == 0 ? 'تنزيل المصحف كاملًا (≈ ${QuranDownloads.estimateFullSize(id)})' : 'إكمال التنزيل',
+                  label: Text(ready == 0 ? tr.downloadFullMushaf(QuranDownloads.estimateFullSize(id)) : tr.completeDownload,
                       style: const TextStyle(fontSize: 13)),
                 ),
               ),
             if ((size ?? 0) > 0 || ready > 0) ...[
               const SizedBox(width: 8),
-              IconButton(tooltip: 'حذف', onPressed: onDelete, icon: const Icon(Icons.delete_outline)),
+              IconButton(tooltip: tr.delete, onPressed: onDelete, icon: const Icon(Icons.delete_outline)),
             ],
           ]),
         ]),
@@ -182,13 +182,13 @@ class _MushafPagesCard extends StatelessWidget {
                 Row(children: [
                   Icon(Icons.menu_book, color: AppColors.emerald),
                   const SizedBox(width: 8),
-                  const Expanded(child: Text('صفحات المصحف للقراءة', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5))),
+                  Expanded(child: Text(tr.mushafPagesForReading, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5))),
                   if (m.complete) Icon(Icons.offline_pin, color: AppColors.emerald),
                 ]),
                 const SizedBox(height: 6),
                 Text(m.complete
-                    ? 'المصحف كاملًا محفوظ على الهاتف (٦٠٤ صفحات).'
-                    : 'محفوظ ${Arabic.digits(m.savedCount)} من ٦٠٤ صفحة • الحجم الكامل نحو ٦٦ ميجابايت',
+                    ? tr.mushafPagesSaved
+                    : tr.mushafPagesProgress(Arabic.digits(m.savedCount)),
                     style: const TextStyle(fontSize: 13)),
                 if (m.downloading) ...[
                   const SizedBox(height: 8),
@@ -198,12 +198,12 @@ class _MushafPagesCard extends StatelessWidget {
                 const SizedBox(height: 8),
                 Row(children: [
                   if (m.downloading)
-                    OutlinedButton.icon(onPressed: m.cancel, icon: const Icon(Icons.stop), label: const Text('إيقاف'))
+                    OutlinedButton.icon(onPressed: m.cancel, icon: const Icon(Icons.stop), label: Text(tr.stop))
                   else if (!m.complete)
-                    FilledButton.icon(onPressed: m.downloadAll, icon: const Icon(Icons.download), label: const Text('تنزيل المصحف كاملًا')),
+                    FilledButton.icon(onPressed: m.downloadAll, icon: const Icon(Icons.download), label: Text(tr.downloadWholeMushaf)),
                   const Spacer(),
                   if (m.savedCount > 0 && !m.downloading)
-                    TextButton(onPressed: m.deleteAll, child: const Text('حذف الصفحات')),
+                    TextButton(onPressed: m.deleteAll, child: Text(tr.deletePages)),
                 ]),
               ]),
             ),

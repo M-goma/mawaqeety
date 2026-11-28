@@ -9,6 +9,7 @@ import '../main.dart';
 import 'hifz_page.dart';
 import 'share_card.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 /// Plays one ayah with the app's reciter (and nothing after it).
 void playSingleAyah(int surah, int ayah) {
@@ -44,7 +45,9 @@ class AyahSheet extends StatelessWidget {
   const AyahSheet({super.key, required this.surah, required this.ayah, this.scroll, this.hifz = true, this.extra = const []});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ArabicContent(child: Builder(builder: _build));
+
+  Widget _build(BuildContext context) {
     final theme = Theme.of(context);
     final s = app.repo.surahs[surah - 1];
     final text = s.verses[ayah - 1];
@@ -77,11 +80,11 @@ class AyahSheet extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
             decoration: BoxDecoration(color: AppColors.emerald.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(10)),
-            child: Text('سورة ${s.name} • الآية ${Arabic.digits(ayah)}',
+            child: Text(tr.surahAyah(s.name, Arabic.digits(ayah)),
                 style: TextStyle(color: AppColors.emerald, fontWeight: FontWeight.w700, fontSize: 13)),
           ),
           const Spacer(),
-          Text('صفحة ${Arabic.digits(app.mushaf.pageOf(surah, ayah))}', style: TextStyle(color: theme.hintColor, fontSize: 12.5)),
+          Text(tr.pageAyah(Arabic.digits(app.mushaf.pageOf(surah, ayah))), style: TextStyle(color: theme.hintColor, fontSize: 12.5)),
         ]),
       ),
       Padding(
@@ -91,20 +94,20 @@ class AyahSheet extends StatelessWidget {
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8),
         child: Row(children: [
-          action(Icons.copy_rounded, 'نسخ', () async {
+          action(Icons.copy_rounded, tr.copy, () async {
             final messenger = ScaffoldMessenger.of(context);
             final t = await Tafsir.load(app.settings.tafsirId).then<Tafsir?>((t) => t, onError: (_) => null);
             await Clipboard.setData(ClipboardData(
                 text: '﴿$text﴾ [${s.name}: $ayah]${t == null || t.of(surah, ayah).isEmpty ? '' : '\n\n${t.name}: ${t.of(surah, ayah)}'}'));
-            messenger.showSnackBar(const SnackBar(content: Text('نُسخت الآية وتفسيرها')));
+            messenger.showSnackBar(SnackBar(content: Text(tr.ayahTafsirCopied)));
           }),
-          action(Icons.share_outlined, 'مشاركة', () => shareAsImage(context, text: '﴿$text﴾', ref: ref)),
-          action(Icons.headphones_rounded, 'استمع للآية', () {
+          action(Icons.share_outlined, tr.share, () => shareAsImage(context, text: '﴿$text﴾', ref: ref)),
+          action(Icons.headphones_rounded, tr.listenAyah, () {
             Navigator.pop(context);
             playSingleAyah(surah, ayah);
           }),
           if (hifz)
-            action(Icons.psychology_alt_outlined, 'احفظ هذه الآية', gold: true, () {
+            action(Icons.psychology_alt_outlined, tr.bookmarkAyah, gold: true, () {
               final nav = Navigator.of(context);
               nav.pop();
               nav.push(MaterialPageRoute(builder: (_) => HifzPage(initial: HifzRange(surah, ayah, ayah))));
@@ -153,9 +156,9 @@ class _AyahWordsState extends State<AyahWords> {
           content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Text(m.meaning, style: const TextStyle(fontSize: 16, height: 1.8)),
             const SizedBox(height: 10),
-            Text('الميسر في غريب القرآن الكريم — مجمع الملك فهد', style: TextStyle(fontSize: 11.5, color: Theme.of(c).hintColor)),
+            Text(tr.gharibSource, style: TextStyle(fontSize: 11.5, color: Theme.of(c).hintColor)),
           ]),
-          actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('حسنًا'))],
+          actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(tr.ok))],
         ),
       );
 
@@ -219,7 +222,7 @@ class _TafsirCardState extends State<TafsirCard> {
           Row(children: [
             Icon(Icons.auto_stories_outlined, size: 19, color: AppColors.gold),
             const SizedBox(width: 6),
-            const Text('التفسير', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5)),
+            Text(tr.tafsir, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5)),
           ]),
           const SizedBox(height: 6),
           Wrap(spacing: 6, runSpacing: 4, children: [
@@ -240,7 +243,7 @@ class _TafsirCardState extends State<TafsirCard> {
               final t = snap.data;
               if (t == null) {
                 return snap.hasError
-                    ? const Text('تعذّر تحميل التفسير')
+                    ? Text(tr.tafsirLoadFailed)
                     : const Padding(padding: EdgeInsets.all(12), child: Center(child: CircularProgressIndicator(strokeWidth: 2.5)));
               }
               final sec = t.sectionOf(widget.surah, widget.ayah);
@@ -249,16 +252,16 @@ class _TafsirCardState extends State<TafsirCard> {
                 if (sec != null && sec.grouped)
                   Padding(
                     padding: const EdgeInsets.only(top: 2),
-                    child: Text('تفسير الآيات ${Arabic.digits(sec.from)}–${Arabic.digits(sec.to)} معًا',
+                    child: Text(tr.tafsirTogether(Arabic.digits(sec.from), Arabic.digits(sec.to)),
                         style: TextStyle(fontSize: 12.5, color: theme.hintColor)),
                   ),
                 const SizedBox(height: 6),
                 if (sec != null)
                   SelectableText(sec.text, style: const TextStyle(fontSize: 15, height: 1.9))
                 else
-                  Text('لا يوجد في هذا المصدر كلام على هذه الآية.', style: TextStyle(fontSize: 14, color: theme.hintColor)),
+                  Text(tr.noTafsirHere, style: TextStyle(fontSize: 14, color: theme.hintColor)),
                 const SizedBox(height: 8),
-                Text('المصدر: ${t.source}', style: TextStyle(fontSize: 11.5, color: theme.hintColor)),
+                Text(tr.sourceLabel(t.source), style: TextStyle(fontSize: 11.5, color: theme.hintColor)),
                 if (sec?.url != null)
                   SelectableText(sec!.url!.replaceFirst('https://www.', ''),
                       textDirection: TextDirection.ltr, style: TextStyle(fontSize: 11, color: theme.hintColor)),
@@ -293,7 +296,7 @@ class WordMeaningsCard extends StatelessWidget {
               Row(children: [
                 Icon(Icons.translate_rounded, size: 19, color: AppColors.gold),
                 const SizedBox(width: 6),
-                const Text('معاني الكلمات', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5)),
+                Text(tr.wordMeanings, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5)),
               ]),
               const SizedBox(height: 6),
               for (final m in items)
@@ -311,7 +314,7 @@ class WordMeaningsCard extends StatelessWidget {
                   ),
                 ),
               const SizedBox(height: 6),
-              Text('المصدر: ${w!.name} — ${w.source}. يُعرض ما اتفقت عليه نسختان منه فقط.',
+              Text(tr.wordsSource(w!.name, w.source),
                   style: TextStyle(fontSize: 11.5, color: theme.hintColor)),
             ]),
           ),

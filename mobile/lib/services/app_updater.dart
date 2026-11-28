@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:in_app_update/in_app_update.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../l10n/l10n.dart';
 
 enum UpdateStatus { upToDate, available, started, failed }
 
@@ -53,32 +54,32 @@ class AppUpdater {
       if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android && _fromPlay(i)) {
         final u = await InAppUpdate.checkForUpdate();
         if (u.updateAvailability != UpdateAvailability.updateAvailable) {
-          return const UpdateResult(UpdateStatus.upToDate, 'أنت تستخدم أحدث إصدار.');
+          return UpdateResult(UpdateStatus.upToDate, tr.upToDate);
         }
-        if (!apply) return const UpdateResult(UpdateStatus.available, 'يتوفر إصدار جديد على Google Play.');
+        if (!apply) return UpdateResult(UpdateStatus.available, tr.updateOnPlay);
         await InAppUpdate.performImmediateUpdate();
-        return const UpdateResult(UpdateStatus.started, 'جارٍ التحديث من Google Play...');
+        return UpdateResult(UpdateStatus.started, tr.updatingPlay);
       }
 
       final latest = await _latestBuild();
       final current = int.tryParse(i.buildNumber) ?? 0;
-      if (latest == null) return const UpdateResult(UpdateStatus.failed, 'تعذّر التحقق من التحديثات. تأكد من الاتصال بالإنترنت.');
-      if (latest <= current) return const UpdateResult(UpdateStatus.upToDate, 'أنت تستخدم أحدث إصدار.');
-      if (!apply) return const UpdateResult(UpdateStatus.available, 'يتوفر إصدار جديد من سبيل.');
+      if (latest == null) return UpdateResult(UpdateStatus.failed, tr.updateCheckFailedNet);
+      if (latest <= current) return UpdateResult(UpdateStatus.upToDate, tr.upToDate);
+      if (!apply) return UpdateResult(UpdateStatus.available, tr.updateAvailableSabeel);
 
       if (kIsWeb) {
         await launchUrl(Uri.base, webOnlyWindowName: '_self');
-        return const UpdateResult(UpdateStatus.started, 'جارٍ تحميل أحدث نسخة...');
+        return UpdateResult(UpdateStatus.started, tr.downloadingLatest);
       }
       if (defaultTargetPlatform == TargetPlatform.android) {
         await launchUrl(Uri.parse(apkUrl), mode: LaunchMode.externalApplication);
-        return const UpdateResult(UpdateStatus.started,
-            'جارٍ تنزيل التحديث. افتح الملف بعد اكتمال التنزيل واضغط «تثبيت».');
+        return UpdateResult(UpdateStatus.started,
+            tr.downloadingUpdate);
       }
-      return const UpdateResult(UpdateStatus.available, 'يتوفر إصدار جديد.');
+      return UpdateResult(UpdateStatus.available, tr.updateAvailable);
     } catch (e) {
       debugPrint('update check failed: $e');
-      return const UpdateResult(UpdateStatus.failed, 'تعذّر التحقق من التحديثات.');
+      return UpdateResult(UpdateStatus.failed, tr.updateCheckFailed);
     }
   }
 }

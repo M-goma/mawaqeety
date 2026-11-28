@@ -19,6 +19,7 @@ import 'mushaf_page.dart';
 import 'prophets_page.dart';
 import 'share_card.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 const _right = Color(0xFF2E9E6A);
 const _wrong = Color(0xFFD9534F);
@@ -48,11 +49,11 @@ class _QuizPageState extends State<QuizPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('مسابقات')),
+      appBar: AppBar(title: Text(tr.quizTitle)),
       body: FutureBuilder(
         future: _load,
         builder: (context, snap) {
-          if (snap.hasError) return Center(child: Text('تعذّر تحميل المسابقات: ${snap.error}'));
+          if (snap.hasError) return Center(child: Text(tr.quizLoadFailed('${snap.error}')));
           final d = snap.data;
           if (d == null) return const Center(child: CircularProgressIndicator());
           final bank = d.$1;
@@ -64,8 +65,8 @@ class _QuizPageState extends State<QuizPage> {
               margin: const EdgeInsets.fromLTRB(16, 4, 16, 6),
               child: SwitchListTile(
                 secondary: const Icon(Icons.timer_outlined),
-                title: const Text('المؤقّت', style: TextStyle(fontWeight: FontWeight.w700)),
-                subtitle: Text('${Arabic.digits(_seconds)} ثانية لكل سؤال'),
+                title: Text(tr.timer, style: TextStyle(fontWeight: FontWeight.w700)),
+                subtitle: Text(tr.secondsPerQuestion(Arabic.digits(_seconds))),
                 value: st.timer,
                 onChanged: (v) {
                   setState(() => st.timer = v);
@@ -75,8 +76,8 @@ class _QuizPageState extends State<QuizPage> {
             ),
             _CategoryTile(
               icon: '🎲',
-              name: 'منوّعة',
-              desc: 'أسئلة من كل الأقسام',
+              name: tr.mixed,
+              desc: tr.mixedSub,
               count: bank.questions.length,
               best: st.best[QuizBank.mixed],
               gold: true,
@@ -118,19 +119,19 @@ class _QuizPageState extends State<QuizPage> {
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('مسابقات سبيل', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w700,
+              Text(tr.quizHeader, style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w700,
                   shadows: [Shadow(color: Colors.black54, blurRadius: 6, offset: Offset(0, 3))])),
-              Text('${Arabic.digits(QuizBank.roundSize)} أسئلة في كل جولة، ولكل جواب مصدره في التطبيق',
+              Text(tr.quizHeaderSub(Arabic.digits(QuizBank.roundSize)),
                   style: TextStyle(color: AppColors.goldLight, fontSize: 12.5)),
             ]),
           ),
         ]),
         const SizedBox(height: 14),
         Row(children: [
-          stat(Arabic.digits(st.rounds), 'جولة'),
-          stat('${Arabic.digits(st.accuracy)}٪', 'نسبة الصواب'),
-          stat('🔥 ${Arabic.digits(st.streakOn(app.today))}', 'أيام متتالية'),
-          stat(Arabic.digits(st.bestStreak), 'أطول سلسلة'),
+          stat(Arabic.digits(st.rounds), tr.rounds),
+          stat(tr.accuracyPct(Arabic.digits(st.accuracy)), tr.accuracy),
+          stat('🔥 ${Arabic.digits(st.streakOn(app.today))}', tr.dayStreak),
+          stat(Arabic.digits(st.bestStreak), tr.longestStreak),
         ]),
       ]),
     );
@@ -155,11 +156,11 @@ class _CategoryTile extends StatelessWidget {
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
         leading: Tile3D(size: 46, gold: gold, child: Text(icon, style: const TextStyle(fontSize: 22))),
         title: Text(name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
-        subtitle: Text('$desc • ${Arabic.digits(count)} سؤالًا', style: TextStyle(fontSize: 12.5, color: hint)),
+        subtitle: Text(tr.quizCatInfo(desc, Arabic.digits(count)), style: TextStyle(fontSize: 12.5, color: hint)),
         trailing: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
           _Stars(best == null ? 0 : quizStars(best!, QuizBank.roundSize), size: 15),
           const SizedBox(height: 2),
-          Text(best == null ? 'لم تُلعب' : 'الأفضل ${Arabic.digits(best!)}/${Arabic.digits(QuizBank.roundSize)}',
+          Text(best == null ? tr.notPlayed : tr.bestScore(Arabic.digits(best!), Arabic.digits(QuizBank.roundSize)),
               style: TextStyle(fontSize: 11.5, color: hint)),
         ]),
         onTap: onTap,
@@ -273,8 +274,8 @@ class _QuizRoundPageState extends State<QuizRoundPage> {
   Widget build(BuildContext context) {
     final name = widget.bank.categoryName(widget.category);
     return Scaffold(
-      appBar: AppBar(title: Text(_done ? 'النتيجة' : 'مسابقة: $name')),
-      body: _done ? _result(name) : _question(),
+      appBar: AppBar(title: Text(_done ? tr.result : tr.quizNamed(name))),
+      body: ArabicContent(note: true, child: _done ? _result(name) : _question()),
     );
   }
 
@@ -289,10 +290,10 @@ class _QuizRoundPageState extends State<QuizRoundPage> {
         decoration: hero3D(radius: 22),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
-            Text('السؤال ${Arabic.digits(_i + 1)} من ${Arabic.digits(_items.length)}',
+            Text(tr.questionOf(Arabic.digits(_i + 1), Arabic.digits(_items.length)),
                 style: TextStyle(color: AppColors.goldLight, fontWeight: FontWeight.w700, fontSize: 13)),
             const Spacer(),
-            if (_run >= 2) Text('🔥 ${Arabic.digits(_run)} متتالية', style: TextStyle(color: AppColors.heroText, fontSize: 12.5)),
+            if (_run >= 2) Text(tr.runStreak(Arabic.digits(_run)), style: TextStyle(color: AppColors.heroText, fontSize: 12.5)),
             const SizedBox(width: 10),
             Text('✓ ${Arabic.digits(_score)}', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
           ]),
@@ -361,7 +362,7 @@ class _QuizRoundPageState extends State<QuizRoundPage> {
               ),
               child: edge != null
                   ? Icon(isRight ? Icons.check_rounded : Icons.close_rounded, color: Colors.white, size: 19)
-                  : Text('أبجد'[k], style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
+                  : Text(tr.optionLetters[k], style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
             ),
             const SizedBox(width: 12),
             Expanded(child: Text(it.options[k], style: const TextStyle(fontSize: 16, height: 1.55, fontWeight: FontWeight.w600))),
@@ -374,7 +375,7 @@ class _QuizRoundPageState extends State<QuizRoundPage> {
   Widget _feedback(QuizItem it, Color hint) {
     final ok = _chosen == it.answer;
     final c = ok ? _right : _wrong;
-    final title = ok ? 'أحسنت! إجابة صحيحة' : _chosen == -1 ? 'انتهى الوقت' : 'إجابة غير صحيحة';
+    final title = ok ? tr.correctAnswer : _chosen == -1 ? tr.timeUp : tr.wrongAnswer;
     final last = _i + 1 == _items.length;
     return Card3D(
       margin: const EdgeInsets.fromLTRB(16, 10, 16, 6),
@@ -388,23 +389,23 @@ class _QuizRoundPageState extends State<QuizRoundPage> {
           ]),
           if (!ok) ...[
             const SizedBox(height: 6),
-            Text('الإجابة الصحيحة: ${it.options[it.answer]}', style: const TextStyle(fontWeight: FontWeight.w700, height: 1.6)),
+            Text(tr.theCorrectAnswer(it.options[it.answer]), style: const TextStyle(fontWeight: FontWeight.w700, height: 1.6)),
           ],
           const SizedBox(height: 8),
           Text(it.q.explanation, style: const TextStyle(fontSize: 14.5, height: 1.85)),
           const SizedBox(height: 4),
-          Text('المصدر: ${it.q.source}', style: TextStyle(fontSize: 12, color: hint)),
+          Text(tr.sourceLabel(it.q.source), style: TextStyle(fontSize: 12, color: hint)),
           const SizedBox(height: 8),
           Row(children: [
             TextButton.icon(
               icon: const Icon(Icons.menu_book_rounded, size: 18),
-              label: const Text('اقرأ المزيد'),
+              label: Text(tr.readMore),
               onPressed: () => openQuizSource(context, it.q.ref),
             ),
             const Spacer(),
             FilledButton.icon(
               icon: Icon(last ? Icons.flag_rounded : Icons.arrow_forward_rounded, size: 18),
-              label: Text(last ? 'النتيجة' : 'التالي'),
+              label: Text(last ? tr.result : tr.next2),
               onPressed: _next,
             ),
           ]),
@@ -419,10 +420,10 @@ class _QuizRoundPageState extends State<QuizRoundPage> {
     final best = widget.stats.best[widget.category] ?? _score;
     final hint = Theme.of(context).hintColor;
     final msg = switch (stars) {
-      3 => 'ما شاء الله! نتيجة ممتازة',
-      2 => 'أحسنت، نتيجة جيدة جدًا',
-      1 => 'جيد، وبالمراجعة تزداد',
-      _ => 'لا بأس، راجع المصادر وحاول مرة أخرى',
+      3 => tr.scoreExcellent,
+      2 => tr.scoreVeryGood,
+      1 => tr.scoreGood,
+      _ => tr.scoreLow,
     };
     final wrong = [
       for (var k = 0; k < _items.length; k++)
@@ -441,20 +442,20 @@ class _QuizRoundPageState extends State<QuizRoundPage> {
                   shadows: [Shadow(color: Colors.black54, blurRadius: 8, offset: Offset(0, 4))])),
           Text(msg, style: TextStyle(color: AppColors.goldLight, fontSize: 16, fontWeight: FontWeight.w700)),
           const SizedBox(height: 4),
-          Text('مسابقة «$name»', style: TextStyle(color: AppColors.heroText)),
+          Text(tr.quizNamedQ(name), style: TextStyle(color: AppColors.heroText)),
           if (_record) ...[
             const SizedBox(height: 10),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               decoration: BoxDecoration(color: AppColors.gold, borderRadius: BorderRadius.circular(12)),
-              child: Text('🏆 رقم قياسي جديد', style: TextStyle(color: AppColors.current.bg, fontWeight: FontWeight.w700)),
+              child: Text(tr.newRecord, style: TextStyle(color: AppColors.current.bg, fontWeight: FontWeight.w700)),
             ),
           ],
           const SizedBox(height: 14),
           Row(children: [
-            _ResultStat('الأفضل', '${Arabic.digits(best)}/${Arabic.digits(total)}'),
-            _ResultStat('أطول تتابع', Arabic.digits(_bestRun)),
-            _ResultStat('أيام متتالية', '🔥 ${Arabic.digits(widget.stats.streakOn(app.today))}'),
+            _ResultStat(tr.best, '${Arabic.digits(best)}/${Arabic.digits(total)}'),
+            _ResultStat(tr.longestRun, Arabic.digits(_bestRun)),
+            _ResultStat(tr.dayStreak, '🔥 ${Arabic.digits(widget.stats.streakOn(app.today))}'),
           ]),
         ]),
       ),
@@ -464,7 +465,7 @@ class _QuizRoundPageState extends State<QuizRoundPage> {
           Expanded(
             child: FilledButton.icon(
               icon: const Icon(Icons.replay_rounded),
-              label: const Text('جولة أخرى'),
+              label: Text(tr.anotherRound),
               onPressed: () => setState(_newRound),
             ),
           ),
@@ -472,12 +473,12 @@ class _QuizRoundPageState extends State<QuizRoundPage> {
           Expanded(
             child: OutlinedButton.icon(
               icon: const Icon(Icons.share_rounded),
-              label: const Text('مشاركة النتيجة'),
+              label: Text(tr.shareResult),
               onPressed: () => shareAsImage(
                 context,
-                title: 'مسابقات سبيل • $name',
-                text: '${'★' * stars}${'☆' * (3 - stars)}\nأجبتُ عن ${Arabic.digits(_score)} من ${Arabic.digits(total)} أسئلة',
-                ref: 'أسئلة من محتوى التطبيق مع مصادرها',
+                title: tr.shareQuizTitle(name),
+                text: tr.shareQuizBody('★' * stars, '☆' * (3 - stars), Arabic.digits(_score), Arabic.digits(total)),
+                ref: tr.shareQuizSub,
               ),
             ),
           ),
@@ -486,14 +487,14 @@ class _QuizRoundPageState extends State<QuizRoundPage> {
       if (wrong.isNotEmpty)
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 14, 20, 4),
-          child: Text('راجع ما فاتك', style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.gold, fontSize: 15)),
+          child: Text(tr.reviewMissed, style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.gold, fontSize: 15)),
         ),
       for (final it in wrong)
         Card3D(
           margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           child: ListTile(
             title: Text(it.q.question, style: const TextStyle(fontWeight: FontWeight.w600, height: 1.6)),
-            subtitle: Text('الإجابة: ${it.options[it.answer]}\n${it.q.source}', style: TextStyle(color: hint, height: 1.6)),
+            subtitle: Text(tr.answerSource(it.options[it.answer], it.q.source), style: TextStyle(color: hint, height: 1.6)),
             trailing: const Icon(Icons.chevron_left),
             onTap: () => openQuizSource(context, it.q.ref),
           ),
@@ -549,8 +550,8 @@ Future<void> openQuizSource(BuildContext context, QuizRef r) async {
       final item = (await FiqhData.load()).items.where((i) => i.id == r.id).firstOrNull;
       if (item != null) {
         push(Scaffold(
-          appBar: AppBar(title: const Text('فقه العبادات')),
-          body: ListView(padding: const EdgeInsets.only(top: 6, bottom: 24), children: [FiqhCard(item: item)]),
+          appBar: AppBar(title: Text(tr.fiqhTitle)),
+          body: ArabicContent(note: true, child: ListView(padding: const EdgeInsets.only(top: 6, bottom: 24), children: [FiqhCard(item: item)])),
         ));
       }
     case 'asma':

@@ -10,6 +10,7 @@ import '../data/hifz.dart';
 import 'media_controls.dart';
 import 'quran_downloads.dart';
 import 'recitation.dart';
+import '../l10n/l10n.dart';
 
 /// The memorization helper's saved state: progress and the last choices (range, repetitions, reciter).
 class HifzStore extends ChangeNotifier {
@@ -75,7 +76,7 @@ class HifzStore extends ChangeNotifier {
 
 /// The notification title of the memorization helper.
 String hifzMediaTitle(String surahName, int ayah, int rep, int each) =>
-    'مساعد الحفظ • سورة $surahName الآية ${Arabic.digits(ayah)} (التكرار ${Arabic.digits(rep)}/${Arabic.digits(each)})';
+    tr.hifzMediaTitle(surahName, Arabic.digits(ayah), Arabic.digits(rep), Arabic.digits(each));
 
 /// Repeats each ayah of a range N times, then the next, and the whole range M times (everyayah.com audio,
 /// or the saved recitation when it was downloaded). It lives with the app (not the page), so it keeps playing
@@ -192,7 +193,7 @@ class HifzPlayer extends ChangeNotifier implements MediaSource {
     } catch (e) {
       debugPrint('hifz audio failed: $e');
       if (session != _session) return;
-      error = 'تعذّر تشغيل التلاوة. تأكد من الاتصال بالإنترنت، أو نزّل السورة للاستماع دون إنترنت.';
+      error = tr.recitationFailed;
       active = false;
       notifyListeners();
       MediaControls.instance?.hide(this);
@@ -285,9 +286,9 @@ class HifzPlayer extends ChangeNotifier implements MediaSource {
         title: hifzMediaTitle(surahName?.call(r.surah) ?? '${r.surah}', ayah, rep, each),
         subtitle: [
           reciterName?.call(_reciter) ?? '',
-          if (rounds > 1) 'الدورة ${Arabic.digits(round)} من ${Arabic.digits(rounds)}',
+          if (rounds > 1) tr.roundOf(Arabic.digits(round), Arabic.digits(rounds)),
         ].where((t) => t.isNotEmpty).join(' • '),
-        album: 'مساعد الحفظ',
+        album: tr.hifzTitle,
         playing: playing,
         loading: !waiting && (ps == ProcessingState.loading || ps == ProcessingState.buffering),
         position: _player.position,

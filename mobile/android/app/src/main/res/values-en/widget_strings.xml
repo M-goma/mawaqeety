@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_small_label">Sabeel – Next prayer</string>
+    <string name="widget_large_label">Sabeel – Today\'s prayer times</string>
+    <string name="widget_small_desc">The next prayer with a countdown</string>
+    <string name="widget_large_desc">The next prayer and all of today\'s prayer times</string>
+</resources>

@@ -1,4 +1,5 @@
 import '../core/prayer_calculator.dart';
+import '../l10n/l10n.dart';
 
 /// Smart daily planner: tasks and the pure scheduling logic that places them around the prayers.
 ///
@@ -9,7 +10,7 @@ import '../core/prayer_calculator.dart';
 enum TaskPriority { urgentImportant, important, urgent, normal }
 
 extension TaskPriorityX on TaskPriority {
-  String get label => const ['مهم وعاجل', 'مهم غير عاجل', 'عاجل غير مهم', 'عادي'][index];
+  String get label => [tr.prioUrgentImportant, tr.prioImportant, tr.prioUrgent, tr.prioNormal][index];
 
   /// Important tasks are the deep work: they are scheduled first and early in the day.
   bool get isImportant => this == TaskPriority.urgentImportant || this == TaskPriority.important;
@@ -21,7 +22,7 @@ extension TaskPriorityX on TaskPriority {
 enum TaskCategory { work, study, family, worship, personal }
 
 extension TaskCategoryX on TaskCategory {
-  String get label => const ['عمل', 'دراسة', 'أسرة', 'عبادة', 'شخصي'][index];
+  String get label => [tr.catWork, tr.catStudy, tr.catFamily, tr.catWorship, tr.catPersonal][index];
   String get emoji => const ['💼', '📚', '👨‍👩‍👧', '🕌', '🙂'][index];
 }
 

@@ -11,6 +11,7 @@ import 'atlas_page.dart';
 import 'ghazawat_page.dart';
 import 'mushaf_page.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 /// السيرة النبوية على خط زمني: from the birth in the Year of the Elephant to the death of the Prophet ﷺ,
 /// grouped into eras; an event opens its summary, related ayah, battle and sources.
@@ -49,19 +50,19 @@ class _SeerahPageState extends State<SeerahPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('السيرة النبوية'),
+        title: Text(tr.seerahTitle),
         actions: [
           IconButton(
-            tooltip: 'الخريطة',
+            tooltip: tr.map,
             icon: const Icon(Icons.map_outlined),
             onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AtlasPage(tab: AtlasTab.seerah))),
           ),
         ],
       ),
-      body: FutureBuilder(
+      body: ArabicContent(note: true, child: FutureBuilder(
         future: _data,
         builder: (context, snap) {
-          if (snap.hasError) return Center(child: Text('تعذّر تحميل البيانات: ${snap.error}'));
+          if (snap.hasError) return Center(child: Text(tr.dataLoadFailedE('${snap.error}')));
           final d = snap.data;
           if (d == null) return const Center(child: CircularProgressIndicator());
           final s = d.$1, g = d.$2;
@@ -103,15 +104,14 @@ class _SeerahPageState extends State<SeerahPage> {
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Text('اعتمدنا على موسوعة السيرة النبوية في المكتبة الإسلامية بموقع إسلام ويب، وعلى فتاوى إسلام ويب وابن باز '
-                    'والإسلام سؤال وجواب، وهي تنقل عن سيرة ابن هشام والبداية والنهاية والرحيق المختوم وزاد المعاد. ومع كل حدث روابط مصادره.',
+                child: Text(tr.seerahSourceNote,
                     textAlign: TextAlign.center, style: TextStyle(fontSize: 11.5, color: hint, height: 1.7)),
               ),
               for (final r in s.sources) _RefLink(r),
             ]),
           );
         },
-      ),
+      )),
     );
   }
 
@@ -127,9 +127,9 @@ class _SeerahPageState extends State<SeerahPage> {
           Text(s.intro, textAlign: TextAlign.center, style: TextStyle(color: AppColors.heroText, height: 1.7)),
           const SizedBox(height: 12),
           Row(children: [
-            _stat(Arabic.digits(s.events.length), 'حدثًا'),
-            _stat(Arabic.digits(s.eras.length), 'مراحل'),
-            _stat(Arabic.digits(63), 'سنة'),
+            _stat(Arabic.digits(s.events.length), tr.eventsWord),
+            _stat(Arabic.digits(s.eras.length), tr.stagesWord),
+            _stat(Arabic.digits(63), tr.yearsWord),
           ]),
         ]),
       );
@@ -165,7 +165,7 @@ class _EraHeader extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(12)),
-            child: Text('${Arabic.digits(count)} حدثًا', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 12)),
+            child: Text(tr.eventsCount(Arabic.digits(count)), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 12)),
           ),
         ]),
       );
@@ -228,9 +228,9 @@ class _EventTile extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.only(top: 6),
                       child: Wrap(spacing: 6, runSpacing: 4, children: [
-                        if (e.disputed != null) _Chip('على الأشهر', AppColors.gold, Icons.info_outline),
+                        if (e.disputed != null) _Chip(tr.mostKnownView, AppColors.gold, Icons.info_outline),
                         if (e.place != null) _Chip(e.place!.name, AppColors.emerald, Icons.place_outlined),
-                        if (e.ayah != null) _Chip('آية', AppColors.emerald, Icons.menu_book_outlined),
+                        if (e.ayah != null) _Chip(tr.ayahWord, AppColors.emerald, Icons.menu_book_outlined),
                       ]),
                     ),
                 ]),
@@ -310,7 +310,9 @@ class _EventSheet extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ArabicContent(child: Builder(builder: _build));
+
+  Widget _build(BuildContext context) {
     final hint = Theme.of(context).hintColor;
     final a = e.ayah;
     final surahs = app.repo.surahs;
@@ -328,7 +330,7 @@ class _EventSheet extends StatelessWidget {
             Icon(Icons.place_outlined, size: 16, color: AppColors.emerald),
             const SizedBox(width: 4),
             Expanded(
-              child: Text('${e.place!.name}${e.place!.approx ? ' (موضع تقريبي)' : ''}',
+              child: Text('${e.place!.name}${e.place!.approx ? tr.approxPlace : ''}',
                   style: TextStyle(fontSize: 12.5, color: AppColors.emerald, fontWeight: FontWeight.w600)),
             ),
           ]),
@@ -349,7 +351,7 @@ class _EventSheet extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text.rich(TextSpan(children: [
-                TextSpan(text: 'على الأشهر: ', style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
+                TextSpan(text: tr.mostKnownViewColon, style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
                 TextSpan(text: e.disputed),
               ]), style: const TextStyle(fontSize: 13.5, height: 1.7)),
             ),
@@ -362,7 +364,7 @@ class _EventSheet extends StatelessWidget {
           FilledButton.icon(
             onPressed: () => _openBattle(context),
             icon: const Icon(Icons.menu_book_outlined),
-            label: const Text('اقرأ الغزوة'),
+            label: Text(tr.readBattle),
           ),
         if (!fromMap && (e.place != null || e.ghazwa != null))
           OutlinedButton.icon(
@@ -371,11 +373,11 @@ class _EventSheet extends StatelessWidget {
               Navigator.push(outer, MaterialPageRoute(builder: (_) => AtlasPage(tab: AtlasTab.seerah, focusSeerah: e.id)));
             },
             icon: const Icon(Icons.map_outlined),
-            label: const Text('على الخريطة'),
+            label: Text(tr.onMap),
           ),
       ]),
       const SizedBox(height: 10),
-      Text('المصادر', style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
+      Text(tr.sources, style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
       for (final r in e.refs)
         TextButton.icon(
           style: TextButton.styleFrom(alignment: AlignmentDirectional.centerStart, padding: EdgeInsets.zero),
@@ -397,14 +399,14 @@ class _EventSheet extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(14, 8, 14, 10),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
-            Expanded(child: Text('سورة ${s.name} $range', style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700))),
+            Expanded(child: Text(tr.surahNameRange(s.name, range), style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700))),
             TextButton.icon(
               onPressed: () {
                 Navigator.pop(context);
                 openMushaf(outer, app.mushaf.pageOf(a.surah, a.from), highlight: Bookmark(a.surah, a.from));
               },
               icon: const Icon(Icons.auto_stories_outlined, size: 18),
-              label: const Text('في المصحف'),
+              label: Text(tr.inMushaf),
             ),
           ]),
           Text(text, style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 18, height: 2.1)),

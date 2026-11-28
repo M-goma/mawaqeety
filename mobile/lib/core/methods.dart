@@ -1,3 +1,5 @@
+import '../l10n/l10n.dart';
+
 /// Prayer-time conventions (identical to the desktop app's CalculationMethod table).
 enum MethodId {
   egyptian, muslimWorldLeague, ummAlQura, karachi, isna, dubai, kuwait, qatar, gulf,
@@ -22,28 +24,31 @@ class CalculationMethod {
   const CalculationMethod(this.id, this.nameAr, this.nameEn, this.fajrAngle, this.ishaAngle,
       {this.ishaMinutes, this.maghribAngle, this.maghribMinutes = 0, this.ishaMinutesInRamadan});
 
+  /// The method's name in the interface language.
+  String get label => Lang.isEn ? nameEn : nameAr;
+
   CalculationMethod withAngles(double fajr, double isha) => CalculationMethod(id, nameAr, nameEn, fajr, isha);
 
   static const all = <CalculationMethod>[
     CalculationMethod(MethodId.egyptian, 'الهيئة المصرية العامة للمساحة', 'Egyptian General Authority of Survey', 19.5, 17.5),
     CalculationMethod(MethodId.muslimWorldLeague, 'رابطة العالم الإسلامي', 'Muslim World League', 18, 17),
     CalculationMethod(MethodId.ummAlQura, 'جامعة أم القرى - مكة المكرمة', 'Umm Al-Qura, Makkah', 18.5, null, ishaMinutes: 90, ishaMinutesInRamadan: 120),
-    CalculationMethod(MethodId.karachi, 'جامعة العلوم الإسلامية - كراتشي', 'Karachi', 18, 18),
-    CalculationMethod(MethodId.isna, 'الجمعية الإسلامية لأمريكا الشمالية', 'ISNA', 15, 15),
-    CalculationMethod(MethodId.dubai, 'دبي - الإمارات', 'Dubai', 18.2, 18.2),
+    CalculationMethod(MethodId.karachi, 'جامعة العلوم الإسلامية - كراتشي', 'University of Islamic Sciences, Karachi', 18, 18),
+    CalculationMethod(MethodId.isna, 'الجمعية الإسلامية لأمريكا الشمالية', 'Islamic Society of North America (ISNA)', 15, 15),
+    CalculationMethod(MethodId.dubai, 'دبي - الإمارات', 'Dubai, UAE', 18.2, 18.2),
     CalculationMethod(MethodId.kuwait, 'الكويت', 'Kuwait', 18, 17.5),
     CalculationMethod(MethodId.qatar, 'قطر', 'Qatar', 18, null, ishaMinutes: 90),
     CalculationMethod(MethodId.gulf, 'منطقة الخليج', 'Gulf Region', 19.5, null, ishaMinutes: 90),
-    CalculationMethod(MethodId.singapore, 'سنغافورة / ماليزيا / إندونيسيا', 'Singapore', 20, 18),
-    CalculationMethod(MethodId.turkey, 'رئاسة الشؤون الدينية - تركيا', 'Diyanet, Turkey', 18, 17),
-    CalculationMethod(MethodId.france, 'اتحاد المنظمات الإسلامية - فرنسا', 'UOIF, France', 12, 12),
-    CalculationMethod(MethodId.russia, 'الإدارة الدينية لمسلمي روسيا', 'Russia', 16, 15),
-    CalculationMethod(MethodId.morocco, 'وزارة الأوقاف - المغرب', 'Morocco', 19, 17),
-    CalculationMethod(MethodId.algeria, 'وزارة الشؤون الدينية - الجزائر', 'Algeria', 18, 17),
-    CalculationMethod(MethodId.tunisia, 'وزارة الشؤون الدينية - تونس', 'Tunisia', 18, 18),
-    CalculationMethod(MethodId.jordan, 'وزارة الأوقاف - الأردن', 'Jordan', 18, 18),
-    CalculationMethod(MethodId.tehran, 'معهد الجيوفيزياء - جامعة طهران', 'Tehran', 17.7, 14, maghribAngle: 4.5),
-    CalculationMethod(MethodId.jafari, 'الشيعة الإثنا عشرية - قم', 'Jafari, Qum', 16, 14, maghribAngle: 4),
+    CalculationMethod(MethodId.singapore, 'سنغافورة / ماليزيا / إندونيسيا', 'Singapore / Malaysia / Indonesia', 20, 18),
+    CalculationMethod(MethodId.turkey, 'رئاسة الشؤون الدينية - تركيا', 'Diyanet (Presidency of Religious Affairs), Turkey', 18, 17),
+    CalculationMethod(MethodId.france, 'اتحاد المنظمات الإسلامية - فرنسا', 'Union of Islamic Organizations of France', 12, 12),
+    CalculationMethod(MethodId.russia, 'الإدارة الدينية لمسلمي روسيا', 'Spiritual Administration of Muslims of Russia', 16, 15),
+    CalculationMethod(MethodId.morocco, 'وزارة الأوقاف - المغرب', 'Ministry of Habous, Morocco', 19, 17),
+    CalculationMethod(MethodId.algeria, 'وزارة الشؤون الدينية - الجزائر', 'Ministry of Religious Affairs, Algeria', 18, 17),
+    CalculationMethod(MethodId.tunisia, 'وزارة الشؤون الدينية - تونس', 'Ministry of Religious Affairs, Tunisia', 18, 18),
+    CalculationMethod(MethodId.jordan, 'وزارة الأوقاف - الأردن', 'Ministry of Awqaf, Jordan', 18, 18),
+    CalculationMethod(MethodId.tehran, 'معهد الجيوفيزياء - جامعة طهران', 'Institute of Geophysics, University of Tehran', 17.7, 14, maghribAngle: 4.5),
+    CalculationMethod(MethodId.jafari, 'الشيعة الإثنا عشرية - قم', 'Shia Ithna Ashari, Qum', 16, 14, maghribAngle: 4),
     CalculationMethod(MethodId.custom, 'زوايا مخصصة', 'Custom angles', 18, 17),
   ];
 

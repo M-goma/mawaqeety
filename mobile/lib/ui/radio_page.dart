@@ -5,6 +5,7 @@ import '../core/arabic.dart';
 import '../main.dart';
 import '../services/radio.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 /// Glossy gold 3D play / stop button.
 class GoldBall extends StatelessWidget {
@@ -37,9 +38,9 @@ class GoldBall extends StatelessWidget {
 
 String _radioStatus(QuranRadio r) {
   if (r.error != null) return r.error!;
-  if (r.connecting) return 'جارٍ الاتصال…';
-  if (r.playing) return 'بث مباشر';
-  return 'اضغط للاستماع';
+  if (r.connecting) return tr.connecting;
+  if (r.playing) return tr.live;
+  return tr.tapToListen;
 }
 
 /// Small card in the Quran tab; opens the radio page.
@@ -63,7 +64,7 @@ class RadioCard extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    const Text('${QuranRadio.name} ${QuranRadio.city}', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+                    Text('${QuranRadio.name} ${QuranRadio.city}', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
                     Row(children: [
                       if (r.playing) ...[
                         Container(width: 8, height: 8, decoration: const BoxDecoration(color: Color(0xFFFF5A5F), shape: BoxShape.circle)),
@@ -95,7 +96,7 @@ class RadioPage extends StatelessWidget {
         Widget sleepChip(int m, String label) {
           final on = r.sleepMinutes == m;
           return Padding(
-            padding: const EdgeInsets.only(left: 6, bottom: 6),
+            padding: const EdgeInsetsDirectional.only(end: 6, bottom: 6),
             child: ChoiceChip(
               label: Text(label),
               selected: on,
@@ -105,7 +106,7 @@ class RadioPage extends StatelessWidget {
         }
 
         return Scaffold(
-          appBar: AppBar(title: const Text('الإذاعة')),
+          appBar: AppBar(title: Text(tr.radio)),
           body: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 24), children: [
             Container(
               padding: const EdgeInsets.fromLTRB(16, 20, 16, 22),
@@ -117,18 +118,18 @@ class RadioPage extends StatelessWidget {
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
                     Container(width: 8, height: 8, decoration: BoxDecoration(color: r.playing ? const Color(0xFFFF5A5F) : Colors.white38, shape: BoxShape.circle)),
                     const SizedBox(width: 6),
-                    Text(r.playing ? 'بث مباشر' : 'غير متصل', style: const TextStyle(color: Color(0xFFFFB3B5), fontSize: 12.5)),
+                    Text(r.playing ? tr.live : tr.offline, style: const TextStyle(color: Color(0xFFFFB3B5), fontSize: 12.5)),
                   ]),
                 ),
                 const SizedBox(height: 10),
-                const Text(QuranRadio.name, style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w700,
+                Text(QuranRadio.name, style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w700,
                     shadows: [Shadow(color: Colors.black54, blurRadius: 6, offset: Offset(0, 3))])),
                 Text(QuranRadio.city, style: TextStyle(color: AppColors.heroText, fontSize: 15)),
                 const SizedBox(height: 18),
                 GoldBall(icon: r.on ? Icons.stop_rounded : Icons.play_arrow_rounded, busy: r.connecting, onTap: r.toggle),
                 const SizedBox(height: 14),
                 Text(_radioStatus(r), textAlign: TextAlign.center, style: TextStyle(color: AppColors.heroText, fontSize: 13)),
-                Text('تعمل في الخلفية وعلى شاشة القفل', style: TextStyle(color: AppColors.heroText.withValues(alpha: 0.75), fontSize: 12)),
+                Text(tr.radioBackground, style: TextStyle(color: AppColors.heroText.withValues(alpha: 0.75), fontSize: 12)),
               ]),
             ),
             const SizedBox(height: 10),
@@ -138,23 +139,23 @@ class RadioPage extends StatelessWidget {
                 padding: const EdgeInsets.all(14),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Row(children: [
-                    const Text('⏲  إيقاف تلقائي', style: TextStyle(fontWeight: FontWeight.w700)),
+                    Text(tr.sleepTimer, style: TextStyle(fontWeight: FontWeight.w700)),
                     const Spacer(),
                     if (r.sleepAt != null)
-                      Text('بعد ${Arabic.minutes((left ?? 0) + 1)}', style: TextStyle(color: AppColors.gold, fontSize: 12.5)),
+                      Text(tr.afterLeft(Arabic.minutes((left ?? 0) + 1)), style: TextStyle(color: AppColors.gold, fontSize: 12.5)),
                   ]),
                   const SizedBox(height: 8),
                   Wrap(children: [
-                    sleepChip(15, '١٥ دقيقة'),
-                    sleepChip(30, '٣٠ دقيقة'),
-                    sleepChip(60, 'ساعة'),
-                    sleepChip(0, 'بدون'),
+                    sleepChip(15, tr.min152),
+                    sleepChip(30, tr.min302),
+                    sleepChip(60, tr.oneHour),
+                    sleepChip(0, tr.none),
                   ]),
                 ]),
               ),
             ),
             const SizedBox(height: 12),
-            Text('الإذاعة لا تتوقف عند وصول الإشعارات. إذا انقطع الاتصال تعيد الاتصال وحدها.',
+            Text(tr.radioNote,
                 textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor)),
           ]),
         );

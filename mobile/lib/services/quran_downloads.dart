@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../data/repository.dart';
 import 'recitation.dart';
+import '../l10n/l10n.dart';
 
 /// Progress of a running download for one reciter.
 class DownloadJob {
@@ -66,7 +67,7 @@ class QuranDownloads extends ChangeNotifier {
     final m = RegExp(r'(\d+)kbps').firstMatch(reciter);
     final kbps = int.tryParse(m?.group(1) ?? '') ?? 64;
     final mb = kbps * 1000 / 8 * 25 * 3600 / 1e6;
-    return mb >= 1000 ? '${(mb / 1000).toStringAsFixed(1)} جيجابايت' : '${mb.round()} ميجابايت';
+    return mb >= 1000 ? tr.gigabytesMb((mb / 1000).toStringAsFixed(1)) : tr.megabytes(mb.round());
   }
 
   Future<int> sizeOnDisk(String reciter) async {
@@ -153,7 +154,7 @@ class QuranDownloads extends ChangeNotifier {
         await Future.wait([for (var i = 0; i < 6; i++) worker()]);
         if (job.cancelled) break;
         if (!ok) {
-          job.error = 'تعذّر تنزيل بعض الآيات. تحقق من الإنترنت ثم أعد المحاولة؛ سيُكمل التنزيل من حيث توقف.';
+          job.error = tr.quranDownloadFailed;
           break;
         }
         if (list.contains(s)) {

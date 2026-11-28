@@ -5,6 +5,7 @@ import 'package:audio_session/audio_session.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:path_provider/path_provider.dart';
+import '../l10n/l10n.dart';
 
 /// Something that can be driven from the notification / lock screen / headset buttons.
 abstract class MediaSource {
@@ -33,10 +34,10 @@ class MediaControls extends BaseAudioHandler with SeekHandler {
       await session.configure(const AudioSessionConfiguration.speech().copyWith(androidWillPauseWhenDucked: false));
       instance = await AudioService.init(
         builder: () => MediaControls(),
-        config: const AudioServiceConfig(
+        config: AudioServiceConfig(
           androidNotificationChannelId: 'com.mawaqeety.playback',
-          androidNotificationChannelName: 'التلاوة وقصص الأنبياء',
-          androidNotificationChannelDescription: 'التحكم في التلاوة والقصص من الإشعارات وشاشة القفل',
+          androidNotificationChannelName: tr.mediaChannel,
+          androidNotificationChannelDescription: tr.mediaChannelDesc,
           androidNotificationIcon: 'drawable/ic_stat_notify',
           // Stay a foreground service while paused by a call, so playback can resume by itself from the background.
           androidStopForegroundOnPause: false,

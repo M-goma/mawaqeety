@@ -1,9 +1,11 @@
+import '../l10n/l10n.dart';
+
 /// Places of the prophets' stories. Only places named in the Qur'an or the Sunnah, or identified by most
 /// commentators; the level of certainty is shown with each one.
 enum AtlasCertainty { text, most, said }
 
 extension AtlasCertaintyX on AtlasCertainty {
-  String get label => const ['ثابت بالنص', 'قول أكثر المفسرين', 'قول بعض المؤرخين'][index];
+  String get label => [tr.certNass, tr.certMufassirin, tr.certHistorians][index];
 }
 
 class AtlasPlace {

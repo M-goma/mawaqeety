@@ -11,6 +11,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../core/arabic.dart';
 import 'media_controls.dart';
+import '../l10n/l10n.dart';
 
 /// Reads the prophets' stories aloud with the device's Arabic text-to-speech voice.
 class Narration extends ChangeNotifier implements MediaSource {
@@ -22,7 +23,7 @@ class Narration extends ChangeNotifier implements MediaSource {
   /// Studio recordings of the stories: gender -> story id -> number of parts.
   Map<String, Map<String, int>> _recorded = {};
   String _base = '';
-  static const recordedNames = {'male': 'نبيل', 'female': 'عرين'};
+  static Map<String, String> get recordedNames => {'male': tr.nabil, 'female': tr.areen};
 
   Future<void> loadRecordings() async {
     try {
@@ -122,7 +123,7 @@ class Narration extends ChangeNotifier implements MediaSource {
       await _player.play();
     } catch (e) {
       debugPrint('recorded story failed: $e');
-      error = 'تعذّر تشغيل القصة. تأكد من الاتصال بالإنترنت عند الاستماع إليها أول مرة.';
+      error = tr.storyPlayFailed;
       speaking = false;
       notifyListeners();
     }
@@ -210,7 +211,7 @@ class Narration extends ChangeNotifier implements MediaSource {
       await _tts.awaitSpeakCompletion(true);
       final ok = await _tts.isLanguageAvailable('ar');
       if (ok == false) {
-        error = 'لا يوجد صوت عربي في الجهاز. ثبّته من إعدادات الهاتف ← اللغة ← تحويل النص إلى كلام.';
+        error = tr.noArabicVoice;
         notifyListeners();
         return;
       }
@@ -229,7 +230,7 @@ class Narration extends ChangeNotifier implements MediaSource {
       }
     } catch (e) {
       debugPrint('tts failed: $e');
-      error = 'تعذّر تشغيل القراءة الصوتية على هذا الجهاز.';
+      error = tr.ttsFailed;
     }
     if (session == _session) {
       speaking = false;
@@ -298,12 +299,12 @@ class Narration extends ChangeNotifier implements MediaSource {
     if (mc == null || id == null || !speaking) return;
     final part = (_player.currentIndex ?? 0) + 1;
     final ps = _player.processingState;
-    final honor = id == 'muhammad' ? 'ﷺ' : 'عليه السلام';
+    final honor = id == 'muhammad' ? 'ﷺ' : tr.alayhiSalam;
     mc.show(this,
         id: 'story-$id-$_gender-$part',
-        title: _storyTitle.isEmpty ? 'قصص الأنبياء' : 'قصة $_storyTitle $honor',
-        subtitle: 'بصوت ${recordedNames[_gender] ?? ''}${_parts > 1 ? ' • الجزء ${Arabic.digits(part)} من ${Arabic.digits(_parts)}' : ''}',
-        album: 'قصص الأنبياء',
+        title: _storyTitle.isEmpty ? tr.prophetsTitle : tr.storyTitleHonor(_storyTitle, honor),
+        subtitle: tr.byVoiceParts(recordedNames[_gender] ?? '', _parts > 1 ? tr.partOf(Arabic.digits(part), Arabic.digits(_parts)) : ''),
+        album: tr.prophetsTitle,
         playing: _player.playing,
         loading: ps == ProcessingState.loading || ps == ProcessingState.buffering,
         position: _player.position,

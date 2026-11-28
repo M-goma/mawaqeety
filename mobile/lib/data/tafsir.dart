@@ -4,6 +4,7 @@ import 'package:archive/archive.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/arabic.dart';
+import '../l10n/l10n.dart';
 
 /// A tafsir the ayah sheet can show ([Tafsir.books]); the user's choice is `Settings.tafsirId`.
 class TafsirBook {
@@ -27,11 +28,11 @@ class TafsirSection {
 ///   (tools/build_tafsirs.py): sections of one or more ayat, as the books group them. Sources in
 ///   assets/data/TAFSIR_SOURCES.txt.
 class Tafsir {
-  static const muyassar = TafsirBook('muyassar', 'الميسر', 'assets/data/tafsir_muyassar.json.gz');
-  static const books = [
+  static TafsirBook get muyassar => TafsirBook('muyassar', tr.tafsirMuyassarShort, 'assets/data/tafsir_muyassar.json.gz');
+  static List<TafsirBook> get books => [
     muyassar,
-    TafsirBook('saadi', 'السعدي', 'assets/data/tafsir_saadi.json.gz'),
-    TafsirBook('mukhtasar', 'المختصر', 'assets/data/tafsir_mukhtasar.json.gz'),
+    TafsirBook('saadi', tr.tafsirSaadi, 'assets/data/tafsir_saadi.json.gz'),
+    TafsirBook('mukhtasar', tr.tafsirMukhtasar, 'assets/data/tafsir_mukhtasar.json.gz'),
   ];
   static TafsirBook byId(String id) => books.firstWhere((b) => b.id == id, orElse: () => muyassar);
 

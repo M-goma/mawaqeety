@@ -6,6 +6,7 @@ import 'package:just_audio/just_audio.dart';
 import '../data/ghazawat.dart';
 import 'ghazwa_downloads.dart';
 import 'media_controls.dart';
+import '../l10n/l10n.dart';
 
 /// Plays the recorded narration of a battle (Mazen), with the notification / lock-screen controls.
 /// [missing] holds the ids whose recording could not be loaded.
@@ -46,7 +47,7 @@ class GhazwaAudio extends ChangeNotifier implements MediaSource {
     for (final (i, n) in order) {
       if (i == id) return n;
     }
-    return 'غزوات النبي ﷺ';
+    return tr.moreGhazawat;
   }
 
   AudioPlayer _create() {
@@ -125,8 +126,8 @@ class GhazwaAudio extends ChangeNotifier implements MediaSource {
     mc.show(this,
         id: 'ghazwa-$id',
         title: _nameOf(id),
-        subtitle: 'غزوات النبي ﷺ • مازن',
-        album: 'غزوات النبي ﷺ',
+        subtitle: tr.ghazawatMazen,
+        album: tr.moreGhazawat,
         playing: p.playing,
         loading: loading || ps == ProcessingState.loading || ps == ProcessingState.buffering,
         position: p.position,

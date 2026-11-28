@@ -4,6 +4,7 @@ import 'package:archive/archive.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/arabic.dart';
+import '../l10n/l10n.dart';
 
 /// One hadith: book number, the common hadith number, the full text (with its chain) and where the
 /// companion's narration starts (−1 = show the full text).
@@ -45,7 +46,7 @@ class HadithCollection {
     return _cache[id] = col;
   }
 
-  String bookName(int n) => 'كتاب ${books.firstWhere((b) => b.$1 == n, orElse: () => (n, '')).$2}';
+  String bookName(int n) => tr.bookN(books.firstWhere((b) => b.$1 == n, orElse: () => (n, '')).$2);
   int bookCount(int n) => _bookCounts[n] ?? 0;
   List<Hadith> inBook(int n) => all.where((h) => h.book == n).toList();
 
@@ -81,9 +82,9 @@ class HadithCollection {
 }
 
 String hadithCount(int n) {
-  if (n == 1) return 'حديث واحد';
-  if (n == 2) return 'حديثان';
-  return n <= 10 ? '${Arabic.digits(n)} أحاديث' : '${Arabic.digits(n)} حديثًا';
+  if (n == 1) return tr.hadithOne;
+  if (n == 2) return tr.hadithTwo;
+  return n <= 10 ? tr.hadithsFew(Arabic.digits(n)) : tr.hadithsMany(Arabic.digits(n));
 }
 
 /// Finds a saved hadith from its [Hadith.key].

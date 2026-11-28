@@ -6,25 +6,26 @@ import '../main.dart';
 import '../services/hifz.dart';
 import 'ayah_sheet.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
-String _times(int n) => n == 1 ? 'مرة' : n == 2 ? 'مرتان' : n <= 10 ? '${Arabic.digits(n)} مرات' : '${Arabic.digits(n)} مرة';
+String _times(int n) => n == 1 ? tr.timesOnce : n == 2 ? tr.timesTwice : n <= 10 ? tr.timesFew(Arabic.digits(n)) : tr.timesMany(Arabic.digits(n));
 
 String _ayat(int n) {
-  if (n == 1) return 'آية واحدة';
-  if (n == 2) return 'آيتان';
-  return n >= 3 && n <= 10 ? '${Arabic.digits(n)} آيات' : '${Arabic.digits(n)} آية';
+  if (n == 1) return tr.ayahOne;
+  if (n == 2) return tr.ayahTwo;
+  return n >= 3 && n <= 10 ? tr.ayatFew(Arabic.digits(n)) : tr.ayatMany(Arabic.digits(n));
 }
 
-String _days(int n) => n == 1 ? 'يوم' : n == 2 ? 'يومين' : n <= 10 ? '${Arabic.digits(n)} أيام' : '${Arabic.digits(n)} يومًا';
+String _days(int n) => n == 1 ? tr.dayOne : n == 2 ? tr.dayTwo : n <= 10 ? tr.daysFew(Arabic.digits(n)) : tr.daysMany(Arabic.digits(n));
 
 /// «بلا مهلة» / «ثانية» / «ثانيتان» / «٣ ثوانٍ».
-String gapLabel(int n) => n == 0 ? 'بلا مهلة' : n == 1 ? 'ثانية' : n == 2 ? 'ثانيتان' : '${Arabic.digits(n)} ثوانٍ';
+String gapLabel(int n) => n == 0 ? tr.noPause : n == 1 ? tr.secondOne : n == 2 ? tr.secondTwo : tr.secondsN(Arabic.digits(n));
 
 String rangeLabel(HifzRange r) {
   final name = app.repo.surahs[r.surah - 1].name;
   return r.from == r.to
-      ? 'سورة $name • الآية ${Arabic.digits(r.from)}'
-      : 'سورة $name • الآيات ${Arabic.digits(r.from)}–${Arabic.digits(r.to)}';
+      ? tr.surahAyahFrom(name, Arabic.digits(r.from))
+      : tr.surahAyatRange(name, Arabic.digits(r.from), Arabic.digits(r.to));
 }
 
 /// The Quran tab's card for the memorization helper (next to the khatma card), with a «يعمل الآن» bar
@@ -40,14 +41,14 @@ class HifzCard extends StatelessWidget {
         final due = p.dueCount(app.today);
         final player = app.hifzPlayer;
         final sub = p.entries.isEmpty
-            ? 'كرّر الآيات بصوت القارئ، واختبر حفظك، وراجعه في موعده'
-            : 'حفظت ${_ayat(p.memorized)}${due > 0 ? ' • ${_ayat(due)} للمراجعة اليوم' : ' • لا مراجعة اليوم'}';
+            ? tr.hifzSub
+            : tr.hifzMemorized(_ayat(p.memorized), due > 0 ? tr.hifzDueToday(_ayat(due)) : tr.hifzNoReview);
         return Card3D(
           margin: const EdgeInsets.fromLTRB(14, 6, 14, 6),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             ListTile(
               leading: const Tile3D(size: 40, child: Text('🧠', style: TextStyle(fontSize: 19))),
-              title: const Text('مساعد الحفظ', style: TextStyle(fontWeight: FontWeight.w700)),
+              title: Text(tr.hifzTitle, style: TextStyle(fontWeight: FontWeight.w700)),
               subtitle: Text(sub),
               trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                 if (due > 0)
@@ -82,29 +83,28 @@ class HifzNowPlaying extends StatelessWidget {
       onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => HifzPage(initial: r))),
       child: Container(
         margin: const EdgeInsets.fromLTRB(10, 0, 10, 10),
-        padding: const EdgeInsets.fromLTRB(10, 4, 4, 4),
+        padding: const EdgeInsetsDirectional.fromSTEB(4, 4, 10, 4),
         decoration: BoxDecoration(color: AppColors.goldSoft, borderRadius: BorderRadius.circular(14)),
         child: Row(children: [
           Icon(player.waiting ? Icons.hourglass_bottom_rounded : Icons.graphic_eq, color: AppColors.gold, size: 22),
           const SizedBox(width: 8),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-              Text('يعمل الآن • سورة $name الآية ${Arabic.digits(player.ayah)}',
+              Text(tr.hifzPlaying(name, Arabic.digits(player.ayah)),
                   maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
               Text(
-                  'التكرار ${Arabic.digits(player.rep)} من ${Arabic.digits(player.each)}'
-                  '${player.rounds > 1 ? ' • الدورة ${Arabic.digits(player.round)} من ${Arabic.digits(player.rounds)}' : ''}',
+                  tr.hifzRepeat(Arabic.digits(player.rep), Arabic.digits(player.each), player.rounds > 1 ? tr.hifzRound(Arabic.digits(player.round), Arabic.digits(player.rounds)) : ''),
                   maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor)),
             ]),
           ),
           IconButton(
-            tooltip: player.playing ? 'إيقاف مؤقت' : 'متابعة',
+            tooltip: player.playing ? tr.pause : tr.resume,
             visualDensity: VisualDensity.compact,
             icon: Icon(player.playing ? Icons.pause_rounded : Icons.play_arrow_rounded),
             onPressed: player.togglePause,
           ),
           IconButton(
-            tooltip: 'إيقاف',
+            tooltip: tr.stop,
             visualDensity: VisualDensity.compact,
             icon: const Icon(Icons.stop_rounded),
             onPressed: player.stop,
@@ -188,11 +188,11 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
       listenable: Listenable.merge([store, player]),
       builder: (context, _) => Scaffold(
         appBar: AppBar(
-          title: const Text('مساعد الحفظ'),
-          bottom: TabBar(controller: _tabs, tabs: const [
-            Tab(icon: Icon(Icons.repeat_rounded), text: 'التكرار'),
-            Tab(icon: Icon(Icons.visibility_off_outlined), text: 'اختبر نفسك'),
-            Tab(icon: Icon(Icons.insights_outlined), text: 'التقدّم'),
+          title: Text(tr.hifzTitle),
+          bottom: TabBar(controller: _tabs, tabs: [
+            Tab(icon: Icon(Icons.repeat_rounded), text: tr.hifzRepeatTab),
+            Tab(icon: Icon(Icons.visibility_off_outlined), text: tr.hifzTestTab),
+            Tab(icon: Icon(Icons.insights_outlined), text: tr.hifzProgressTab),
           ]),
         ),
         body: TabBarView(controller: _tabs, children: [_listenTab(), _testTab(), _progressTab()]),
@@ -234,8 +234,8 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
               const SizedBox(width: 10),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('سورة ${s.name}', style: const TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w700)),
-                  Text('${_ayat(_range.length)} من ${_ayat(s.verses.length)} • حفظت منها ${Arabic.digits(store.progress.memorizedIn(s.number))}',
+                  Text(tr.surahName(s.name), style: const TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.w700)),
+                  Text(tr.hifzRangeInfo(_ayat(_range.length), _ayat(s.verses.length), Arabic.digits(store.progress.memorizedIn(s.number))),
                       style: TextStyle(color: AppColors.goldLight, fontSize: 12.5)),
                 ]),
               ),
@@ -245,9 +245,9 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
         ),
         const SizedBox(height: 8),
         Row(children: [
-          end('من الآية', _range.from, (v) => _setRange(HifzRange.clamped(s.number, v, v > _range.to ? v : _range.to, s.verses.length))),
+          end(tr.fromAyah, _range.from, (v) => _setRange(HifzRange.clamped(s.number, v, v > _range.to ? v : _range.to, s.verses.length))),
           const SizedBox(width: 8),
-          end('إلى الآية', _range.to, (v) => _setRange(HifzRange.clamped(s.number, v < _range.from ? v : _range.from, v, s.verses.length))),
+          end(tr.toAyah, _range.to, (v) => _setRange(HifzRange.clamped(s.number, v < _range.from ? v : _range.from, v, s.verses.length))),
         ]),
       ]),
     );
@@ -260,16 +260,16 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
       builder: (c) => SizedBox(
         height: MediaQuery.of(c).size.height * 0.75,
         child: ListView(children: [
-          const Padding(padding: EdgeInsets.all(16), child: Text('اختر السورة', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700))),
+          Padding(padding: EdgeInsets.all(16), child: Text(tr.chooseSurah, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700))),
           for (final s in app.repo.surahs)
             ListTile(
               dense: true,
               selected: s.number == _range.surah,
               leading: Text(Arabic.digits(s.number), style: const TextStyle(fontWeight: FontWeight.w700)),
-              title: Text('سورة ${s.name}', style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600)),
+              title: Text(tr.surahName(s.name), style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600)),
               subtitle: Text(_ayat(s.verses.length)),
               trailing: store.progress.memorizedIn(s.number) > 0
-                  ? Text('حفظت ${Arabic.digits(store.progress.memorizedIn(s.number))}', style: TextStyle(color: AppColors.emerald))
+                  ? Text(tr.memorizedN(Arabic.digits(store.progress.memorizedIn(s.number))), style: TextStyle(color: AppColors.emerald))
                   : null,
               onTap: () {
                 Navigator.pop(c);
@@ -330,7 +330,7 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
         child: Padding(
           padding: const EdgeInsets.only(bottom: 10),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            label('تكرار كل آية'),
+            label(tr.repeatEachAyah),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Wrap(spacing: 6, runSpacing: 6, children: [
@@ -338,7 +338,7 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
                   ChoiceChip(label: Text(_times(n)), selected: store.each == n, onSelected: (_) => _setEach(n)),
               ]),
             ),
-            label('ثم تكرار المقطع كاملًا'),
+            label(tr.thenWholeRange),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Wrap(spacing: 6, runSpacing: 6, children: [
@@ -346,7 +346,7 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
                   ChoiceChip(label: Text(_times(n)), selected: store.rounds == n, onSelected: (_) => _setRounds(n)),
               ]),
             ),
-            label('مهلة بين التكرارات'),
+            label(tr.pauseBetween),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Wrap(spacing: 6, runSpacing: 6, children: [
@@ -357,7 +357,7 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
             const Divider(height: 22),
             ListTile(
               leading: const Tile3D(size: 38, child: Text('🎙️', style: TextStyle(fontSize: 18))),
-              title: const Text('القارئ', style: TextStyle(fontWeight: FontWeight.w700)),
+              title: Text(tr.reciter, style: TextStyle(fontWeight: FontWeight.w700)),
               subtitle: Text(app.repo.reciter(_reciter).name),
               trailing: const Icon(Icons.chevron_left),
               onTap: _pickReciter,
@@ -376,40 +376,38 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text('الآية ${Arabic.digits(player.ayah)}', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
-                      Text('التكرار ${Arabic.digits(player.rep)} من ${Arabic.digits(player.each)}'
-                          '${player.rounds > 1 ? ' • الدورة ${Arabic.digits(player.round)} من ${Arabic.digits(player.rounds)}' : ''}',
+                      Text(tr.ayahN(Arabic.digits(player.ayah)), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+                      Text(tr.hifzRepeat(Arabic.digits(player.rep), Arabic.digits(player.each), player.rounds > 1 ? tr.hifzRound(Arabic.digits(player.round), Arabic.digits(player.rounds)) : ''),
                           style: TextStyle(color: theme.hintColor, fontSize: 12.5)),
                     ]),
                   ),
                   IconButton(
-                    tooltip: 'الآية السابقة',
+                    tooltip: tr.prevAyah,
                     visualDensity: VisualDensity.compact,
                     icon: const Icon(Icons.skip_next_rounded),
                     onPressed: player.previousAyah,
                   ),
                   IconButton.filled(
-                    tooltip: player.playing ? 'إيقاف مؤقت' : 'متابعة',
+                    tooltip: player.playing ? tr.pause : tr.resume,
                     icon: Icon(player.playing ? Icons.pause : Icons.play_arrow),
                     onPressed: player.togglePause,
                   ),
                   IconButton(
-                    tooltip: 'الآية التالية',
+                    tooltip: tr.nextAyah,
                     visualDensity: VisualDensity.compact,
                     icon: const Icon(Icons.skip_previous_rounded),
                     onPressed: player.nextAyah,
                   ),
-                  IconButton(tooltip: 'إيقاف', visualDensity: VisualDensity.compact, icon: const Icon(Icons.stop_rounded), onPressed: player.stop),
+                  IconButton(tooltip: tr.stop, visualDensity: VisualDensity.compact, icon: const Icon(Icons.stop_rounded), onPressed: player.stop),
                 ])
               : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   FilledButton.icon(
                     icon: const Icon(Icons.play_arrow_rounded),
-                    label: const Text('ابدأ التكرار'),
+                    label: Text(tr.startRepeat),
                     onPressed: () => _play(),
                   ),
                   const SizedBox(height: 6),
-                  Text('كل آية ${_times(store.each)} ثم التي تليها'
-                      '${store.rounds > 1 ? '، والمقطع كله ${_times(store.rounds)}' : ''} • اضغط على آية للبدء منها',
+                  Text(tr.hifzEachHint(_times(store.each), store.rounds > 1 ? tr.hifzWholeTimes(_times(store.rounds)) : ''),
                       textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: theme.hintColor)),
                   if (player.error != null)
                     Padding(
@@ -481,7 +479,7 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
         child: SizedBox(
           height: MediaQuery.of(c).size.height * 0.6,
           child: ListView(children: [
-            const Padding(padding: EdgeInsets.all(16), child: Text('قارئ الحفظ', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700))),
+            Padding(padding: EdgeInsets.all(16), child: Text(tr.hifzReciter, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700))),
             for (final r in app.repo.reciters)
               ListTile(
                 leading: Icon(r.id == _reciter ? Icons.radio_button_checked : Icons.radio_button_off, color: AppColors.emerald),
@@ -507,12 +505,12 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
     final done = _allShown || _revealed.length >= words.length;
     final e = store.progress.of(s.number, a);
     final status = e == null
-        ? 'جديدة'
+        ? tr.statusNew
         : e.weak
-            ? 'تحتاج مراجعة'
+            ? tr.needsReview
             : store.progress.isDue(e, app.today)
-                ? 'محفوظة • موعد مراجعتها اليوم'
-                : 'محفوظة • المراجعة بعد ${_days(e.due.difference(app.today).inDays)}';
+                ? tr.dueToday
+                : tr.dueIn(_days(e.due.difference(app.today).inDays));
     final hidden = theme.colorScheme.onSurface.withValues(alpha: 0.08);
     final quran = TextStyle(fontFamily: 'AmiriQuran', fontSize: 23, height: 1.9, color: theme.colorScheme.onSurface);
     Widget word(int i) {
@@ -553,9 +551,9 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
       Padding(
         padding: const EdgeInsets.fromLTRB(16, 6, 16, 2),
         child: SegmentedButton<bool>(
-          segments: const [
-            ButtonSegment(value: false, label: Text('إخفاء الكل'), icon: Icon(Icons.visibility_off_outlined)),
-            ButtonSegment(value: true, label: Text('أول حرف من كل كلمة'), icon: Icon(Icons.text_fields_rounded)),
+          segments: [
+            ButtonSegment(value: false, label: Text(tr.hideAll), icon: Icon(Icons.visibility_off_outlined)),
+            ButtonSegment(value: true, label: Text(tr.firstLetters), icon: Icon(Icons.text_fields_rounded)),
           ],
           selected: {store.firstLetters},
           showSelectedIcon: false,
@@ -569,24 +567,24 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Row(children: [
               IconButton(
-                tooltip: 'الآية السابقة',
+                tooltip: tr.prevAyah,
                 icon: const Icon(Icons.chevron_right),
                 onPressed: a > _range.from ? () => _goTest(_range.step(a, -1)) : null,
               ),
               Expanded(
                 child: Column(children: [
-                  Text('الآية ${Arabic.digits(a)} (${Arabic.digits(a - _range.from + 1)} من ${Arabic.digits(_range.length)})',
+                  Text(tr.ayahOfRange(Arabic.digits(a), Arabic.digits(a - _range.from + 1), Arabic.digits(_range.length)),
                       style: const TextStyle(fontWeight: FontWeight.w700)),
                   Text(status, style: TextStyle(fontSize: 12, color: e?.weak ?? false ? AppColors.gold : theme.hintColor)),
                 ]),
               ),
               IconButton(
-                tooltip: 'استمع للآية',
+                tooltip: tr.listenAyah,
                 icon: Icon(Icons.headphones_rounded, color: AppColors.emerald),
                 onPressed: () => player.play(_reciter, HifzRange(s.number, a, a), each: 1, rounds: 1),
               ),
               IconButton(
-                tooltip: 'الآية التالية',
+                tooltip: tr.nextAyah,
                 icon: const Icon(Icons.chevron_left),
                 onPressed: a < _range.to ? () => _goTest(_range.step(a, 1)) : null,
               ),
@@ -610,7 +608,7 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
                 Expanded(
                   child: OutlinedButton.icon(
                     icon: const Icon(Icons.touch_app_outlined),
-                    label: const Text('الكلمة التالية'),
+                    label: Text(tr.nextWord),
                     onPressed: () => setState(() {
                       final next = List.generate(words.length, (i) => i).firstWhere((i) => !_revealed.contains(i), orElse: () => 0);
                       _revealed.add(next);
@@ -621,7 +619,7 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
                 Expanded(
                   child: FilledButton.tonalIcon(
                     icon: const Icon(Icons.visibility_outlined),
-                    label: const Text('أظهر الآية'),
+                    label: Text(tr.showAyah),
                     onPressed: () => setState(() => _allShown = true),
                   ),
                 ),
@@ -632,7 +630,7 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
                   child: FilledButton.icon(
                     style: FilledButton.styleFrom(backgroundColor: AppColors.emerald),
                     icon: const Icon(Icons.check_circle_outline),
-                    label: const Text('أتقنتها'),
+                    label: Text(tr.mastered),
                     onPressed: () => _mark(s.number, a, true),
                   ),
                 ),
@@ -641,20 +639,19 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
                   child: OutlinedButton.icon(
                     style: OutlinedButton.styleFrom(foregroundColor: AppColors.gold, side: BorderSide(color: AppColors.gold)),
                     icon: const Icon(Icons.replay_rounded),
-                    label: const Text('تحتاج مراجعة'),
+                    label: Text(tr.needsReview),
                     onPressed: () => _mark(s.number, a, false),
                   ),
                 ),
               ]),
             if (done)
-              TextButton(onPressed: () => setState(() { _revealed.clear(); _allShown = false; }), child: const Text('أخفِها من جديد')),
+              TextButton(onPressed: () => setState(() { _revealed.clear(); _allShown = false; }), child: Text(tr.hideAgain)),
           ]),
         ),
       ),
       Padding(
         padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
-        child: Text('اقرأ الآية من حفظك، واضغط على أي كلمة لتظهرها إن توقفت. ثم قيّم نفسك: «أتقنتها» تضعها في جدول المراجعة '
-            '(بعد يوم، ثم ٣، ثم ٧، ثم ١٤، ثم كل ٣٠ يومًا)، و«تحتاج مراجعة» تبقيها في قائمة اليوم.',
+        child: Text(tr.hifzTestHint,
             style: TextStyle(fontSize: 12, color: theme.hintColor, height: 1.7)),
       ),
     ]);
@@ -675,7 +672,7 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
     } else {
       messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text('أتممت ${rangeLabel(_range)} • بارك الله فيك')));
+        ..showSnackBar(SnackBar(content: Text(tr.rangeDone(rangeLabel(_range)))));
       setState(() {});
     }
   }
@@ -697,9 +694,9 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
           const SizedBox(width: 14),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('حفظت ${_ayat(p.memorized)}', style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w700)),
+              Text(tr.hifzMemorizedTotal(_ayat(p.memorized)), style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w700)),
               const SizedBox(height: 2),
-              Text('من ${Arabic.digits(6236)} آية • في ${Arabic.digits(p.surahs.length)} ${p.surahs.length >= 3 && p.surahs.length <= 10 ? 'سور' : 'سورة'}',
+              Text(tr.hifzOfTotal(Arabic.digits(6236), Arabic.digits(p.surahs.length), p.surahs.length >= 3 && p.surahs.length <= 10 ? tr.surahsWord : tr.surahWord),
                   style: TextStyle(color: AppColors.heroText, fontSize: 13)),
               const SizedBox(height: 8),
               ClipRRect(
@@ -707,7 +704,7 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
                 child: LinearProgressIndicator(value: p.memorized / 6236, minHeight: 7, color: AppColors.goldLight, backgroundColor: Colors.white24),
               ),
               const SizedBox(height: 6),
-              Text(dueCount == 0 ? 'لا مراجعة اليوم' : '${_ayat(dueCount)} للمراجعة اليوم${p.weakCount > 0 ? ' • منها ${Arabic.digits(p.weakCount)} تحتاج مراجعة' : ''}',
+              Text(dueCount == 0 ? tr.noReviewToday : tr.dueTodayCount(_ayat(dueCount), p.weakCount > 0 ? tr.weakCount(Arabic.digits(p.weakCount)) : ''),
                   style: TextStyle(color: AppColors.goldLight, fontSize: 12.5)),
             ]),
           ),
@@ -715,17 +712,17 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
       ),
       Padding(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
-        child: Text('للمراجعة اليوم', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+        child: Text(tr.forReviewToday, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
       ),
       if (due.isEmpty)
         Card3D(
           margin: const EdgeInsets.fromLTRB(14, 4, 14, 4),
           child: ListTile(
             leading: const Text('✅', style: TextStyle(fontSize: 22)),
-            title: Text(p.entries.isEmpty ? 'لم تبدأ بعد' : 'أنهيت مراجعة اليوم'),
+            title: Text(p.entries.isEmpty ? tr.notStarted : tr.reviewDone),
             subtitle: Text(p.entries.isEmpty
-                ? 'اختر مقطعًا، وكرّره، ثم اختبر نفسك وقيّم حفظك ليظهر هنا في موعد مراجعته.'
-                : 'تظهر الآيات هنا في موعد مراجعتها.'),
+                ? tr.hifzEmpty
+                : tr.hifzEmptyDue),
           ),
         )
       else
@@ -736,14 +733,14 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
               leading: Tile3D(size: 38, child: Icon(Icons.event_repeat_rounded, size: 20, color: AppColors.gold)),
               title: Text(rangeLabel(r), style: const TextStyle(fontWeight: FontWeight.w600)),
               subtitle: Text(_ayat(r.length)),
-              trailing: FilledButton.tonal(onPressed: () => _review(r), child: const Text('راجع')),
+              trailing: FilledButton.tonal(onPressed: () => _review(r), child: Text(tr.review)),
               onTap: () => _review(r),
             ),
           ),
       if (p.surahs.isNotEmpty) ...[
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 14, 20, 4),
-          child: Text('حفظك في السور', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+          child: Text(tr.hifzBySurah, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
         ),
         Card3D(
           margin: const EdgeInsets.fromLTRB(14, 4, 14, 4),
@@ -754,7 +751,7 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
                 final m = p.memorizedIn(n);
                 return ListTile(
                   title: Row(children: [
-                    Text('سورة ${s.name}', style: const TextStyle(fontWeight: FontWeight.w600)),
+                    Text(tr.surahName(s.name), style: const TextStyle(fontWeight: FontWeight.w600)),
                     const Spacer(),
                     Text('${Arabic.digits(m)} / ${Arabic.digits(s.verses.length)}', style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
                   ]),
@@ -773,8 +770,7 @@ class _HifzPageState extends State<HifzPage> with SingleTickerProviderStateMixin
       ],
       Padding(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-        child: Text('جدول المراجعة: تُراجَع الآية بعد يوم من إتقانها، ثم بعد ٣ أيام، ثم ٧، ثم ١٤، ثم كل ٣٠ يومًا. '
-            'وإذا قيّمتها «تحتاج مراجعة» عادت إلى أول الجدول.',
+        child: Text(tr.hifzScheduleNote,
             style: TextStyle(fontSize: 12, color: theme.hintColor, height: 1.7)),
       ),
     ]);

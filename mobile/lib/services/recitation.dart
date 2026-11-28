@@ -7,6 +7,7 @@ import '../core/arabic.dart';
 import '../data/repository.dart';
 import 'media_controls.dart';
 import 'quran_downloads.dart';
+import '../l10n/l10n.dart';
 
 /// Verse-by-verse Qur'an recitation from everyayah.com, with the current ayah exposed for highlighting.
 class Recitation extends ChangeNotifier implements MediaSource {
@@ -70,7 +71,7 @@ class Recitation extends ChangeNotifier implements MediaSource {
       unawaited(_player.play());
     } catch (e) {
       debugPrint('recitation failed: $e');
-      error = 'تعذّر تشغيل التلاوة. تأكد من الاتصال بالإنترنت، أو نزّل السورة للاستماع دون إنترنت.';
+      error = tr.recitationFailed;
       active = false;
       notifyListeners();
     }
@@ -112,9 +113,9 @@ class Recitation extends ChangeNotifier implements MediaSource {
     final ps = _player.processingState;
     mc.show(this,
         id: 'quran-$surah-$ayah',
-        title: 'سورة ${_repo!.surahs[surah - 1].name} • ${ayah == 0 ? 'البسملة' : 'الآية ${Arabic.digits(ayah)}'}',
+        title: tr.surahBulletAyah(_repo!.surahs[surah - 1].name, ayah == 0 ? tr.basmala : tr.ayahN(Arabic.digits(ayah))),
         subtitle: _reciterName,
-        album: 'القرآن الكريم',
+        album: tr.quranTitle,
         playing: _player.playing,
         loading: ps == ProcessingState.loading || ps == ProcessingState.buffering,
         position: _player.position,

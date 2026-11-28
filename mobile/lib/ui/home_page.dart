@@ -12,6 +12,7 @@ import 'radio_page.dart';
 import 'sabeel_page.dart';
 import 'theme.dart';
 import 'tile_grid.dart';
+import '../l10n/l10n.dart';
 
 /// The first tab, on one screen: the next prayer, the radio, today's harvest, al-Kahf on Friday,
 /// and the hadith of the day.
@@ -32,7 +33,7 @@ class HomePage extends StatelessWidget {
               child: Row(children: [
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text('السلام عليكم', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                    Text(tr.salam, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
                     Text('${fmtGregorian(now)} • ${app.hijri(now)}', maxLines: 1, overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.bodySmall?.copyWith(color: theme.hintColor)),
                   ]),
@@ -91,8 +92,8 @@ class _AskBar extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('اسأل سبيل', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.gold)),
-                  Text('آية، حديث، مسألة، غزوة… من محتوى التطبيق', maxLines: 1, overflow: TextOverflow.ellipsis,
+                  Text(tr.askSabeel, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.gold)),
+                  Text(tr.askSabeelSub, maxLines: 1, overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodySmall?.copyWith(color: theme.hintColor)),
                 ]),
               ),
@@ -121,19 +122,19 @@ class _HadithOfDay extends StatelessWidget {
           margin: const EdgeInsets.fromLTRB(16, 6, 16, 6),
           child: InkWell(
             onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => Scaffold(
-                  appBar: AppBar(title: Text('حديث ${app.hadithSlotName}')),
-                  body: ListView(padding: const EdgeInsets.only(top: 6), children: [HadithCard(h)]),
+                  appBar: AppBar(title: Text(tr.hadithOfPrayer(app.hadithSlotName))),
+                  body: ArabicContent(note: true, child: ListView(padding: const EdgeInsets.only(top: 6), children: [HadithCard(h)])),
                 ))),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Row(children: [
-                  Text('✦ حديث ${app.hadithSlotName}', style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700, fontSize: 13.5)),
+                  Text(tr.hadithOfPrayerBadge(app.hadithSlotName), style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700, fontSize: 13.5)),
                   const Spacer(),
                   Text('${h.col.name} • ${Arabic.digits(h.number)}', style: TextStyle(fontSize: 11.5, color: Theme.of(context).hintColor)),
                 ]),
                 const SizedBox(height: 2),
-                Text(h.matn, maxLines: 3, overflow: TextOverflow.ellipsis,
+                Text(h.matn, maxLines: 3, overflow: TextOverflow.ellipsis, textDirection: TextDirection.rtl,
                     style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 16, height: 1.9)),
               ]),
             ),

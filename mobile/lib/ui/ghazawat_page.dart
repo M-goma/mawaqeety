@@ -13,6 +13,7 @@ import 'atlas_page.dart';
 import 'hadith_page.dart';
 import 'mushaf_page.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 /// Plays the narration of the battle [id]; false when the recording is not published yet.
 Future<bool> playGhazwa(String id) => app.ghazwaAudio.play(id);
@@ -26,9 +27,9 @@ class GhazawatPage extends StatelessWidget {
   Widget build(BuildContext context) {
     app.ghazwaAudio.init();
     return Scaffold(
-      appBar: AppBar(title: const Text('غزوات النبي ﷺ'), actions: [
+      appBar: AppBar(title: Text(tr.moreGhazawat), actions: [
         IconButton(
-          tooltip: 'على الأطلس',
+          tooltip: tr.onAtlas,
           icon: const Icon(Icons.map_outlined),
           onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AtlasPage(tab: AtlasTab.battles))),
         ),
@@ -36,16 +37,16 @@ class GhazawatPage extends StatelessWidget {
           ListenableBuilder(
             listenable: app.ghazawat,
             builder: (context, _) => IconButton(
-              tooltip: 'تنزيل الغزوات للاستماع دون إنترنت',
+              tooltip: tr.downloadGhazawatOffline,
               icon: Icon(app.ghazawat.downloading ? Icons.downloading : Icons.download_for_offline_outlined),
               onPressed: () => showGhazawatDownloads(context),
             ),
           ),
       ]),
-      body: FutureBuilder(
+      body: ArabicContent(note: true, child: FutureBuilder(
         future: GhazawatData.load(),
         builder: (context, snap) {
-          if (snap.hasError) return Center(child: Text('تعذّر تحميل البيانات: ${snap.error}'));
+          if (snap.hasError) return Center(child: Text(tr.dataLoadFailedE('${snap.error}')));
           final d = snap.data;
           if (d == null) return const Center(child: CircularProgressIndicator());
           final hint = Theme.of(context).hintColor;
@@ -74,7 +75,7 @@ class GhazawatPage extends StatelessWidget {
             for (final r in d.sources) _RefLink(r),
           ]);
         },
-      ),
+      )),
     );
   }
 }
@@ -91,14 +92,14 @@ class _DownloadProgress extends StatelessWidget {
         if (!a.downloading && a.error == null) return const SizedBox.shrink();
         return Container(
           margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-          padding: const EdgeInsets.fromLTRB(14, 10, 6, 10),
+          padding: const EdgeInsetsDirectional.fromSTEB(6, 10, 14, 10),
           decoration: hero3D(radius: 16),
           child: Row(children: [
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(
                     a.downloading
-                        ? 'جارٍ تنزيل الغزوات • ${Arabic.digits(a.doneFiles)} من ${Arabic.digits(a.totalFiles)}'
+                        ? tr.downloadingGhazawat(Arabic.digits(a.doneFiles), Arabic.digits(a.totalFiles))
                         : a.error!,
                     style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
                 if (a.downloading) ...[
@@ -108,7 +109,7 @@ class _DownloadProgress extends StatelessWidget {
               ]),
             ),
             if (a.downloading)
-              TextButton(onPressed: a.cancel, child: const Text('إيقاف', style: TextStyle(color: Colors.white))),
+              TextButton(onPressed: a.cancel, child: Text(tr.stop, style: TextStyle(color: Colors.white))),
           ]),
         );
       },
@@ -134,15 +135,15 @@ void showGhazawatDownloads(BuildContext context) async {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 18, 20, 8),
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('تنزيل الغزوات للاستماع دون إنترنت', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+              Text(tr.downloadGhazawatOffline, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
               const SizedBox(height: 4),
-              Text('${Arabic.digits(ids.length)} غزوات بصوت مازن، نحو ${Arabic.digits(GhazwaDownloads.totalMB)} ميجابايت. يُفضَّل التنزيل عبر Wi-Fi.',
+              Text(tr.ghazawatDownloadHint(Arabic.digits(ids.length), Arabic.digits(GhazwaDownloads.totalMB)),
                   style: const TextStyle(fontSize: 12.5)),
               const SizedBox(height: 12),
               Row(children: [
                 Icon(all ? Icons.download_done : Icons.headphones_outlined, color: AppColors.gold),
                 const SizedBox(width: 8),
-                Text(n == 0 ? 'لا توجد غزوات محفوظة بعد' : 'محفوظ ${Arabic.digits(n)} من ${Arabic.digits(ids.length)}',
+                Text(n == 0 ? tr.noGhazawatSaved : tr.savedNofCount(Arabic.digits(n), Arabic.digits(ids.length)),
                     style: const TextStyle(fontWeight: FontWeight.w600)),
               ]),
               const SizedBox(height: 12),
@@ -150,7 +151,7 @@ void showGhazawatDownloads(BuildContext context) async {
                 width: double.infinity,
                 child: FilledButton.icon(
                   icon: const Icon(Icons.download),
-                  label: Text(all ? 'كل الغزوات محفوظة' : n == 0 ? 'تنزيل كل الغزوات' : 'تنزيل الباقي'),
+                  label: Text(all ? tr.allGhazawatSaved : n == 0 ? tr.downloadAllGhazawat : tr.downloadRest),
                   onPressed: a.downloading || all
                       ? null
                       : () {
@@ -167,17 +168,17 @@ void showGhazawatDownloads(BuildContext context) async {
                       final ok = await showDialog<bool>(
                         context: context,
                         builder: (d) => AlertDialog(
-                          title: const Text('حذف الغزوات المحفوظة'),
-                          content: const Text('ستُحذف تسجيلات الغزوات من الهاتف، ويمكنك تنزيلها مرة أخرى في أي وقت.'),
+                          title: Text(tr.deleteSavedGhazawat),
+                          content: Text(tr.deleteSavedGhazawatWarn),
                           actions: [
-                            TextButton(onPressed: () => Navigator.pop(d, false), child: const Text('إلغاء')),
-                            FilledButton(onPressed: () => Navigator.pop(d, true), child: const Text('حذف')),
+                            TextButton(onPressed: () => Navigator.pop(d, false), child: Text(tr.cancel)),
+                            FilledButton(onPressed: () => Navigator.pop(d, true), child: Text(tr.delete)),
                           ],
                         ),
                       );
                       if (ok == true) await a.deleteAll();
                     },
-                    child: const Text('حذف الغزوات المحفوظة', style: TextStyle(color: Colors.redAccent)),
+                    child: Text(tr.deleteSavedGhazawat, style: TextStyle(color: Colors.redAccent)),
                   ),
                 ),
             ]),
@@ -322,7 +323,7 @@ class _TimelineTile extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: AppColors.goldLight.withValues(alpha: 0.8)),
                 ),
-                child: Text('${Arabic.digits(g.year)} هـ',
+                child: Text(tr.yearAH(Arabic.digits(g.year)),
                     style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 13.5)),
               ),
             ),
@@ -340,7 +341,7 @@ class _TimelineTile extends StatelessWidget {
                     _NumberBadge(n),
                     const SizedBox(width: 8),
                     Expanded(child: Text(g.name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16.5))),
-                    if (!g.isBattle) _Chip('صلح وليس غزوة', AppColors.emerald),
+                    if (!g.isBattle) _Chip(tr.truceNotBattle, AppColors.emerald),
                   ]),
                   Text('${g.date} • ${g.place}', style: TextStyle(fontSize: 12.5, color: AppColors.gold)),
                   const SizedBox(height: 4),
@@ -435,14 +436,14 @@ class _GhazwaPageState extends State<GhazwaPage> {
         title: Text(g.name),
         actions: [
           IconButton(
-            tooltip: 'على الأطلس',
+            tooltip: tr.onAtlas,
             icon: const Icon(Icons.map_outlined),
             onPressed: () => Navigator.push(
                 context, MaterialPageRoute(builder: (_) => AtlasPage(tab: AtlasTab.battles, focusGhazwa: g.id))),
           ),
         ],
       ),
-      body: ListView(padding: const EdgeInsets.fromLTRB(0, 6, 0, 28), children: [
+      body: ArabicContent(note: true, child: ListView(padding: const EdgeInsets.fromLTRB(0, 6, 0, 28), children: [
         Container(
           margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
           padding: const EdgeInsets.all(18),
@@ -454,9 +455,9 @@ class _GhazwaPageState extends State<GhazwaPage> {
             const SizedBox(height: 10),
             Text(g.summary, style: TextStyle(color: AppColors.heroText, height: 1.8)),
             const SizedBox(height: 10),
-            if (g.muslims.isNotEmpty) _fact(Icons.groups_outlined, 'المسلمون', g.muslims),
-            if (g.enemy.isNotEmpty) _fact(Icons.shield_outlined, g.isBattle ? 'في المقابل' : 'الطرف الآخر', g.enemy),
-            if (g.result.isNotEmpty) _fact(Icons.flag_outlined, 'النتيجة', g.result),
+            if (g.muslims.isNotEmpty) _fact(Icons.groups_outlined, tr.muslims, g.muslims),
+            if (g.enemy.isNotEmpty) _fact(Icons.shield_outlined, g.isBattle ? tr.opposingSide : tr.otherSide, g.enemy),
+            if (g.result.isNotEmpty) _fact(Icons.flag_outlined, tr.outcome, g.result),
             const SizedBox(height: 12),
             _ListenButton(g),
           ]),
@@ -472,11 +473,11 @@ class _GhazwaPageState extends State<GhazwaPage> {
               ]),
             ),
           ),
-        _title('الموقع', Icons.place_outlined),
+        _title(tr.location, Icons.place_outlined),
         _GhazawatMap(list: [g], focus: g, height: 180),
-        if (g.ayat.isNotEmpty) _title('من القرآن الكريم', Icons.menu_book_outlined),
+        if (g.ayat.isNotEmpty) _title(tr.fromQuran, Icons.menu_book_outlined),
         for (final a in g.ayat) _AyatCard(a),
-        if (g.hadith.isNotEmpty) _title('من الصحيحين', Icons.format_quote_outlined),
+        if (g.hadith.isNotEmpty) _title(tr.fromSahihayn, Icons.format_quote_outlined),
         if (g.hadith.isNotEmpty)
           FutureBuilder(
             future: _hadith,
@@ -500,7 +501,7 @@ class _GhazwaPageState extends State<GhazwaPage> {
               ]);
             },
           ),
-        _title('دروس وعبر', Icons.lightbulb_outline),
+        _title(tr.lessons, Icons.lightbulb_outline),
         Card3D(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
@@ -520,14 +521,14 @@ class _GhazwaPageState extends State<GhazwaPage> {
             ]),
           ),
         ),
-        if (g.refs.isNotEmpty) _title('مراجع التواريخ والأعداد', Icons.link),
+        if (g.refs.isNotEmpty) _title(tr.datesRefs, Icons.link),
         for (final r in g.refs) _RefLink(r),
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
-          child: Text('التواريخ والأعداد على الأشهر عند أهل السير، وقد يختلف فيها المؤرخون.',
+          child: Text(tr.datesNote,
               textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: hint)),
         ),
-      ]),
+      ])),
     );
   }
 
@@ -564,18 +565,18 @@ class _ListenButton extends StatelessWidget {
                     final ok = await playGhazwa(g.id);
                     if (!ok && context.mounted) {
                       ScaffoldMessenger.of(context)
-                          .showSnackBar(const SnackBar(content: Text('التسجيل الصوتي قريبًا')));
+                          .showSnackBar(SnackBar(content: Text(tr.audioSoon)));
                     }
                   },
             icon: mine && audio.loading
                 ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
                 : Icon(mine && audio.playing ? Icons.pause : Icons.headphones),
-            label: Text(mine && audio.playing ? 'إيقاف مؤقت' : 'استمع'),
+            label: Text(mine && audio.playing ? tr.pause : tr.listenShort),
           ),
           if (mine && !audio.loading) ...[
             const SizedBox(width: 8),
             IconButton(
-              tooltip: 'إيقاف',
+              tooltip: tr.stop,
               onPressed: audio.stop,
               icon: const Icon(Icons.stop_circle_outlined, color: Colors.white),
             ),
@@ -584,11 +585,11 @@ class _ListenButton extends StatelessWidget {
             const SizedBox(width: 10),
             Icon(Icons.download_done, size: 18, color: AppColors.goldLight),
             const SizedBox(width: 4),
-            Text('محفوظة على الهاتف', style: TextStyle(color: AppColors.heroText, fontSize: 12.5)),
+            Text(tr.savedOnPhone, style: TextStyle(color: AppColors.heroText, fontSize: 12.5)),
           ],
           if (missing && !mine) ...[
             const SizedBox(width: 10),
-            Flexible(child: Text('التسجيل الصوتي قريبًا', style: TextStyle(color: AppColors.heroText, fontSize: 12.5))),
+            Flexible(child: Text(tr.audioSoon, style: TextStyle(color: AppColors.heroText, fontSize: 12.5))),
           ],
         ]);
       },
@@ -615,13 +616,13 @@ class _AyatCard extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
             Expanded(
-              child: Text('سورة ${s.name} $range',
+              child: Text(tr.surahNameRange(s.name, range),
                   style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
             ),
             TextButton.icon(
               onPressed: () => openMushaf(context, app.mushaf.pageOf(a.surah, a.from), highlight: Bookmark(a.surah, a.from)),
               icon: const Icon(Icons.auto_stories_outlined, size: 18),
-              label: const Text('في المصحف'),
+              label: Text(tr.inMushaf),
             ),
           ]),
           if (a.note.isNotEmpty)

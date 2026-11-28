@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../core/arabic.dart';
 import '../data/fiqh.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 /// فقه العبادات المختصر — short Q&A quoted from fatwas of إسلام ويب، دار الإفتاء المصرية، الأزهر.
 class FiqhPage extends StatefulWidget {
@@ -27,13 +28,13 @@ class _FiqhPageState extends State<FiqhPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('فقه العبادات المختصر')),
-      body: FutureBuilder<FiqhData>(
+      appBar: AppBar(title: Text(tr.fiqhShortTitle)),
+      body: ArabicContent(note: true, child: FutureBuilder<FiqhData>(
         future: _future,
         builder: (context, snap) {
           final d = snap.data;
           if (d == null) {
-            return Center(child: snap.hasError ? const Text('تعذّر تحميل البيانات') : const CircularProgressIndicator());
+            return Center(child: snap.hasError ? Text(tr.dataLoadFailed) : const CircularProgressIndicator());
           }
           final list = d.filter(topic: _topic, query: _query);
           final hint = Theme.of(context).hintColor;
@@ -47,8 +48,8 @@ class _FiqhPageState extends State<FiqhPage> {
                   padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
                   child: Text(
                     list.isEmpty
-                        ? 'لا توجد مسألة مطابقة، جرّب كلمة أخرى.'
-                        : 'جُمعت في ${Arabic.digits(d.collected.replaceAll('-', '/'))} من: ${d.sources.map((s) => s.name).join('، ')}.',
+                        ? tr.noMatchingIssue
+                        : tr.collectedFrom(Arabic.digits(d.collected.replaceAll('-', '/')), d.sources.map((s) => s.name).join(tr.listSep)),
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 12, color: hint),
                   ),
@@ -58,7 +59,7 @@ class _FiqhPageState extends State<FiqhPage> {
             },
           );
         },
-      ),
+      )),
     );
   }
 
@@ -79,7 +80,7 @@ class _FiqhPageState extends State<FiqhPage> {
         child: Column(children: [
           const Icon(Icons.menu_book_rounded, color: Colors.white, size: 30),
           const SizedBox(height: 6),
-          Text('${Arabic.digits(d.items.length)} مسألة في الطهارة والصلاة والصيام والزكاة والحج',
+          Text(tr.fiqhCount(Arabic.digits(d.items.length)),
               textAlign: TextAlign.center,
               style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
@@ -93,7 +94,7 @@ class _FiqhPageState extends State<FiqhPage> {
           textInputAction: TextInputAction.search,
           onChanged: (v) => setState(() => _query = v),
           decoration: InputDecoration(
-            hintText: 'ابحث: التيمم، القصر، زكاة الذهب…',
+            hintText: tr.fiqhSearchHint,
             prefixIcon: const Icon(Icons.search_rounded),
             suffixIcon: _query.isEmpty
                 ? null
@@ -112,7 +113,7 @@ class _FiqhPageState extends State<FiqhPage> {
       SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Row(children: [chip('الكل', null), for (final t in d.topics) chip(t, t)]),
+        child: Row(children: [chip(tr.all, null), for (final t in d.topics) chip(t, t)]),
       ),
       const SizedBox(height: 4),
     ]);
@@ -130,7 +131,9 @@ class FiqhCard extends StatelessWidget {
   const FiqhCard({super.key, required this.item});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ArabicContent(child: Builder(builder: _build));
+
+  Widget _build(BuildContext context) {
     final hint = Theme.of(context).hintColor;
     return Card3D(
       child: Padding(
@@ -150,7 +153,7 @@ class FiqhCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(8),
                   border: Border.all(color: Colors.orange.withValues(alpha: 0.5)),
                 ),
-                child: const Text('في المسألة خلاف', style: TextStyle(fontSize: 12, color: Colors.orange, fontWeight: FontWeight.w700)),
+                child: Text(tr.issueKhilaf, style: TextStyle(fontSize: 12, color: Colors.orange, fontWeight: FontWeight.w700)),
               ),
             ),
           for (final a in item.answers) _AnswerView(a),
@@ -191,7 +194,7 @@ class _AnswerView extends StatelessWidget {
             child: TextButton.icon(
               style: TextButton.styleFrom(foregroundColor: c, visualDensity: VisualDensity.compact),
               icon: const Icon(Icons.open_in_new_rounded, size: 16),
-              label: const Text('اقرأ الفتوى كاملة'),
+              label: Text(tr.readFullFatwa),
               onPressed: () => launchUrl(Uri.parse(a.url), mode: LaunchMode.externalApplication),
             ),
           ),

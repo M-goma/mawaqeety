@@ -7,8 +7,9 @@ import '../main.dart';
 import '../services/tracker.dart' show dayKey;
 import 'format.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
-const _weekDays = ['الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'];
+List<String> get _weekDays => [tr.wdMon, tr.wdTue, tr.wdWed, tr.wdThu, tr.wdFri, tr.wdSat, tr.wdSun];
 
 /// «مخطط اليوم»: tasks placed automatically around the prayer times, with reminders and a daily summary.
 class PlannerPage extends StatefulWidget {
@@ -27,12 +28,12 @@ String planTime(int minute) {
 
 /// A length of time: «٤٥ د»، «١ س ٣٠ د».
 String planDuration(int m) {
-  if (m < 60) return '${Arabic.digits(m)} د';
+  if (m < 60) return tr.durMin(Arabic.digits(m));
   final h = m ~/ 60, r = m % 60;
-  return r == 0 ? '${Arabic.digits(h)} س' : '${Arabic.digits(h)} س ${Arabic.digits(r)} د';
+  return r == 0 ? tr.durHours(Arabic.digits(h)) : tr.durHoursMin(Arabic.digits(h), Arabic.digits(r));
 }
 
-String planTasks(int n) => n == 1 ? 'مهمة واحدة' : (n == 2 ? 'مهمتان' : (n >= 3 && n <= 10 ? '${Arabic.digits(n)} مهام' : '${Arabic.digits(n)} مهمة'));
+String planTasks(int n) => n == 1 ? tr.taskOne : (n == 2 ? tr.taskTwo : (n >= 3 && n <= 10 ? tr.tasksFew(Arabic.digits(n)) : tr.tasksMany(Arabic.digits(n))));
 
 class _PlannerPageState extends State<PlannerPage> with SingleTickerProviderStateMixin {
   late final _tabs = TabController(length: 3, vsync: this, initialIndex: widget.initialTab);
@@ -50,18 +51,18 @@ class _PlannerPageState extends State<PlannerPage> with SingleTickerProviderStat
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('مخطط اليوم'),
+        title: Text(tr.plannerTitle),
         actions: [
-          IconButton(tooltip: 'إعدادات المخطط', icon: const Icon(Icons.tune), onPressed: () => _settingsSheet(context)),
+          IconButton(tooltip: tr.plannerSettings, icon: const Icon(Icons.tune), onPressed: () => _settingsSheet(context)),
         ],
         bottom: TabBar(
           controller: _tabs,
           labelStyle: const TextStyle(fontFamily: 'Cairo', fontWeight: FontWeight.w700, fontSize: 14),
-          tabs: const [Tab(text: 'جدول اليوم'), Tab(text: 'المهام'), Tab(text: 'الملخص')],
+          tabs: [Tab(text: tr.plannerSchedule), Tab(text: tr.plannerTasks), Tab(text: tr.plannerSummary)],
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        tooltip: 'مهمة جديدة',
+        tooltip: tr.newTask,
         onPressed: () => showTaskSheet(context, date: _date),
         child: const Icon(Icons.add),
       ),
@@ -78,7 +79,7 @@ class _PlannerPageState extends State<PlannerPage> with SingleTickerProviderStat
 
   Widget _dayBar(BuildContext context) {
     final d = _date;
-    final label = _offset == 0 ? 'اليوم' : (_offset == 1 ? 'غدًا' : _weekDays[d.weekday - 1]);
+    final label = _offset == 0 ? tr.today : (_offset == 1 ? tr.tomorrow : _weekDays[d.weekday - 1]);
     return Padding(
       padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
       child: Row(children: [
@@ -142,7 +143,7 @@ class _PlannerPageState extends State<PlannerPage> with SingleTickerProviderStat
           Expanded(
             child: Text(
               st.total == 0
-                  ? 'من ${planTime(plan.dayStart)} إلى ${planTime(plan.dayEnd)} • الصلوات محجوزة'
+                  ? tr.plannerDaySpan(planTime(plan.dayStart), planTime(plan.dayEnd))
                   : '${planTasks(st.total)} • ${planDuration(app.planner.of(_date).fold(0, (a, t) => a + t.minutes))}',
               style: TextStyle(fontSize: 12.5, color: theme.hintColor),
             ),
@@ -152,10 +153,10 @@ class _PlannerPageState extends State<PlannerPage> with SingleTickerProviderStat
                 ? null
                 : () {
                     app.planner.arrange(_date);
-                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('رُتّب يومك حول الصلوات')));
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr.plannerArranged)));
                   },
             icon: const Icon(Icons.auto_awesome, size: 18),
-            label: const Text('رتّب يومي'),
+            label: Text(tr.arrangeMyDay),
           ),
         ]),
       ),
@@ -180,13 +181,13 @@ class _PlannerPageState extends State<PlannerPage> with SingleTickerProviderStat
       if (tasks.isEmpty)
         Padding(
           padding: const EdgeInsets.all(32),
-          child: Text('لا مهام لهذا اليوم بعد.\nأضف مهمة وسيضعها المخطط في وقت فراغك بين الصلوات.',
+          child: Text(tr.plannerEmpty,
               textAlign: TextAlign.center, style: TextStyle(color: Theme.of(context).hintColor, height: 1.8)),
         )
       else ...[
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 2, 20, 4),
-          child: Text('اسحب المهمة لإنجازها أو حذفها', style: TextStyle(fontSize: 11.5, color: Theme.of(context).hintColor)),
+          child: Text(tr.swipeTaskHint, style: TextStyle(fontSize: 11.5, color: Theme.of(context).hintColor)),
         ),
         for (final t in tasks) _SwipeTask(t, start: starts[t.id], key: ValueKey(t.id)),
       ],
@@ -227,12 +228,12 @@ class _QuickAddState extends State<_QuickAdd> {
               controller: _ctl,
               textInputAction: TextInputAction.done,
               onSubmitted: (_) => _add(),
-              decoration: const InputDecoration(hintText: 'أضف مهمة سريعة…', prefixIcon: Icon(Icons.add_task)),
+              decoration: InputDecoration(hintText: tr.quickTaskHint, prefixIcon: Icon(Icons.add_task)),
             ),
           ),
           const SizedBox(width: 8),
           IconButton.filledTonal(
-            tooltip: 'تفاصيل',
+            tooltip: tr.details,
             onPressed: () {
               final title = _ctl.text.trim();
               _ctl.clear();
@@ -333,20 +334,20 @@ class _PrayerRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = b.prayer!;
-    final name = friday && p == Prayer.dhuhr ? 'الجمعة' : p.nameAr;
+    final name = friday && p == Prayer.dhuhr ? tr.jumuah : p.nameAr;
     return _Rail(
       from: planTime(b.start),
       to: planTime(b.end),
       dot: AppColors.gold,
       child: Container(
-        margin: const EdgeInsets.fromLTRB(4, 4, 16, 4),
+        margin: const EdgeInsetsDirectional.fromSTEB(16, 4, 4, 4),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: hero3D(radius: 16),
         child: Row(children: [
           Icon(Icons.mosque, color: AppColors.goldLight, size: 22),
           const SizedBox(width: 10),
           Expanded(
-            child: Text('صلاة $name', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 15)),
+            child: Text(tr.prayerName(name), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 15)),
           ),
           Text(planDuration(b.end - b.start), style: TextStyle(color: AppColors.heroText, fontSize: 12)),
         ]),
@@ -363,8 +364,8 @@ class _FreeRow extends StatelessWidget {
         dot: Theme.of(context).hintColor.withValues(alpha: 0.5),
         hollow: true,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(8, 11, 16, 11),
-          child: Text('وقت متاح • ${planDuration(to - from)}  (${planTime(from)} – ${planTime(to)})',
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 11, 8, 11),
+          child: Text(tr.freeTime(planDuration(to - from), planTime(from), planTime(to)),
               style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor)),
         ),
       );
@@ -380,12 +381,12 @@ class _NowMarker extends StatelessWidget {
           SizedBox(
             width: 62,
             child: Padding(
-              padding: const EdgeInsets.only(right: 10),
-              child: Text('الآن', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: AppColors.emerald)),
+              padding: const EdgeInsetsDirectional.only(start: 10),
+              child: Text(tr.now, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: AppColors.emerald)),
             ),
           ),
           Container(width: 10, height: 10, decoration: BoxDecoration(color: AppColors.emerald, shape: BoxShape.circle)),
-          Expanded(child: Container(height: 2, margin: const EdgeInsets.only(left: 16), color: AppColors.emerald)),
+          Expanded(child: Container(height: 2, margin: const EdgeInsetsDirectional.only(end: 16), color: AppColors.emerald)),
         ]),
       );
 }
@@ -403,7 +404,7 @@ class _TaskRow extends StatelessWidget {
       to: planTime(b.end),
       dot: c,
       hollow: t.done,
-      child: _TaskCard(t, start: b.start, clash: b.clash, margin: const EdgeInsets.fromLTRB(4, 4, 16, 4)),
+      child: _TaskCard(t, start: b.start, clash: b.clash, margin: const EdgeInsetsDirectional.fromSTEB(16, 4, 4, 4)),
     );
   }
 }
@@ -446,9 +447,9 @@ class _TaskCard extends StatelessWidget {
                   _pill(context, '⏱ ${planDuration(t.minutes)}'),
                   if (t.fixedStart != null) _pill(context, '📌 ${planTime(t.fixedStart!)}'),
                   if (t.category != null) _pill(context, '${t.category!.emoji} ${t.category!.label}'),
-                  if (t.remind != null) _pill(context, '🔔 ${t.remind == 0 ? 'عند البدء' : 'قبل ${Arabic.digits(t.remind!)} د'}'),
-                  if (t.carried) _pill(context, '↩ مؤجلة من أمس', color: AppColors.gold),
-                  if (clash) _pill(context, '⚠ يتعارض مع صلاة أو مهمة', color: const Color(0xFFE5484D)),
+                  if (t.remind != null) _pill(context, '🔔 ${t.remind == 0 ? tr.atStart : tr.minBefore(Arabic.digits(t.remind!))}'),
+                  if (t.carried) _pill(context, tr.postponedFromYesterday, color: AppColors.gold),
+                  if (clash) _pill(context, tr.conflicts, color: const Color(0xFFE5484D)),
                 ]),
               ]),
             ),
@@ -479,9 +480,9 @@ class _SwipeTask extends StatelessWidget {
         );
     return Dismissible(
       key: ValueKey('swipe-${t.id}'),
-      background: bg(const Color(0xFF22A06B), t.done ? Icons.undo : Icons.check, t.done ? 'لم تُنجز' : 'أنجزتها',
+      background: bg(const Color(0xFF22A06B), t.done ? Icons.undo : Icons.check, t.done ? tr.notDone : tr.markDone,
           AlignmentDirectional.centerStart),
-      secondaryBackground: bg(const Color(0xFFE5484D), Icons.delete_outline, 'حذف', AlignmentDirectional.centerEnd),
+      secondaryBackground: bg(const Color(0xFFE5484D), Icons.delete_outline, tr.delete, AlignmentDirectional.centerEnd),
       confirmDismiss: (dir) async {
         if (dir == DismissDirection.startToEnd) {
           await app.planner.setDone(t, !t.done);
@@ -504,11 +505,11 @@ class _SwipeTask extends StatelessWidget {
           Align(
             alignment: AlignmentDirectional.centerEnd,
             child: Padding(
-              padding: const EdgeInsets.only(left: 16),
+              padding: const EdgeInsetsDirectional.only(end: 16),
               child: TextButton.icon(
                 onPressed: () => _deleteWithUndo(context, t),
                 icon: const Icon(Icons.remove_circle_outline, size: 16),
-                label: const Text('إسقاطها', style: TextStyle(fontSize: 12)),
+                label: Text(tr.dropIt, style: TextStyle(fontSize: 12)),
               ),
             ),
           ),
@@ -522,8 +523,8 @@ void _deleteWithUndo(BuildContext context, PlanTask t) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(
-      content: Text('حُذفت «${t.title}»'),
-      action: SnackBarAction(label: 'تراجع', onPressed: () => app.planner.add(t)),
+      content: Text(tr.taskDeleted(t.title)),
+      action: SnackBarAction(label: tr.undo, onPressed: () => app.planner.add(t)),
     ));
 }
 
@@ -540,7 +541,7 @@ class _Overflow extends StatelessWidget {
             Row(children: [
               Icon(Icons.inventory_2_outlined, color: AppColors.gold, size: 20),
               const SizedBox(width: 8),
-              Expanded(child: Text('لم يتسع لها اليوم (${Arabic.digits(tasks.length)})', style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.gold))),
+              Expanded(child: Text(tr.didNotFit(Arabic.digits(tasks.length)), style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.gold))),
             ]),
             const SizedBox(height: 4),
             for (final t in tasks)
@@ -557,7 +558,7 @@ class _Overflow extends StatelessWidget {
               child: TextButton.icon(
                 onPressed: () => app.planner.moveToTomorrow(tasks),
                 icon: const Icon(Icons.east),
-                label: const Text('انقلها إلى الغد'),
+                label: Text(tr.moveToTomorrow),
               ),
             ),
           ]),
@@ -593,20 +594,20 @@ class _Summary extends StatelessWidget {
                 child: CircularProgressIndicator(value: st.ratio, strokeWidth: 9, color: AppColors.goldLight, backgroundColor: Colors.white24),
               ),
               Column(mainAxisSize: MainAxisSize.min, children: [
-                Text('${Arabic.digits((st.ratio * 100).round())}٪', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 22)),
-                Text('اليوم', style: TextStyle(color: AppColors.heroText, fontSize: 11)),
+                Text(tr.percentR(Arabic.digits((st.ratio * 100).round())), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 22)),
+                Text(tr.today, style: TextStyle(color: AppColors.heroText, fontSize: 11)),
               ]),
             ]),
           ),
           const SizedBox(width: 16),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(st.total == 0 ? 'لا مهام اليوم بعد' : 'أنجزت ${Arabic.digits(st.done)} من ${planTasks(st.total)}',
+              Text(st.total == 0 ? tr.noTasksToday : tr.doneOfTotal(Arabic.digits(st.done), planTasks(st.total)),
                   style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 16)),
               const SizedBox(height: 6),
-              Text('⏱ ${planDuration(st.minutes)} من التركيز اليوم', style: TextStyle(color: AppColors.heroText, fontSize: 13)),
-              Text('📅 ${planDuration(weekMinutes)} في آخر ٧ أيام', style: TextStyle(color: AppColors.heroText, fontSize: 13)),
-              Text('✅ ${planTasks(weekDone)} منجزة هذا الأسبوع', style: TextStyle(color: AppColors.heroText, fontSize: 13)),
+              Text(tr.focusToday(planDuration(st.minutes)), style: TextStyle(color: AppColors.heroText, fontSize: 13)),
+              Text(tr.focusWeek(planDuration(weekMinutes)), style: TextStyle(color: AppColors.heroText, fontSize: 13)),
+              Text(tr.doneThisWeek(planTasks(weekDone)), style: TextStyle(color: AppColors.heroText, fontSize: 13)),
             ]),
           ),
         ]),
@@ -616,9 +617,9 @@ class _Summary extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('إنجاز الأسبوع', style: TextStyle(fontWeight: FontWeight.w700)),
+            Text(tr.weekProgress, style: TextStyle(fontWeight: FontWeight.w700)),
             const SizedBox(height: 4),
-            Text('نسبة المهام المنجزة كل يوم، ودقائق التركيز تحتها', style: TextStyle(fontSize: 11.5, color: theme.hintColor)),
+            Text(tr.weekProgressSub, style: TextStyle(fontSize: 11.5, color: theme.hintColor)),
             const SizedBox(height: 10),
             SizedBox(
               height: 150,
@@ -634,7 +635,7 @@ class _Summary extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('مهام اليوم حسب الأولوية', style: TextStyle(fontWeight: FontWeight.w700)),
+            Text(tr.todayByPriority, style: TextStyle(fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
             for (final p in TaskPriority.values)
               Padding(
@@ -664,7 +665,7 @@ class _Summary extends StatelessWidget {
       ),
       Padding(
         padding: const EdgeInsets.all(12),
-        child: Text('المهام محفوظة على جهازك فقط، وتُضمَّن في النسخة الاحتياطية.',
+        child: Text(tr.plannerPrivacy,
             textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: theme.hintColor)),
       ),
     ]);
@@ -679,7 +680,7 @@ class _WeekBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Expanded(
         child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
-          Text(s.total > 0 ? '${Arabic.digits((s.ratio * 100).round())}٪' : '', style: const TextStyle(fontSize: 10)),
+          Text(s.total > 0 ? tr.percentR(Arabic.digits((s.ratio * 100).round())) : '', style: const TextStyle(fontSize: 10)),
           const SizedBox(height: 2),
           Container(
             height: 6 + 86 * s.ratio,
@@ -693,7 +694,7 @@ class _WeekBar extends StatelessWidget {
           const SizedBox(height: 4),
           Text(label, maxLines: 1, overflow: TextOverflow.fade, softWrap: false,
               style: TextStyle(fontSize: 10, fontWeight: isToday ? FontWeight.w700 : FontWeight.w400)),
-          Text(s.minutes > 0 ? '${Arabic.digits(s.minutes)}د' : '–', style: TextStyle(fontSize: 9.5, color: AppColors.gold)),
+          Text(s.minutes > 0 ? tr.minutesShort(Arabic.digits(s.minutes)) : '–', style: TextStyle(fontSize: 9.5, color: AppColors.gold)),
         ]),
       );
 }
@@ -788,15 +789,15 @@ class _TaskSheetState extends State<_TaskSheet> {
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(18, 0, 18, 18),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Text(widget.task == null ? 'مهمة جديدة' : 'تعديل المهمة',
+          Text(widget.task == null ? tr.newTask : tr.editTask,
               textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17)),
           const SizedBox(height: 10),
           TextField(
             controller: _title,
             autofocus: widget.task == null && widget.title.isEmpty,
-            decoration: const InputDecoration(hintText: 'عنوان المهمة'),
+            decoration: InputDecoration(hintText: tr.taskTitle),
           ),
-          label('المدة المتوقعة'),
+          label(tr.expectedDuration),
           Wrap(spacing: 6, runSpacing: 6, children: [
             for (final m in plannerDurations)
               ChoiceChip(
@@ -807,7 +808,7 @@ class _TaskSheetState extends State<_TaskSheet> {
                   _minutes = m;
                 }),
               ),
-            ChoiceChip(label: const Text('مخصص'), selected: _customOn, onSelected: (_) => setState(() => _customOn = true)),
+            ChoiceChip(label: Text(tr.custom), selected: _customOn, onSelected: (_) => setState(() => _customOn = true)),
           ]),
           if (_customOn)
             Padding(
@@ -815,10 +816,10 @@ class _TaskSheetState extends State<_TaskSheet> {
               child: TextField(
                 controller: _custom,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(hintText: 'عدد الدقائق', suffixText: 'دقيقة'),
+                decoration: InputDecoration(hintText: tr.minutesCountLabel, suffixText: tr.minuteUnit),
               ),
             ),
-          label('الأولوية'),
+          label(tr.priority),
           Wrap(spacing: 6, runSpacing: 6, children: [
             for (final p in TaskPriority.values)
               ChoiceChip(
@@ -829,7 +830,7 @@ class _TaskSheetState extends State<_TaskSheet> {
                 onSelected: (_) => setState(() => _priority = p),
               ),
           ]),
-          label('التصنيف'),
+          label(tr.category),
           Wrap(spacing: 6, runSpacing: 6, children: [
             for (final c in TaskCategory.values)
               ChoiceChip(
@@ -838,14 +839,14 @@ class _TaskSheetState extends State<_TaskSheet> {
                 onSelected: (v) => setState(() => _category = v ? c : null),
               ),
           ]),
-          label('الوقت'),
+          label(tr.time),
           Row(children: [
             Expanded(
               child: SegmentedButton<bool>(
                 showSelectedIcon: false,
-                segments: const [
-                  ButtonSegment(value: false, label: Text('تلقائي'), icon: Icon(Icons.auto_awesome, size: 16)),
-                  ButtonSegment(value: true, label: Text('وقت محدد'), icon: Icon(Icons.push_pin_outlined, size: 16)),
+                segments: [
+                  ButtonSegment(value: false, label: Text(tr.automatic), icon: Icon(Icons.auto_awesome, size: 16)),
+                  ButtonSegment(value: true, label: Text(tr.fixedTime), icon: Icon(Icons.push_pin_outlined, size: 16)),
                 ],
                 selected: {_fixed != null},
                 onSelectionChanged: (v) async {
@@ -863,25 +864,25 @@ class _TaskSheetState extends State<_TaskSheet> {
           if (_fixed != null)
             Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: Text('تبدأ ${planTime(_fixed!)} وتنتهي ${planTime(_fixed! + _minutes)}', style: TextStyle(fontSize: 12.5, color: theme.hintColor)),
+              child: Text(tr.startsEnds(planTime(_fixed!), planTime(_fixed! + _minutes)), style: TextStyle(fontSize: 12.5, color: theme.hintColor)),
             )
           else
             Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: Text('يضعها المخطط في أول فراغ يتسع لها بين الصلوات', style: TextStyle(fontSize: 12.5, color: theme.hintColor)),
+              child: Text(tr.autoPlaceHint, style: TextStyle(fontSize: 12.5, color: theme.hintColor)),
             ),
-          label('التذكير'),
+          label(tr.reminder),
           Wrap(spacing: 6, runSpacing: 6, children: [
-            ChoiceChip(label: const Text('بلا تذكير'), selected: _remind == null, onSelected: (_) => setState(() => _remind = null)),
+            ChoiceChip(label: Text(tr.noReminder), selected: _remind == null, onSelected: (_) => setState(() => _remind = null)),
             for (final r in plannerReminders)
               ChoiceChip(
-                label: Text(r == 0 ? 'عند البدء' : 'قبل ${Arabic.digits(r)} د'),
+                label: Text(r == 0 ? tr.atStart : tr.minBeforeR(Arabic.digits(r))),
                 selected: _remind == r,
                 onSelected: (_) => setState(() => _remind = r),
               ),
           ]),
-          label('ملاحظات'),
-          TextField(controller: _notes, minLines: 2, maxLines: 4, decoration: const InputDecoration(hintText: 'اختياري')),
+          label(tr.notes),
+          TextField(controller: _notes, minLines: 2, maxLines: 4, decoration: InputDecoration(hintText: tr.optional)),
           const SizedBox(height: 16),
           Row(children: [
             if (widget.task != null)
@@ -892,10 +893,10 @@ class _TaskSheetState extends State<_TaskSheet> {
                   _deleteWithUndo(context, t);
                 },
                 icon: const Icon(Icons.delete_outline, color: Color(0xFFE5484D)),
-                label: const Text('حذف', style: TextStyle(color: Color(0xFFE5484D))),
+                label: Text(tr.delete, style: TextStyle(color: Color(0xFFE5484D))),
               ),
             const Spacer(),
-            FilledButton.icon(onPressed: _save, icon: const Icon(Icons.check), label: const Text('حفظ')),
+            FilledButton.icon(onPressed: _save, icon: const Icon(Icons.check), label: Text(tr.save)),
           ]),
         ]),
       ),
@@ -920,14 +921,14 @@ Future<void> _settingsSheet(BuildContext context) => showModalBottomSheet(
           }
 
           return ListView(shrinkWrap: true, padding: const EdgeInsets.fromLTRB(8, 0, 8, 20), children: [
-            const Center(child: Text('إعدادات المخطط', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 17))),
+            Center(child: Text(tr.plannerSettings, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 17))),
             ListTile(
               leading: const Icon(Icons.wb_twilight),
-              title: const Text('بداية اليوم'),
-              subtitle: Text(c.dayStart == null ? 'من الفجر (${planTime(fajr)})' : planTime(c.dayStart!)),
+              title: Text(tr.dayStart),
+              subtitle: Text(c.dayStart == null ? tr.fromFajrAt(planTime(fajr)) : planTime(c.dayStart!)),
               trailing: c.dayStart == null
                   ? null
-                  : TextButton(onPressed: () => app.planner.setConfig((x) => x.dayStart = null), child: const Text('من الفجر')),
+                  : TextButton(onPressed: () => app.planner.setConfig((x) => x.dayStart = null), child: Text(tr.fromFajr)),
               onTap: () async {
                 final m = await pick(c.dayStart ?? fajr);
                 if (m != null) await app.planner.setConfig((x) => x.dayStart = m);
@@ -935,7 +936,7 @@ Future<void> _settingsSheet(BuildContext context) => showModalBottomSheet(
             ),
             ListTile(
               leading: const Icon(Icons.bedtime_outlined),
-              title: const Text('نهاية اليوم (وقت النوم)'),
+              title: Text(tr.dayEnd),
               subtitle: Text(planTime(c.dayEnd)),
               onTap: () async {
                 final m = await pick(c.dayEnd);
@@ -944,7 +945,7 @@ Future<void> _settingsSheet(BuildContext context) => showModalBottomSheet(
             ),
             ListTile(
               leading: const Icon(Icons.mosque_outlined),
-              title: Text('وقت كل صلاة: ${Arabic.minutes(c.buffer)}'),
+              title: Text(tr.prayerBuffer(Arabic.minutes(c.buffer))),
               subtitle: Slider(
                 value: c.buffer.toDouble(),
                 min: 10,
@@ -956,7 +957,7 @@ Future<void> _settingsSheet(BuildContext context) => showModalBottomSheet(
             ),
             ListTile(
               leading: const Icon(Icons.groups_outlined),
-              title: Text('صلاة الجمعة: ${Arabic.minutes(c.jumuaBuffer)}'),
+              title: Text(tr.jumuahBuffer(Arabic.minutes(c.jumuaBuffer))),
               subtitle: Slider(
                 value: c.jumuaBuffer.toDouble(),
                 min: 30,
@@ -968,26 +969,26 @@ Future<void> _settingsSheet(BuildContext context) => showModalBottomSheet(
             ),
             SwitchListTile(
               secondary: const Icon(Icons.redo),
-              title: const Text('ترحيل ما لم يُنجز إلى الغد'),
+              title: Text(tr.carryOver),
               value: c.carryOver,
               onChanged: (v) => app.planner.setConfig((x) => x.carryOver = v),
             ),
             SwitchListTile(
               secondary: const Icon(Icons.notifications_active_outlined),
-              title: const Text('تذكير بالمهام'),
-              subtitle: const Text('حسب التذكير الذي تختاره لكل مهمة'),
+              title: Text(tr.taskReminders),
+              subtitle: Text(tr.taskRemindersSub),
               value: c.reminders,
               onChanged: (v) => app.planner.setConfig((x) => x.reminders = v),
             ),
             SwitchListTile(
               secondary: const Icon(Icons.wb_sunny_outlined),
-              title: const Text('خطة يومك بعد الفجر'),
+              title: Text(tr.morningPlan),
               value: c.morningNote,
               onChanged: (v) => app.planner.setConfig((x) => x.morningNote = v),
             ),
             SwitchListTile(
               secondary: const Icon(Icons.nights_stay_outlined),
-              title: const Text('ملخص يومك بعد العشاء'),
+              title: Text(tr.eveningSummary),
               value: c.eveningNote,
               onChanged: (v) => app.planner.setConfig((x) => x.eveningNote = v),
             ),
@@ -1017,7 +1018,7 @@ class PlannerHomeCard extends StatelessWidget {
                     const Text('🗒️', style: TextStyle(fontSize: 20)),
                     const SizedBox(width: 10),
                     Expanded(
-                      child: Text('ابدأ تخطيط يومك حول الصلوات',
+                      child: Text(tr.plannerStart,
                           style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: AppColors.gold)),
                     ),
                     Icon(Icons.chevron_left, color: theme.hintColor),
@@ -1036,13 +1037,13 @@ class PlannerHomeCard extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   Row(children: [
-                    Text('🗒️ مهام اليوم', style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700, fontSize: 13.5)),
+                    Text(tr.todayTasksCard, style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700, fontSize: 13.5)),
                     const Spacer(),
-                    Text('${Arabic.digits(st.done)}/${Arabic.digits(st.total)} • مخطط اليوم ›', style: TextStyle(fontSize: 11.5, color: theme.hintColor)),
+                    Text(tr.plannerCardCount(Arabic.digits(st.done), Arabic.digits(st.total)), style: TextStyle(fontSize: 11.5, color: theme.hintColor)),
                   ]),
                   const SizedBox(height: 6),
                   if (next == null)
-                    Text(st.done == st.total ? 'أنجزت مهام اليوم كلها، بارك الله في وقتك 🤍' : 'ما بقي لم يتسع له اليوم: انقله إلى الغد',
+                    Text(st.done == st.total ? tr.allTasksDone : tr.leftoverHint,
                         style: const TextStyle(fontSize: 13.5))
                   else
                     Row(children: [
@@ -1052,7 +1053,7 @@ class PlannerHomeCard extends StatelessWidget {
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Text(next.task!.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14.5)),
                           Text(
-                            '${next.start <= now ? 'الآن' : 'التالية'} • ${planTime(next.start)} – ${planTime(next.end)} • ${planDuration(next.task!.minutes)}',
+                            '${next.start <= now ? tr.now : tr.nextLabel} • ${planTime(next.start)} – ${planTime(next.end)} • ${planDuration(next.task!.minutes)}',
                             style: TextStyle(fontSize: 11.5, color: theme.hintColor),
                           ),
                         ]),
@@ -1091,11 +1092,11 @@ class PlannerStatsCard extends StatelessWidget {
           height: 42,
           child: Stack(alignment: Alignment.center, children: [
             SizedBox.expand(child: CircularProgressIndicator(value: st.ratio, strokeWidth: 4, color: AppColors.emerald, backgroundColor: AppColors.emerald.withValues(alpha: 0.15))),
-            Text('${Arabic.digits((st.ratio * 100).round())}٪', style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700)),
+            Text(tr.percentR(Arabic.digits((st.ratio * 100).round())), style: const TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700)),
           ]),
         ),
-        title: Text(st.total == 0 ? 'مخطط اليوم: لا مهام اليوم' : 'مخطط اليوم: ${Arabic.digits(st.done)} من ${planTasks(st.total)}'),
-        subtitle: Text('${planDuration(minutes)} من التركيز في آخر ٧ أيام'),
+        title: Text(st.total == 0 ? tr.plannerNoTasks : tr.plannerDoneOf(Arabic.digits(st.done), planTasks(st.total))),
+        subtitle: Text(tr.focusLast7(planDuration(minutes))),
         trailing: const Icon(Icons.chevron_left),
         onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PlannerPage(initialTab: 2))),
       ),

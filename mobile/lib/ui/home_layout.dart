@@ -31,6 +31,7 @@ import 'stats_page.dart';
 import 'tasbeeh_page.dart';
 import 'theme.dart';
 import 'zakat_page.dart';
+import '../l10n/l10n.dart';
 
 /// A section of the Home tab the user can show, hide and reorder (Settings › تخصيص الصفحة الرئيسية).
 class HomeSection {
@@ -39,15 +40,15 @@ class HomeSection {
   const HomeSection(this.id, this.label, this.icon);
 }
 
-const homeSections = <HomeSection>[
-  HomeSection('prayer', 'الصلاة القادمة والعدّ التنازلي', Icons.access_time),
-  HomeSection('radio', 'إذاعة القرآن الكريم', Icons.radio),
-  HomeSection('harvest', 'حصاد اليوم', Icons.donut_large),
-  HomeSection('planner', 'مهام اليوم (من مخطط اليوم)', Icons.checklist),
-  HomeSection('kahf', 'تذكير الكهف يوم الجمعة', Icons.menu_book_outlined),
-  HomeSection('hadith', 'حديث الصلاة', Icons.format_quote),
-  HomeSection('shortcuts', 'الاختصارات', Icons.apps),
-  HomeSection('ask', 'اسأل سبيل', Icons.search),
+List<HomeSection> get homeSections => <HomeSection>[
+  HomeSection('prayer', tr.secPrayer, Icons.access_time),
+  HomeSection('radio', tr.secRadio, Icons.radio),
+  HomeSection('harvest', tr.secHarvest, Icons.donut_large),
+  HomeSection('planner', tr.secPlanner, Icons.checklist),
+  HomeSection('kahf', tr.secKahf, Icons.menu_book_outlined),
+  HomeSection('hadith', tr.secHadith, Icons.format_quote),
+  HomeSection('shortcuts', tr.secShortcuts, Icons.apps),
+  HomeSection('ask', tr.askSabeel, Icons.search),
 ];
 
 /// A page that can be pinned to the Home tab as a shortcut tile: the Home tiles and everything in «المزيد».
@@ -57,35 +58,35 @@ class HomeShortcut {
   const HomeShortcut(this.id, this.emoji, this.label, this.page);
 }
 
-final homeShortcuts = <HomeShortcut>[
-  HomeShortcut('prophets', '🐪', 'قصص الأنبياء', () => const ProphetsPage()),
-  HomeShortcut('companions', '🌟', 'العشرة المبشرون', () => const CompanionsPage()),
-  HomeShortcut('hadith', '📜', 'الأحاديث', () => const HadithPage()),
-  HomeShortcut('hisn', '🤲', 'حصن المسلم', () => const HisnPage()),
-  HomeShortcut('tasbeeh', '📿', 'السبحة', () => const TasbeehPage()),
-  HomeShortcut('qibla', '🧭', 'القبلة', () => const QiblaPage()),
-  HomeShortcut('planner', '🗒️', 'مخطط اليوم', () => const PlannerPage()),
-  HomeShortcut('seerah', '🕌', 'السيرة النبوية', () => const SeerahPage()),
-  HomeShortcut('ghazawat', '⚔️', 'الغزوات', () => const GhazawatPage()),
-  HomeShortcut('nasab', '🌳', 'النسب الشريف', () => const NasabPage()),
-  HomeShortcut('companions_islam', '🤝', 'كيف أسلم الصحابة', () => const CompanionsIslamPage()),
-  HomeShortcut('arbaeen', '📜', 'الأربعون النووية', () => const ArbaeenPage()),
-  HomeShortcut('fiqh', '⚖️', 'فقه العبادات', () => const FiqhPage()),
-  HomeShortcut('asbab', '📖', 'أسباب النزول', () => const AsbabPage()),
-  HomeShortcut('asma', '✨', 'أسماء الله الحسنى', () => const AsmaPage()),
-  HomeShortcut('hifz', '🧠', 'مساعد الحفظ', () => const HifzPage()),
-  HomeShortcut('khatma', '📗', 'الورد والختمة', () => const KhatmaPage()),
-  HomeShortcut('radio', '📻', 'إذاعة القرآن', () => const RadioPage()),
-  HomeShortcut('ramadan', '🌙', 'رمضان', () => const RamadanPage()),
-  HomeShortcut('white_days', '🤍', 'الأيام البيض', () => const WhiteDaysPage()),
-  HomeShortcut('occasions', '🗓️', 'المناسبات والصيام', () => const OccasionsPage()),
-  HomeShortcut('calendar', '📅', 'التقويم الميلادي', () => const CalendarPage()),
-  HomeShortcut('zakat', '💰', 'حاسبة الزكاة', () => const ZakatPage()),
-  HomeShortcut('hajj', '🕋', 'دليل الحج والعمرة', () => const HajjPage()),
-  HomeShortcut('atlas', '🗺️', 'أطلس الأنبياء', () => const AtlasPage()),
-  HomeShortcut('quiz', '🏆', 'مسابقات', () => const QuizPage()),
-  HomeShortcut('stats', '📊', 'إحصائياتي', () => const StatsPage()),
-  HomeShortcut('adhan_guide', '🔋', 'الأذان لا يعمل؟', () => const BatteryGuidePage()),
+List<HomeShortcut> get homeShortcuts => <HomeShortcut>[
+  HomeShortcut('prophets', '🐪', tr.prophetsTitle, () => const ProphetsPage()),
+  HomeShortcut('companions', '🌟', tr.companionsTitle, () => const CompanionsPage()),
+  HomeShortcut('hadith', '📜', tr.hadithTitle, () => const HadithPage()),
+  HomeShortcut('hisn', '🤲', tr.hisnTitle, () => const HisnPage()),
+  HomeShortcut('tasbeeh', '📿', tr.tasbeehTitle, () => const TasbeehPage()),
+  HomeShortcut('qibla', '🧭', tr.qiblaTitle, () => const QiblaPage()),
+  HomeShortcut('planner', '🗒️', tr.plannerTitle, () => const PlannerPage()),
+  HomeShortcut('seerah', '🕌', tr.seerahTitle, () => const SeerahPage()),
+  HomeShortcut('ghazawat', '⚔️', tr.ghazawatTitle, () => const GhazawatPage()),
+  HomeShortcut('nasab', '🌳', tr.nasabTitle, () => const NasabPage()),
+  HomeShortcut('companions_islam', '🤝', tr.companionsIslamTitle, () => const CompanionsIslamPage()),
+  HomeShortcut('arbaeen', '📜', tr.arbaeenTitle, () => const ArbaeenPage()),
+  HomeShortcut('fiqh', '⚖️', tr.fiqhTitle, () => const FiqhPage()),
+  HomeShortcut('asbab', '📖', tr.asbabTitle, () => const AsbabPage()),
+  HomeShortcut('asma', '✨', tr.asmaTitle, () => const AsmaPage()),
+  HomeShortcut('hifz', '🧠', tr.hifzTitle, () => const HifzPage()),
+  HomeShortcut('khatma', '📗', tr.khatmaTitle, () => const KhatmaPage()),
+  HomeShortcut('radio', '📻', tr.radioTitle, () => const RadioPage()),
+  HomeShortcut('ramadan', '🌙', tr.ramadan, () => const RamadanPage()),
+  HomeShortcut('white_days', '🤍', tr.whiteDays, () => const WhiteDaysPage()),
+  HomeShortcut('occasions', '🗓️', tr.occasionsTitle, () => const OccasionsPage()),
+  HomeShortcut('calendar', '📅', tr.calendarTitle, () => const CalendarPage()),
+  HomeShortcut('zakat', '💰', tr.zakatTitle, () => const ZakatPage()),
+  HomeShortcut('hajj', '🕋', tr.hajjTitle, () => const HajjPage()),
+  HomeShortcut('atlas', '🗺️', tr.atlasTitle, () => const AtlasPage()),
+  HomeShortcut('quiz', '🏆', tr.quizTitle, () => const QuizPage()),
+  HomeShortcut('stats', '📊', tr.statsTitle, () => const StatsPage()),
+  HomeShortcut('adhan_guide', '🔋', tr.batteryTitle, () => const BatteryGuidePage()),
 ];
 
 HomeShortcut? shortcutById(String id) {
@@ -117,23 +118,23 @@ class HomeCustomizePage extends StatelessWidget {
         ];
         void save(void Function(Settings x) f) => app.update(f, reschedule: false);
         return Scaffold(
-          appBar: AppBar(title: const Text('تخصيص الصفحة الرئيسية'), actions: [
+          appBar: AppBar(title: Text(tr.homeCustomizeTitle), actions: [
             TextButton(
               onPressed: () => save((x) {
                 x.homeSections = List.of(Settings.defaultHomeSections);
                 x.homeShortcuts = List.of(Settings.defaultHomeShortcuts);
               }),
-              child: const Text('الافتراضي'),
+              child: Text(tr.resetDefault),
             ),
           ]),
           body: ListView(padding: const EdgeInsets.only(bottom: 24), children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
-              child: Text('الأقسام', style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700, color: AppColors.gold)),
+              child: Text(tr.sections, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700, color: AppColors.gold)),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Text('فعّل ما تريد أن يظهر، واسحب ☰ لتغيير الترتيب.', style: TextStyle(fontSize: 12.5, color: theme.hintColor)),
+              child: Text(tr.homeSectionsHint, style: TextStyle(fontSize: 12.5, color: theme.hintColor)),
             ),
             Card3D(
               child: ReorderableListView(
@@ -168,12 +169,12 @@ class HomeCustomizePage extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
-              child: Text('الاختصارات (${Arabic.digits(s.homeShortcuts.length)} من ${Arabic.digits(maxShortcuts)})',
+              child: Text(tr.shortcutsCount(Arabic.digits(s.homeShortcuts.length), Arabic.digits(maxShortcuts)),
                   style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700, color: AppColors.gold)),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Text('اختر الصفحات التي تريدها على الرئيسية؛ تظهر بترتيب اختيارك.',
+              child: Text(tr.homeShortcutsHint,
                   style: TextStyle(fontSize: 12.5, color: theme.hintColor)),
             ),
             Padding(
@@ -189,7 +190,7 @@ class HomeCustomizePage extends StatelessWidget {
                     onSelected: (on) {
                       if (on && s.homeShortcuts.length >= maxShortcuts) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text('الحد الأقصى ٩ اختصارات؛ ألغِ واحدًا أولًا')));
+                            SnackBar(content: Text(tr.shortcutsMax)));
                         return;
                       }
                       save((x) => x.homeShortcuts = on ? [...x.homeShortcuts, sc.id] : [...x.homeShortcuts]..remove(sc.id));

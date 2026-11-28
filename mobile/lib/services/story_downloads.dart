@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
+import '../l10n/l10n.dart';
 
 /// Saves the recorded prophet stories ("Nabil" / "Areen") on the device for offline listening.
 /// Same files as the narration cache: <app support>/stories/<gender>-<id>-<n>.mp3
@@ -134,7 +135,7 @@ class StoryDownloads extends ChangeNotifier {
     } finally {
       client.close();
       downloading = false;
-      if (failed > 0 && !_cancel) error = 'تعذّر تنزيل $failed جزءًا من القصص. تأكد من الاتصال ثم أعد المحاولة.';
+      if (failed > 0 && !_cancel) error = tr.storyDownloadFailed(failed);
       notifyListeners();
     }
   }

@@ -158,6 +158,9 @@ class AdhanService : Service(), SensorEventListener {
     private var player: MediaPlayer? = null
     private var sensors: SensorManager? = null
     private var startedAt = 0L
+    // Texts in the app's interface language, sent with each adhan by the Dart side.
+    private var stopLabel = "إيقاف الأذان"
+    private var silenceHint = "اقلب الهاتف على وجهه أو اضغط زر التشغيل لإسكات الأذان."
     private var faceDownSince = 0L
     private var wake: PowerManager.WakeLock? = null
 
@@ -174,6 +177,8 @@ class AdhanService : Service(), SensorEventListener {
         if (intent?.action == STOP) { stopAdhan(); return START_NOT_STICKY }
         val o = JSONObject(intent?.getStringExtra(AdhanAlarms.EXTRA) ?: return START_NOT_STICKY.also { stopSelf() })
         ensureChannel()
+        stopLabel = o.optString("stop", "").ifEmpty { "إيقاف الأذان" }
+        silenceHint = o.optString("hint", "").ifEmpty { "اقلب الهاتف على وجهه أو اضغط زر التشغيل لإسكات الأذان." }
         val note = notification(o.optString("title", "حان وقت الصلاة"), o.optString("body", ""))
         if (Build.VERSION.SDK_INT >= 29) startForeground(NOTE_ID, note, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
         else startForeground(NOTE_ID, note)
@@ -278,10 +283,10 @@ class AdhanService : Service(), SensorEventListener {
             .setCategory(Notification.CATEGORY_ALARM)
             .setContentIntent(open)
             .setAutoCancel(!playing)
-        if (playing) b.setStyle(Notification.BigTextStyle().bigText("$body\nاقلب الهاتف على وجهه أو اضغط زر التشغيل لإسكات الأذان."))
+        if (playing) b.setStyle(Notification.BigTextStyle().bigText("$body\n$silenceHint"))
             .setDeleteIntent(stop)
             .setOngoing(true)
-            .addAction(Notification.Action.Builder(null, "إيقاف الأذان", stop).build())
+            .addAction(Notification.Action.Builder(null, stopLabel, stop).build())
         return b.build()
     }
 }

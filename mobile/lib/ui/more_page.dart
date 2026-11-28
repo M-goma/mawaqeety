@@ -20,6 +20,7 @@ import 'stats_page.dart';
 import 'theme.dart';
 import 'tile_grid.dart';
 import 'zakat_page.dart';
+import '../l10n/l10n.dart';
 
 /// "More" tab: statistics, prophets' stories, Qibla and settings.
 class MorePage extends StatelessWidget {
@@ -29,9 +30,9 @@ class MorePage extends StatelessWidget {
   Widget build(BuildContext context) {
     TileItem item(String icon, String title, String subtitle, Widget page) =>
         TileItem(icon, title, () => Navigator.push(context, MaterialPageRoute(builder: (_) => page)), subtitle: subtitle);
-    final guide = TileItem('📘', 'دليل الاستخدام',
+    final guide = TileItem('📘', tr.moreGuide,
         () => launchUrl(Uri.parse('https://m-goma.github.io/mawaqeety/guide/'), mode: LaunchMode.externalApplication),
-        subtitle: 'شرح مصوّر وفيديو قصير');
+        subtitle: tr.moreGuideSub);
     // A band with the group's name, then its tiles two per row.
     Widget band(IconData icon, String title) => Container(
           margin: const EdgeInsets.fromLTRB(14, 18, 14, 10),
@@ -59,43 +60,43 @@ class MorePage extends StatelessWidget {
           titleStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5),
         );
     return Scaffold(
-      appBar: AppBar(title: const Text('المزيد')),
+      appBar: AppBar(title: Text(tr.tabMore)),
       body: ListView(padding: const EdgeInsets.only(bottom: 24), children: [
-        band(Icons.mosque_outlined, 'السيرة النبوية'),
+        band(Icons.mosque_outlined, tr.moreBandSeerah),
         grid([
-          item('🕌', 'السيرة النبوية', 'من المولد إلى الوفاة على خط زمني', const SeerahPage()),
-          item('⚔️', 'غزوات النبي ﷺ', 'بدر وأحد والخندق وفتح مكة…', const GhazawatPage()),
-          item('🌳', 'النسب الشريف', 'نسب النبي ﷺ وملتقى أنساب العشرة', const NasabPage()),
-          item('🤝', 'كيف أسلم الصحابة', 'قصة إسلام العشرة المبشرين', const CompanionsIslamPage()),
+          item('🕌', tr.seerahTitle, tr.moreSeerahSub, const SeerahPage()),
+          item('⚔️', tr.moreGhazawat, tr.moreGhazawatSub, const GhazawatPage()),
+          item('🌳', tr.nasabTitle, tr.moreNasabSub, const NasabPage()),
+          item('🤝', tr.companionsIslamTitle, tr.moreCompanionsIslamSub, const CompanionsIslamPage()),
         ]),
-        band(Icons.format_quote_outlined, 'الحديث والفقه'),
+        band(Icons.format_quote_outlined, tr.moreBandHadith),
         grid([
-          item('📜', 'الأربعون النووية', 'جوامع الكلم مع فوائدها وتتبّع حفظك', const ArbaeenPage()),
-          item('⚖️', 'فقه العبادات', 'من فتاوى إسلام ويب والأزهر ودار الإفتاء', const FiqhPage()),
+          item('📜', tr.arbaeenTitle, tr.moreArbaeenSub, const ArbaeenPage()),
+          item('⚖️', tr.fiqhTitle, tr.moreFiqhSub, const FiqhPage()),
         ]),
-        band(Icons.auto_stories_outlined, 'القرآن والعقيدة'),
+        band(Icons.auto_stories_outlined, tr.moreBandQuran),
         grid([
-          item('📖', 'أسباب النزول', 'الصحيحة من البخاري ومسلم، والمكي والمدني', const AsbabPage()),
-          item('✨', 'أسماء الله الحسنى', 'تسعة وتسعون اسمًا بمعانيها', const AsmaPage()),
+          item('📖', tr.asbabTitle, tr.moreAsbabSub, const AsbabPage()),
+          item('✨', tr.asmaTitle, tr.moreAsmaSub, const AsmaPage()),
         ]),
-        band(Icons.event_note_outlined, 'المواسم والعبادات'),
+        band(Icons.event_note_outlined, tr.moreBandSeasons),
         grid([
-          item('🌙', 'رمضان', 'الصيام والتراويح والتهجد', const RamadanPage()),
-          item('🤍', 'الأيام البيض', '١٣ و١٤ و١٥ من كل شهر', const WhiteDaysPage()),
-          item('🗓️', 'المناسبات والصيام', 'عرفة وعاشوراء والعيدان والاثنين والخميس', const OccasionsPage()),
-          item('💰', 'حاسبة الزكاة', 'المال والذهب والفضة', const ZakatPage()),
-          item('🕋', 'دليل الحج والعمرة', 'خطوة بخطوة مع الأدعية والمواقيت والخريطة', const HajjPage()),
+          item('🌙', tr.ramadan, tr.moreRamadanSub, const RamadanPage()),
+          item('🤍', tr.whiteDays, tr.moreWhiteDaysSub, const WhiteDaysPage()),
+          item('🗓️', tr.occasionsTitle, tr.moreOccasionsSub, const OccasionsPage()),
+          item('💰', tr.zakatTitle, tr.moreZakatSub, const ZakatPage()),
+          item('🕋', tr.hajjTitle, tr.moreHajjSub, const HajjPage()),
         ]),
-        band(Icons.emoji_events_outlined, 'تعلّم وتابع تقدّمك'),
+        band(Icons.emoji_events_outlined, tr.moreBandLearn),
         grid([
-          item('🏆', 'مسابقات', 'أسئلة قصيرة من محتوى التطبيق بمصادرها', const QuizPage()),
-          item('📊', 'إحصائياتي', 'صلواتك وأذكارك ووردك', const StatsPage()),
-          item('🗒️', 'مخطط اليوم', 'مهامك مرتّبة تلقائيًا حول الصلوات', const PlannerPage()),
+          item('🏆', tr.quizTitle, tr.moreQuizSub, const QuizPage()),
+          item('📊', tr.statsTitle, tr.moreStatsSub, const StatsPage()),
+          item('🗒️', tr.plannerTitle, tr.morePlannerSub, const PlannerPage()),
         ]),
-        band(Icons.tune, 'التطبيق'),
+        band(Icons.tune, tr.moreBandApp),
         grid([
-          item('⚙️', 'الإعدادات', 'المدينة والأذان والألوان', const SettingsPage()),
-          item('🔋', 'الأذان لا يعمل؟', 'جرّب الأذان، وإعدادات البطارية والأذونات', const BatteryGuidePage()),
+          item('⚙️', tr.settingsTitle, tr.moreSettingsSub, const SettingsPage()),
+          item('🔋', tr.batteryTitle, tr.moreBatterySub, const BatteryGuidePage()),
           guide,
         ]),
       ]),

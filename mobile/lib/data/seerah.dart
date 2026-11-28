@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/arabic.dart';
+import '../l10n/l10n.dart';
 
 /// السيرة النبوية على خط زمني (assets/data/seerah.json): events from the birth to the death of the Prophet ﷺ,
 /// grouped into eras, each with its sources.
@@ -67,24 +68,24 @@ class SeerahEvent {
   String get hijriLabel => hijriYearLabel(hy);
 
   /// «نحو ٥٧١م» or «٦٢٤م».
-  String get ceLabel => '${ceApprox ? 'نحو ' : ''}${Arabic.digits(ce)}م';
+  String get ceLabel => tr.ceYear(ceApprox ? tr.about : '', Arabic.digits(ce));
 
   /// Short label for the timeline badge: «٥٣ ق.هـ», «١ هـ».
-  String get badge => hy > 0 ? '${Arabic.digits(hy)} هـ' : hy == 0 ? 'قبيل الهجرة' : '${Arabic.digits(-hy)} ق.هـ';
+  String get badge => hy > 0 ? tr.yearAH2(Arabic.digits(hy)) : hy == 0 ? tr.justBeforeHijra : tr.yearBH(Arabic.digits(-hy));
 }
 
 String hijriYearLabel(int hy) {
-  if (hy > 0) return 'سنة ${Arabic.digits(hy)} هـ';
-  if (hy == 0) return 'قبيل الهجرة';
+  if (hy > 0) return tr.inYearAH(Arabic.digits(hy));
+  if (hy == 0) return tr.justBeforeHijra;
   final n = -hy;
-  if (n == 1) return 'قبل الهجرة بسنة';
-  if (n == 2) return 'قبل الهجرة بسنتين';
-  if (n <= 10) return 'قبل الهجرة بـ ${Arabic.digits(n)} سنوات';
-  return 'قبل الهجرة بـ ${Arabic.digits(n)} سنة';
+  if (n == 1) return tr.yearBeforeHijra;
+  if (n == 2) return tr.twoYearsBeforeHijra;
+  if (n <= 10) return tr.nYearsBeforeHijra(Arabic.digits(n));
+  return tr.nYearsBeforeHijra2(Arabic.digits(n));
 }
 
 /// «عمره ﷺ ٤٠ سنة».
-String ageLabel(int age) => age == 0 ? 'يوم مولده ﷺ' : 'عمره ﷺ ${Arabic.digits(age)} ${age <= 10 ? 'سنين' : 'سنة'}';
+String ageLabel(int age) => age == 0 ? tr.hisBirthday : tr.hisAge(Arabic.digits(age), age <= 10 ? tr.yearsWord2 : tr.yearsWord);
 
 class SeerahData {
   final String intro, note;

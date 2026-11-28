@@ -4,13 +4,14 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/prayer_calculator.dart';
+import '../l10n/l10n.dart';
 
 /// How a prayer was prayed.
 enum PrayerLog { none, mosque, jamaah, alone, qada }
 
 extension PrayerLogX on PrayerLog {
-  String get label => const ['لم تُسجَّل', 'جماعة في المسجد', 'جماعة', 'منفردًا', 'قضاء'][index];
-  String get longLabel => const ['', 'جماعة في المسجد', 'جماعة (في البيت أو العمل)', 'منفردًا في وقتها', 'قضاء (بعد خروج الوقت)'][index];
+  String get label => [tr.logNone, tr.logMosque, tr.logJamaah, tr.logAlone, tr.logQada][index];
+  String get longLabel => ['', tr.logMosque, tr.logJamaahLong, tr.logAloneLong, tr.logQadaLong][index];
   String get emoji => const ['', '🕌', '👥', '🧍', '⏳'][index];
 }
 
@@ -18,8 +19,8 @@ extension PrayerLogX on PrayerLog {
 enum Sunnah { fajr, dhuhr, maghrib, isha, duha, witr }
 
 extension SunnahX on Sunnah {
-  String get label => const ['سنة الفجر', 'سنة الظهر', 'سنة المغرب', 'سنة العشاء', 'الضحى', 'الوتر'][index];
-  String get detail => const ['ركعتان قبل الفجر', '٤ قبل الظهر و٢ بعده', 'ركعتان بعد المغرب', 'ركعتان بعد العشاء', 'ركعتان أو أكثر', 'ركعة أو أكثر'][index];
+  String get label => [tr.sunnahFajr, tr.sunnahDhuhr, tr.sunnahMaghrib, tr.sunnahIsha, tr.duha, tr.witr][index];
+  String get detail => [tr.sunnahFajrSub, tr.sunnahDhuhrSub, tr.sunnahMaghribSub, tr.sunnahIshaSub, tr.duhaSub, tr.witrSub][index];
 }
 
 const trackedPrayers = [Prayer.fajr, Prayer.dhuhr, Prayer.asr, Prayer.maghrib, Prayer.isha];

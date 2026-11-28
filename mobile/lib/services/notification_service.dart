@@ -11,6 +11,7 @@ import 'adhan_player.dart';
 import 'app_state.dart';
 import 'download_notifier.dart';
 import 'tracker.dart';
+import '../l10n/l10n.dart';
 
 /// Schedules local notifications for the coming days (Android & iOS). No-op on web.
 class NotificationService {
@@ -46,10 +47,10 @@ class NotificationService {
     await ios?.requestPermissions(alert: true, sound: true, badge: false);
   }
 
-  static const _details = NotificationDetails(
+  static NotificationDetails get _details => NotificationDetails(
     android: AndroidNotificationDetails(
-      'prayer_times_v1', 'مواقيت الصلاة',
-      channelDescription: 'تنبيه عند دخول وقت الصلاة',
+      'prayer_times_v1', tr.chPrayerTimes,
+      channelDescription: tr.chPrayerTimesDesc,
       importance: Importance.max,
       priority: Priority.high,
       sound: RawResourceAndroidNotificationSound('chime'),
@@ -58,10 +59,10 @@ class NotificationService {
     iOS: DarwinNotificationDetails(presentSound: true, presentAlert: true),
   );
 
-  static const _preDetails = NotificationDetails(
+  static NotificationDetails get _preDetails => NotificationDetails(
     android: AndroidNotificationDetails(
-      'prayer_reminder_v1', 'تذكير قبل الصلاة',
-      channelDescription: 'تذكير قبل دخول الوقت',
+      'prayer_reminder_v1', tr.chPreAlert,
+      channelDescription: tr.chPreAlertDesc,
       importance: Importance.high,
       priority: Priority.high,
     ),
@@ -71,8 +72,8 @@ class NotificationService {
   static const _countdownBaseId = 9000;
 
   static AndroidNotificationDetails _countdownDetails(DateTime nextUtc, Duration visibleFor) => AndroidNotificationDetails(
-        'prayer_countdown_v1', 'الوقت المتبقي للصلاة',
-        channelDescription: 'إشعار دائم يعرض العد التنازلي للصلاة القادمة',
+        'prayer_countdown_v1', tr.chCountdown,
+        channelDescription: tr.chCountdownDesc,
         importance: Importance.low,
         priority: Priority.low,
         playSound: false,
@@ -107,9 +108,9 @@ class NotificationService {
     }
     timeline.sort((a, b) => a.$2.compareTo(b.$2));
     String title(Prayer p, DateTime t) => p == Prayer.sunrise
-        ? 'الشروق • ${_fmt(app.local(t), s.use24h)}'
-        : 'صلاة ${p.nameAr} • ${_fmt(app.local(t), s.use24h)}';
-    final body = 'الوقت المتبقي للصلاة القادمة • ${s.place.nameAr}';
+        ? tr.sunriseAt(_fmt(app.local(t), s.use24h))
+        : tr.prayerAt(p.label, _fmt(app.local(t), s.use24h));
+    final body = tr.countdownTitle(s.place.nameLabel);
     var id = _countdownBaseId;
     for (var i = 1; i < timeline.length; i++) {
       final (prevP, prevT) = timeline[i - 1];
@@ -195,7 +196,7 @@ class NotificationService {
         final at = times[p];
         if (!at.isAfter(nowUtc)) continue;
         final friday = p == Prayer.dhuhr && date.weekday == DateTime.friday;
-        final name = friday ? 'الجمعة' : p.nameAr;
+        final name = friday ? tr.jumuah : p.label;
         final voice = s.adhanMode == 'voice';
         final timeText = _fmt(app.local(at), s.use24h);
         String path;
@@ -212,26 +213,30 @@ class NotificationService {
             items.add({
               'id': id++,
               'at': pre.millisecondsSinceEpoch,
-              'title': 'اقتربت صلاة $name',
-              'body': 'بقي ${Arabic.minutes(s.preAlertMinutes)} • $name $timeText',
+              'title': tr.prayerNear(name),
+              'body': tr.preAlertBody(Arabic.minutes(s.preAlertMinutes), name, timeText),
               'path': await AdhanPlayer.alertFile(p, near: true, friday: friday) ?? '',
               'short': true,
               'flip': s.adhanFlip,
               'power': s.adhanPower,
               'silent': s.adhanSilent,
+              'stop': tr.stopAdhan,
+              'hint': tr.adhanSilenceHint,
             });
           }
         }
         items.add({
           'id': id++,
           'at': at.millisecondsSinceEpoch,
-          'title': 'حان الآن موعد صلاة $name',
-          'body': '$name • $timeText • ${s.place.nameAr}',
+          'title': tr.prayerTimeNow(name),
+          'body': '$name • $timeText • ${s.place.nameLabel}',
           'path': path,
           'short': voice,
           'flip': s.adhanFlip,
           'power': s.adhanPower,
           'silent': s.adhanSilent,
+          'stop': tr.stopAdhan,
+          'hint': tr.adhanSilenceHint,
         });
       }
     }
@@ -245,7 +250,7 @@ class NotificationService {
   Future<DateTime> scheduleTest(AppState app, Prayer prayer, {Duration after = const Duration(seconds: 60)}) async {
     final s = app.settings;
     final friday = prayer == Prayer.dhuhr && app.today.weekday == DateTime.friday;
-    final name = friday ? 'الجمعة' : prayer.nameAr;
+    final name = friday ? tr.jumuah : prayer.label;
     final voice = s.adhanMode == 'voice';
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android && _fullAdhan(app)) {
       String path;
@@ -266,13 +271,15 @@ class NotificationService {
       final test = <String, Object>{
         'id': 999,
         'at': at.millisecondsSinceEpoch,
-        'title': 'حان الآن موعد صلاة $name',
-        'body': 'تجربة الأذان من سبيل • ${_fmt(app.local(at.toUtc()), s.use24h)}',
+        'title': tr.prayerTimeNow(name),
+        'body': tr.adhanTestAt(_fmt(app.local(at.toUtc()), s.use24h)),
         'path': path,
         'short': voice,
         'flip': s.adhanFlip,
         'power': s.adhanPower,
         'silent': s.adhanSilent,
+        'stop': tr.stopAdhan,
+        'hint': tr.adhanSilenceHint,
       };
       _test = test;
       await _adhan.invokeMethod('schedule', [...items, test]);
@@ -287,8 +294,8 @@ class NotificationService {
           scheduledDate: tz.TZDateTime.from(at.toUtc(), tz.UTC),
           notificationDetails: _details,
           androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-          title: 'حان الآن موعد صلاة $name',
-          body: 'تجربة الأذان من سبيل',
+          title: tr.prayerTimeNow(name),
+          body: tr.adhanTest,
           payload: prayer.name,
         );
       } catch (e) {
@@ -364,14 +371,14 @@ class NotificationService {
           if (!(s.notify[p] ?? false)) continue;
           final at = times[p];
           final timeText = _fmt(app.local(at), s.use24h);
-          final name = p == Prayer.dhuhr && date.weekday == DateTime.friday ? 'الجمعة' : p.nameAr;
+          final name = p == Prayer.dhuhr && date.weekday == DateTime.friday ? tr.jumuah : p.label;
           // The spoken «اقتربت صلاة …» replaces the written reminder for the five prayers.
           final spoken = full && s.adhanMode == 'voice' && p.isObligatory;
           if (s.preAlertMinutes > 0 && count < _maxPending && !spoken) {
             final pre = at.subtract(Duration(minutes: s.preAlertMinutes));
             if (pre.isAfter(nowUtc)) {
               final left = Arabic.minutes(s.preAlertMinutes);
-              final title = p == Prayer.sunrise ? 'بقي $left على الشروق' : 'بقي $left على صلاة $name';
+              final title = p == Prayer.sunrise ? tr.leftToSunrise(left) : tr.leftToPrayer(left, name);
               final body = '$name • $timeText';
               if (native) {
                 // Shown only until the prayer time; never after it.
@@ -393,8 +400,8 @@ class NotificationService {
           // The native adhan shows its own notification at prayer time.
           if (full && p.isObligatory) continue;
           if (at.isAfter(nowUtc) && count < _maxPending) {
-            final title = p == Prayer.sunrise ? 'حان وقت الشروق' : 'حان الآن موعد صلاة $name';
-            final body = '$name • $timeText • ${s.place.nameAr}';
+            final title = p == Prayer.sunrise ? tr.sunriseNow : tr.prayerTimeNow(name);
+            final body = '$name • $timeText • ${s.place.nameLabel}';
             if (native) {
               notes.add({'at': at.millisecondsSinceEpoch, 'title': title, 'body': body, 'late': 15 * 60000, 'ttl': 40 * 60000});
             } else {
@@ -421,8 +428,8 @@ class NotificationService {
           final first = app.fromHijri(y, m, 13);
           final at = app.day(first.subtract(const Duration(days: 1)))[Prayer.isha].add(const Duration(minutes: 30));
           if (!at.isAfter(nowUtc)) continue;
-          const title = 'غدًا أول الأيام البيض';
-          final body = 'صيام ١٣ و١٤ و١٥ ${AppState.hijriMonths[m - 1]} سنّةٌ أوصى بها النبي ﷺ';
+          final title = tr.whiteDaysTomorrow;
+          final body = tr.whiteDaysBody(AppState.hijriMonths[m - 1]);
           if (native) {
             notes.add({'at': at.millisecondsSinceEpoch, 'title': title, 'body': body, 'late': 2 * 3600000, 'ttl': 12 * 3600000});
           } else {
@@ -446,7 +453,7 @@ class NotificationService {
           for (var y = hNow.hYear; y <= hNow.hYear + 1; y++) {
             final d = app.fromHijri(y, o.month, o.day);
             if (d.difference(app.today).inDays > 120) continue;
-            final title = o.isFast ? 'غدًا ${o.name}' : 'غدًا: ${o.name}';
+            final title = o.isFast ? tr.tomorrowOccasion(o.name) : tr.tomorrowOccasion2(o.name);
             extra.add((eveOf(d), title, o.note.isNotEmpty ? o.note : o.name));
           }
         }
@@ -456,14 +463,14 @@ class NotificationService {
           final d = app.today.add(Duration(days: i));
           if (d.weekday != DateTime.monday && d.weekday != DateTime.thursday) continue;
           if (app.hijriOf(d).hMonth == 9) continue;
-          extra.add((eveOf(d), d.weekday == DateTime.monday ? 'غدًا الاثنين' : 'غدًا الخميس', 'صيام الاثنين والخميس من سنن النبي ﷺ'));
+          extra.add((eveOf(d), d.weekday == DateTime.monday ? tr.tomorrowMonday : tr.tomorrowThursday, tr.monThuBody));
         }
       }
       if (s.khatmaDays > 0 && s.khatmaReminder) {
         final pages = Arabic.pages(app.khatmaDaily);
         for (var i = 0; i < 7; i++) {
           final d = app.today.add(Duration(days: i));
-          extra.add((app.day(d)[Prayer.fajr].add(const Duration(minutes: 30)), '📖 وردك من القرآن اليوم', '$pages • افتح المصحف وأكمل ختمتك'));
+          extra.add((app.day(d)[Prayer.fajr].add(const Duration(minutes: 30)), tr.khatmaNotifTitle, tr.khatmaNotifBody(pages)));
         }
       }
       var xid = 8700;
@@ -527,10 +534,10 @@ class NotificationService {
 
   static const _plannerBaseId = 7000;
 
-  static const _plannerDetails = NotificationDetails(
+  static NotificationDetails get _plannerDetails => NotificationDetails(
     android: AndroidNotificationDetails(
-      'planner_v1', 'مخطط اليوم',
-      channelDescription: 'تذكير بمهام اليوم وخطتك وملخصها',
+      'planner_v1', tr.plannerTitle,
+      channelDescription: tr.chPlannerDesc,
       importance: Importance.high,
       priority: Priority.high,
     ),
@@ -556,7 +563,7 @@ class NotificationService {
           out.add((
             at,
             '⏰ ${t.title}',
-            t.remind == 0 ? 'حان موعد مهمتك • $time • ${Arabic.minutes(t.minutes)}' : 'تبدأ بعد ${Arabic.minutes(t.remind!)} • $time',
+            t.remind == 0 ? tr.taskNow(time, Arabic.minutes(t.minutes)) : tr.taskSoon(Arabic.minutes(t.remind!), time),
           ));
         }
       }
@@ -567,7 +574,7 @@ class NotificationService {
         var n = tasks.where((t) => !t.done).length;
         if (d == 1 && c.carryOver) n += pl.of(app.today).where((t) => !t.done).length;
         final at = times[Prayer.fajr].add(const Duration(minutes: 45));
-        if (n > 0 && at.isAfter(nowUtc)) out.add((at, '🗒️ خطة يومك: ${_tasks(n)}', 'افتح مخطط اليوم لترى جدولك بين الصلوات'));
+        if (n > 0 && at.isAfter(nowUtc)) out.add((at, tr.planTitle(_tasks(n)), tr.planBody));
       }
       if (c.eveningNote) {
         final at = times[Prayer.isha].add(const Duration(minutes: 45));
@@ -575,10 +582,10 @@ class NotificationService {
         if (at.isAfter(nowUtc) && (st.total > 0 || d == 1)) {
           out.add((
             at,
-            '📋 ملخص يومك',
+            tr.daySummaryTitle,
             d == 0
-                ? 'أنجزت ${Arabic.digits(st.done)} من ${_tasks(st.total)}${st.minutes > 0 ? ' • ${Arabic.minutes(st.minutes)} من التركيز' : ''}'
-                : 'راجع ما أنجزته اليوم، وخطّط لغدك',
+                ? tr.daySummaryBody(Arabic.digits(st.done), _tasks(st.total), st.minutes > 0 ? tr.focusMinutes(Arabic.minutes(st.minutes)) : '')
+                : tr.daySummaryHint,
           ));
         }
       }
@@ -586,24 +593,24 @@ class NotificationService {
     return out;
   }
 
-  static String _tasks(int n) => n == 1 ? 'مهمة واحدة' : (n == 2 ? 'مهمتان' : (n <= 10 ? '${Arabic.digits(n)} مهام' : '${Arabic.digits(n)} مهمة'));
+  static String _tasks(int n) => n == 1 ? tr.taskOne : (n == 2 ? tr.taskTwo : (n <= 10 ? tr.tasksFew(Arabic.digits(n)) : tr.tasksMany(Arabic.digits(n))));
 
   static const fridayBaseId = 8500;
 
-  static const kahfDetails = NotificationDetails(
+  static NotificationDetails get kahfDetails => NotificationDetails(
     android: AndroidNotificationDetails(
-      'friday_v1', 'تذكير الجمعة',
-      channelDescription: 'سورة الكهف وساعة الاستجابة يوم الجمعة',
+      'friday_v1', tr.chFriday,
+      channelDescription: tr.chFridayDesc,
       importance: Importance.high,
       priority: Priority.high,
       styleInformation: BigTextStyleInformation(''),
       actions: [
-        AndroidNotificationAction('kahf_read', 'اقرأ الآن', showsUserInterface: true),
-        AndroidNotificationAction('kahf_later', 'ذكّرني بعد ساعة'),
+        AndroidNotificationAction('kahf_read', tr.readNow, showsUserInterface: true),
+        AndroidNotificationAction('kahf_later', tr.remindInHour),
       ],
     ),
   );
-  static const kahfTitle = '📖 لا تنسَ سورة الكهف';
+  static String get kahfTitle => tr.kahfNotifTitle;
   static const kahfBody = '«من قرأ سورة الكهف يوم الجمعة أضاء له من النور ما بين الجمعتين» — رواه الحاكم والبيهقي، وصححه الألباني';
 
   /// Friday reminders for the next two Fridays: al-Kahf on Thursday after Maghrib and on Friday morning,
@@ -633,17 +640,17 @@ class NotificationService {
 
       final done = s.kahfDay == dayKey(date) && s.kahfPages.length >= app.kahfTotal;
       if (s.fridayKahf && !done) {
-        await at(thu[Prayer.maghrib].add(const Duration(minutes: 40)), kahfTitle, 'ليلة الجمعة بدأت. $kahfBody', kahfDetails, 'kahf');
+        await at(thu[Prayer.maghrib].add(const Duration(minutes: 40)), kahfTitle, tr.fridayNightBegan(kahfBody), kahfDetails, 'kahf');
         await at(fri[Prayer.sunrise].add(const Duration(minutes: 90)), kahfTitle, kahfBody, kahfDetails, 'kahf');
       }
       if (s.fridayHour) {
         await at(
           fri[Prayer.maghrib].subtract(const Duration(hours: 1)),
-          '🤲 ساعة الاستجابة',
-          'آخر ساعة من يوم الجمعة: أكثِر من الدعاء والصلاة على النبي ﷺ.',
-          const NotificationDetails(
-            android: AndroidNotificationDetails('friday_v1', 'تذكير الجمعة',
-                channelDescription: 'سورة الكهف وساعة الاستجابة يوم الجمعة',
+          tr.fridayHourTitle,
+          tr.fridayHourBody,
+          NotificationDetails(
+            android: AndroidNotificationDetails('friday_v1', tr.chFriday,
+                channelDescription: tr.chFridayDesc,
                 importance: Importance.high, priority: Priority.high),
           ),
           'friday_hour',
@@ -659,17 +666,17 @@ class NotificationService {
     if (defaultTargetPlatform != TargetPlatform.android || !app.settings.prayerCheck) return;
     final nowUtc = DateTime.now().toUtc();
     var id = _checkBaseId;
-    const details = NotificationDetails(
+    final details = NotificationDetails(
       android: AndroidNotificationDetails(
-        'prayer_check_v1', 'هل صليت؟',
-        channelDescription: 'سؤال بعد كل صلاة لتسجيلها في إحصائياتك',
+        'prayer_check_v1', tr.didYouPray,
+        channelDescription: tr.chPrayerCheckDesc,
         importance: Importance.defaultImportance,
         priority: Priority.defaultPriority,
         playSound: false,
         actions: [
-          AndroidNotificationAction('pt_1', '🕌 في المسجد'),
-          AndroidNotificationAction('pt_2', '👥 جماعة'),
-          AndroidNotificationAction('pt_3', '🧍 منفردًا'),
+          AndroidNotificationAction('pt_1', tr.prayedMosque),
+          AndroidNotificationAction('pt_2', tr.prayedJamaah),
+          AndroidNotificationAction('pt_3', tr.prayedAlone),
         ],
       ),
     );
@@ -684,8 +691,8 @@ class NotificationService {
           scheduledDate: tz.TZDateTime.from(at, tz.UTC),
           notificationDetails: details,
           androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-          title: 'هل صليت ${p == Prayer.dhuhr && date.weekday == DateTime.friday ? 'الجمعة' : p.nameAr}؟ 🤍',
-          body: 'سجّل صلاتك لتكتمل إحصائيتك اليوم.',
+          title: tr.didYouPrayName(p == Prayer.dhuhr && date.weekday == DateTime.friday ? tr.jumuah : p.label),
+          body: tr.logToComplete,
           payload: 'pt|${dayKey(date)}|${p.name}',
         );
       }
@@ -704,7 +711,7 @@ class NotificationService {
   static String _fmt(DateTime t, bool h24) {
     if (h24) return '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
     final h = t.hour % 12 == 0 ? 12 : t.hour % 12;
-    return '$h:${t.minute.toString().padLeft(2, '0')} ${t.hour < 12 ? 'ص' : 'م'}';
+    return '$h:${t.minute.toString().padLeft(2, '0')} ${t.hour < 12 ? tr.am : tr.pm}';
   }
 }
 

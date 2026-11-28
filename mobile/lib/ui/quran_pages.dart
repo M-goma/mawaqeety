@@ -9,6 +9,7 @@ import 'hifz_page.dart';
 import 'khatma_page.dart';
 import 'mushaf_page.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 TextStyle quranStyle(BuildContext context, double size) => TextStyle(
     fontFamily: 'AmiriQuran', fontSize: size, height: 2.1, color: Theme.of(context).colorScheme.onSurface);
@@ -34,7 +35,7 @@ class _QuranIndexPageState extends State<QuranIndexPage> {
     Widget pageTag(int page) => Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
           decoration: BoxDecoration(color: AppColors.gold.withValues(alpha: 0.13), borderRadius: BorderRadius.circular(10)),
-          child: Text('ص ${Arabic.digits(page)}', style: TextStyle(color: AppColors.gold, fontSize: 12.5, fontWeight: FontWeight.w600)),
+          child: Text(tr.pageShort(Arabic.digits(page)), style: TextStyle(color: AppColors.gold, fontSize: 12.5, fontWeight: FontWeight.w600)),
         );
     return ListenableBuilder(
       listenable: app,
@@ -43,14 +44,14 @@ class _QuranIndexPageState extends State<QuranIndexPage> {
         final page = app.settings.mushafPage;
         return Scaffold(
           appBar: AppBar(
-            title: const Text('القرآن الكريم'),
+            title: Text(tr.quranTitle),
             actions: [
-              IconButton(tooltip: 'بحث في الآيات', icon: const Icon(Icons.search),
+              IconButton(tooltip: tr.searchAyat, icon: const Icon(Icons.search),
                   onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const QuranSearchPage()))),
               if (app.downloads.supported)
-                IconButton(tooltip: 'الاستماع والقراءة دون إنترنت', icon: const Icon(Icons.download_for_offline_outlined),
+                IconButton(tooltip: tr.offlineListen, icon: const Icon(Icons.download_for_offline_outlined),
                     onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const DownloadsPage()))),
-              IconButton(tooltip: 'العلامات', icon: const Icon(Icons.bookmarks_outlined),
+              IconButton(tooltip: tr.bookmarks, icon: const Icon(Icons.bookmarks_outlined),
                   onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const BookmarksPage()))),
             ],
           ),
@@ -61,8 +62,8 @@ class _QuranIndexPageState extends State<QuranIndexPage> {
               child: ListTile(
                 contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
                 leading: const Icon(Icons.menu_book, color: Colors.white, size: 32),
-                title: const Text('المصحف الشريف', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 16.5)),
-                subtitle: Text('متابعة من صفحة ${Arabic.digits(page)} • سورة ${app.repo.surahs[idx.surahOf(page) - 1].name}',
+                title: Text(tr.mushafTitle, style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 16.5)),
+                subtitle: Text(tr.mushafContinue(Arabic.digits(page), app.repo.surahs[idx.surahOf(page) - 1].name),
                     style: TextStyle(color: AppColors.heroText)),
                 trailing: const Icon(Icons.chevron_left, color: Colors.white),
                 onTap: () => openMushaf(context, page),
@@ -76,10 +77,10 @@ class _QuranIndexPageState extends State<QuranIndexPage> {
                 color: AppColors.goldSoft,
                 child: ListTile(
                   leading: Icon(Icons.bookmark, color: AppColors.gold),
-                  title: const Text('موضع القراءة', style: TextStyle(fontWeight: FontWeight.w700)),
-                  subtitle: Text('سورة ${app.repo.surahs[last.surah - 1].name} • الآية ${Arabic.digits(last.ayah)} (صفحة ${Arabic.digits(idx.pageOf(last.surah, last.ayah))})'),
+                  title: Text(tr.readingPosition, style: TextStyle(fontWeight: FontWeight.w700)),
+                  subtitle: Text(tr.readingPositionSub(app.repo.surahs[last.surah - 1].name, Arabic.digits(last.ayah), Arabic.digits(idx.pageOf(last.surah, last.ayah)))),
                   trailing: IconButton(
-                    tooltip: 'إزالة موضع القراءة',
+                    tooltip: tr.removeReadingPosition,
                     icon: const Icon(Icons.close),
                     onPressed: () => app.update((x) => x.lastRead = null, reschedule: false),
                   ),
@@ -89,9 +90,9 @@ class _QuranIndexPageState extends State<QuranIndexPage> {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
               child: SegmentedButton<bool>(
-                segments: const [
-                  ButtonSegment(value: false, label: Text('السور')),
-                  ButtonSegment(value: true, label: Text('الأجزاء')),
+                segments: [
+                  ButtonSegment(value: false, label: Text(tr.surahs)),
+                  ButtonSegment(value: true, label: Text(tr.juzs)),
                 ],
                 selected: {_juz},
                 showSelectedIcon: false,
@@ -102,15 +103,15 @@ class _QuranIndexPageState extends State<QuranIndexPage> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
                 child: TextField(
-                  decoration: const InputDecoration(hintText: 'ابحث عن سورة بالاسم أو الرقم', prefixIcon: Icon(Icons.search)),
+                  decoration: InputDecoration(hintText: tr.searchSurah, prefixIcon: Icon(Icons.search)),
                   onChanged: (v) => setState(() => _filter = v),
                 ),
               ),
               for (final s in surahs)
                 ListTile(
                   leading: _NumberBadge(s.number),
-                  title: Text('سورة ${s.name}', style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
-                  subtitle: Text('${s.meccan ? 'مكية' : 'مدنية'} • ${Arabic.digits(s.verses.length)} آية'),
+                  title: Text(tr.surahName(s.name), style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
+                  subtitle: Text(tr.surahInfo(s.meccan ? tr.meccan : tr.medinan, Arabic.digits(s.verses.length))),
                   trailing: pageTag(idx.pageOf(s.number, 1)),
                   onTap: () => openMushaf(context, idx.pageOf(s.number, 1)),
                 ),
@@ -118,8 +119,8 @@ class _QuranIndexPageState extends State<QuranIndexPage> {
               for (var j = 1; j <= 30; j++)
                 ListTile(
                   leading: _NumberBadge(j),
-                  title: Text('الجزء ${Arabic.digits(j)}', style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
-                  subtitle: Text('يبدأ من سورة ${app.repo.surahs[idx.juzStart(j).$1 - 1].name} • آية ${Arabic.digits(idx.juzStart(j).$2)}'),
+                  title: Text(tr.juzN(Arabic.digits(j)), style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
+                  subtitle: Text(tr.juzStarts(app.repo.surahs[idx.juzStart(j).$1 - 1].name, Arabic.digits(idx.juzStart(j).$2))),
                   trailing: pageTag(idx.juzStartPage(j)),
                   onTap: () => openReader(context, idx.juzStart(j).$1, idx.juzStart(j).$2),
                 ),
@@ -155,12 +156,12 @@ void showReciterPicker(BuildContext context) {
       child: SizedBox(
         height: MediaQuery.of(c).size.height * 0.6,
         child: ListView(children: [
-          const Padding(padding: EdgeInsets.all(16), child: Text('اختر القارئ', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700))),
+          Padding(padding: EdgeInsets.all(16), child: Text(tr.chooseReciter, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700))),
           if (app.downloads.supported) ...[
             ListTile(
               leading: Icon(Icons.download_for_offline_outlined, color: AppColors.gold),
-              title: const Text('الاستماع دون إنترنت'),
-              subtitle: const Text('تنزيل المصحف أو السور على الهاتف'),
+              title: Text(tr.offlineListenTitle),
+              subtitle: Text(tr.offlineListenSub),
               trailing: const Icon(Icons.chevron_left),
               onTap: () {
                 Navigator.pop(c);
@@ -212,13 +213,13 @@ class _QuranSearchPageState extends State<QuranSearchPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('البحث في القرآن')),
+      appBar: AppBar(title: Text(tr.quranSearch)),
       body: Column(children: [
         Padding(
           padding: const EdgeInsets.all(16),
           child: TextField(
             autofocus: true,
-            decoration: const InputDecoration(hintText: 'اكتب كلمة (بدون تشكيل)', prefixIcon: Icon(Icons.search)),
+            decoration: InputDecoration(hintText: tr.quranSearchHint, prefixIcon: Icon(Icons.search)),
             onChanged: (v) => setState(() {
               _q = v;
               _hits = app.repo.searchQuran(v);
@@ -228,7 +229,7 @@ class _QuranSearchPageState extends State<QuranSearchPage> {
         if (_q.trim().length >= 2)
           Padding(padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Align(alignment: AlignmentDirectional.centerStart,
-                  child: Text(_hits.length >= 200 ? 'أكثر من ٢٠٠ نتيجة' : '${Arabic.digits(_hits.length)} نتيجة'))),
+                  child: Text(_hits.length >= 200 ? tr.moreThan200 : tr.resultsCount(Arabic.digits(_hits.length))))),
         Expanded(
           child: ListView.separated(
             itemCount: _hits.length,
@@ -237,7 +238,7 @@ class _QuranSearchPageState extends State<QuranSearchPage> {
               final h = _hits[i];
               return ListTile(
                 title: Text(h.text, style: quranStyle(context, 20).copyWith(height: 1.8)),
-                subtitle: Text('سورة ${h.surah.name} • الآية ${Arabic.digits(h.ayah)}', style: TextStyle(color: AppColors.gold)),
+                subtitle: Text(tr.surahAyah(h.surah.name, Arabic.digits(h.ayah)), style: TextStyle(color: AppColors.gold)),
                 onTap: () => openReader(context, h.surah.number, h.ayah),
               );
             },
@@ -256,16 +257,16 @@ class BookmarksPage extends StatelessWidget {
         builder: (context, _) {
           final list = app.settings.bookmarks;
           return Scaffold(
-            appBar: AppBar(title: const Text('العلامات')),
+            appBar: AppBar(title: Text(tr.bookmarks)),
             body: list.isEmpty
-                ? const Center(child: Padding(padding: EdgeInsets.all(24),
-                    child: Text('لا توجد علامات بعد.\nاضغط على أي آية أثناء القراءة لإضافة علامة.', textAlign: TextAlign.center)))
+                ? Center(child: Padding(padding: EdgeInsets.all(24),
+                    child: Text(tr.noBookmarks, textAlign: TextAlign.center)))
                 : ListView(children: [
                     for (final b in list)
                       ListTile(
                         title: Text(app.repo.surahs[b.surah - 1].verses[b.ayah - 1],
                             maxLines: 2, overflow: TextOverflow.ellipsis, style: quranStyle(context, 19).copyWith(height: 1.8)),
-                        subtitle: Text('سورة ${app.repo.surahs[b.surah - 1].name} • الآية ${Arabic.digits(b.ayah)}'),
+                        subtitle: Text(tr.surahAyah(app.repo.surahs[b.surah - 1].name, Arabic.digits(b.ayah))),
                         trailing: IconButton(icon: const Icon(Icons.delete_outline),
                             onPressed: () => app.update((x) => x.bookmarks.remove(b), reschedule: false)),
                         onTap: () => openReader(context, b.surah, b.ayah),
@@ -289,7 +290,7 @@ class ReciterTile extends StatelessWidget {
         margin: margin ?? const EdgeInsets.fromLTRB(14, 6, 14, 6),
         child: ListTile(
           leading: const Tile3D(size: 40, child: Text('🎙️', style: TextStyle(fontSize: 19))),
-          title: const Text('القارئ', style: TextStyle(fontWeight: FontWeight.w700)),
+          title: Text(tr.reciter, style: TextStyle(fontWeight: FontWeight.w700)),
           subtitle: Text(app.repo.reciter(app.settings.reciterId).name),
           trailing: const Icon(Icons.chevron_left),
           onTap: () => showReciterPicker(context),

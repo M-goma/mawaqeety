@@ -53,7 +53,7 @@ abstract class PrayerWidgetBase(private val layout: Int, private val large: Bool
     private data class Day(val date: String, val greg: String, val hijri: String, val items: List<Item>)
 
     /** [hero]: the app's hero gradient (light → dark), [accent]: its highlight colour. */
-    private data class Data(val place: String, val style: String, val use24h: Boolean, val days: List<Day>,
+    private data class Data(val lang: String, val place: String, val style: String, val use24h: Boolean, val days: List<Day>,
                             val hero: List<Int> = emptyList(), val accent: Int? = null)
 
     private fun load(context: Context): Data {
@@ -74,7 +74,7 @@ abstract class PrayerWidgetBase(private val layout: Int, private val large: Bool
             val colors = root.optJSONObject("colors")
             val hero = colors?.optJSONArray("hero")?.let { a -> (0 until a.length()).mapNotNull { runCatching { Color.parseColor(a.getString(it)) }.getOrNull() } } ?: emptyList()
             val accent = colors?.optString("accent")?.takeIf { it.isNotEmpty() }?.let { runCatching { Color.parseColor(it) }.getOrNull() }
-            Data(root.optString("place"), root.optString("style", "clock"), root.optBoolean("use24h", false), list, hero, accent)
+            Data(root.optString("lang", "ar"), root.optString("place"), root.optString("style", "clock"), root.optBoolean("use24h", false), list, hero, accent)
         } catch (e: Exception) {
             Data("", "clock", false, emptyList())
         }
@@ -108,8 +108,9 @@ abstract class PrayerWidgetBase(private val layout: Int, private val large: Bool
             views.setViewVisibility(R.id.next_time, View.VISIBLE)
 
             if (next == null) {
-                views.setTextViewText(R.id.next_name, "سبيل")
-                views.setTextViewText(R.id.next_time, "افتح التطبيق لتحديث المواقيت")
+                val en = data.lang == "en"
+                views.setTextViewText(R.id.next_name, if (en) "Sabeel" else "سبيل")
+                views.setTextViewText(R.id.next_time, if (en) "Open the app to update the prayer times" else "افتح التطبيق لتحديث المواقيت")
             } else {
                 if (bigCountdown) {
                     views.setChronometer(R.id.countdown, base, null, true)

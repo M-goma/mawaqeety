@@ -7,6 +7,7 @@ import '../main.dart';
 import 'adhkar_page.dart';
 import 'share_card.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 /// «حصن المسلم»: the book's chapters, numbered as in the book, with search and a filter by topic.
 class HisnPage extends StatefulWidget {
@@ -33,8 +34,8 @@ class _HisnPageState extends State<HisnPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('حصن المسلم')),
-      body: FutureBuilder(
+      appBar: AppBar(title: Text(tr.hisnTitle)),
+      body: ArabicContent(note: true, child: FutureBuilder(
         future: Hisn.load(),
         builder: (context, snap) {
           if (Hisn.chapters.isEmpty) return const Center(child: CircularProgressIndicator());
@@ -47,7 +48,7 @@ class _HisnPageState extends State<HisnPage> {
                 textInputAction: TextInputAction.search,
                 onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(
-                  hintText: 'ابحث في الأبواب والأذكار',
+                  hintText: tr.hisnSearch,
                   prefixIcon: const Icon(Icons.search),
                   suffixIcon: q.isEmpty
                       ? null
@@ -64,7 +65,7 @@ class _HisnPageState extends State<HisnPage> {
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   children: [
-                    _chip(null, 'الكل'),
+                    _chip(null, tr.all),
                     for (final t in Hisn.topics) _chip(t.id, '${t.emoji} ${t.title}'),
                   ],
                 ),
@@ -72,7 +73,7 @@ class _HisnPageState extends State<HisnPage> {
             Expanded(child: q.isEmpty ? _chapters() : _results(q)),
           ]);
         },
-      ),
+      )),
     );
   }
 
@@ -95,7 +96,7 @@ class _HisnPageState extends State<HisnPage> {
         if (i == list.length) {
           return Padding(
             padding: const EdgeInsets.all(16),
-            child: Text('من كتاب «${Hisn.bookSource}»، بترقيم أبوابه وأذكاره.',
+            child: Text(tr.fromBook(Hisn.bookSource),
                 textAlign: TextAlign.center, style: TextStyle(fontSize: 11.5, color: Theme.of(context).hintColor)),
           );
         }
@@ -107,7 +108,7 @@ class _HisnPageState extends State<HisnPage> {
   Widget _results(String q) {
     final hits = Hisn.search(q);
     if (hits.isEmpty) {
-      return Center(child: Text('لا نتائج', style: TextStyle(color: Theme.of(context).hintColor)));
+      return Center(child: Text(tr.noResults, style: TextStyle(color: Theme.of(context).hintColor)));
     }
     final hint = Theme.of(context).hintColor;
     return ListView.builder(
@@ -126,7 +127,7 @@ class _HisnPageState extends State<HisnPage> {
                 const SizedBox(height: 4),
                 Text(d.text, maxLines: 3, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, height: 1.7)),
                 if (d.number != null)
-                  Text('الذكر رقم ${Arabic.digits(d.number!)}', style: TextStyle(fontSize: 11, color: hint)),
+                  Text(tr.dhikrNumber(Arabic.digits(d.number!)), style: TextStyle(fontSize: 11, color: hint)),
               ]),
             ),
           ),
@@ -167,8 +168,8 @@ class _ChapterTile extends StatelessWidget {
                 Text(c.title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14.5)),
                 Text(
                     c.link == 'adhkar'
-                        ? 'في تبويب «الأذكار»'
-                        : (n == 1 ? 'ذكر واحد' : n == 2 ? 'ذكران' : '${Arabic.digits(n)} ${n <= 10 ? 'أذكار' : 'ذكرًا'}'),
+                        ? tr.inAdhkarTab
+                        : (n == 1 ? tr.oneDhikr : n == 2 ? tr.twoDhikr : '${Arabic.digits(n)} ${n <= 10 ? tr.adhkarPlural : tr.adhkarPlural2}'),
                     style: TextStyle(fontSize: 11.5, color: hint)),
               ]),
             ),
@@ -224,14 +225,14 @@ class _HisnChapterPageState extends State<HisnChapterPage> {
         actions: [
           if (c.items.any((d) => d.count > 1))
             IconButton(
-              tooltip: 'البدء من جديد',
+              tooltip: tr.startOver,
               icon: const Icon(Icons.restart_alt),
               onPressed: () => setState(_left.clear),
             ),
         ],
       ),
       // A Column in a scroll view (not a lazy list) so that [focus] can be scrolled to on any chapter length.
-      body: SingleChildScrollView(
+      body: ArabicContent(note: true, child: SingleChildScrollView(
         padding: const EdgeInsets.only(top: 6, bottom: 12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           for (final d in c.items)
@@ -244,15 +245,15 @@ class _HisnChapterPageState extends State<HisnChapterPage> {
           if (c.sources.isNotEmpty)
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 4, 20, 6),
-              child: Text('التخريج: ${c.sourcesText}', style: TextStyle(fontSize: 11.5, color: hint)),
+              child: Text(tr.takhrij(c.sourcesText), style: TextStyle(fontSize: 11.5, color: hint)),
             ),
           Padding(
             padding: const EdgeInsets.all(16),
-            child: Text('من كتاب «${Hisn.bookSource}»\nاضغط على الذكر للعدّ.',
+            child: Text(tr.fromBookTap(Hisn.bookSource),
                 textAlign: TextAlign.center, style: TextStyle(fontSize: 11.5, color: hint)),
           ),
         ]),
-      ),
+      )),
     );
   }
 }
@@ -316,24 +317,24 @@ class _HisnCard extends StatelessWidget {
             const SizedBox(height: 8),
             Text(d.source, style: TextStyle(fontSize: 11.5, color: hint)),
             Row(children: [
-              if (d.number != null) Text('الذكر ${Arabic.digits(d.number!)}', style: TextStyle(fontSize: 11.5, color: hint)),
+              if (d.number != null) Text(tr.dhikrN(Arabic.digits(d.number!)), style: TextStyle(fontSize: 11.5, color: hint)),
               const Spacer(),
               IconButton(
-                tooltip: 'نسخ',
+                tooltip: tr.copy,
                 visualDensity: VisualDensity.compact,
                 icon: Icon(Icons.copy_rounded, size: 18, color: hint),
                 onPressed: () {
                   Clipboard.setData(ClipboardData(text: '$_plainText\n\n${d.source}'));
-                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('نُسخ الذكر')));
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr.dhikrCopied)));
                 },
               ),
               IconButton(
-                tooltip: 'مشاركة كصورة',
+                tooltip: tr.shareAsImage,
                 visualDensity: VisualDensity.compact,
                 icon: Icon(Icons.share_outlined, size: 19, color: hint),
                 onPressed: () => shareAsImage(context, text: _plainText, ref: d.source, title: d.chapter.title),
               ),
-              Text(d.count > 1 ? 'التكرار: ${Arabic.digits(d.count)}' : 'مرة واحدة', style: TextStyle(fontSize: 12, color: hint)),
+              Text(d.count > 1 ? tr.repeatCount(Arabic.digits(d.count)) : tr.repeatOnce, style: TextStyle(fontSize: 12, color: hint)),
               const SizedBox(width: 8),
               Container(
                 constraints: const BoxConstraints(minWidth: 46),

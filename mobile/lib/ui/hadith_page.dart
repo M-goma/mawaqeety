@@ -6,6 +6,7 @@ import '../data/hadith.dart';
 import '../main.dart';
 import 'share_card.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 /// Sahih al-Bukhari and Sahih Muslim only: hadith of the day, the books, search and saved hadiths.
 class HadithPage extends StatefulWidget {
@@ -21,21 +22,21 @@ class _HadithPageState extends State<HadithPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('الأحاديث الصحيحة'),
+        title: Text(tr.sahihHadiths),
         actions: [
           IconButton(
-            tooltip: 'بحث',
+            tooltip: tr.search,
             icon: const Icon(Icons.search),
             onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => HadithSearchPage(id: _id))),
           ),
           IconButton(
-            tooltip: 'المحفوظة',
+            tooltip: tr.savedHadiths,
             icon: const Icon(Icons.bookmarks_outlined),
             onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HadithMarksPage())),
           ),
         ],
       ),
-      body: FutureBuilder(
+      body: ArabicContent(note: true, child: FutureBuilder(
         future: Future.wait([HadithCollection.load('bukhari'), HadithCollection.load(_id)]),
         builder: (context, snap) {
           if (!snap.hasData) return const Center(child: CircularProgressIndicator());
@@ -45,16 +46,16 @@ class _HadithPageState extends State<HadithPage> {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 6, 16, 4),
               child: SegmentedButton<String>(
-                segments: const [ButtonSegment(value: 'bukhari', label: Text('صحيح البخاري')), ButtonSegment(value: 'muslim', label: Text('صحيح مسلم'))],
+                segments: [ButtonSegment(value: 'bukhari', label: Text(tr.bukhari)), ButtonSegment(value: 'muslim', label: Text(tr.muslim))],
                 selected: {_id},
                 showSelectedIcon: false,
                 onSelectionChanged: (v) => setState(() => _id = v.first),
               ),
             ),
-            HadithCard(today, title: '✦ حديث ${app.hadithSlotName}', highlight: true),
+            HadithCard(today, title: tr.hadithOfPrayerBadge(app.hadithSlotName), highlight: true),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 2),
-              child: Text('الكتب (${Arabic.digits(col.books.length)} كتابًا)', style: TextStyle(color: Theme.of(context).hintColor)),
+              child: Text(tr.booksCount(Arabic.digits(col.books.length)), style: TextStyle(color: Theme.of(context).hintColor)),
             ),
             for (final (n, _) in col.books)
               Card3D(
@@ -69,12 +70,12 @@ class _HadithPageState extends State<HadithPage> {
               ),
             Padding(
               padding: const EdgeInsets.all(16),
-              child: Text('الصحيحان أصحّ كتب الحديث باتفاق العلماء. النص العربي الكامل بأرقام الأحاديث المعتمدة.',
+              child: Text(tr.sahihaynIntro,
                   textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor)),
             ),
           ]);
         },
-      ),
+      )),
     );
   }
 }
@@ -87,7 +88,9 @@ class HadithCard extends StatelessWidget {
   const HadithCard(this.h, {super.key, this.title, this.highlight = false});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ArabicContent(child: Builder(builder: _build));
+
+  Widget _build(BuildContext context) {
     return ListenableBuilder(
       listenable: app,
       builder: (context, _) {
@@ -104,7 +107,7 @@ class HadithCard extends StatelessWidget {
                 if (h.hasMatn)
                   SegmentedButton<bool>(
                     style: const ButtonStyle(visualDensity: VisualDensity.compact, tapTargetSize: MaterialTapTargetSize.shrinkWrap),
-                    segments: const [ButtonSegment(value: false, label: Text('نص الحديث')), ButtonSegment(value: true, label: Text('بالسند'))],
+                    segments: [ButtonSegment(value: false, label: Text(tr.hadithText)), ButtonSegment(value: true, label: Text(tr.withIsnad))],
                     selected: {full},
                     showSelectedIcon: false,
                     onSelectionChanged: (v) => app.update((x) => x.hadithFull = v.first, reschedule: false),
@@ -124,23 +127,23 @@ class HadithCard extends StatelessWidget {
                 ),
                 const Spacer(),
                 IconButton(
-                  tooltip: saved ? 'إزالة من المحفوظة' : 'حفظ',
+                  tooltip: saved ? tr.removeSaved : tr.save,
                   icon: Icon(saved ? Icons.bookmark : Icons.bookmark_border, color: saved ? AppColors.gold : null),
                   onPressed: () => app.update((x) => x.hadithMarks = saved
                       ? (x.hadithMarks.where((k) => k != h.key).toList())
                       : [h.key, ...x.hadithMarks], reschedule: false),
                 ),
                 IconButton(
-                  tooltip: 'مشاركة كصورة',
+                  tooltip: tr.shareAsImage,
                   icon: const Icon(Icons.share_outlined, size: 20),
                   onPressed: () => shareAsImage(context, text: h.matn, ref: '${h.col.name} • ${Arabic.digits(h.number)}'),
                 ),
                 IconButton(
-                  tooltip: 'نسخ',
+                  tooltip: tr.copy,
                   icon: const Icon(Icons.copy_rounded, size: 20),
                   onPressed: () {
-                    Clipboard.setData(ClipboardData(text: '${full ? h.text : h.matn}\n\n[${h.col.name}، رقم ${h.number}]'));
-                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('نُسخ الحديث')));
+                    Clipboard.setData(ClipboardData(text: tr.hadithCopyText(full ? h.text : h.matn, h.col.name, h.number)));
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr.hadithCopied)));
                   },
                 ),
               ]),
@@ -161,11 +164,11 @@ class HadithBookPage extends StatelessWidget {
     final list = col.inBook(book);
     return Scaffold(
       appBar: AppBar(title: Text(col.bookName(book))),
-      body: ListView.builder(
+      body: ArabicContent(note: true, child: ListView.builder(
         padding: const EdgeInsets.only(top: 6, bottom: 20),
         itemCount: list.length,
         itemBuilder: (_, i) => HadithCard(list[i]),
-      ),
+      )),
     );
   }
 }
@@ -191,13 +194,13 @@ class _HadithSearchPageState extends State<HadithSearchPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('بحث في الأحاديث')),
-      body: Column(children: [
+      appBar: AppBar(title: Text(tr.searchHadith)),
+      body: ArabicContent(child: Column(children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
           child: TextField(
             autofocus: true,
-            decoration: const InputDecoration(hintText: 'اكتب كلمة أو أكثر، مثل: الكلمة الطيبة', prefixIcon: Icon(Icons.search)),
+            decoration: InputDecoration(hintText: tr.searchHadithHint, prefixIcon: Icon(Icons.search)),
             onSubmitted: (v) {
               _q = v;
               _run();
@@ -207,7 +210,7 @@ class _HadithSearchPageState extends State<HadithSearchPage> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: SegmentedButton<String>(
-            segments: const [ButtonSegment(value: 'bukhari', label: Text('البخاري')), ButtonSegment(value: 'muslim', label: Text('مسلم'))],
+            segments: [ButtonSegment(value: 'bukhari', label: Text(tr.bukhariShort)), ButtonSegment(value: 'muslim', label: Text(tr.muslimShort))],
             selected: {_id},
             showSelectedIcon: false,
             onSelectionChanged: (v) {
@@ -219,11 +222,11 @@ class _HadithSearchPageState extends State<HadithSearchPage> {
         if (_q.isNotEmpty)
           Padding(
             padding: const EdgeInsets.all(8),
-            child: Text(_results.isEmpty ? 'لا توجد نتائج' : '${hadithCount(_results.length)}${_results.length >= 150 ? ' (أول ١٥٠)' : ''}',
+            child: Text(_results.isEmpty ? tr.noResultsFound : '${hadithCount(_results.length)}${_results.length >= 150 ? tr.first150 : ''}',
                 style: TextStyle(color: Theme.of(context).hintColor)),
           ),
         Expanded(child: ListView.builder(itemCount: _results.length, itemBuilder: (_, i) => HadithCard(_results[i]))),
-      ]),
+      ])),
     );
   }
 }
@@ -233,8 +236,8 @@ class HadithMarksPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('الأحاديث المحفوظة')),
-      body: ListenableBuilder(
+      appBar: AppBar(title: Text(tr.savedHadithsTitle)),
+      body: ArabicContent(note: true, child: ListenableBuilder(
         listenable: app,
         builder: (context, _) => FutureBuilder(
           future: Future.wait(app.settings.hadithMarks.map(hadithByKey)),
@@ -243,13 +246,13 @@ class HadithMarksPage extends StatelessWidget {
             if (snap.connectionState != ConnectionState.done) return const Center(child: CircularProgressIndicator());
             if (list.isEmpty) {
               return Center(
-                child: Text('لم تحفظ أحاديث بعد. اضغط 🔖 على أي حديث لحفظه.', style: TextStyle(color: Theme.of(context).hintColor)),
+                child: Text(tr.noSavedHadiths, style: TextStyle(color: Theme.of(context).hintColor)),
               );
             }
             return ListView(padding: const EdgeInsets.only(top: 6, bottom: 20), children: [for (final h in list) HadithCard(h)]);
           },
         ),
-      ),
+      )),
     );
   }
 }

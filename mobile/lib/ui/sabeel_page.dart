@@ -10,6 +10,7 @@ import 'hadith_page.dart';
 import 'mushaf_page.dart';
 import 'share_card.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 /// «سبيل»: ask about an ayah's tafsir, a hadith or anything in the app; answers quote the Quran, التفسير الميسر,
 /// the two Sahih collections and the app's own sections (fiqh, seerah, battles…), offline.
@@ -21,10 +22,11 @@ class SabeelPage extends StatefulWidget {
 }
 
 class _SabeelPageState extends State<SabeelPage> {
-  static const examples = [
-    'ما حكم المسح على الجوارب؟', 'متى كانت غزوة بدر؟', 'كيف أسلم أبو بكر؟', 'نصاب الزكاة', 'تفسير آية الكرسي',
-    'الكهف 10', 'الصبر', 'حديث إنما الأعمال بالنيات', 'كيف أحفظ القرآن', 'ازاي أغير صوت الأذان',
-  ];
+  /// Example questions (English: how-to questions first, then Arabic content searches).
+  static List<String> get examples => [
+        tr.sabeelEx1, tr.sabeelEx2, tr.sabeelEx3, tr.sabeelEx4, tr.sabeelEx5,
+        tr.sabeelEx6, tr.sabeelEx7, tr.sabeelEx8, tr.sabeelEx9, tr.sabeelEx10,
+      ];
   late final _ctrl = TextEditingController(text: widget.initial ?? '');
   late final Future<Sabeel> _engine = Sabeel.load(app.repo);
   SabeelAnswer? _answer;
@@ -57,7 +59,7 @@ class _SabeelPageState extends State<SabeelPage> {
     final theme = Theme.of(context);
     final a = _answer;
     return Scaffold(
-      appBar: AppBar(title: const Text('سبيل — اسأل عن آية أو حديث أو مسألة')),
+      appBar: AppBar(title: Text(tr.sabeelAppBar)),
       body: ListView(padding: const EdgeInsets.only(bottom: 24), children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
@@ -66,7 +68,7 @@ class _SabeelPageState extends State<SabeelPage> {
             textInputAction: TextInputAction.search,
             onSubmitted: (v) => v.trim().isEmpty ? null : _ask(v.trim()),
             decoration: InputDecoration(
-              hintText: 'مثال: تفسير آية الكرسي، غزوة بدر، نصاب الزكاة',
+              hintText: tr.sabeelHint,
               prefixIcon: const Icon(Icons.search_rounded),
               suffixIcon: IconButton(icon: const Icon(Icons.send_rounded), onPressed: () => _ctrl.text.trim().isEmpty ? null : _ask(_ctrl.text.trim())),
               border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
@@ -84,9 +86,9 @@ class _SabeelPageState extends State<SabeelPage> {
         if (!_busy && a == null) _intro(theme),
         if (!_busy && a != null) ...[
           if (a.ruling) _note(theme, Icons.gavel_rounded,
-              'سؤالك عن حكم شرعي: هذه نصوص ونقول من فتاوى منشورة بمصادرها للاطلاع فقط، وليست فتوى لحالك. اسأل أهل العلم أو دار الإفتاء في بلدك.'),
+              tr.fiqhDisclaimer),
           if (a.isEmpty)
-            _note(theme, Icons.search_off_rounded, 'لم أجد نتيجة. جرّب كلمة من الآية أو الحديث، أو اسم السورة ورقم الآية (مثل: البقرة 255).')
+            _note(theme, Icons.search_off_rounded, tr.sabeelNoResult)
           else ...[
             if (a.title.isNotEmpty)
               Padding(
@@ -94,13 +96,13 @@ class _SabeelPageState extends State<SabeelPage> {
                 child: Text(a.title, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700, color: AppColors.gold)),
               ),
             if (a.libraryFirst) ..._library(theme, a.library),
-            if (a.ayat.isNotEmpty) _section(theme, '📖 الآيات وتفسيرها (التفسير الميسر)'),
+            if (a.ayat.isNotEmpty) _section(theme, tr.sabeelAyatHeader),
             for (final x in a.ayat) _AyahCard(x),
             if (a.more) Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Text('توجد نتائج أخرى؛ زِد كلمة لتضييق البحث.', style: theme.textTheme.bodySmall?.copyWith(color: theme.hintColor)),
+              child: Text(tr.sabeelMoreResults, style: theme.textTheme.bodySmall?.copyWith(color: theme.hintColor)),
             ),
-            if (a.hadith.isNotEmpty) _section(theme, '📜 من الأحاديث الصحيحة (البخاري ومسلم)'),
+            if (a.hadith.isNotEmpty) _section(theme, tr.sabeelHadithHeader),
             for (final h in a.hadith) HadithCard(h),
             if (!a.libraryFirst) ..._library(theme, a.library),
           ],
@@ -114,7 +116,7 @@ class _SabeelPageState extends State<SabeelPage> {
     if (r.entries.isEmpty) return const [];
     final show = _allLibrary ? r.entries : r.entries.take(SabeelLibrary.shown).toList();
     return [
-      _section(theme, r.entries.first.isHelp ? '🧭 طريقة الاستخدام' : '📚 من محتوى التطبيق'),
+      _section(theme, r.entries.first.isHelp ? tr.sabeelHowToHeader : tr.sabeelLibraryHeader),
       for (final e in show) _LibraryCard(e),
       if (show.length < r.entries.length)
         Align(
@@ -123,7 +125,7 @@ class _SabeelPageState extends State<SabeelPage> {
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: TextButton.icon(
               icon: const Icon(Icons.expand_more_rounded),
-              label: Text('المزيد (${Arabic.digits(r.entries.length - show.length)})'),
+              label: Text(tr.moreCount(Arabic.digits(r.entries.length - show.length))),
               onPressed: () => setState(() => _allLibrary = true),
             ),
           ),
@@ -153,16 +155,10 @@ class _SabeelPageState extends State<SabeelPage> {
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('كيف تسأل سبيل؟', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.gold)),
+            Text(tr.howToAsk, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700, color: AppColors.gold)),
             const SizedBox(height: 6),
-            const Text(
-              '• تفسير آية: اكتب اسمها (آية الكرسي) أو السورة ورقم الآية (الكهف 10).\n'
-              '• موضوع: اكتب كلمة أو أكثر (الصبر، بر الوالدين) فتظهر الآيات وتفسيرها والأحاديث.\n'
-              '• حديث: اكتب جزءًا من نصه (إنما الأعمال بالنيات).\n'
-              '• من محتوى التطبيق: مسألة فقهية (المسح على الجوارب)، حدث من السيرة أو غزوة (غزوة بدر)، '
-              'صحابي (كيف أسلم أبو بكر)، نبي، دعاء، أو ميزة (حاسبة الزكاة، مساعد الحفظ) فتفتحها من النتيجة.\n'
-              '• طريقة الاستخدام: «ازاي أخصص الصفحة الرئيسية»، «الأذان مش شغال»، «فين مواقيت الشهر» فتظهر الخطوات وزر «افتح».\n'
-              'يعمل بلا إنترنت، وينقل النصوص من مصادرها كما هي.',
+            Text(
+              tr.howToAskBody,
               style: TextStyle(height: 1.8),
             ),
           ]),
@@ -172,7 +168,7 @@ class _SabeelPageState extends State<SabeelPage> {
   Widget _disclaimer(ThemeData theme) => Padding(
         padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
         child: Text(
-          'سبيل بحث آلي في النصوص وليس مفتيًا. المصادر: المصحف (رواية حفص)، التفسير الميسر — مجمع الملك فهد لطباعة المصحف الشريف، صحيح البخاري وصحيح مسلم، وأقسام التطبيق بمصادرها المذكورة في كل قسم.',
+          tr.sabeelDisclaimer,
           style: theme.textTheme.bodySmall?.copyWith(color: theme.hintColor, height: 1.6),
         ),
       );
@@ -182,7 +178,9 @@ class _AyahCard extends StatelessWidget {
   final SabeelAyah a;
   const _AyahCard(this.a);
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ArabicContent(child: Builder(builder: _build));
+
+  Widget _build(BuildContext context) {
     return Card3D(
       margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
       child: Padding(
@@ -199,7 +197,7 @@ class _AyahCard extends StatelessWidget {
               final text = snap.data?.of(a.surah.number, a.ayah) ?? '';
               final t = text.isEmpty ? null : snap.data;
               return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Text(t?.name ?? 'التفسير الميسر',
+                Text(t?.name ?? tr.tafsirMuyassar,
                     style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.gold)),
                 SelectableText(t == null ? a.tafsir : text, style: const TextStyle(fontSize: 14.5, height: 1.8)),
               ]);
@@ -215,16 +213,16 @@ class _AyahCard extends StatelessWidget {
             const Spacer(),
             TextButton.icon(
               icon: const Icon(Icons.menu_book_rounded, size: 18),
-              label: const Text('في المصحف'),
+              label: Text(tr.inMushaf),
               onPressed: () => openMushaf(context, app.mushaf.pageOf(a.surah.number, a.ayah), highlight: Bookmark(a.surah.number, a.ayah)),
             ),
             IconButton(
-              tooltip: 'مشاركة كصورة',
+              tooltip: tr.shareAsImage,
               icon: const Icon(Icons.share_outlined, size: 20),
               onPressed: () => shareAsImage(context, text: '﴿${a.text}﴾', ref: '${a.surah.name} • ${Arabic.digits(a.ayah)}'),
             ),
             IconButton(
-              tooltip: 'نسخ',
+              tooltip: tr.copy,
               icon: const Icon(Icons.copy_rounded, size: 20),
               onPressed: () async {
                 final messenger = ScaffoldMessenger.of(context);
@@ -233,7 +231,7 @@ class _AyahCard extends StatelessWidget {
                 await Clipboard.setData(ClipboardData(
                     text: '﴿${a.text}﴾ [${a.surah.name}: ${a.ayah}]\n\n'
                         '${t?.name ?? 'التفسير الميسر'}: ${t?.of(a.surah.number, a.ayah) ?? a.tafsir}'));
-                messenger.showSnackBar(const SnackBar(content: Text('نُسخت الآية وتفسيرها')));
+                messenger.showSnackBar(SnackBar(content: Text(tr.ayahTafsirCopied)));
               },
             ),
           ]),
@@ -286,7 +284,7 @@ extension on _LibraryCard {
               alignment: AlignmentDirectional.centerEnd,
               child: FilledButton.tonalIcon(
                 icon: const Icon(Icons.open_in_new_rounded, size: 18),
-                label: const Text('افتح'),
+                label: Text(tr.openBtn),
                 onPressed: () => e.open(context),
               ),
             ),
@@ -300,7 +298,9 @@ class _LibraryCard extends StatelessWidget {
   final LibraryEntry e;
   const _LibraryCard(this.e);
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => e.isHelp ? _build(context) : ArabicContent(child: Builder(builder: _build));
+
+  Widget _build(BuildContext context) {
     final hint = Theme.of(context).hintColor;
     final color = e.feature ? AppColors.gold : AppColors.emerald;
     if (e.steps.isNotEmpty) return _help(context, hint, color);
@@ -319,7 +319,7 @@ class _LibraryCard extends StatelessWidget {
                 child: Text(e.section, style: TextStyle(fontSize: 12, color: color, fontWeight: FontWeight.w600)),
               ),
               const Spacer(),
-              Text(e.feature ? 'افتح الصفحة' : 'اقرأ في قسمه', style: TextStyle(fontSize: 12, color: hint)),
+              Text(e.feature ? tr.openPage : tr.readInSection, style: TextStyle(fontSize: 12, color: hint)),
               Icon(Icons.chevron_left_rounded, size: 20, color: hint),
             ]),
             const SizedBox(height: 6),
@@ -330,7 +330,7 @@ class _LibraryCard extends StatelessWidget {
             ],
             if (e.source != null && e.source!.isNotEmpty) ...[
               const SizedBox(height: 4),
-              Text('المصدر: ${e.source}', maxLines: 2, overflow: TextOverflow.ellipsis,
+              Text(tr.sourceLabel(e.source ?? ''), maxLines: 2, overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 11.5, color: hint, height: 1.5)),
             ],
           ]),

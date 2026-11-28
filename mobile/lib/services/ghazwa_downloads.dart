@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
 import '../core/arabic.dart';
+import '../l10n/l10n.dart';
 
 /// Saves the recorded battle narrations (Mazen) on the device for offline listening.
 /// Same folder as the prophets' stories: <app support>/stories/ghazwa-<id>-mazen.mp3
@@ -118,7 +119,7 @@ class GhazwaDownloads extends ChangeNotifier {
     } finally {
       client.close();
       downloading = false;
-      if (failed > 0 && !_cancel) error = 'تعذّر تنزيل ${Arabic.digits(failed)} من الغزوات. تأكد من الاتصال ثم أعد المحاولة.';
+      if (failed > 0 && !_cancel) error = tr.ghazwaDownloadFailed(Arabic.digits(failed));
       notifyListeners();
     }
   }

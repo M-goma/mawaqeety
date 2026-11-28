@@ -5,19 +5,20 @@ import '../main.dart';
 import '../services/app_state.dart';
 import 'format.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 const _rakahOptions = [0, 8, 11, 20, 23];
 
 String _days(int n) {
-  if (n == 1) return 'يوم واحد';
-  if (n == 2) return 'يومان';
-  return n >= 3 && n <= 10 ? '${Arabic.digits(n)} أيام' : '${Arabic.digits(n)} يومًا';
+  if (n == 1) return tr.dayOneR;
+  if (n == 2) return tr.dayTwoR;
+  return n >= 3 && n <= 10 ? tr.daysFew(Arabic.digits(n)) : tr.daysMany(Arabic.digits(n));
 }
 
 String _nights(int n) {
-  if (n == 1) return 'ليلة واحدة';
-  if (n == 2) return 'ليلتان';
-  return n >= 3 && n <= 10 ? '${Arabic.digits(n)} ليالٍ' : '${Arabic.digits(n)} ليلة';
+  if (n == 1) return tr.nightOne;
+  if (n == 2) return tr.nightTwo;
+  return n >= 3 && n <= 10 ? tr.nightsFew(Arabic.digits(n)) : tr.nightsMany(Arabic.digits(n));
 }
 
 Widget _stat(BuildContext context, String emoji, String value, String label) => Expanded(
@@ -80,7 +81,7 @@ class RamadanPage extends StatelessWidget {
         }
 
         return Scaffold(
-          appBar: const _Bar('رمضان'),
+          appBar: _Bar(tr.ramadan),
           body: ListView(padding: const EdgeInsets.only(bottom: 24), children: [
             Container(
               margin: const EdgeInsets.fromLTRB(16, 8, 16, 6),
@@ -92,8 +93,8 @@ class RamadanPage extends StatelessWidget {
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     if (inRamadan) ...[
-                      Text('رمضان ${Arabic.digits(h.hYear)} هـ', style: TextStyle(color: AppColors.heroText, fontSize: 14)),
-                      Text('اليوم ${Arabic.digits(h.hDay)} من ${Arabic.digits(len)}',
+                      Text(tr.ramadanYear(Arabic.digits(h.hYear)), style: TextStyle(color: AppColors.heroText, fontSize: 14)),
+                      Text(tr.dayOfLen(Arabic.digits(h.hDay), Arabic.digits(len)),
                           style: const TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w700)),
                       const SizedBox(height: 8),
                       ClipRRect(
@@ -102,23 +103,23 @@ class RamadanPage extends StatelessWidget {
                             color: AppColors.goldLight, backgroundColor: Colors.white24),
                       ),
                     ] else ...[
-                      Text('رمضان ${Arabic.digits(nextYear)} هـ', style: TextStyle(color: AppColors.heroText, fontSize: 14)),
-                      Text('باقي ${_days(nextStart.difference(today).inDays)}',
+                      Text(tr.ramadanNextYear(Arabic.digits(nextYear)), style: TextStyle(color: AppColors.heroText, fontSize: 14)),
+                      Text(tr.inDaysLeft(_days(nextStart.difference(today).inDays)),
                           style: const TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w700)),
-                      Text('يبدأ تقريبًا ${fmtGregorian(nextStart)}', style: TextStyle(color: AppColors.goldLight, fontSize: 12.5)),
+                      Text(tr.startsApprox(fmtGregorian(nextStart)), style: TextStyle(color: AppColors.goldLight, fontSize: 12.5)),
                     ],
                   ]),
                 ),
               ]),
             ),
-            _Section(inRamadan ? 'اليوم' : 'قيام الليل'),
+            _Section(inRamadan ? tr.today : tr.qiyam),
             Card3D(
               margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
               child: Column(children: [
                 if (inRamadan)
                   SwitchListTile(
                     secondary: const Text('🍽️', style: TextStyle(fontSize: 22)),
-                    title: const Text('صمت اليوم'),
+                    title: Text(tr.fastedToday),
                     value: todayLog.fast,
                     onChanged: (v) => t.setFast(today, v),
                   ),
@@ -126,16 +127,16 @@ class RamadanPage extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      const Row(children: [
+                      Row(children: [
                         Text('🕌', style: TextStyle(fontSize: 22)),
                         SizedBox(width: 16),
-                        Text('صلاة التراويح', style: TextStyle(fontSize: 16)),
+                        Text(tr.taraweeh, style: TextStyle(fontSize: 16)),
                       ]),
                       const SizedBox(height: 8),
                       Wrap(spacing: 6, runSpacing: 6, children: [
                         for (final r in _rakahOptions)
                           ChoiceChip(
-                            label: Text(r == 0 ? 'لم أصلِّ' : '${Arabic.digits(r)} ركعة'),
+                            label: Text(r == 0 ? tr.didntPray : tr.rakahsN(Arabic.digits(r))),
                             selected: todayLog.taraweeh == r,
                             onSelected: (_) => t.setTaraweeh(today, r),
                           ),
@@ -144,20 +145,20 @@ class RamadanPage extends StatelessWidget {
                   ),
                 SwitchListTile(
                   secondary: const Text('✨', style: TextStyle(fontSize: 22)),
-                  title: const Text('قمت الليل (التهجد)'),
-                  subtitle: inRamadan ? null : Text('هذا الشهر: ${_nights(qiyamMonth)}', style: const TextStyle(fontSize: 12)),
+                  title: Text(tr.qiyamTahajjud),
+                  subtitle: inRamadan ? null : Text(tr.thisMonthN(_nights(qiyamMonth)), style: const TextStyle(fontSize: 12)),
                   value: todayLog.tahajjud,
                   onChanged: (v) => t.setTahajjud(today, v),
                 ),
               ]),
             ),
-            _Section('إحصائية رمضان ${Arabic.digits(shownYear)} هـ'),
+            _Section(tr.ramadanStats(Arabic.digits(shownYear))),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Row(children: [
-                _stat(context, '🍽️', '${Arabic.digits(fasted)}/${Arabic.digits(len)}', 'أيام الصيام'),
-                _stat(context, '🕌', Arabic.digits(taraweeh), 'ليالي التراويح\n${Arabic.digits(rakahs)} ركعة'),
-                _stat(context, '✨', Arabic.digits(tahajjud), 'ليالي التهجد'),
+                _stat(context, '🍽️', '${Arabic.digits(fasted)}/${Arabic.digits(len)}', tr.fastDays),
+                _stat(context, '🕌', Arabic.digits(taraweeh), tr.taraweehNights(Arabic.digits(rakahs))),
+                _stat(context, '✨', Arabic.digits(tahajjud), tr.tahajjudNights),
               ]),
             ),
             Card3D(
@@ -177,7 +178,7 @@ class RamadanPage extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 8),
-                  Text('🍽️ صيام  •  🕌 تراويح  •  ✨ تهجد  •  الإطار الذهبي: العشر الأواخر',
+                  Text(tr.ramadanLegend,
                       style: TextStyle(fontSize: 11.5, color: theme.hintColor)),
                 ]),
               ),
@@ -248,7 +249,7 @@ class WhiteDaysPage extends StatelessWidget {
         }
 
         return Scaffold(
-          appBar: const _Bar('الأيام البيض'),
+          appBar: _Bar(tr.whiteDays),
           body: ListView(padding: const EdgeInsets.only(bottom: 24), children: [
             Container(
               margin: const EdgeInsets.fromLTRB(16, 8, 16, 6),
@@ -259,12 +260,12 @@ class WhiteDaysPage extends StatelessWidget {
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text('الأيام البيض القادمة', style: TextStyle(color: AppColors.heroText, fontSize: 14)),
+                    Text(tr.nextWhiteDays, style: TextStyle(color: AppColors.heroText, fontSize: 14)),
                     Text('${Arabic.digits(13)}–${Arabic.digits(15)} ${AppState.hijriMonths[m - 1]}',
                         style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w700)),
                     Text(next.first == today
-                            ? 'تبدأ اليوم'
-                            : next.first.isAfter(today) ? 'بعد ${_days(next.first.difference(today).inDays)}' : 'الآن',
+                            ? tr.startsToday
+                            : next.first.isAfter(today) ? tr.afterDays(_days(next.first.difference(today).inDays)) : tr.now,
                         style: TextStyle(color: AppColors.goldLight, fontSize: 13)),
                   ]),
                 ),
@@ -278,7 +279,7 @@ class WhiteDaysPage extends StatelessWidget {
                     secondary: Text(Arabic.digits(app.hijriOf(d).hDay),
                         style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.gold)),
                     title: Text(fmtGregorian(d)),
-                    subtitle: Text(d.isAfter(today) ? hijriLabel(d) : '${hijriLabel(d)} • هل صمته؟', style: const TextStyle(fontSize: 12)),
+                    subtitle: Text(d.isAfter(today) ? hijriLabel(d) : tr.didYouFast(hijriLabel(d)), style: const TextStyle(fontSize: 12)),
                     value: t.day(d).fast,
                     // A day can be marked only once it has come.
                     onChanged: d.isAfter(today) ? null : (v) => t.setFast(d, v ?? false),
@@ -289,13 +290,13 @@ class WhiteDaysPage extends StatelessWidget {
               margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
               child: SwitchListTile(
                 secondary: const Icon(Icons.notifications_active_outlined),
-                title: const Text('ذكّرني مساء اليوم السابق'),
-                subtitle: const Text('قبل كل أيام بيض بليلة', style: TextStyle(fontSize: 12)),
+                title: Text(tr.remindEveningBefore),
+                subtitle: Text(tr.remindEveningBeforeSub, style: TextStyle(fontSize: 12)),
                 value: app.settings.whiteDaysReminder,
                 onChanged: (v) => app.update((x) => x.whiteDaysReminder = v),
               ),
             ),
-            _Section('إحصائية ${Arabic.digits(h.hYear)} هـ • ${_days(total)}'),
+            _Section(tr.statsYear(Arabic.digits(h.hYear), _days(total))),
             Card3D(
               margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
               child: Padding(
@@ -308,7 +309,7 @@ class WhiteDaysPage extends StatelessWidget {
                         Expanded(child: Text(AppState.hijriMonths[mm - 1], style: const TextStyle(fontSize: 14.5))),
                         for (final x in f)
                           Container(
-                            width: 26, height: 26, margin: const EdgeInsets.only(right: 6),
+                            width: 26, height: 26, margin: const EdgeInsetsDirectional.only(start: 6),
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               color: x ? AppColors.current.primary : Colors.transparent,

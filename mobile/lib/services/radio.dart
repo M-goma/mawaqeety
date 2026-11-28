@@ -4,12 +4,13 @@ import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
 
 import 'media_controls.dart';
+import '../l10n/l10n.dart';
 
 /// Live stream of إذاعة القرآن الكريم من القاهرة (the only station, by design).
 /// Plays in the background with the media notification, reconnects by itself, and has a sleep timer.
 class QuranRadio extends ChangeNotifier implements MediaSource {
-  static const name = 'إذاعة القرآن الكريم';
-  static const city = 'من القاهرة';
+  static String get name => tr.secRadio;
+  static String get city => tr.fromCairo;
   static const streams = [
     'https://stream.radiojar.com/8s5u5tpdtwzuv',
     'https://n0a.radiojar.com/8s5u5tpdtwzuv',
@@ -81,7 +82,7 @@ class QuranRadio extends ChangeNotifier implements MediaSource {
     _retry?.cancel();
     _attempt++;
     if (_attempt > 12) {
-      error = 'تعذّر الاتصال بالإذاعة. تأكد من الإنترنت ثم حاول مرة أخرى.';
+      error = tr.radioConnectFailed;
       on = false;
       connecting = false;
       _player.stop();
@@ -89,7 +90,7 @@ class QuranRadio extends ChangeNotifier implements MediaSource {
       _publish();
       return;
     }
-    error = 'انقطع الاتصال… جارٍ إعادة الاتصال';
+    error = tr.radioReconnecting;
     notifyListeners();
     _retry = Timer(Duration(seconds: _attempt < 3 ? 2 : 6), () {
       if (on) _connect();
@@ -146,8 +147,8 @@ class QuranRadio extends ChangeNotifier implements MediaSource {
     mc.show(this,
         id: 'radio-cairo',
         title: name,
-        subtitle: '$city • بث مباشر',
-        album: 'الإذاعة',
+        subtitle: tr.cityLive(city),
+        album: tr.radio,
         playing: _player.playing,
         loading: connecting,
         live: true);

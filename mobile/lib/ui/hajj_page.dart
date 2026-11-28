@@ -8,6 +8,7 @@ import '../data/ghazawat.dart' show GhazwaHadith, findGhazwaHadith;
 import '../data/hajj.dart';
 import 'hadith_page.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 /// دليل الحج والعمرة خطوة بخطوة: Umrah and Hajj (تمتع) steps with rulings, adhkar, mistakes, a checklist
 /// saved on the device, ihram prohibitions, the mawaqit and a map of the holy sites.
@@ -41,24 +42,24 @@ class _HajjPageState extends State<HajjPage> {
       initialIndex: widget.initialTab,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('دليل الحج والعمرة'),
-          bottom: const TabBar(
+          title: Text(tr.hajjTitle),
+          bottom: TabBar(
             isScrollable: true,
             tabAlignment: TabAlignment.start,
             tabs: [
-              Tab(text: 'العمرة'),
-              Tab(text: 'الحج'),
-              Tab(text: 'الإحرام والمواقيت'),
-              Tab(text: 'الخريطة'),
+              Tab(text: tr.umrah),
+              Tab(text: tr.hajj),
+              Tab(text: tr.ihramMiqats),
+              Tab(text: tr.map),
             ],
           ),
         ),
-        body: FutureBuilder<HajjData>(
+        body: ArabicContent(note: true, child: FutureBuilder<HajjData>(
           future: _data,
           builder: (context, snap) {
             final d = snap.data;
             if (d == null) {
-              return Center(child: snap.hasError ? const Text('تعذّر تحميل البيانات') : const CircularProgressIndicator());
+              return Center(child: snap.hasError ? Text(tr.dataLoadFailed) : const CircularProgressIndicator());
             }
             return TabBarView(
               physics: const NeverScrollableScrollPhysics(),
@@ -70,7 +71,7 @@ class _HajjPageState extends State<HajjPage> {
               ],
             );
           },
-        ),
+        )),
       ),
     );
   }
@@ -166,7 +167,7 @@ class _GuideView extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              '${Arabic.digits(guide.steps.length)} خطوات بالترتيب',
+                              tr.stepsInOrder(Arabic.digits(guide.steps.length)),
                               style: TextStyle(color: AppColors.goldLight, fontSize: 12.5),
                             ),
                           ],
@@ -182,7 +183,7 @@ class _GuideView extends StatelessWidget {
                       Icon(Icons.checklist_rounded, size: 18, color: AppColors.goldLight),
                       const SizedBox(width: 6),
                       Text(
-                        'أنجزت ${Arabic.digits(n)} من ${Arabic.digits(keys.length)}',
+                        tr.doneNofCount(Arabic.digits(n), Arabic.digits(keys.length)),
                         style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
                       ),
                       const Spacer(),
@@ -190,7 +191,7 @@ class _GuideView extends StatelessWidget {
                         InkWell(
                           onTap: () => _confirmReset(context, keys),
                           child: Text(
-                            'مسح',
+                            tr.clear,
                             style: TextStyle(color: AppColors.heroText, fontSize: 12, decoration: TextDecoration.underline),
                           ),
                         ),
@@ -227,7 +228,7 @@ class _GuideView extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
               child: Text(
-                '${data.note}\nجُمعت في ${Arabic.digits(data.collected.replaceAll('-', '/'))}.',
+                tr.collectedOn(data.note, Arabic.digits(data.collected.replaceAll('-', '/'))),
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 11.5, color: hint, height: 1.7),
               ),
@@ -243,11 +244,11 @@ class _GuideView extends StatelessWidget {
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('مسح قائمة التحقق؟'),
-        content: Text('ستُلغى علامات ${guide.name} كلها.'),
+        title: Text(tr.clearChecklistQ),
+        content: Text(tr.clearChecklistWarn(guide.name)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('إلغاء')),
-          TextButton(onPressed: () => Navigator.pop(c, true), child: const Text('مسح')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr.cancel)),
+          TextButton(onPressed: () => Navigator.pop(c, true), child: Text(tr.clear)),
         ],
       ),
     );
@@ -260,12 +261,12 @@ class _GuideView extends StatelessWidget {
 
 /// Section headers of the Hajj guide, by day of Dhul-Hijjah.
 String hajjDayTitle(int day) => switch (day) {
-  0 => 'قبل أيام الحج: العمرة',
-  8 => 'يوم التروية • ٨ ذو الحجة',
-  9 => 'يوم عرفة وليلة مزدلفة • ٩ ذو الحجة',
-  10 => 'يوم النحر • ١٠ ذو الحجة',
-  11 || 12 => 'أيام التشريق • ١١–١٣ ذو الحجة',
-  _ => 'قبل السفر',
+  0 => tr.hajjPhaseUmrah,
+  8 => tr.hajjPhaseTarwiyah,
+  9 => tr.hajjPhaseArafah,
+  10 => tr.hajjPhaseNahr,
+  11 || 12 => tr.hajjPhaseTashreeq,
+  _ => tr.beforeTravel,
 };
 
 class _DayHeader extends StatelessWidget {
@@ -298,10 +299,10 @@ class _RulingLegend extends StatelessWidget {
       child: ExpansionTile(
         shape: const Border(),
         leading: Icon(Icons.balance_rounded, color: AppColors.gold),
-        title: const Text('الركن والواجب والسنة', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+        title: Text(tr.rukunWajibSunnah, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
         subtitle: Wrap(
           spacing: 6,
-          children: [for (final r in data.rulings.keys) _Badge(r, rulingColor(r)), const _Badge('خلاف', _khilafColor)],
+          children: [for (final r in data.rulings.keys) _Badge(r, rulingColor(r)), _Badge(tr.khilaf, _khilafColor)],
         ),
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
         expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
@@ -321,10 +322,10 @@ class _RulingLegend extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(width: 52, child: _Badge('خلاف', _khilafColor)),
+              SizedBox(width: 52, child: _Badge(tr.khilaf, _khilafColor)),
               const SizedBox(width: 8),
-              const Expanded(
-                child: Text('اختلف أهل العلم في حكم هذه الخطوة؛ والمذكور قول الجمهور أو الأرجح عند المصدر.', style: TextStyle(height: 1.7)),
+              Expanded(
+                child: Text(tr.khilafNote, style: TextStyle(height: 1.7)),
               ),
             ],
           ),
@@ -345,16 +346,16 @@ class _TypesCard extends StatelessWidget {
       child: ExpansionTile(
         shape: const Border(),
         leading: const Text('🧭', style: TextStyle(fontSize: 22)),
-        title: const Text('أنواع النسك: تمتع، قران، إفراد', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
-        subtitle: Text('الدليل يسير على التمتع، مع التنبيه على الفروق', style: TextStyle(fontSize: 12, color: hint)),
+        title: Text(tr.nusukTypes, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+        subtitle: Text(tr.nusukTypesSub, style: TextStyle(fontSize: 12, color: hint)),
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
         expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(data.typesIntro, style: const TextStyle(height: 1.8)),
           if (data.typesKhilaf)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(top: 6),
-              child: Align(alignment: AlignmentDirectional.centerStart, child: _Badge('في الأفضل خلاف', _khilafColor)),
+              child: Align(alignment: AlignmentDirectional.centerStart, child: _Badge(tr.bestKhilaf, _khilafColor)),
             ),
           for (final t in data.types)
             Container(
@@ -373,7 +374,7 @@ class _TypesCard extends StatelessWidget {
                         style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5, color: AppColors.gold),
                       ),
                       const SizedBox(width: 8),
-                      _Badge(t.hady ? 'عليه هدي' : 'لا هدي عليه', t.hady ? rulingColor('واجب') : AppColors.emerald),
+                      _Badge(t.hady ? tr.hadyRequired : tr.noHady, t.hady ? rulingColor(tr.wajib) : AppColors.emerald),
                     ],
                   ),
                   Text('«${t.talbiya}»', style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 15.5, height: 1.9)),
@@ -428,7 +429,7 @@ class _StepTile extends StatelessWidget {
                       runSpacing: 4,
                       children: [
                         _Badge(step.ruling, rulingColor(step.ruling)),
-                        if (step.khilaf) const _Badge('خلاف', _khilafColor),
+                        if (step.khilaf) _Badge(tr.khilaf, _khilafColor),
                         if (total > 0) _Badge('${Arabic.digits(done)}/${Arabic.digits(total)}', complete ? AppColors.gold : hint),
                       ],
                     ),
@@ -474,16 +475,16 @@ class _HajjStepPageState extends State<HajjStepPage> {
       appBar: AppBar(
         title: Text('${widget.guide.name} • ${Arabic.digits(_i + 1)}/${Arabic.digits(steps.length)}'),
         actions: [
-          IconButton(tooltip: 'السابق', icon: const Icon(Icons.chevron_left), onPressed: _i > 0 ? () => _go(_i - 1) : null),
-          IconButton(tooltip: 'التالي', icon: const Icon(Icons.chevron_right), onPressed: _i < steps.length - 1 ? () => _go(_i + 1) : null),
+          IconButton(tooltip: tr.previous, icon: const Icon(Icons.chevron_left), onPressed: _i > 0 ? () => _go(_i - 1) : null),
+          IconButton(tooltip: tr.next2, icon: const Icon(Icons.chevron_right), onPressed: _i < steps.length - 1 ? () => _go(_i + 1) : null),
         ],
       ),
-      body: PageView.builder(
+      body: ArabicContent(note: true, child: PageView.builder(
         controller: _pc,
         itemCount: steps.length,
         onPageChanged: (i) => setState(() => _i = i),
         itemBuilder: (context, i) => _StepView(data: widget.data, step: steps[i], checks: widget.checks),
-      ),
+      )),
     );
   }
 }
@@ -546,7 +547,7 @@ class _StepView extends StatelessWidget {
                 runSpacing: 4,
                 children: [
                   _Badge(step.ruling, rulingColor(step.ruling), onHero: true),
-                  if (step.khilaf) const _Badge('في المسألة خلاف', _khilafColor, onHero: true),
+                  if (step.khilaf) _Badge(tr.issueKhilaf, _khilafColor, onHero: true),
                 ],
               ),
               if (step.rulingNote.isNotEmpty) ...[
@@ -564,7 +565,7 @@ class _StepView extends StatelessWidget {
                       visualDensity: VisualDensity.compact,
                     ),
                     icon: const Icon(Icons.place_outlined, size: 18),
-                    label: Text('${place.name} على الخريطة'),
+                    label: Text(tr.onTheMap(place.name)),
                     onPressed: () => Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -584,7 +585,7 @@ class _StepView extends StatelessWidget {
                       visualDensity: VisualDensity.compact,
                     ),
                     icon: const Icon(Icons.place_outlined, size: 18),
-                    label: const Text('المواقيت على الخريطة'),
+                    label: Text(tr.miqatsOnMap),
                     onPressed: () => Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -597,7 +598,7 @@ class _StepView extends StatelessWidget {
             ],
           ),
         ),
-        _sectionTitle(context, 'ماذا تفعل', Icons.directions_walk_rounded),
+        _sectionTitle(context, tr.whatToDo, Icons.directions_walk_rounded),
         Card3D(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
@@ -633,13 +634,13 @@ class _StepView extends StatelessWidget {
           Card3D(
             child: ListTile(
               leading: const Text('🧭', style: TextStyle(fontSize: 22)),
-              title: const Text('للقارن والمفرد', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14.5)),
+              title: Text(tr.forQiranIfrad, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14.5)),
               subtitle: Text(step.others, style: const TextStyle(height: 1.7, fontSize: 13.5)),
             ),
           ),
-        if (step.duas.isNotEmpty) _sectionTitle(context, 'أذكار وأدعية وأدلة', Icons.format_quote_rounded),
+        if (step.duas.isNotEmpty) _sectionTitle(context, tr.duasEvidence, Icons.format_quote_rounded),
         for (final d in step.duas) _DhikrCard(d),
-        if (step.mistakes.isNotEmpty) _sectionTitle(context, 'أخطاء شائعة', Icons.report_gmailerrorred_rounded),
+        if (step.mistakes.isNotEmpty) _sectionTitle(context, tr.commonMistakes, Icons.report_gmailerrorred_rounded),
         if (step.mistakes.isNotEmpty)
           Card3D(
             child: Padding(
@@ -665,7 +666,7 @@ class _StepView extends StatelessWidget {
               ),
             ),
           ),
-        if (step.checklist.isNotEmpty) _sectionTitle(context, 'قائمة التحقق', Icons.checklist_rounded),
+        if (step.checklist.isNotEmpty) _sectionTitle(context, tr.checklist, Icons.checklist_rounded),
         if (step.checklist.isNotEmpty)
           ValueListenableBuilder<Set<String>>(
             valueListenable: checks,
@@ -688,7 +689,7 @@ class _StepView extends StatelessWidget {
               ),
             ),
           ),
-        _sectionTitle(context, 'المصادر', Icons.menu_book_outlined),
+        _sectionTitle(context, tr.sources, Icons.menu_book_outlined),
         _RefsList(refs: step.refs),
       ],
     );
@@ -701,7 +702,7 @@ class _DhikrCard extends StatelessWidget {
   final bool flat;
   const _DhikrCard(this.d, {this.flat = false});
 
-  String get _source => d.isQuran ? 'القرآن الكريم • ${_surahName(d.surah)} ${Arabic.digits(d.ayah)}' : Arabic.digits(d.source);
+  String get _source => d.isQuran ? tr.quranRef(_surahName(d.surah), Arabic.digits(d.ayah)) : Arabic.digits(d.source);
 
   @override
   Widget build(BuildContext context) {
@@ -729,13 +730,13 @@ class _DhikrCard extends StatelessWidget {
                 TextButton(
                   style: TextButton.styleFrom(foregroundColor: c, visualDensity: VisualDensity.compact),
                   onPressed: () => _openHadith(context),
-                  child: const Text('الحديث كاملًا'),
+                  child: Text(tr.fullHadith),
                 )
               else if (d.via.isNotEmpty)
                 TextButton(
                   style: TextButton.styleFrom(foregroundColor: c, visualDensity: VisualDensity.compact),
                   onPressed: () => launchUrl(Uri.parse(d.via), mode: LaunchMode.externalApplication),
-                  child: const Text('التخريج'),
+                  child: Text(tr.takhrijTitle),
                 ),
             ],
           ),
@@ -763,7 +764,7 @@ class _DhikrCard extends StatelessWidget {
               controller: sc,
               padding: const EdgeInsets.only(bottom: 24),
               children: [
-                if (h == null) const Padding(padding: EdgeInsets.all(24), child: Text('تعذّر العثور على الحديث.')) else HadithCard(h),
+                if (h == null) Padding(padding: EdgeInsets.all(24), child: Text(tr.hadithNotFound)) else HadithCard(h),
               ],
             );
           },
@@ -773,7 +774,7 @@ class _DhikrCard extends StatelessWidget {
   }
 }
 
-String _surahName(int n) => const {2: 'البقرة', 5: 'المائدة', 22: 'الحج', 48: 'الفتح'}[n] ?? 'سورة $n';
+String _surahName(int n) => {2: tr.sBaqarah, 5: tr.sMaidah, 22: tr.sHajj, 48: tr.sFath}[n] ?? tr.surahN(n);
 
 class _RefsList extends StatelessWidget {
   final List<HajjRef> refs;
@@ -831,7 +832,7 @@ class _ExtrasView extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.only(bottom: 28),
       children: [
-        _sectionTitle(context, 'محظورات الإحرام', Icons.block_rounded),
+        _sectionTitle(context, tr.ihramProhibitions, Icons.block_rounded),
         Card3D(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
@@ -854,9 +855,9 @@ class _ExtrasView extends StatelessWidget {
                           Padding(
                             padding: const EdgeInsets.only(top: 6),
                             child: Icon(
-                              g.name.startsWith('مما يجوز') ? Icons.check_circle_outline : Icons.do_not_disturb_on_outlined,
+                              g.name.startsWith(tr.permitted) ? Icons.check_circle_outline : Icons.do_not_disturb_on_outlined,
                               size: 16,
-                              color: g.name.startsWith('مما يجوز') ? AppColors.emerald : const Color(0xFFD9534F),
+                              color: g.name.startsWith(tr.permitted) ? AppColors.emerald : const Color(0xFFD9534F),
                             ),
                           ),
                           const SizedBox(width: 8),
@@ -871,7 +872,7 @@ class _ExtrasView extends StatelessWidget {
         ),
         for (final d in data.mahzuratDuas) _DhikrCard(d),
         _RefsList(refs: data.mahzuratRefs),
-        _sectionTitle(context, 'المواقيت المكانية', Icons.flag_outlined),
+        _sectionTitle(context, tr.miqatsPlaces, Icons.flag_outlined),
         Card3D(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
@@ -882,25 +883,25 @@ class _ExtrasView extends StatelessWidget {
           Card3D(
             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             child: ListTile(
-              contentPadding: const EdgeInsets.fromLTRB(14, 6, 10, 6),
+              contentPadding: const EdgeInsetsDirectional.fromSTEB(10, 6, 14, 6),
               leading: Tile3D(size: 40, child: Icon(Icons.flag_rounded, color: AppColors.gold, size: 22)),
               title: Text('${m.name} • ${m.modern}', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
               subtitle: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'لـ${m.forWhom} • نحو ${Arabic.digits(m.km)} كم من مكة',
+                    tr.miqatFor(m.forWhom, Arabic.digits(m.km)),
                     style: TextStyle(fontSize: 12.5, color: AppColors.emerald, fontWeight: FontWeight.w600),
                   ),
                   Text(m.note, style: TextStyle(fontSize: 12.5, height: 1.6, color: hint)),
                   Text(
-                    '${Arabic.digits(m.lat.toStringAsFixed(4))}° ش، ${Arabic.digits(m.lng.toStringAsFixed(4))}° ق${m.approx ? ' (تقريبي)' : ''}',
+                    tr.latLngApprox(Arabic.digits(m.lat.toStringAsFixed(4)), Arabic.digits(m.lng.toStringAsFixed(4)), m.approx ? tr.approx : ''),
                     style: TextStyle(fontSize: 11.5, color: hint),
                   ),
                 ],
               ),
               trailing: IconButton(
-                tooltip: 'على الخريطة',
+                tooltip: tr.onMap,
                 icon: Icon(Icons.map_outlined, color: AppColors.gold),
                 onPressed: () => Navigator.push(
                   context,
@@ -913,7 +914,7 @@ class _ExtrasView extends StatelessWidget {
           ),
         for (final d in data.mawaqitDuas) _DhikrCard(d),
         _RefsList(refs: data.mawaqitRefs),
-        _sectionTitle(context, 'حقيبة الحاج', Icons.luggage_outlined),
+        _sectionTitle(context, tr.hajjBag, Icons.luggage_outlined),
         ValueListenableBuilder<Set<String>>(
           valueListenable: checks,
           builder: (context, done, _) => Card3D(
@@ -950,7 +951,7 @@ class HajjMapPage extends StatelessWidget {
   const HajjMapPage({super.key, required this.data, this.focus});
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('خريطة المشاعر والمواقيت')),
+    appBar: AppBar(title: Text(tr.mashairMap)),
     body: HajjMap(data: data, focus: focus),
   );
 }
@@ -1067,7 +1068,7 @@ class _HajjMapState extends State<HajjMap> {
             MarkerLayer(
               markers: [
                 for (final m in d.mawaqit)
-                  _marker(at: LatLng(m.lat, m.lng), label: 'ميقات ${m.name}', miqat: true, onTap: () => _showMiqat(context, m)),
+                  _marker(at: LatLng(m.lat, m.lng), label: tr.miqatName(m.name), miqat: true, onTap: () => _showMiqat(context, m)),
                 // Zoomed out, the sites around Makkah would pile up: keep the Haram, and Madinah's pin without a label
                 // (it sits right by Dhul-Hulayfah).
                 for (final p in d.places)
@@ -1098,8 +1099,8 @@ class _HajjMapState extends State<HajjMap> {
           child: Wrap(
             spacing: 8,
             children: [
-              ChoiceChip(label: const Text('المشاعر'), selected: !_wide, onSelected: (_) => _setWide(false)),
-              ChoiceChip(label: const Text('المواقيت والمدينة'), selected: _wide, onSelected: (_) => _setWide(true)),
+              ChoiceChip(label: Text(tr.mashair), selected: !_wide, onSelected: (_) => _setWide(false)),
+              ChoiceChip(label: Text(tr.miqatsMadinah), selected: _wide, onSelected: (_) => _setWide(true)),
             ],
           ),
         ),
@@ -1111,7 +1112,7 @@ class _HajjMapState extends State<HajjMap> {
             shape: const CircleBorder(),
             elevation: 4,
             child: IconButton(
-              tooltip: _satellite ? 'الخريطة' : 'قمر صناعي',
+              tooltip: _satellite ? tr.map : tr.satellite,
               icon: Icon(_satellite ? Icons.map_outlined : Icons.satellite_alt_outlined, color: Colors.black87),
               onPressed: () => setState(() => _satellite = !_satellite),
             ),
@@ -1147,25 +1148,25 @@ class _HajjMapState extends State<HajjMap> {
     );
   }
 
-  void _showPlace(BuildContext context, HajjPlace p) => _sheet(context, p.name, p.optional ? 'للزيارة' : 'من المشاعر', [
+  void _showPlace(BuildContext context, HajjPlace p) => _sheet(context, p.name, p.optional ? tr.toVisit : tr.ofMashair, [
     Text(p.desc, style: const TextStyle(height: 1.8, fontSize: 15)),
     const SizedBox(height: 4),
     Text(
-      '${Arabic.digits(p.lat.toStringAsFixed(4))}° ش، ${Arabic.digits(p.lng.toStringAsFixed(4))}° ق',
+      tr.latLng(Arabic.digits(p.lat.toStringAsFixed(4)), Arabic.digits(p.lng.toStringAsFixed(4))),
       style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor),
     ),
   ]);
 
-  void _showMiqat(BuildContext context, HajjMiqat m) => _sheet(context, 'ميقات ${m.name}', m.modern, [
+  void _showMiqat(BuildContext context, HajjMiqat m) => _sheet(context, tr.miqatName(m.name), m.modern, [
     Text(
-      'لـ${m.forWhom}',
+      tr.forWhom(m.forWhom),
       style: TextStyle(color: AppColors.emerald, fontWeight: FontWeight.w700),
     ),
     const SizedBox(height: 4),
     Text(m.note, style: const TextStyle(height: 1.8, fontSize: 15)),
     const SizedBox(height: 4),
     Text(
-      '${Arabic.digits(m.lat.toStringAsFixed(4))}° ش، ${Arabic.digits(m.lng.toStringAsFixed(4))}° ق${m.approx ? ' (تقريبي)' : ''}',
+      tr.latLngApprox(Arabic.digits(m.lat.toStringAsFixed(4)), Arabic.digits(m.lng.toStringAsFixed(4)), m.approx ? tr.approx : ''),
       style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor),
     ),
   ]);

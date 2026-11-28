@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../core/arabic.dart';
 import '../data/nasab.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 /// النسب الشريف: a vertical tree from the Prophet ﷺ up to عدنان, with tap-to-read notes, and where the
 /// lineages of the ten promised Paradise meet it.
@@ -36,9 +37,9 @@ class _NasabPageState extends State<NasabPage> {
     final hint = Theme.of(context).hintColor;
     final sel = _sel;
     return Scaffold(
-      appBar: AppBar(title: const Text('النسب الشريف')),
+      appBar: AppBar(title: Text(tr.nasabTitle)),
       // A plain column (not a lazy list) so every node of the tree exists and can be scrolled to.
-      body: SingleChildScrollView(
+      body: ArabicContent(note: true, child: SingleChildScrollView(
         padding: const EdgeInsets.only(bottom: 28),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -51,7 +52,7 @@ class _NasabPageState extends State<NasabPage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(
-                      'القدر المتفق عليه',
+                      tr.agreedPart,
                       style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700, fontSize: 15.5),
                     ),
                     const SizedBox(height: 6),
@@ -73,7 +74,7 @@ class _NasabPageState extends State<NasabPage> {
                         Tile3D(size: 34, gold: true, child: Icon(Icons.favorite_rounded, size: 18, color: AppColors.current.bg)),
                         const SizedBox(width: 10),
                         Text(
-                          'نسبه ﷺ من جهة أمه',
+                          tr.maternalLineage,
                           style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700, fontSize: 15.5),
                         ),
                       ],
@@ -86,24 +87,24 @@ class _NasabPageState extends State<NasabPage> {
                 ),
               ),
             ),
-            _sectionTitle('شجرة النسب', 'اضغط على أي اسم لتقرأ نبذة عنه، أو اختر صحابيًا ليظهر ملتقى نسبه.'),
+            _sectionTitle(tr.familyTree, tr.familyTreeHint),
             _companionStrip(),
             const SizedBox(height: 10),
             for (var i = 0; i < Nasab.chain.length; i++) ...[if (i > 0) _Connector(lit: sel != null && i <= sel.meet), _node(i, sel)],
             Padding(
               padding: const EdgeInsets.fromLTRB(28, 10, 28, 4),
               child: Text(
-                '… وما فوق عدنان مختلف فيه بين النسّابين، ولا خلاف أنه من ولد إسماعيل بن إبراهيم عليهما السلام.',
+                tr.aboveAdnan,
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 13, color: hint, height: 1.7),
               ),
             ),
-            _sectionTitle('ملتقى أنساب العشرة المبشرين', 'كلهم من قريش، ويلتقي نسب كل واحد منهم بنسب النبي ﷺ عند جدٍّ من أجداده.'),
+            _sectionTitle(tr.tenMeeting, tr.tenMeetingSub),
             for (final c in Nasab.companions) _companionCard(c),
             _footnote(hint),
           ],
         ),
-      ),
+      )),
     );
   }
 
@@ -121,8 +122,8 @@ class _NasabPageState extends State<NasabPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'النسب الشريف',
+                  Text(
+                    tr.nasabTitle,
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 23,
@@ -131,7 +132,7 @@ class _NasabPageState extends State<NasabPage> {
                     ),
                   ),
                   Text(
-                    'من محمد ﷺ إلى عدنان • ${Arabic.digits(Nasab.chain.length - 1)} أبًا',
+                    tr.nasabChainInfo(Arabic.digits(Nasab.chain.length - 1)),
                     style: TextStyle(color: AppColors.goldLight, fontSize: 13),
                   ),
                 ],
@@ -262,15 +263,15 @@ class _NasabPageState extends State<NasabPage> {
                                 style: TextStyle(fontSize: prophet ? 20 : 17.5, fontWeight: FontWeight.w800, color: fg),
                               ),
                               if (prophet)
-                                Text('رسول الله', style: TextStyle(fontSize: 12, color: AppColors.goldLight))
+                                Text(tr.messengerOfAllah, style: TextStyle(fontSize: 12, color: AppColors.goldLight))
                               else if (i == 1)
-                                Text('أبوه ﷺ', style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor))
+                                Text(tr.hisFather, style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor))
                               else if (i == 11)
-                                Text('قريش', style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor)),
+                                Text(tr.quraysh, style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor)),
                             ],
                           ),
                         ),
-                        if (i == 6) _Tag('ملتقى نسب أمه ﷺ'),
+                        if (i == 6) _Tag(tr.motherMeets),
                         if (meeting.isNotEmpty)
                           Padding(
                             padding: const EdgeInsetsDirectional.only(start: 4),
@@ -291,7 +292,7 @@ class _NasabPageState extends State<NasabPage> {
                     if (open && meeting.isNotEmpty) ...[
                       const SizedBox(height: 6),
                       Text(
-                        'يلتقي عنده: ${meeting.map((c) => c.name).join('، ')}',
+                        tr.meetsHere(meeting.map((c) => c.name).join(tr.listSep)),
                         style: TextStyle(fontSize: 12.5, color: AppColors.gold, fontWeight: FontWeight.w700, height: 1.7),
                       ),
                     ],
@@ -321,7 +322,7 @@ class _NasabPageState extends State<NasabPage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            '${c.name} رضي الله عنه',
+            tr.radiyAllah(c.name),
             style: TextStyle(fontWeight: FontWeight.w800, color: AppColors.gold, fontSize: 14.5),
           ),
           const SizedBox(height: 4),
@@ -390,7 +391,7 @@ class _NasabPageState extends State<NasabPage> {
                     child: Text.rich(
                       TextSpan(
                         children: [
-                          const TextSpan(text: 'يلتقي مع النبي ﷺ في: '),
+                          TextSpan(text: tr.meetsProphetAt),
                           TextSpan(
                             text: c.meet + 1 < Nasab.chain.length ? '${c.meetName} بن ${Nasab.chain[c.meet + 1].name}' : c.meetName,
                             style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w800),
@@ -422,13 +423,12 @@ class _NasabPageState extends State<NasabPage> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'المصادر',
+          tr.sources,
           style: TextStyle(fontWeight: FontWeight.w700, color: hint),
         ),
         const SizedBox(height: 4),
         Text(
-          'سلسلة النسب كما ساقها البخاري في ترجمة «باب مبعث النبي ﷺ»، والنبذ عن الأجداد مختصرة من شرح ابن حجر لهذا الباب في فتح الباري، '
-          'وما فيها بصيغة «قيل» فهو مما نقله من أقوال أهل اللغة والنسب. وملتقى أنساب الصحابة منقول من فتح الباري وسير أعلام النبلاء وسيرة ابن هشام.',
+          tr.nasabSourceNote,
           style: TextStyle(fontSize: 12, color: hint, height: 1.7),
         ),
         const SizedBox(height: 6),

@@ -12,6 +12,7 @@ import 'monthly_page.dart';
 import 'settings_page.dart';
 import 'stats_page.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 class PrayerPage extends StatelessWidget {
   const PrayerPage({super.key});
@@ -73,7 +74,7 @@ class PrayerPage extends StatelessWidget {
                     child: FilledButton.icon(
                       onPressed: () => app.adhan.stop(),
                       icon: const Icon(Icons.stop_circle_outlined),
-                      label: const Text('إيقاف الأذان'),
+                      label: Text(tr.stopAdhan),
                     ),
                   ),
                 ),
@@ -85,7 +86,7 @@ class PrayerPage extends StatelessWidget {
                     child: OutlinedButton.icon(
                       onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CalendarPage())),
                       icon: const Icon(Icons.event_outlined),
-                      label: const Text('التقويم الميلادي'),
+                      label: Text(tr.calendarTitle),
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -93,7 +94,7 @@ class PrayerPage extends StatelessWidget {
                     child: OutlinedButton.icon(
                       onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MonthlyPage())),
                       icon: const Icon(Icons.calendar_month_outlined),
-                      label: const Text('مواقيت الشهر'),
+                      label: Text(tr.monthlyTitle),
                     ),
                   ),
                 ]),
@@ -102,7 +103,7 @@ class PrayerPage extends StatelessWidget {
               for (final p in Prayer.values)
                 _PrayerRow(
                   icon: _icons[p]!,
-                  name: p == Prayer.dhuhr && isFriday ? 'الجمعة' : p.nameAr,
+                  name: p == Prayer.dhuhr && isFriday ? tr.jumuah : p.label,
                   time: fmtTime(app.local(today[p]), s.use24h),
                   isNext: st.next == p && st.nextTime == today[p],
                   isCurrent: st.current == p && DateTime.now().toUtc().isAfter(today[p]),
@@ -114,9 +115,9 @@ class PrayerPage extends StatelessWidget {
                 ),
               const SunanCard(),
               if (app.isWeb)
-                const Padding(
+                Padding(
                   padding: EdgeInsets.all(16),
-                  child: Text('ملاحظة: نسخة المتصفح لا تُرسل إشعارات في الخلفية. لتنبيهات الأذان استخدم تطبيق أندرويد أو برنامج الكمبيوتر.',
+                  child: Text(tr.webNoNotifications,
                       style: TextStyle(fontSize: 12), textAlign: TextAlign.center),
                 ),
             ],
@@ -157,7 +158,7 @@ class _PrayerRow extends StatelessWidget {
                 margin: const EdgeInsetsDirectional.only(start: 8),
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 1),
                 decoration: BoxDecoration(color: highlight, borderRadius: BorderRadius.circular(8)),
-                child: Text(isNext ? 'القادمة' : 'الآن', style: TextStyle(fontSize: 11, color: AppColors.navy, fontWeight: FontWeight.w700)),
+                child: Text(isNext ? tr.next : tr.now, style: TextStyle(fontSize: 11, color: AppColors.navy, fontWeight: FontWeight.w700)),
               ),
           ]),
           subtitle: log == null
@@ -176,7 +177,7 @@ class _PrayerRow extends StatelessWidget {
                           border: log == PrayerLog.none ? Border.all(color: theme.hintColor.withValues(alpha: 0.5)) : null,
                           borderRadius: BorderRadius.circular(14),
                         ),
-                        child: Text(log == PrayerLog.none ? '＋ سجّل صلاتك' : '${log!.emoji} ${log!.label}',
+                        child: Text(log == PrayerLog.none ? tr.logPrayer : '${log!.emoji} ${log!.label}',
                             style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700,
                                 color: log == PrayerLog.none ? theme.hintColor : _logColor(log!))),
                       ),
@@ -186,7 +187,7 @@ class _PrayerRow extends StatelessWidget {
           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
             Text(time, textDirection: TextDirection.ltr, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
             IconButton(
-              tooltip: notify ? 'إيقاف التنبيه' : 'تفعيل التنبيه',
+              tooltip: notify ? tr.disableAlert : tr.enableAlert,
               icon: Icon(notify ? Icons.notifications_active : Icons.notifications_off_outlined,
                   color: notify ? AppColors.emerald : theme.hintColor, size: 20),
               onPressed: onToggle,
@@ -209,14 +210,14 @@ Color _logColor(PrayerLog l) => switch (l) {
 /// "How did you pray it?" — logs the prayer for the statistics.
 void showPrayerLogSheet(BuildContext context, DateTime date, Prayer p) {
   final current = app.tracker.day(date).of(p);
-  final name = p == Prayer.dhuhr && date.weekday == DateTime.friday ? 'الجمعة' : p.nameAr;
+  final name = p == Prayer.dhuhr && date.weekday == DateTime.friday ? tr.jumuah : p.label;
   showModalBottomSheet(
     context: context,
     builder: (c) => SafeArea(
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 6),
-          child: Text('صلاة $name — كيف صليتها؟', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+          child: Text(tr.howDidYouPray(name), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
         ),
         for (final l in PrayerLog.values.skip(1))
           ListTile(
@@ -231,9 +232,9 @@ void showPrayerLogSheet(BuildContext context, DateTime date, Prayer p) {
               final d = app.tracker.day(date);
               String? msg;
               if (d.allFiveOnTime && const [3, 7, 14, 21, 30, 40, 60, 100, 200, 365].contains(streak)) {
-                msg = '🔥 أحسنت! ${Arabic.digits(streak)} أيام متتالية للصلوات الخمس. أحب الأعمال إلى الله أدومها وإن قلّ.';
+                msg = tr.prayerStreak(Arabic.digits(streak));
               } else if (d.prayersDone == 5) {
-                msg = 'أتممت الصلوات الخمس اليوم، تقبّل الله منك 🤍';
+                msg = tr.allPrayersDone;
               } else if (l == PrayerLog.mosque) {
                 msg = 'صلاة الجماعة تفضل صلاة الفذّ بسبع وعشرين درجة 🤍';
               }
@@ -246,11 +247,11 @@ void showPrayerLogSheet(BuildContext context, DateTime date, Prayer p) {
               Navigator.pop(c);
               app.logPrayer(date, p, PrayerLog.none);
             },
-            child: const Text('إلغاء التسجيل'),
+            child: Text(tr.unlog),
           ),
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
-          child: Text('البيانات محفوظة على جهازك فقط', style: TextStyle(fontSize: 12, color: Theme.of(c).hintColor)),
+          child: Text(tr.dataOnDevice, style: TextStyle(fontSize: 12, color: Theme.of(c).hintColor)),
         ),
       ]),
     ),
@@ -269,10 +270,10 @@ class TodayHarvest extends StatelessWidget {
     final value = t.completion(app.today);
     final goal = app.settings.wirdGoal;
     final left = <String>[
-      if (day.prayersDone < 5) '${Arabic.digits(5 - day.prayersDone)} صلوات',
-      if (!day.morning) 'أذكار الصباح',
-      if (!day.evening) 'أذكار المساء',
-      if (goal > 0 && day.tasbeeh < goal) 'الورد',
+      if (day.prayersDone < 5) tr.prayersLeft(Arabic.digits(5 - day.prayersDone)),
+      if (!day.morning) tr.morningAdhkar,
+      if (!day.evening) tr.eveningAdhkar,
+      if (goal > 0 && day.tasbeeh < goal) tr.wird,
     ];
     Widget chip(String text, bool done, [VoidCallback? onTap]) => GestureDetector(
           onTap: onTap,
@@ -298,24 +299,24 @@ class TodayHarvest extends StatelessWidget {
                 SizedBox.expand(
                   child: CircularProgressIndicator(value: value, strokeWidth: 6, color: AppColors.goldLight, backgroundColor: Colors.white24),
                 ),
-                Text('${Arabic.digits((value * 100).round())}٪', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 14)),
+                Text(tr.percent(Arabic.digits((value * 100).round())), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 14)),
               ]),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
-                  const Text('حصاد اليوم', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 15)),
+                  Text(tr.secHarvest, style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 15)),
                   const Spacer(),
-                  Text('إحصائياتي ›', style: TextStyle(color: AppColors.goldLight, fontSize: 12.5)),
+                  Text(tr.statsLink, style: TextStyle(color: AppColors.goldLight, fontSize: 12.5)),
                 ]),
-                Text(left.isEmpty ? 'أتممت يومك، تقبّل الله منك 🤍' : 'باقي: ${left.join('، ')}',
+                Text(left.isEmpty ? tr.dayComplete : tr.remaining(left.join(tr.listSep)),
                     maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: AppColors.heroText, fontSize: 12)),
                 const SizedBox(height: 4),
                 Wrap(spacing: 6, runSpacing: 4, children: [
-                  chip('🕌 ${Arabic.digits(day.prayersDone)}/٥', day.prayersDone == 5),
-                  chip('☀️ الصباح', day.morning, () => t.setAdhkar(app.today, morning: true, done: !day.morning)),
-                  chip('🌙 المساء', day.evening, () => t.setAdhkar(app.today, morning: false, done: !day.evening)),
+                  chip(tr.prayersOfFive(Arabic.digits(day.prayersDone)), day.prayersDone == 5),
+                  chip(tr.morningShort, day.morning, () => t.setAdhkar(app.today, morning: true, done: !day.morning)),
+                  chip(tr.eveningShort, day.evening, () => t.setAdhkar(app.today, morning: false, done: !day.evening)),
                   if (goal > 0) chip('📿 ${Arabic.digits(day.tasbeeh)}/${Arabic.digits(goal)}', day.tasbeeh >= goal),
                   if (app.khatmaDaily > 0) chip('📖 ${Arabic.digits(app.pagesToday)}/${Arabic.digits(app.khatmaDaily)}', app.pagesToday >= app.khatmaDaily),
                 ]),
@@ -352,8 +353,8 @@ class KahfCard extends StatelessWidget {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      const Text('سورة الكهف — يوم الجمعة', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
-                      Text(done ? '✓ أتممتها، تقبّل الله منك' : (read == 0 ? 'اضغط لتبدأ القراءة' : 'تابع من حيث توقفت'),
+                      Text(tr.kahfFriday, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+                      Text(done ? tr.kahfDone : (read == 0 ? tr.kahfStart : tr.kahfContinue),
                           style: TextStyle(fontSize: 12.5, color: done ? AppColors.emerald : Theme.of(context).hintColor)),
                     ]),
                   ),
@@ -393,9 +394,9 @@ class NextPrayerHero extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('الصلاة القادمة', style: TextStyle(color: AppColors.heroText, fontSize: 12.5)),
+                Text(tr.nextPrayer, style: TextStyle(color: AppColors.heroText, fontSize: 12.5)),
                 Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                  Text(st.next == Prayer.dhuhr && isFriday ? 'الجمعة' : st.next.nameAr,
+                  Text(st.next == Prayer.dhuhr && isFriday ? tr.jumuah : st.next.label,
                       style: const TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w700, height: 1.25)),
                   const SizedBox(width: 8),
                   Padding(padding: const EdgeInsets.only(bottom: 5),
@@ -404,7 +405,7 @@ class NextPrayerHero extends StatelessWidget {
               ]),
               const Spacer(),
               Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                Text('الوقت المتبقي', style: TextStyle(color: AppColors.heroText, fontSize: 12)),
+                Text(tr.timeLeft, style: TextStyle(color: AppColors.heroText, fontSize: 12)),
                 Text(fmtCountdown(st.remaining), textDirection: TextDirection.ltr,
                     style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w700, height: 1.3)),
               ]),
@@ -439,7 +440,7 @@ class SunanCard extends StatelessWidget {
               Row(children: [
                 const Text('✨', style: TextStyle(fontSize: 20)),
                 const SizedBox(width: 8),
-                const Text('السنن والنوافل', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5)),
+                Text(tr.sunnahPrayers, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5)),
                 const Spacer(),
                 Text('${Arabic.digits(d.sunanDone)} / ${Arabic.digits(Sunnah.values.length)}',
                     style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
@@ -471,7 +472,7 @@ class SunanPage extends StatelessWidget {
   const SunanPage({super.key});
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('السنن والنوافل')),
+        appBar: AppBar(title: Text(tr.sunnahPrayers)),
         body: ListView(padding: const EdgeInsets.only(top: 4, bottom: 20), children: const [SunanCard()]),
       );
 }
@@ -523,17 +524,17 @@ class _ExactAlarmBannerState extends State<ExactAlarmBanner> with WidgetsBinding
           Row(children: [
             const Icon(Icons.alarm_off, color: Colors.orangeAccent),
             const SizedBox(width: 8),
-            const Expanded(child: Text('الأذان قد يتأخر أو لا يعمل', style: TextStyle(fontWeight: FontWeight.w700))),
+            Expanded(child: Text(tr.adhanMayBeLate, style: TextStyle(fontWeight: FontWeight.w700))),
           ]),
           const SizedBox(height: 6),
-          const Text('اسمح للتطبيق بـ«المنبهات والتذكيرات» ليؤذّن في وقت كل صلاة تمامًا، حتى والهاتف في وضع توفير الطاقة.',
+          Text(tr.exactAlarmHint,
               style: TextStyle(fontSize: 13, height: 1.6)),
           Align(
             alignment: AlignmentDirectional.centerEnd,
             child: TextButton.icon(
               onPressed: app.notifications.requestExactAlarms,
               icon: const Icon(Icons.settings),
-              label: const Text('السماح الآن'),
+              label: Text(tr.allowNow),
             ),
           ),
         ]),

@@ -12,6 +12,7 @@ import 'ghazawat_page.dart';
 import 'prophets_page.dart';
 import 'seerah_page.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 /// What the atlas shows: the places of the prophets' stories, the Prophet's ﷺ battles, or the places of the Seerah.
 enum AtlasTab { prophets, battles, seerah }
@@ -121,11 +122,11 @@ class _AtlasPageState extends State<AtlasPage> {
   }
 
   String get _title => widget.prophetId != null
-      ? 'أماكن قصة ${app.repo.prophets.firstWhere((p) => p.id == widget.prophetId).nameAr}'
+      ? tr.storyPlaces(app.repo.prophets.firstWhere((p) => p.id == widget.prophetId).nameAr)
       : switch (_tab) {
-          AtlasTab.prophets => 'أطلس قصص الأنبياء',
-          AtlasTab.battles => 'غزوات النبي ﷺ على الخريطة',
-          AtlasTab.seerah => 'أماكن السيرة النبوية',
+          AtlasTab.prophets => tr.prophetsAtlas,
+          AtlasTab.battles => tr.ghazawatOnMap,
+          AtlasTab.seerah => tr.seerahPlaces,
         };
 
   @override
@@ -135,7 +136,7 @@ class _AtlasPageState extends State<AtlasPage> {
       body: FutureBuilder(
         future: _data,
         builder: (context, snap) {
-          if (snap.hasError) return Center(child: Text('تعذّر تحميل البيانات: ${snap.error}'));
+          if (snap.hasError) return Center(child: Text(tr.dataLoadFailedE('${snap.error}')));
           final d = snap.data;
           if (d == null) return const Center(child: CircularProgressIndicator());
           return _body(context, d.$1, d.$2);
@@ -171,10 +172,10 @@ class _AtlasPageState extends State<AtlasPage> {
             width: double.infinity,
             child: SegmentedButton<AtlasTab>(
               showSelectedIcon: false,
-              segments: const [
-                ButtonSegment(value: AtlasTab.prophets, label: Text('الأنبياء'), icon: Icon(Icons.auto_stories_outlined, size: 18)),
-                ButtonSegment(value: AtlasTab.battles, label: Text('الغزوات'), icon: Text('⚔️', style: TextStyle(fontSize: 14))),
-                ButtonSegment(value: AtlasTab.seerah, label: Text('السيرة'), icon: Icon(Icons.timeline, size: 18)),
+              segments: [
+                ButtonSegment(value: AtlasTab.prophets, label: Text(tr.prophetsWord), icon: Icon(Icons.auto_stories_outlined, size: 18)),
+                ButtonSegment(value: AtlasTab.battles, label: Text(tr.ghazawatWord), icon: Text('⚔️', style: TextStyle(fontSize: 14))),
+                ButtonSegment(value: AtlasTab.seerah, label: Text(tr.seerahWord), icon: Icon(Icons.timeline, size: 18)),
               ],
               selected: {_tab},
               onSelectionChanged: (v) => _switch(v.first, g, s),
@@ -220,7 +221,7 @@ class _AtlasPageState extends State<AtlasPage> {
               shape: const CircleBorder(),
               elevation: 4,
               child: IconButton(
-                tooltip: _satellite ? 'الخريطة' : 'قمر صناعي',
+                tooltip: _satellite ? tr.map : tr.satellite,
                 icon: Icon(_satellite ? Icons.map_outlined : Icons.satellite_alt_outlined, color: Colors.black87),
                 onPressed: () => setState(() => _satellite = !_satellite),
               ),
@@ -335,7 +336,7 @@ class _AtlasPageState extends State<AtlasPage> {
 
   List<Marker> _battleMarkers(BuildContext context, MapCamera cam, GhazawatData g) {
     String label(_Pin p) =>
-        p.items.length == 1 ? g.list[p.items.first].name : [for (final i in p.items) _short(g.list[i].name)].join('، ');
+        p.items.length == 1 ? g.list[p.items.first].name : [for (final i in p.items) _short(g.list[i].name)].join(tr.listSep);
     final pins = _cluster(cam, [for (final b in g.list) LatLng(b.lat, b.lng)], label);
     return [
       for (final pin in pins)
@@ -452,7 +453,7 @@ class _AtlasPageState extends State<AtlasPage> {
 
   String _names(AtlasPlace p) => [
         for (final id in p.prophets) app.repo.prophets.firstWhere((x) => x.id == id).nameAr,
-      ].join('، ');
+      ].join(tr.listSep);
 
   void _show(BuildContext context, AtlasPlace p) {
     showModalBottomSheet(
@@ -478,13 +479,13 @@ class _AtlasPageState extends State<AtlasPage> {
           const SizedBox(height: 8),
           Text(p.note, style: const TextStyle(height: 1.8, fontSize: 15)),
           const SizedBox(height: 4),
-          Text('المصدر: سورة ${p.source}', style: TextStyle(fontSize: 12, color: Theme.of(c).hintColor)),
+          Text(tr.sourceSurah(p.source), style: TextStyle(fontSize: 12, color: Theme.of(c).hintColor)),
           const SizedBox(height: 12),
           Wrap(spacing: 6, runSpacing: 6, children: [
             for (final id in p.prophets)
               ActionChip(
                 avatar: const Icon(Icons.menu_book_outlined, size: 18),
-                label: Text('قصة ${app.repo.prophets.firstWhere((x) => x.id == id).nameAr}'),
+                label: Text(tr.storyOf(app.repo.prophets.firstWhere((x) => x.id == id).nameAr)),
                 onPressed: () {
                   Navigator.pop(c);
                   Navigator.push(context, MaterialPageRoute(
@@ -535,13 +536,13 @@ void showBattleSheet(BuildContext context, Ghazwa b) {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                   decoration: BoxDecoration(color: AppColors.emerald.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(8)),
-                  child: Text('صلح وليس غزوة', style: TextStyle(fontSize: 11.5, color: AppColors.emerald, fontWeight: FontWeight.w600)),
+                  child: Text(tr.truceNotBattle, style: TextStyle(fontSize: 11.5, color: AppColors.emerald, fontWeight: FontWeight.w600)),
                 ),
             ]),
             const SizedBox(height: 6),
-            row(Icons.event_outlined, 'التاريخ', b.date),
-            row(Icons.place_outlined, 'المكان', b.approx ? '${b.place} — الموضع على الخريطة تقريبي' : b.place),
-            if (b.result.isNotEmpty) row(Icons.flag_outlined, 'النتيجة', b.result),
+            row(Icons.event_outlined, tr.date, b.date),
+            row(Icons.place_outlined, tr.place, b.approx ? tr.placeApprox(b.place) : b.place),
+            if (b.result.isNotEmpty) row(Icons.flag_outlined, tr.outcome, b.result),
             const SizedBox(height: 8),
             Text(b.summary, style: TextStyle(height: 1.8, color: hint)),
             const SizedBox(height: 14),
@@ -553,7 +554,7 @@ void showBattleSheet(BuildContext context, Ghazwa b) {
                     Navigator.push(context, MaterialPageRoute(builder: (_) => GhazwaPage(g: b)));
                   },
                   icon: const Icon(Icons.menu_book_outlined),
-                  label: const Text('اقرأ الغزوة'),
+                  label: Text(tr.readBattle),
                 ),
               ),
               const SizedBox(width: 10),
@@ -585,12 +586,12 @@ class _BattleListen extends StatelessWidget {
                   if (mine) return audio.resume();
                   final messenger = ScaffoldMessenger.of(context);
                   final ok = await playGhazwa(b.id);
-                  if (!ok) messenger.showSnackBar(const SnackBar(content: Text('التسجيل الصوتي قريبًا')));
+                  if (!ok) messenger.showSnackBar(SnackBar(content: Text(tr.audioSoon)));
                 },
           icon: mine && audio.loading
               ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
               : Icon(mine && audio.playing ? Icons.pause : Icons.headphones),
-          label: Text(mine && audio.playing ? 'إيقاف مؤقت' : 'استمع'),
+          label: Text(mine && audio.playing ? tr.pause : tr.listenShort),
         );
       },
     );

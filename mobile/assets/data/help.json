@@ -4,42 +4,58 @@
   {
    "id": "basics",
    "title": "البداية والتبويبات",
-   "intro": "خمسة تبويبات في أسفل الشاشة، وصفحة رئيسية تختار أنت ما يظهر فيها، و«سبيل» يجيبك من محتوى التطبيق."
+   "title_en": "Getting Started & Tabs",
+   "intro": "خمسة تبويبات في أسفل الشاشة، وصفحة رئيسية تختار أنت ما يظهر فيها، و«سبيل» يجيبك من محتوى التطبيق.",
+   "intro_en": "Five tabs at the bottom of the screen, a Home page where you choose what appears, and Sabeel, which answers you from the app's content."
   },
   {
    "id": "seerah",
    "title": "السيرة النبوية والقصص",
-   "intro": "السيرة على خط زمني، والغزوات بصوت مازن، والنسب الشريف، وقصص الأنبياء والصحابة، والأطلس."
+   "title_en": "Seerah & Stories",
+   "intro": "السيرة على خط زمني، والغزوات بصوت مازن، والنسب الشريف، وقصص الأنبياء والصحابة، والأطلس.",
+   "intro_en": "The Seerah on a timeline, the battles in Mazen's voice, the noble lineage, the stories of the Prophets and the Companions, and the atlas."
   },
   {
    "id": "hadith",
    "title": "الحديث والفقه",
-   "intro": "الصحيحان، والأربعون النووية، وفقه العبادات من فتاوى منشورة بمصادرها."
+   "title_en": "Hadith & Fiqh",
+   "intro": "الصحيحان، والأربعون النووية، وفقه العبادات من فتاوى منشورة بمصادرها.",
+   "intro_en": "The two Sahihs, An-Nawawi's Forty Hadith, and the fiqh of worship from published fatwas with their sources."
   },
   {
    "id": "quran",
    "title": "القرآن والعقيدة",
-   "intro": "المصحف والتلاوة والتفاسير ومعاني الكلمات، ومساعد الحفظ، والختمة، وأسباب النزول، وأسماء الله الحسنى."
+   "title_en": "Quran & Creed",
+   "intro": "المصحف والتلاوة والتفاسير ومعاني الكلمات، ومساعد الحفظ، والختمة، وأسباب النزول، وأسماء الله الحسنى.",
+   "intro_en": "The Mushaf, recitation, tafsirs and word meanings, the memorization helper, the khatma, reasons for revelation and the Most Beautiful Names of Allah."
   },
   {
    "id": "worship",
    "title": "المواسم والعبادات",
-   "intro": "الأذكار وحصن المسلم والسبحة والقبلة، ورمضان والمناسبات، والزكاة، ودليل الحج والعمرة، والتقويم."
+   "title_en": "Seasons & Worship",
+   "intro": "الأذكار وحصن المسلم والسبحة والقبلة، ورمضان والمناسبات، والزكاة، ودليل الحج والعمرة، والتقويم.",
+   "intro_en": "Adhkar, Hisn al-Muslim, tasbeeh and the Qibla, Ramadan and occasions, zakat, the Hajj & Umrah guide and the calendar."
   },
   {
    "id": "progress",
    "title": "تعلّم وتابع تقدّمك",
-   "intro": "مسابقات من محتوى التطبيق، وإحصائياتك، ومخطط يومك حول الصلوات."
+   "title_en": "Learn & Track Your Progress",
+   "intro": "مسابقات من محتوى التطبيق، وإحصائياتك، ومخطط يومك حول الصلوات.",
+   "intro_en": "Quizzes from the app's content, your statistics, and a day planner around the prayers."
   },
   {
    "id": "app",
    "title": "الإعدادات والتطبيق",
-   "intro": "المدينة وطريقة الحساب والأذان والتنبيهات والمظهر والنسخ الاحتياطي."
+   "title_en": "Settings & the App",
+   "intro": "المدينة وطريقة الحساب والأذان والتنبيهات والمظهر والنسخ الاحتياطي.",
+   "intro_en": "City, calculation method, adhan, notifications, appearance, language and backup."
   },
   {
    "id": "faq",
    "title": "أسئلة شائعة",
-   "intro": "حلول سريعة لأشهر المشكلات."
+   "title_en": "Frequently Asked Questions",
+   "intro": "حلول سريعة لأشهر المشكلات.",
+   "intro_en": "Quick fixes for the most common problems."
   }
  ],
  "entries": [
@@ -48,12 +64,20 @@
    "group": "basics",
    "img": "home",
    "title": "الصفحة الرئيسية",
+   "title_en": "The Home Page",
    "where": "تبويب «الرئيسية»",
+   "where_en": "The \"Home\" tab",
    "steps": [
     "أعلى الصفحة: التحية والتاريخ الميلادي والهجري والساعة.",
     "تحتها الأقسام التي اخترتها: الصلاة القادمة، والإذاعة، وحصاد اليوم، وحديث الصلاة، والاختصارات، و«اسأل سبيل».",
     "اضغط أي بطاقة أو اختصار لتفتح صفحته.",
     "لتغيير ما يظهر وترتيبه: الإعدادات › المظهر › تخصيص الصفحة الرئيسية."
+   ],
+   "steps_en": [
+    "At the top: the greeting, the Gregorian and Hijri dates and the clock.",
+    "Below it, the sections you chose: next prayer, radio, today's harvest, prayer hadith, shortcuts and \"Ask Sabeel\".",
+    "Tap any card or shortcut to open its page.",
+    "To change what appears and its order: Settings › Appearance › Customize the Home Page."
    ],
    "keywords": [
     "الرئيسية",
@@ -61,6 +85,13 @@
     "الشاشة الرئيسية",
     "الهوم",
     "اول صفحة"
+   ],
+   "keywords_en": [
+    "home",
+    "home page",
+    "home screen",
+    "main page",
+    "first page"
    ],
    "route": "tab:home",
    "covers": [
@@ -71,11 +102,18 @@
    "id": "home_prayer",
    "group": "basics",
    "title": "بطاقة الصلاة القادمة والعدّ التنازلي",
+   "title_en": "Next Prayer Card & Countdown",
    "where": "الرئيسية › الصلاة القادمة",
+   "where_en": "Home › Next prayer",
    "steps": [
     "تعرض اسم الصلاة القادمة ووقتها والوقت المتبقي لها بعدّ تنازلي.",
     "بعد دخول الوقت يظهر زر لتسجيل أنك صليت، فتُحسب في إحصائياتك.",
     "اضغط البطاقة لتفتح تبويب «المواقيت» بكل صلوات اليوم."
+   ],
+   "steps_en": [
+    "Shows the next prayer's name and time and a countdown to it.",
+    "After the time begins, a button lets you log that you prayed, so it counts in your statistics.",
+    "Tap the card to open the \"Prayer Times\" tab with all of today's prayers."
    ],
    "keywords": [
     "الصلاة القادمة",
@@ -83,6 +121,12 @@
     "العد التنازلي",
     "فاضل كام على الصلاة",
     "كم باقي على الصلاة"
+   ],
+   "keywords_en": [
+    "next prayer",
+    "countdown",
+    "time left",
+    "remaining time"
    ],
    "route": "tab:prayer",
    "covers": [
@@ -93,17 +137,30 @@
    "id": "home_harvest",
    "group": "basics",
    "title": "حصاد اليوم",
+   "title_en": "Today's Harvest",
    "where": "الرئيسية › حصاد اليوم",
+   "where_en": "Home › Today's Harvest",
    "steps": [
     "دوائر تبيّن ما أنجزته اليوم: الصلوات، والأذكار، والورد، والتسبيح.",
     "تمتلئ تلقائيًا كلما سجّلت صلاة أو أتممت أذكارًا أو قرأت.",
     "التفاصيل الأسبوعية والشهرية في المزيد › إحصائياتي."
+   ],
+   "steps_en": [
+    "Circles showing what you did today: prayers, adhkar, wird and tasbeeh.",
+    "They fill automatically whenever you log a prayer, finish adhkar or read.",
+    "Weekly and monthly details are in More › My Statistics."
    ],
    "keywords": [
     "حصاد اليوم",
     "انجاز اليوم",
     "دوائر الانجاز",
     "ملخص اليوم"
+   ],
+   "keywords_en": [
+    "harvest",
+    "today's progress",
+    "daily progress",
+    "circles"
    ],
    "route": "stats",
    "covers": [
@@ -114,17 +171,30 @@
    "id": "home_kahf",
    "group": "basics",
    "title": "تذكير الكهف يوم الجمعة",
+   "title_en": "Al-Kahf Reminder on Friday",
    "where": "الرئيسية › تذكير الكهف (يوم الجمعة)",
+   "where_en": "Home › Al-Kahf reminder (on Friday)",
    "steps": [
     "تظهر البطاقة من مغرب الخميس إلى مغرب الجمعة.",
     "اضغط «اقرأ الآن» لتفتح سورة الكهف في المصحف.",
     "لإشعار التذكير: الإعدادات › التنبيهات › تذكير سورة الكهف يوم الجمعة."
+   ],
+   "steps_en": [
+    "The card appears from Maghrib on Thursday until Maghrib on Friday.",
+    "Tap \"Read now\" to open Surat al-Kahf in the Mushaf.",
+    "For the reminder notification: Settings › Notifications › Surat al-Kahf reminder on Friday."
    ],
    "keywords": [
     "سورة الكهف",
     "الكهف يوم الجمعة",
     "تذكير الجمعة",
     "قراءة الكهف"
+   ],
+   "keywords_en": [
+    "kahf",
+    "al-kahf",
+    "friday",
+    "jumuah reminder"
    ],
    "route": "settings:التنبيهات",
    "covers": [
@@ -135,15 +205,26 @@
    "id": "home_hadith",
    "group": "basics",
    "title": "حديث الصلاة",
+   "title_en": "Prayer Hadith",
    "where": "الرئيسية › حديث الصلاة",
+   "where_en": "Home › Prayer hadith",
    "steps": [
     "حديث قصير من صحيح البخاري يتجدد مع دخول كل صلاة.",
     "اضغط البطاقة لتقرأه كاملًا مع سنده، وتنسخه أو تشاركه كصورة."
+   ],
+   "steps_en": [
+    "A short hadith from Sahih al-Bukhari that changes with each prayer time.",
+    "Tap the card to read it in full with its chain, copy it or share it as an image."
    ],
    "keywords": [
     "حديث اليوم",
     "حديث الصلاة",
     "حديث الرئيسية"
+   ],
+   "keywords_en": [
+    "hadith of the day",
+    "daily hadith",
+    "prayer hadith"
    ],
    "route": "tab:home",
    "covers": [
@@ -154,17 +235,30 @@
    "id": "home_shortcuts",
    "group": "basics",
    "title": "اختصارات الصفحة الرئيسية",
+   "title_en": "Home Page Shortcuts",
    "where": "الرئيسية › الاختصارات",
+   "where_en": "Home › Shortcuts",
    "steps": [
     "مربعات صغيرة تفتح صفحاتك المفضلة مباشرة.",
     "تختار حتى ٩ اختصارات من كل صفحات التطبيق.",
     "الإعدادات › المظهر › تخصيص الصفحة الرئيسية › الاختصارات، واضغط الصفحة لإضافتها أو إزالتها."
+   ],
+   "steps_en": [
+    "Small tiles that open your favorite pages directly.",
+    "You can choose up to 9 shortcuts from all the app's pages.",
+    "Settings › Appearance › Customize the Home Page › Shortcuts, and tap a page to add or remove it."
    ],
    "keywords": [
     "الاختصارات",
     "اضافة اختصار",
     "ازاي اضيف صفحة للرئيسية",
     "اختصار على الرئيسية"
+   ],
+   "keywords_en": [
+    "shortcuts",
+    "tiles",
+    "favorites",
+    "add shortcut"
    ],
    "route": "home_customize",
    "covers": [
@@ -176,12 +270,20 @@
    "group": "basics",
    "img": "customize",
    "title": "تخصيص الصفحة الرئيسية",
+   "title_en": "Customize the Home Page",
    "where": "الإعدادات › المظهر › تخصيص الصفحة الرئيسية",
+   "where_en": "Settings › Appearance › Customize the Home Page",
    "steps": [
     "افتح الإعدادات، ثم «تخصيص الصفحة الرئيسية» في قسم المظهر.",
     "فعّل أو أوقف كل قسم بالمفتاح بجواره، واسحب ☰ لتغيير ترتيبه.",
     "في «الاختصارات» اختر حتى ٩ صفحات؛ تظهر بترتيب اختيارك.",
     "زر «الافتراضي» يعيد الشكل الأصلي."
+   ],
+   "steps_en": [
+    "Open Settings, then \"Customize the Home Page\" in the Appearance group.",
+    "Turn each section on or off with the switch next to it, and drag ☰ to change its order.",
+    "Under \"Shortcuts\" choose up to 9 pages; they appear in the order you pick them.",
+    "The \"Default\" button restores the original layout."
    ],
    "keywords": [
     "تخصيص الرئيسية",
@@ -193,6 +295,14 @@
     "اغير شكل الرئيسية",
     "تعديل الرئيسية"
    ],
+   "keywords_en": [
+    "customize home",
+    "customise home",
+    "arrange home",
+    "home sections",
+    "reorder",
+    "hide section"
+   ],
    "route": "home_customize",
    "covers": []
   },
@@ -201,12 +311,20 @@
    "group": "basics",
    "img": "sabeel",
    "title": "اسأل سبيل",
+   "title_en": "Ask Sabeel",
    "where": "الرئيسية › اسأل سبيل",
+   "where_en": "Home › Ask Sabeel",
    "steps": [
     "اضغط «اسأل سبيل» واكتب سؤالك: آية، أو حديث، أو مسألة، أو غزوة، أو صفحة في التطبيق.",
     "للتفسير اكتب اسم الآية (آية الكرسي) أو السورة ورقم الآية (الكهف 10).",
     "يجيب من محتوى التطبيق بمصادره، ويعمل بلا إنترنت.",
     "اسأله عن طريقة الاستخدام أيضًا («ازاي أغير صوت الأذان») فيعرض الخطوات وزر «افتح»."
+   ],
+   "steps_en": [
+    "Tap \"Ask Sabeel\" and type your question: a verse, a hadith, a ruling, a battle or a page in the app.",
+    "Content is in Arabic, so search it in Arabic: for tafsir type the verse's name (آية الكرسي) or the surah and verse number (الكهف 10).",
+    "It answers from the app's content with its sources, and works offline.",
+    "Ask it how to use the app in English too (\"how do I change the adhan voice\") and it shows the steps and an \"Open\" button."
    ],
    "keywords": [
     "سبيل",
@@ -215,6 +333,13 @@
     "ابحث في التطبيق",
     "اسال سؤال",
     "المساعد"
+   ],
+   "keywords_en": [
+    "sabeel",
+    "ask",
+    "search",
+    "question",
+    "assistant"
    ],
    "route": "sabeel",
    "covers": [
@@ -226,12 +351,20 @@
    "group": "basics",
    "img": "prayer",
    "title": "مواقيت الصلاة",
+   "title_en": "Prayer Times",
    "where": "تبويب «المواقيت»",
+   "where_en": "The \"Prayer Times\" tab",
    "steps": [
     "يعرض صلوات اليوم الست ووقت كل صلاة والصلاة القادمة.",
     "سجّل صلاتك بالضغط عليها، وسجّل السنن والنوافل من القسم أسفلها.",
     "زر «مواقيت الشهر» يعرض جدول الشهر كاملًا، و«التقويم الميلادي» يعرض الأيام بتاريخيها.",
     "عند دخول الوقت يظهر زر «إيقاف الأذان» لإسكاته."
+   ],
+   "steps_en": [
+    "Shows today's six times, each prayer's time and the next prayer.",
+    "Log your prayer by tapping it, and log the Sunnah and voluntary prayers in the section below.",
+    "The \"Monthly Timetable\" button shows the whole month, and \"Gregorian Calendar\" shows the days with both dates.",
+    "When the time begins, a \"Stop the adhan\" button appears to silence it."
    ],
    "keywords": [
     "المواقيت",
@@ -242,6 +375,13 @@
     "تسجيل الصلاة",
     "صليت"
    ],
+   "keywords_en": [
+    "prayer times",
+    "salah times",
+    "today's prayers",
+    "log prayer",
+    "fajr time"
+   ],
    "route": "tab:prayer",
    "covers": [
     "tab:المواقيت"
@@ -251,11 +391,18 @@
    "id": "monthly",
    "group": "basics",
    "title": "مواقيت الشهر",
+   "title_en": "Monthly Timetable",
    "where": "المواقيت › مواقيت الشهر",
+   "where_en": "Prayer Times › Monthly Timetable",
    "steps": [
     "افتح تبويب «المواقيت».",
     "اضغط «مواقيت الشهر» لترى جدول الصلوات لكل أيام الشهر.",
     "يُحسب الجدول على جهازك حسب مدينتك وطريقة الحساب."
+   ],
+   "steps_en": [
+    "Open the \"Prayer Times\" tab.",
+    "Tap \"Monthly Timetable\" to see the prayer times for every day of the month.",
+    "The timetable is calculated on your device for your city and calculation method."
    ],
    "keywords": [
     "مواقيت الشهر",
@@ -263,6 +410,13 @@
     "امساكية",
     "جدول الصلاة",
     "مواعيد الشهر"
+   ],
+   "keywords_en": [
+    "monthly timetable",
+    "month",
+    "monthly prayer times",
+    "timetable",
+    "calendar of times"
    ],
    "route": "monthly",
    "covers": []
@@ -272,12 +426,20 @@
    "group": "basics",
    "img": "quran",
    "title": "القرآن الكريم",
+   "title_en": "The Noble Quran",
    "where": "تبويب «القرآن»",
+   "where_en": "The \"Quran\" tab",
    "steps": [
     "اختر سورة من «السور» أو جزءًا من «الأجزاء» لتفتح المصحف عندها.",
     "«متابعة من صفحة…» يعيدك إلى آخر موضع قرأت فيه.",
     "أيقونة البحث تبحث في الآيات، وأيقونة العلامات تعرض ما حفظته.",
     "أيقونة التنزيل تفتح «الاستماع دون إنترنت»."
+   ],
+   "steps_en": [
+    "Choose a surah from \"Surahs\" or a juz' from \"Juz'\" to open the Mushaf there.",
+    "\"Continue from page…\" takes you back to where you last read.",
+    "The search icon searches the verses, and the bookmarks icon shows what you saved.",
+    "The download icon opens \"Listen offline\"."
    ],
    "keywords": [
     "القران",
@@ -286,6 +448,13 @@
     "الاجزاء",
     "اقرا قران",
     "البحث في القران"
+   ],
+   "keywords_en": [
+    "quran",
+    "surah",
+    "juz",
+    "read quran",
+    "continue reading"
    ],
    "route": "tab:quran",
    "covers": [
@@ -297,17 +466,31 @@
    "group": "basics",
    "img": "adhkar",
    "title": "أذكار الصباح والمساء",
+   "title_en": "Morning & Evening Adhkar",
    "where": "تبويب «الأذكار»",
+   "where_en": "The \"Adhkar\" tab",
    "steps": [
     "اختر «أذكار الصباح» أو «أذكار المساء».",
     "اضغط بطاقة الذكر لتعدّ تكراره؛ تنتقل تلقائيًا للتالي عند اكتماله.",
     "زر «البدء من جديد» يصفّر العدّ، وزر المشاركة يرسل الذكر كصورة."
+   ],
+   "steps_en": [
+    "Choose \"Morning Adhkar\" or \"Evening Adhkar\".",
+    "Tap a dhikr card to count its repetitions; it moves to the next one automatically when done.",
+    "The \"Start over\" button resets the count, and the share button sends the dhikr as an image."
    ],
    "keywords": [
     "الاذكار",
     "اذكار الصباح",
     "اذكار المساء",
     "عداد الاذكار"
+   ],
+   "keywords_en": [
+    "adhkar",
+    "morning adhkar",
+    "evening adhkar",
+    "azkar",
+    "dhikr"
    ],
    "route": "tab:adhkar",
    "covers": [
@@ -319,17 +502,30 @@
    "group": "basics",
    "img": "more",
    "title": "تبويب المزيد",
+   "title_en": "The More Tab",
    "where": "تبويب «المزيد»",
+   "where_en": "The \"More\" tab",
    "steps": [
     "فيه كل أقسام التطبيق مجمّعة: السيرة، والحديث والفقه، والقرآن، والمواسم، والتعلّم، والتطبيق.",
     "اضغط أي مربع لتفتح صفحته.",
     "الإعدادات ودليل الاستخدام في آخر الصفحة."
+   ],
+   "steps_en": [
+    "All the app's sections, grouped: Seerah, Hadith & Fiqh, Quran, Seasons, Learning, and the App.",
+    "Tap any tile to open its page.",
+    "Settings and the user guide are at the end of the page."
    ],
    "keywords": [
     "المزيد",
     "باقي الاقسام",
     "فين الاقسام",
     "القائمة"
+   ],
+   "keywords_en": [
+    "more",
+    "more tab",
+    "all sections",
+    "menu"
    ],
    "route": "tab:more",
    "covers": [
@@ -341,11 +537,18 @@
    "group": "seerah",
    "img": "seerah",
    "title": "السيرة النبوية",
+   "title_en": "The Prophet's Seerah",
    "where": "المزيد › السيرة النبوية",
+   "where_en": "More › The Prophet's Seerah",
    "steps": [
     "أحداث السيرة من المولد إلى الوفاة على خط زمني بالتاريخين الهجري والميلادي.",
     "اضغط الحدث لتقرأ تفاصيله ومصادره.",
     "زر «على الخريطة» يعرض مكانه، و«اقرأ الغزوة» يفتح الغزوة المرتبطة به."
+   ],
+   "steps_en": [
+    "The events of the Seerah from his birth to his passing, on a timeline with Hijri and Gregorian dates.",
+    "Tap an event to read its details and sources.",
+    "The \"On the map\" button shows its place, and \"Read the battle\" opens the related battle."
    ],
    "keywords": [
     "السيرة",
@@ -353,6 +556,12 @@
     "حياة النبي",
     "خط زمني",
     "احداث السيرة"
+   ],
+   "keywords_en": [
+    "seerah",
+    "sirah",
+    "biography of the prophet",
+    "timeline"
    ],
    "route": "seerah",
    "covers": [
@@ -365,12 +574,20 @@
    "group": "seerah",
    "img": "ghazawat",
    "title": "غزوات النبي ﷺ بصوت مازن",
+   "title_en": "The Prophet's Battles ﷺ in Mazen's Voice",
    "where": "المزيد › غزوات النبي ﷺ",
+   "where_en": "More › The Prophet's Battles ﷺ",
    "steps": [
     "اختر الغزوة لتقرأ أحداثها ونتائجها ودروسها وتراها على الخريطة.",
     "اضغط «استمع» لتسمعها بصوت مازن.",
     "للاستماع دون إنترنت: اضغط أيقونة التنزيل أعلى الصفحة، ثم «تنزيل كل الغزوات» (يُفضَّل عبر Wi-Fi).",
     "من النافذة نفسها يمكنك حذف الغزوات المحفوظة لتوفير المساحة."
+   ],
+   "steps_en": [
+    "Choose a battle to read its events, outcome and lessons, and see it on the map.",
+    "Tap \"Listen\" to hear it in Mazen's voice (Arabic).",
+    "To listen offline: tap the download icon at the top of the page, then \"Download all the battles\" (Wi-Fi recommended).",
+    "From the same window you can delete the saved battles to free up space."
    ],
    "keywords": [
     "الغزوات",
@@ -383,6 +600,13 @@
     "احد",
     "الخندق"
    ],
+   "keywords_en": [
+    "battles",
+    "ghazawat",
+    "badr",
+    "uhud",
+    "listen to battles"
+   ],
    "route": "ghazawat",
    "covers": [
     "more:غزوات النبي ﷺ",
@@ -394,17 +618,30 @@
    "group": "seerah",
    "img": "nasab",
    "title": "النسب الشريف",
+   "title_en": "The Noble Lineage",
    "where": "المزيد › النسب الشريف",
+   "where_en": "More › The Noble Lineage",
    "steps": [
     "يعرض نسب النبي ﷺ شجرةً متصلة.",
     "اختر أحد العشرة المبشرين لترى أين يلتقي نسبه بنسب النبي ﷺ.",
     "تحت كل نسب مصدره."
+   ],
+   "steps_en": [
+    "Shows the Prophet's ﷺ lineage as a connected tree.",
+    "Choose one of the Ten Promised Paradise to see where his lineage meets the Prophet's ﷺ.",
+    "Each lineage has its source below it."
    ],
    "keywords": [
     "النسب",
     "نسب النبي",
     "شجرة النسب",
     "ملتقى النسب"
+   ],
+   "keywords_en": [
+    "lineage",
+    "nasab",
+    "family tree",
+    "ancestors"
    ],
    "route": "nasab",
    "covers": [
@@ -417,15 +654,27 @@
    "group": "seerah",
    "img": "companions_islam",
    "title": "كيف أسلم الصحابة",
+   "title_en": "How the Companions Embraced Islam",
    "where": "المزيد › كيف أسلم الصحابة",
+   "where_en": "More › How the Companions Embraced Islam",
    "steps": [
     "قصة إسلام كل واحد من العشرة المبشرين بالجنة.",
     "اضغط الاسم لتقرأ قصته وعمره عند إسلامه ومن دعاه، مع مصادرها."
+   ],
+   "steps_en": [
+    "How each of the Ten Promised Paradise embraced Islam.",
+    "Tap a name to read his story, his age when he embraced Islam and who invited him, with its sources."
    ],
    "keywords": [
     "اسلام الصحابة",
     "قصة اسلام",
     "كيف اسلم الصحابة"
+   ],
+   "keywords_en": [
+    "companions",
+    "how companions became muslim",
+    "sahaba",
+    "embraced islam"
    ],
    "route": "companions_islam",
    "covers": [
@@ -438,11 +687,18 @@
    "group": "seerah",
    "img": "prophets",
    "title": "قصص الأنبياء",
+   "title_en": "Stories of the Prophets",
    "where": "الرئيسية › قصص الأنبياء",
+   "where_en": "Home › Stories of the Prophets",
    "steps": [
     "اختر النبي لتقرأ قصته من القرآن والسنة الصحيحة.",
     "اضغط زر الاستماع لتسمع القصة، و«ضبط الصوت» لتغيير السرعة والطبقة.",
     "أيقونة التنزيل تحفظ القصص للاستماع دون إنترنت، وأيقونة الخريطة تفتح الأطلس."
+   ],
+   "steps_en": [
+    "Choose a Prophet to read his story from the Quran and the authentic Sunnah (in Arabic).",
+    "Tap the listen button to hear the story, and \"Voice settings\" to change the speed and pitch.",
+    "The download icon saves the stories to listen offline, and the map icon opens the atlas."
    ],
    "keywords": [
     "قصص الانبياء",
@@ -450,6 +706,12 @@
     "حكايات الانبياء",
     "اسمع قصص الانبياء",
     "تنزيل القصص"
+   ],
+   "keywords_en": [
+    "prophets",
+    "stories of the prophets",
+    "qasas al-anbiya",
+    "listen to stories"
    ],
    "route": "prophets",
    "covers": [
@@ -460,16 +722,28 @@
    "id": "companions",
    "group": "seerah",
    "title": "العشرة المبشرون بالجنة",
+   "title_en": "The Ten Promised Paradise",
    "where": "الرئيسية › العشرة المبشرون",
+   "where_en": "Home › The Ten Promised Paradise",
    "steps": [
     "اختر الصحابي لتقرأ سيرته ومواقفه.",
     "قصة إسلامهم في المزيد › كيف أسلم الصحابة."
+   ],
+   "steps_en": [
+    "Choose a Companion to read his biography and stories.",
+    "How they embraced Islam is in More › How the Companions Embraced Islam."
    ],
    "keywords": [
     "العشرة المبشرين",
     "الصحابة",
     "سيرة الصحابة",
     "المبشرين بالجنة"
+   ],
+   "keywords_en": [
+    "ten promised paradise",
+    "ashara mubashara",
+    "companions",
+    "sahaba"
    ],
    "route": "companions",
    "covers": [
@@ -481,12 +755,20 @@
    "group": "seerah",
    "img": "atlas",
    "title": "أطلس الأنبياء والسيرة",
+   "title_en": "Atlas of the Prophets & Seerah",
    "where": "قصص الأنبياء › أيقونة الخريطة (أو اختصار «أطلس الأنبياء»)",
+   "where_en": "Stories of the Prophets › map icon (or the \"Atlas of the Prophets\" shortcut)",
    "steps": [
     "خريطة بأماكن قصص الأنبياء وأحداث السيرة والغزوات.",
     "اختر «الأنبياء» أو «السيرة» أو «الغزوات» من الأعلى.",
     "اضغط العلامة لترى المكان ودرجة التحقق منه وتفتح القصة.",
     "تحتاج الخريطة إلى الإنترنت لتحميل صورها."
+   ],
+   "steps_en": [
+    "A map of the places in the Prophets' stories, the Seerah events and the battles.",
+    "Choose \"Prophets\", \"Seerah\" or \"Battles\" at the top.",
+    "Tap a marker to see the place and how certain its location is, and open the story.",
+    "The map needs the internet to load its images."
    ],
    "keywords": [
     "الاطلس",
@@ -494,6 +776,12 @@
     "خريطة الانبياء",
     "اماكن القصص",
     "الخريطة"
+   ],
+   "keywords_en": [
+    "atlas",
+    "map",
+    "places",
+    "prophets map"
    ],
    "route": "atlas",
    "covers": [
@@ -505,17 +793,30 @@
    "group": "hadith",
    "img": "arbaeen",
    "title": "الأربعون النووية",
+   "title_en": "An-Nawawi's Forty Hadith",
    "where": "المزيد › الأربعون النووية",
+   "where_en": "More › An-Nawawi's Forty Hadith",
    "steps": [
     "اختر الحديث لتقرأ نصه وراويه وتخريجه وفوائده.",
     "علّم «حفظت هذا الحديث» لتتابع كم حفظت منها.",
     "يمكنك نسخ الحديث ومشاركته."
+   ],
+   "steps_en": [
+    "Choose a hadith to read its text, narrator, sources and lessons.",
+    "Mark \"I memorized this hadith\" to track how many you've memorized.",
+    "You can copy the hadith and share it."
    ],
    "keywords": [
     "الاربعين النووية",
     "الاربعون",
     "حفظ الاربعين",
     "احاديث النووي"
+   ],
+   "keywords_en": [
+    "forty hadith",
+    "arbaeen",
+    "nawawi",
+    "40 hadith"
    ],
    "route": "arbaeen",
    "covers": [
@@ -528,11 +829,18 @@
    "group": "hadith",
    "img": "fiqh",
    "title": "فقه العبادات",
+   "title_en": "Fiqh of Worship",
    "where": "المزيد › فقه العبادات",
+   "where_en": "More › Fiqh of Worship",
    "steps": [
     "مسائل الطهارة والصلاة والصيام والزكاة مقسّمة بأبوابها.",
     "اختر الباب ثم المسألة لترى الجواب منقولًا من فتاوى منشورة بمصدرها ورقمها.",
     "أو اسأل «سبيل» مباشرة عن المسألة."
+   ],
+   "steps_en": [
+    "Issues of purification, prayer, fasting and zakat, divided by chapter.",
+    "Choose the chapter, then the issue, to see the answer quoted from published fatwas with their source and number.",
+    "Or ask Sabeel about the issue directly (in Arabic)."
    ],
    "keywords": [
     "الفقه",
@@ -540,6 +848,13 @@
     "فتاوى",
     "احكام الصلاة",
     "مسائل فقهية"
+   ],
+   "keywords_en": [
+    "fiqh",
+    "fatwa",
+    "ruling",
+    "jurisprudence",
+    "worship"
    ],
    "route": "fiqh",
    "covers": [
@@ -552,12 +867,20 @@
    "group": "hadith",
    "img": "hadith",
    "title": "الأحاديث الصحيحة (البخاري ومسلم)",
+   "title_en": "Authentic Hadiths (Bukhari & Muslim)",
    "where": "الرئيسية › الأحاديث",
+   "where_en": "Home › Hadith",
    "steps": [
     "اختر «صحيح البخاري» أو «صحيح مسلم» وتصفّح الكتب والأبواب.",
     "أيقونة البحث تبحث في نص الحديث.",
     "اعرض الحديث «بالسند» أو «نص الحديث» فقط، واحفظه أو انسخه أو شاركه كصورة.",
     "المحفوظة تجدها من أيقونة «المحفوظة» أعلى الصفحة."
+   ],
+   "steps_en": [
+    "Choose \"Sahih al-Bukhari\" or \"Sahih Muslim\" and browse the books and chapters.",
+    "The search icon searches the hadith text (in Arabic).",
+    "Show the hadith \"With the chain\" or the \"Hadith text\" only, and save, copy or share it as an image.",
+    "Find your saved hadiths from the \"Saved\" icon at the top of the page."
    ],
    "keywords": [
     "الاحاديث",
@@ -565,6 +888,13 @@
     "صحيح مسلم",
     "بحث في الاحاديث",
     "حفظ حديث"
+   ],
+   "keywords_en": [
+    "hadith",
+    "bukhari",
+    "muslim",
+    "sahih",
+    "saved hadith"
    ],
    "route": "hadith",
    "covers": [
@@ -575,12 +905,20 @@
    "id": "mushaf",
    "group": "quran",
    "title": "المصحف والاستماع للتلاوة",
+   "title_en": "The Mushaf & Listening to Recitation",
    "where": "القرآن › اختر السورة",
+   "where_en": "Quran › choose the surah",
    "steps": [
     "اسحب يمينًا ويسارًا لتقليب الصفحات، واضغط الصفحة لإظهار الأدوات أو إخفائها.",
     "اضغط مطولًا على آية لتستمع منها أو تحفظ موضع القراءة أو تضع علامة.",
     "اضغط مطولًا خارج الآيات لتستمع من أول الصفحة.",
     "أيقونة «المظهر والسطوع» تغيّر لون الصفحة، و«القارئ» تغيّر الشيخ."
+   ],
+   "steps_en": [
+    "Swipe left and right to turn the pages, and tap the page to show or hide the tools.",
+    "Long-press a verse to listen from it, save the reading position or bookmark it.",
+    "Long-press outside the verses to listen from the start of the page.",
+    "The \"Appearance & brightness\" icon changes the page color, and \"Reciter\" changes the sheikh."
    ],
    "keywords": [
     "المصحف",
@@ -591,6 +929,14 @@
     "موضع القراءة",
     "علامة"
    ],
+   "keywords_en": [
+    "mushaf",
+    "read quran",
+    "listen",
+    "recitation",
+    "bookmark",
+    "turn pages"
+   ],
    "route": "tab:quran",
    "covers": []
   },
@@ -598,12 +944,20 @@
    "id": "tafsir",
    "group": "quran",
    "title": "التفاسير ومعاني الكلمات",
+   "title_en": "Tafsirs & Word Meanings",
    "where": "المصحف › اضغط مطولًا على الآية",
+   "where_en": "Mushaf › long-press the verse",
    "steps": [
     "في المصحف اضغط مطولًا على الآية.",
     "تظهر نافذة فيها تفسير الآية؛ اختر الميسر أو السعدي أو المختصر في التفسير.",
     "تحتها «معاني الكلمات» من الميسر في غريب القرآن.",
     "يتذكر التطبيق التفسير الذي اخترته، ويستخدمه «سبيل» في إجاباته."
+   ],
+   "steps_en": [
+    "In the Mushaf, long-press the verse.",
+    "A window shows the verse's tafsir; choose Al-Muyassar, As-Sa'di or Al-Mukhtasar.",
+    "Below it, \"Word meanings\" from Al-Muyassar fi Gharib al-Quran.",
+    "The app remembers the tafsir you chose, and Sabeel uses it in its answers."
    ],
    "keywords": [
     "التفسير",
@@ -615,6 +969,13 @@
     "معنى كلمة",
     "اغير التفسير"
    ],
+   "keywords_en": [
+    "tafsir",
+    "tafseer",
+    "interpretation",
+    "meaning of verse",
+    "word meanings"
+   ],
    "route": "tab:quran",
    "covers": []
   },
@@ -622,11 +983,18 @@
    "id": "reciter",
    "group": "quran",
    "title": "اختيار القارئ",
+   "title_en": "Choosing the Reciter",
    "where": "الإعدادات › التلاوة (أو أيقونة «القارئ» في المصحف)",
+   "where_en": "Settings › Recitation (or the \"Reciter\" icon in the Mushaf)",
    "steps": [
     "افتح الإعدادات › التلاوة واضغط اسم القارئ.",
     "اختر الشيخ الذي تحبه؛ تُستخدم تلاوته في المصحف ومساعد الحفظ.",
     "التلاوات من everyayah.com وتحتاج إنترنت إلا ما نزّلته."
+   ],
+   "steps_en": [
+    "Open Settings › Recitation and tap the reciter's name.",
+    "Choose the sheikh you like; his recitation is used in the Mushaf and the memorization helper.",
+    "Recitations are from everyayah.com and need the internet, except what you've downloaded."
    ],
    "keywords": [
     "القارئ",
@@ -635,6 +1003,13 @@
     "صوت القارئ",
     "تغيير الشيخ",
     "التلاوة"
+   ],
+   "keywords_en": [
+    "reciter",
+    "qari",
+    "sheikh",
+    "change reciter",
+    "recitation voice"
    ],
    "route": "settings:التلاوة",
    "covers": [
@@ -645,12 +1020,20 @@
    "id": "downloads",
    "group": "quran",
    "title": "الاستماع دون إنترنت (تنزيل التلاوات)",
+   "title_en": "Listening Offline (Downloading Recitations)",
    "where": "القرآن › أيقونة «الاستماع والقراءة دون إنترنت»",
+   "where_en": "Quran › the \"Listen and read offline\" icon",
    "steps": [
     "افتح تبويب «القرآن» واضغط أيقونة التنزيل في الأعلى.",
     "اضغط «تنزيل المصحف كاملًا» أو اختر سورًا بعينها بصوت قارئك.",
     "يمكنك أيضًا تنزيل صفحات المصحف لتقرأ دون إنترنت.",
     "لحذف ما نزّلته: «حذف التلاوات المحفوظة» أو «حذف الصفحات»."
+   ],
+   "steps_en": [
+    "Open the \"Quran\" tab and tap the download icon at the top.",
+    "Tap \"Download the whole Mushaf\" or choose specific surahs in your reciter's voice.",
+    "You can also download the Mushaf pages to read offline.",
+    "To delete what you've downloaded: \"Delete the saved recitations\" or \"Delete the pages\"."
    ],
    "keywords": [
     "تنزيل",
@@ -663,6 +1046,13 @@
     "حفظ التلاوات",
     "حذف التنزيلات"
    ],
+   "keywords_en": [
+    "download",
+    "offline",
+    "without internet",
+    "download quran",
+    "save recitation"
+   ],
    "route": "downloads",
    "covers": []
   },
@@ -671,12 +1061,20 @@
    "group": "quran",
    "img": "hifz",
    "title": "مساعد الحفظ",
+   "title_en": "Memorization Helper",
    "where": "الرئيسية › مساعد الحفظ (اختصار)",
+   "where_en": "Home › Memorization Helper (shortcut)",
    "steps": [
     "اختر السورة والآيات التي تحفظها.",
     "«ابدأ التكرار» يكرر المقطع بصوت القارئ بعدد المرات الذي تختاره.",
     "اختبر نفسك بـ«إخفاء الكل» أو «أول حرف من كل كلمة»، ثم «أظهر الآية».",
     "علّم «أتقنتها» أو «تحتاج مراجعة»، ويذكّرك التطبيق بالمراجعة في موعدها."
+   ],
+   "steps_en": [
+    "Choose the surah and the verses you're memorizing.",
+    "\"Start repeating\" repeats the passage in the reciter's voice as many times as you choose.",
+    "Test yourself with \"Hide all\" or \"First letter of each word\", then \"Show the verse\".",
+    "Mark \"Mastered\" or \"Needs review\", and the app reminds you to review on time."
    ],
    "keywords": [
     "الحفظ",
@@ -686,6 +1084,13 @@
     "تكرار الاية",
     "مراجعة الحفظ",
     "تسميع"
+   ],
+   "keywords_en": [
+    "memorize",
+    "memorization",
+    "hifz",
+    "repeat verses",
+    "review"
    ],
    "route": "hifz",
    "covers": [
@@ -697,11 +1102,18 @@
    "group": "quran",
    "img": "khatma",
    "title": "الورد والختمة",
+   "title_en": "Daily Wird & Khatma",
    "where": "الرئيسية › الورد والختمة (اختصار)",
+   "where_en": "Home › Daily Wird & Khatma (shortcut)",
    "steps": [
     "حدّد مدة ختمتك (أسبوع، شهر…) فيحسب التطبيق ورد كل يوم.",
     "اضغط «أكمل من صفحة…» لتفتح المصحف عند وردك.",
     "فعّل «ذكّرني بوردي كل يوم» ليصلك إشعار بعد الفجر بنصف ساعة."
+   ],
+   "steps_en": [
+    "Set your khatma's duration (a week, a month…) and the app works out each day's wird.",
+    "Tap \"Continue from page…\" to open the Mushaf at your wird.",
+    "Turn on \"Remind me of my wird every day\" to get a notification half an hour after Fajr."
    ],
    "keywords": [
     "الختمة",
@@ -709,6 +1121,13 @@
     "الورد",
     "ورد يومي",
     "خطة ختمة"
+   ],
+   "keywords_en": [
+    "khatma",
+    "khatm",
+    "wird",
+    "finish the quran",
+    "daily reading plan"
    ],
    "route": "khatma",
    "covers": [
@@ -719,17 +1138,30 @@
    "id": "radio",
    "group": "quran",
    "title": "إذاعة القرآن الكريم",
+   "title_en": "Holy Quran Radio",
    "where": "الرئيسية › إذاعة القرآن الكريم",
+   "where_en": "Home › Holy Quran Radio",
    "steps": [
     "اضغط زر التشغيل في بطاقة الإذاعة على الرئيسية أو في صفحة «الإذاعة».",
     "تعمل الإذاعة والشاشة مطفأة، وتتحكم فيها من شريط الإشعارات.",
     "تحتاج إلى اتصال بالإنترنت."
+   ],
+   "steps_en": [
+    "Tap the play button on the radio card on Home or on the \"Radio\" page.",
+    "The radio keeps playing with the screen off, and you control it from the notification bar.",
+    "It needs an internet connection."
    ],
    "keywords": [
     "الاذاعة",
     "اذاعة القران",
     "الراديو",
     "راديو القران الكريم"
+   ],
+   "keywords_en": [
+    "radio",
+    "quran radio",
+    "live",
+    "cairo radio"
    ],
    "route": "radio",
    "covers": [
@@ -742,17 +1174,30 @@
    "group": "quran",
    "img": "asbab",
    "title": "أسباب النزول",
+   "title_en": "Reasons for Revelation",
    "where": "المزيد › أسباب النزول",
+   "where_en": "More › Reasons for Revelation",
    "steps": [
     "اختر السورة لترى أسباب نزول آياتها الصحيحة من البخاري ومسلم.",
     "تبيّن كل سورة هل هي مكية أم مدنية.",
     "اضغط الحديث لتقرأه كاملًا، أو افتح الآية في المصحف."
+   ],
+   "steps_en": [
+    "Choose a surah to see the authentic reasons for the revelation of its verses from Bukhari and Muslim.",
+    "Each surah shows whether it is Makki or Madani.",
+    "Tap the hadith to read it in full, or open the verse in the Mushaf."
    ],
    "keywords": [
     "اسباب النزول",
     "سبب نزول",
     "المكي والمدني",
     "سبب نزول اية"
+   ],
+   "keywords_en": [
+    "reasons for revelation",
+    "asbab al-nuzul",
+    "makki",
+    "madani"
    ],
    "route": "asbab",
    "covers": [
@@ -764,15 +1209,27 @@
    "id": "asma",
    "group": "quran",
    "title": "أسماء الله الحسنى",
+   "title_en": "The Most Beautiful Names of Allah",
    "where": "المزيد › أسماء الله الحسنى",
+   "where_en": "More › The Most Beautiful Names of Allah",
    "steps": [
     "تسعة وتسعون اسمًا، لكل اسم معناه.",
     "مرّر لأسفل لتتصفحها، أو اسأل «سبيل» عن معنى اسم."
+   ],
+   "steps_en": [
+    "Ninety-nine names, each with its meaning (in Arabic).",
+    "Scroll down to browse them, or ask Sabeel about the meaning of a name."
    ],
    "keywords": [
     "اسماء الله الحسنى",
     "الاسماء الحسنى",
     "معاني الاسماء"
+   ],
+   "keywords_en": [
+    "names of allah",
+    "asma ul husna",
+    "99 names",
+    "asma"
    ],
    "route": "asma",
    "covers": [
@@ -785,11 +1242,18 @@
    "group": "worship",
    "img": "hisn",
    "title": "حصن المسلم كاملًا",
+   "title_en": "The Complete Hisn al-Muslim",
    "where": "الرئيسية › حصن المسلم",
+   "where_en": "Home › Hisn al-Muslim",
    "steps": [
     "أبواب حصن المسلم كلها: الاستيقاظ، والصلاة، والنوم، والسفر، والطعام، والكرب وغيرها.",
     "ابحث باسم الباب أو اختره من القائمة.",
     "اضغط الذكر لتعدّه، وانسخه أو شاركه كصورة، وتحته تخريجه."
+   ],
+   "steps_en": [
+    "All the chapters of Hisn al-Muslim (Fortress of the Muslim): waking up, prayer, sleep, travel, food, distress and more.",
+    "Search by chapter name or choose it from the list.",
+    "Tap a dhikr to count it, copy it or share it as an image; its sources are below it."
    ],
    "keywords": [
     "حصن المسلم",
@@ -798,6 +1262,13 @@
     "ادعية المناسبات",
     "دعاء السفر",
     "دعاء النوم"
+   ],
+   "keywords_en": [
+    "hisn",
+    "hisn al-muslim",
+    "fortress of the muslim",
+    "duas",
+    "supplications"
    ],
    "route": "hisn",
    "covers": [
@@ -809,17 +1280,31 @@
    "group": "worship",
    "img": "tasbeeh",
    "title": "السبحة",
+   "title_en": "Tasbeeh",
    "where": "الرئيسية › السبحة",
+   "where_en": "Home › Tasbeeh",
    "steps": [
     "اختر الذكر ثم اضغط الدائرة الكبيرة لتعدّ.",
     "أضف ذكرًا خاصًا بزر «ذكر خاص».",
     "«وردك اليومي من التسبيح» يحدد هدفك اليومي، وزر التصفير يعيد العدّاد."
+   ],
+   "steps_en": [
+    "Choose the dhikr, then tap the big circle to count.",
+    "Add your own dhikr with the \"Custom dhikr\" button.",
+    "\"Your daily tasbeeh goal\" sets your daily target, and the reset button resets the counter."
    ],
    "keywords": [
     "السبحة",
     "التسبيح",
     "عداد التسبيح",
     "سبحة الكترونية"
+   ],
+   "keywords_en": [
+    "tasbeeh",
+    "tasbih",
+    "counter",
+    "misbaha",
+    "dhikr counter"
    ],
    "route": "tasbeeh",
    "covers": [
@@ -831,12 +1316,20 @@
    "group": "worship",
    "img": "qibla",
    "title": "القبلة: البوصلة والخريطة والمساجد القريبة",
+   "title_en": "Qibla: Compass, Map & Nearby Mosques",
    "where": "الرئيسية › القبلة",
+   "where_en": "Home › Qibla",
    "steps": [
     "«البوصلة»: ضع الهاتف أفقيًا بعيدًا عن المعادن، والسهم يشير إلى القبلة.",
     "إن ظهرت «دقة البوصلة منخفضة» حرّك الهاتف على شكل الرقم 8.",
     "«الخريطة»: خط من موقعك إلى الكعبة لتطابقه مع معالم حولك.",
     "زر «المساجد القريبة» يعرض المساجد حولك على الخريطة (يحتاج إنترنت)."
+   ],
+   "steps_en": [
+    "\"Compass\": lay the phone flat away from metal; the arrow points to the Qibla.",
+    "If \"Low compass accuracy\" appears, move the phone in a figure 8.",
+    "\"Map\": a line from your location to the Kaaba to match it with landmarks around you.",
+    "The \"Nearby mosques\" button shows the mosques around you on the map (needs the internet)."
    ],
    "keywords": [
     "القبلة",
@@ -848,6 +1341,14 @@
     "فين المسجد",
     "البوصلة مش مظبوطة"
    ],
+   "keywords_en": [
+    "qibla",
+    "kiblah",
+    "compass",
+    "direction",
+    "kaaba",
+    "nearby mosques"
+   ],
    "route": "qibla",
    "covers": [
     "shortcut:qibla"
@@ -858,11 +1359,18 @@
    "group": "worship",
    "img": "ramadan",
    "title": "رمضان",
+   "title_en": "Ramadan",
    "where": "المزيد › رمضان",
+   "where_en": "More › Ramadan",
    "steps": [
     "سجّل كل يوم صيامك وتراويحك وتهجدك.",
     "يمكنك تفعيل تذكير الأيام البيض من الصفحة نفسها.",
     "تقدمك يظهر في إحصائياتي."
+   ],
+   "steps_en": [
+    "Log your fasting, Taraweeh and Tahajjud every day.",
+    "You can turn on the White Days reminder from the same page.",
+    "Your progress appears in My Statistics."
    ],
    "keywords": [
     "رمضان",
@@ -871,6 +1379,12 @@
     "التهجد",
     "الامساك",
     "الافطار"
+   ],
+   "keywords_en": [
+    "ramadan",
+    "fasting",
+    "taraweeh",
+    "tahajjud"
    ],
    "route": "ramadan",
    "covers": [
@@ -882,16 +1396,29 @@
    "id": "white_days",
    "group": "worship",
    "title": "الأيام البيض",
+   "title_en": "The White Days",
    "where": "المزيد › الأيام البيض",
+   "where_en": "More › The White Days",
    "steps": [
     "تعرض أيام ١٣ و١٤ و١٥ من الشهر الهجري بتاريخها الميلادي.",
     "سجّل صيام كل يوم منها.",
     "فعّل تذكير الأيام البيض ليصلك إشعار قبلها."
    ],
+   "steps_en": [
+    "Shows the 13th, 14th and 15th of the Hijri month with their Gregorian dates.",
+    "Log your fast on each of them.",
+    "Turn on the White Days reminder to get a notification before them."
+   ],
    "keywords": [
     "الايام البيض",
     "صيام الايام البيض",
     "ثلاثة ايام من كل شهر"
+   ],
+   "keywords_en": [
+    "white days",
+    "ayyam al-beed",
+    "13 14 15",
+    "monthly fasting"
    ],
    "route": "white_days",
    "covers": [
@@ -903,11 +1430,18 @@
    "id": "occasions",
    "group": "worship",
    "title": "المناسبات والصيام",
+   "title_en": "Occasions & Fasting",
    "where": "المزيد › المناسبات والصيام",
+   "where_en": "More › Occasions & Fasting",
    "steps": [
     "المناسبات القادمة (عرفة، عاشوراء، العيدان…) بتاريخها.",
     "اضغط المناسبة لترى ما ورد فيها بمصدره.",
     "سجّل «هل صمت اليوم؟» لتعرف عدد أيام تطوعك هذا العام."
+   ],
+   "steps_en": [
+    "The upcoming occasions (Arafah, Ashura, the two Eids…) with their dates.",
+    "Tap an occasion to see what was narrated about it, with its source.",
+    "Log \"Did you fast today?\" to know how many voluntary fasts you did this year."
    ],
    "keywords": [
     "المناسبات",
@@ -916,6 +1450,14 @@
     "عاشوراء",
     "العيد امتى",
     "صيام التطوع"
+   ],
+   "keywords_en": [
+    "occasions",
+    "arafah",
+    "ashura",
+    "eid",
+    "sunnah fasts",
+    "islamic events"
    ],
    "route": "occasions",
    "covers": [
@@ -928,11 +1470,18 @@
    "group": "worship",
    "img": "zakat",
    "title": "حاسبة الزكاة",
+   "title_en": "Zakat Calculator",
    "where": "المزيد › حاسبة الزكاة",
+   "where_en": "More › Zakat Calculator",
    "steps": [
     "أدخل سعر جرام الذهب (أو الفضة) اليوم، واختر النصاب بالذهب أو بالفضة.",
     "أدخل ما تملكه: النقود والذهب والفضة وعروض التجارة.",
     "تعرض الحاسبة مالك الزكوي والنصاب ومقدار الزكاة، و«كيف تُحسب؟» يشرح الطريقة."
+   ],
+   "steps_en": [
+    "Enter today's price of a gram of gold (or silver), and choose the nisab by gold or by silver.",
+    "Enter what you own: cash, gold, silver and trade goods.",
+    "The calculator shows your zakatable wealth, the nisab and the zakat due; \"How is it calculated?\" explains the method."
    ],
    "keywords": [
     "الزكاة",
@@ -941,6 +1490,13 @@
     "زكاة المال",
     "زكاة الذهب",
     "النصاب"
+   ],
+   "keywords_en": [
+    "zakat",
+    "zakah",
+    "calculator",
+    "nisab",
+    "gold"
    ],
    "route": "zakat",
    "covers": [
@@ -953,12 +1509,20 @@
    "group": "worship",
    "img": "hajj",
    "title": "دليل الحج والعمرة",
+   "title_en": "Hajj & Umrah Guide",
    "where": "المزيد › دليل الحج والعمرة",
+   "where_en": "More › Hajj & Umrah Guide",
    "steps": [
     "اختر «العمرة» أو «الحج» لتسير خطوة بخطوة مع أدعية كل خطوة.",
     "علّم كل خطوة بعد أدائها لتعرف أين وصلت.",
     "«الإحرام والمواقيت» فيه المحظورات والمواقيت المكانية.",
     "«الخريطة» تعرض المشاعر والمواقيت."
+   ],
+   "steps_en": [
+    "Choose \"Umrah\" or \"Hajj\" to go step by step, with the duas of each step.",
+    "Mark each step after doing it to know where you are.",
+    "\"Ihram & Miqats\" has the prohibitions and the miqats.",
+    "\"Map\" shows the holy sites and the miqats."
    ],
    "keywords": [
     "الحج",
@@ -968,6 +1532,13 @@
     "خطوات العمرة",
     "المواقيت المكانية",
     "محظورات الاحرام"
+   ],
+   "keywords_en": [
+    "hajj",
+    "umrah",
+    "pilgrimage",
+    "ihram",
+    "miqat"
    ],
    "route": "hajj",
    "covers": [
@@ -980,11 +1551,18 @@
    "group": "worship",
    "img": "calendar",
    "title": "التقويم الميلادي والهجري",
+   "title_en": "Gregorian & Hijri Calendar",
    "where": "المواقيت › التقويم الميلادي",
+   "where_en": "Prayer Times › Gregorian Calendar",
    "steps": [
     "افتح تبويب «المواقيت» ثم «التقويم الميلادي» (أو من اختصاره).",
     "كل يوم يظهر بتاريخه الهجري، والمناسبات مميزة.",
     "اضغط يومًا لترى مناسباته، و«العودة إلى اليوم» للرجوع."
+   ],
+   "steps_en": [
+    "Open the \"Prayer Times\" tab, then \"Gregorian Calendar\" (or its shortcut).",
+    "Each day shows its Hijri date, and occasions are highlighted.",
+    "Tap a day to see its occasions, and \"Back to today\" to return."
    ],
    "keywords": [
     "التقويم",
@@ -992,6 +1570,12 @@
     "التقويم الهجري",
     "التاريخ الهجري النهاردة",
     "النتيجة"
+   ],
+   "keywords_en": [
+    "calendar",
+    "hijri calendar",
+    "islamic calendar",
+    "dates"
    ],
    "route": "calendar",
    "covers": [
@@ -1003,11 +1587,18 @@
    "group": "progress",
    "img": "quiz",
    "title": "مسابقات",
+   "title_en": "Quizzes",
    "where": "المزيد › مسابقات",
+   "where_en": "More › Quizzes",
    "steps": [
     "اختر نوع الأسئلة (السيرة، الفقه، الأنبياء…).",
     "يمكنك ضبط «المؤقّت» بعدد ثوانٍ لكل سؤال.",
     "بعد الإجابة ترى المصدر و«اقرأ المزيد»، وفي النهاية «مشاركة النتيجة» أو «جولة أخرى»."
+   ],
+   "steps_en": [
+    "Choose the type of questions (Seerah, fiqh, the Prophets…).",
+    "You can set the \"Timer\" to a number of seconds per question.",
+    "After answering you see the source and \"Read more\"; at the end \"Share the result\" or \"Another round\"."
    ],
    "keywords": [
     "مسابقات",
@@ -1015,6 +1606,13 @@
     "اسئلة",
     "اختبر معلوماتك",
     "كويز"
+   ],
+   "keywords_en": [
+    "quiz",
+    "quizzes",
+    "questions",
+    "test",
+    "competition"
    ],
    "route": "quiz",
    "covers": [
@@ -1027,17 +1625,31 @@
    "group": "progress",
    "img": "stats",
    "title": "إحصائياتي",
+   "title_en": "My Statistics",
    "where": "المزيد › إحصائياتي",
+   "where_en": "More › My Statistics",
    "steps": [
     "اختر «آخر ٧ أيام» أو «هذا الشهر».",
     "ترى صلواتك المسجلة، والسنن والرواتب، والأذكار، والتسبيح، وما قرأته من المصحف.",
     "تُسجَّل الصلاة من تبويب المواقيت أو من إشعار «هل صليت؟»."
+   ],
+   "steps_en": [
+    "Choose \"Last 7 days\" or \"This month\".",
+    "See your logged prayers, the Sunnah prayers, adhkar, tasbeeh and what you read from the Mushaf.",
+    "Prayers are logged from the Prayer Times tab or the \"Did you pray?\" notification."
    ],
    "keywords": [
     "الاحصائيات",
     "احصائياتي",
     "متابعة الصلاة",
     "سجل الصلوات"
+   ],
+   "keywords_en": [
+    "statistics",
+    "stats",
+    "progress",
+    "my prayers",
+    "history"
    ],
    "route": "stats",
    "covers": [
@@ -1050,12 +1662,20 @@
    "group": "progress",
    "img": "planner",
    "title": "مخطط اليوم الذكي",
+   "title_en": "The Smart Day Planner",
    "where": "المزيد › مخطط اليوم",
+   "where_en": "More › Day Planner",
    "steps": [
     "اضغط «مهمة جديدة» واكتب المهمة و«المدة المتوقعة» و«الأولوية»، ووقتها «تلقائي» أو «وقت محدد».",
     "اضغط «رتّب يومي» فيضع المخطط مهامك في أوقات فراغك حول الصلوات.",
     "«جدول اليوم» يعرض اليوم مرتّبًا، و«الملخص» يعرض إنجازك.",
     "من «إعدادات المخطط» حدّد بداية اليوم ونهايته ووقت كل صلاة."
+   ],
+   "steps_en": [
+    "Tap \"New task\" and enter the task, its \"Expected duration\" and \"Priority\", and its time \"Automatic\" or \"Fixed time\".",
+    "Tap \"Arrange my day\" and the planner places your tasks in your free time around the prayers.",
+    "\"Schedule\" shows the day in order, and \"Summary\" shows what you've done.",
+    "In \"Planner settings\" set the start and end of the day and the time for each prayer."
    ],
    "keywords": [
     "مخطط اليوم",
@@ -1065,6 +1685,14 @@
     "اضيف مهمة",
     "ازاي انظم يومي",
     "تخطيط اليوم"
+   ],
+   "keywords_en": [
+    "planner",
+    "day planner",
+    "tasks",
+    "to do",
+    "schedule",
+    "plan my day"
    ],
    "route": "planner",
    "covers": [
@@ -1078,17 +1706,29 @@
    "group": "app",
    "img": "settings",
    "title": "الإعدادات",
+   "title_en": "Settings",
    "where": "المزيد › الإعدادات",
+   "where_en": "More › Settings",
    "steps": [
     "افتح تبويب «المزيد» ثم «الإعدادات» في آخر الصفحة.",
     "فيها: الموقع، وطريقة الحساب، وتعديل المواقيت، والتنبيهات، والأذان، والتلاوة، والمظهر، والنسخ الاحتياطي.",
     "تُحفظ التغييرات فورًا."
+   ],
+   "steps_en": [
+    "Open the \"More\" tab, then \"Settings\" at the end of the page.",
+    "It has: language, location, calculation method, time adjustments, notifications, adhan, recitation, appearance and backup.",
+    "Changes are saved immediately."
    ],
    "keywords": [
     "الاعدادات",
     "فين الاعدادات",
     "الضبط",
     "اعدادات التطبيق"
+   ],
+   "keywords_en": [
+    "settings",
+    "options",
+    "preferences"
    ],
    "route": "settings",
    "covers": [
@@ -1099,12 +1739,20 @@
    "id": "city",
    "group": "app",
    "title": "تغيير المدينة أو الموقع",
+   "title_en": "Changing the City or Location",
    "where": "الإعدادات › الموقع",
+   "where_en": "Settings › Location",
    "steps": [
     "افتح الإعدادات واضغط اسم مدينتك في قسم «الموقع».",
     "اكتب اسم المدينة أو الدولة واخترها من القائمة،",
     "أو اضغط «تحديد موقعي تلقائيًا» ليحدد موقعك التقريبي.",
     "تُعاد حساب المواقيت والقبلة فورًا على جهازك."
+   ],
+   "steps_en": [
+    "Open Settings and tap your city's name in the \"Location\" group.",
+    "Type the city or country name and choose it from the list,",
+    "or tap \"Detect my location automatically\" to set your approximate location.",
+    "The prayer times and the Qibla are recalculated immediately on your device."
    ],
    "keywords": [
     "المدينة",
@@ -1116,6 +1764,14 @@
     "المواقيت غلط",
     "GPS"
    ],
+   "keywords_en": [
+    "city",
+    "change city",
+    "location",
+    "country",
+    "gps",
+    "my location"
+   ],
    "route": "city",
    "covers": [
     "settings:الموقع"
@@ -1125,12 +1781,20 @@
    "id": "method",
    "group": "app",
    "title": "طريقة الحساب ومذهب العصر",
+   "title_en": "Calculation Method & Asr Madhab",
    "where": "الإعدادات › طريقة الحساب",
+   "where_en": "Settings › Calculation Method",
    "steps": [
     "افتح الإعدادات › طريقة الحساب.",
     "اختر «الطريقة» المعتمدة في بلدك (مثل الهيئة المصرية العامة للمساحة أو أم القرى).",
     "اختر مذهب «العصر»: الجمهور أو الحنفي.",
     "«خطوط العرض العليا» لمن يسكن شمال أوروبا ونحوها."
+   ],
+   "steps_en": [
+    "Open Settings › Calculation Method.",
+    "Choose the \"Method\" used in your country (such as the Egyptian General Authority of Survey or Umm Al-Qura).",
+    "Choose the \"Asr\" madhab: majority or Hanafi.",
+    "\"High latitudes\" is for those living in northern Europe and similar regions."
    ],
    "keywords": [
     "طريقة الحساب",
@@ -1139,6 +1803,15 @@
     "ام القرى",
     "الهيئة المصرية",
     "المواقيت مختلفة عن المسجد"
+   ],
+   "keywords_en": [
+    "calculation method",
+    "method",
+    "asr",
+    "hanafi",
+    "umm al-qura",
+    "mwl",
+    "isna"
    ],
    "route": "settings:طريقة الحساب",
    "covers": [
@@ -1149,11 +1822,18 @@
    "id": "hijri_adjust",
    "group": "app",
    "title": "تعديل التاريخ الهجري",
+   "title_en": "Hijri Date Adjustment",
    "where": "الإعدادات › طريقة الحساب › تعديل التاريخ الهجري",
+   "where_en": "Settings › Calculation Method › Hijri date adjustment",
    "steps": [
     "إذا اختلف التاريخ الهجري عن إعلان بلدك بيوم.",
     "افتح الإعدادات › طريقة الحساب › «تعديل التاريخ الهجري».",
     "اضغط + أو − (حتى يومين) حتى يطابق التاريخ."
+   ],
+   "steps_en": [
+    "If the Hijri date differs by a day from your country's announcement.",
+    "Open Settings › Calculation Method › \"Hijri date adjustment\".",
+    "Tap + or − (up to two days) until the date matches."
    ],
    "keywords": [
     "التاريخ الهجري",
@@ -1162,6 +1842,12 @@
     "الهجري متقدم يوم",
     "الهجري متاخر يوم"
    ],
+   "keywords_en": [
+    "hijri date",
+    "adjust hijri",
+    "moon sighting",
+    "islamic date wrong"
+   ],
    "route": "settings:طريقة الحساب",
    "covers": []
   },
@@ -1169,11 +1855,18 @@
    "id": "adjust_times",
    "group": "app",
    "title": "تعديل المواقيت يدويًا",
+   "title_en": "Manual Time Adjustments",
    "where": "الإعدادات › تعديل المواقيت يدويًا",
+   "where_en": "Settings › Manual Time Adjustments",
    "steps": [
     "إذا اختلف وقت صلاة بدقائق عن مسجدك.",
     "افتح الإعدادات › «تعديل المواقيت يدويًا (دقائق)».",
     "اضغط + أو − بجوار الصلاة (حتى ٣٠ دقيقة)."
+   ],
+   "steps_en": [
+    "If a prayer time differs by a few minutes from your mosque.",
+    "Open Settings › \"Manual Time Adjustments (minutes)\".",
+    "Tap + or − next to the prayer (up to 30 minutes)."
    ],
    "keywords": [
     "تعديل المواقيت",
@@ -1181,6 +1874,13 @@
     "تاخير الاذان",
     "الوقت متاخر دقايق",
     "ظبط المواعيد"
+   ],
+   "keywords_en": [
+    "adjust times",
+    "manual adjustment",
+    "minutes",
+    "offset",
+    "correct prayer time"
    ],
    "route": "settings:تعديل المواقيت يدويًا (دقائق)",
    "covers": [
@@ -1191,11 +1891,18 @@
    "id": "notifications",
    "group": "app",
    "title": "التنبيهات والتذكيرات",
+   "title_en": "Notifications & Reminders",
    "where": "الإعدادات › التنبيهات",
+   "where_en": "Settings › Notifications",
    "steps": [
     "فعّل أو أوقف «تنبيه» كل صلاة على حدة.",
     "اختر «التذكير قبل الصلاة» (٥ إلى ٣٠ دقيقة).",
     "فعّل الإشعار الدائم بالوقت المتبقي، وسؤال «هل صليت؟»، وتذكير الكهف وساعة الاستجابة يوم الجمعة."
+   ],
+   "steps_en": [
+    "Turn each prayer's \"alert\" on or off.",
+    "Choose the \"Reminder before the prayer\" (5 to 30 minutes).",
+    "Turn on the persistent time-left notification, the \"Did you pray?\" question, and the Al-Kahf and hour-of-response reminders on Friday."
    ],
    "keywords": [
     "التنبيهات",
@@ -1204,6 +1911,13 @@
     "اوقف اشعار",
     "هل صليت",
     "ساعة الاستجابة"
+   ],
+   "keywords_en": [
+    "notifications",
+    "reminders",
+    "alerts",
+    "pre-alert",
+    "reminder before prayer"
    ],
    "route": "settings:التنبيهات",
    "covers": [
@@ -1214,11 +1928,18 @@
    "id": "widgets",
    "group": "app",
    "title": "أداة الشاشة الرئيسية (الويدجت)",
+   "title_en": "Home-Screen Widget",
    "where": "الشاشة الرئيسية للهاتف › اضغط مطولًا › الأدوات",
+   "where_en": "Phone home screen › long-press › Widgets",
    "steps": [
     "اضغط مطولًا على مكان فارغ في شاشة هاتفك الرئيسية واختر «الأدوات» (Widgets).",
     "ابحث عن «سبيل» واسحب الأداة إلى الشاشة.",
     "غيّر شكلها من الإعدادات › التنبيهات › «شكل الأداة على الشاشة الرئيسية»، ولونها من المظهر."
+   ],
+   "steps_en": [
+    "Long-press an empty spot on your phone's home screen and choose \"Widgets\".",
+    "Find \"Sabeel\" and drag the widget onto the screen.",
+    "Change its style in Settings › Notifications › \"Home-screen widget style\", and its color in Appearance."
    ],
    "keywords": [
     "الويدجت",
@@ -1228,6 +1949,11 @@
     "اضيف المواقيت على الشاشة",
     "اداة الشاشة الرئيسية"
    ],
+   "keywords_en": [
+    "widget",
+    "home screen widget",
+    "add widget"
+   ],
    "route": "settings:التنبيهات",
    "covers": []
   },
@@ -1236,12 +1962,20 @@
    "group": "app",
    "img": "adhan",
    "title": "الأذان وصوته",
+   "title_en": "The Adhan & Its Voice",
    "where": "الإعدادات › الأذان",
+   "where_en": "Settings › Adhan",
    "steps": [
     "فعّل «الأذان أو التنبيه الصوتي في وقت كل صلاة».",
     "اضغط «صوت الأذان» لتختار المؤذن (الافتراضي المنشاوي)، و«أذان الفجر» لأذان خاص بالفجر.",
     "اختر «الأذان حتى والهاتف صامت» إن أردت ذلك.",
     "للإسكات: اقلب الهاتف على وجهه أو اضغط زر التشغيل (Power) إن فعّلتهما."
+   ],
+   "steps_en": [
+    "Turn on \"Adhan or voice alert at each prayer time\".",
+    "Tap \"Adhan voice\" to choose the muezzin (Minshawi by default), and \"Fajr adhan\" for a separate Fajr adhan.",
+    "Choose \"Adhan even when the phone is silent\" if you want that.",
+    "To silence it: turn the phone face down or press the power button, if you turned those on."
    ],
    "keywords": [
     "الاذان",
@@ -1254,6 +1988,15 @@
     "اسكات الاذان",
     "اوقف الاذان"
    ],
+   "keywords_en": [
+    "adhan",
+    "azan",
+    "adhan voice",
+    "change adhan",
+    "muezzin",
+    "fajr adhan",
+    "silence adhan"
+   ],
    "route": "settings:الأذان",
    "covers": [
     "settings:الأذان"
@@ -1263,12 +2006,20 @@
    "id": "voice_alert",
    "group": "app",
    "title": "التنبيه الصوتي بصوت مازن أم الأذان كاملًا",
+   "title_en": "Mazen's Voice Alert or the Full Adhan",
    "where": "الإعدادات › الأذان › عند دخول وقت الصلاة",
+   "where_en": "Settings › Adhan › When the prayer time begins",
    "steps": [
     "افتح الإعدادات › الأذان › «عند دخول وقت الصلاة».",
     "«الأذان كاملًا» يرفع الأذان بصوت المؤذن الذي اخترته.",
     "«تنبيه صوتي» يقول بصوت مازن: «حان الآن موعد صلاة …»، ومع التذكير قبل الصلاة يقول «اقتربت صلاة …».",
     "اضغط «استمع للتنبيه» لتجربته."
+   ],
+   "steps_en": [
+    "Open Settings › Adhan › \"When the prayer time begins\".",
+    "\"Full adhan\" plays the adhan in the muezzin's voice you chose.",
+    "\"Voice alert\" says in Mazen's voice (Arabic) that it is time for the prayer, and with the reminder before the prayer it also says the prayer is near.",
+    "Tap \"Listen to the alert\" to try it."
    ],
    "keywords": [
     "التنبيه الصوتي",
@@ -1279,6 +2030,13 @@
     "اقتربت الصلاة",
     "اذان قصير"
    ],
+   "keywords_en": [
+    "voice alert",
+    "short alert",
+    "mazen",
+    "full adhan",
+    "instead of adhan"
+   ],
    "route": "settings:الأذان",
    "covers": []
   },
@@ -1287,12 +2045,20 @@
    "group": "app",
    "img": "appearance",
    "title": "المظهر: الوضع الليلي والألوان وحجم الخط",
+   "title_en": "Appearance: Dark Mode, Colors & Text Size",
    "where": "الإعدادات › المظهر",
+   "where_en": "Settings › Appearance",
    "steps": [
     "«الوضع»: ليلي أو نهاري أو حسب الجهاز.",
     "اختر لون التطبيق من الألوان المعروضة (يتغير لون الأداة أيضًا).",
     "«حجم العرض» صغير أو متوسط أو كبير لتكبير الخط والأيقونات.",
     "«نظام 24 ساعة» لعرض الوقت بالنظام الأربع والعشريني."
+   ],
+   "steps_en": [
+    "\"Mode\": dark, light or system.",
+    "Choose the app's color from the colors shown (the widget's color changes too).",
+    "\"Display size\" small, medium or large to enlarge the text and icons.",
+    "\"24-hour clock\" to show times in the 24-hour format."
    ],
    "keywords": [
     "المظهر",
@@ -1304,21 +2070,78 @@
     "نظام 24 ساعة",
     "اغير اللون"
    ],
+   "keywords_en": [
+    "appearance",
+    "dark mode",
+    "night mode",
+    "theme",
+    "colors",
+    "font size",
+    "text size",
+    "24 hour"
+   ],
    "route": "settings:المظهر",
    "covers": [
     "settings:المظهر"
    ]
   },
   {
+   "id": "language",
+   "group": "app",
+   "title": "تغيير اللغة",
+   "title_en": "Changing the Language",
+   "where": "الإعدادات › اللغة",
+   "where_en": "Settings › Language",
+   "steps": [
+    "افتح الإعدادات؛ «اللغة / Language» أول قسم فيها.",
+    "اختر «العربية» أو «English»؛ تتغير الواجهة فورًا.",
+    "المحتوى الديني (القرآن والتفسير والحديث والأذكار والفتاوى والسيرة) يبقى بالعربية في اللغتين."
+   ],
+   "steps_en": [
+    "Open Settings; \"Language / اللغة\" is the first group.",
+    "Choose \"English\" or \"العربية\"; the interface changes immediately.",
+    "The religious content (Quran, tafsir, hadith, adhkar, fatwas, Seerah) stays in Arabic in both languages."
+   ],
+   "keywords": [
+    "اللغة",
+    "تغيير اللغة",
+    "الإنجليزية",
+    "انجليزي",
+    "العربية",
+    "لغة التطبيق",
+    "English"
+   ],
+   "keywords_en": [
+    "language",
+    "english",
+    "arabic",
+    "change language",
+    "interface language",
+    "translate"
+   ],
+   "route": "settings:اللغة",
+   "covers": [
+    "settings:اللغة"
+   ]
+  },
+  {
    "id": "backup",
    "group": "app",
    "title": "النسخ الاحتياطي والاستعادة",
+   "title_en": "Backup & Restore",
    "where": "الإعدادات › النسخ الاحتياطي",
+   "where_en": "Settings › Backup",
    "steps": [
     "«حفظ نسخة احتياطية» يصنع ملفًا واحدًا بإحصائياتك وإعداداتك ومهامك وتقدّم حفظك؛ احفظه أو أرسله لنفسك.",
     "على الهاتف الجديد ثبّت التطبيق ثم «استعادة نسخة احتياطية» واختر الملف.",
     "الاستعادة تستبدل البيانات الحالية.",
     "الملف يبقى معك؛ لا يُرفع إلى أي خادم."
+   ],
+   "steps_en": [
+    "\"Save a backup\" makes one file with your statistics, settings, tasks and memorization progress; save it or send it to yourself.",
+    "On the new phone install the app, then \"Restore a backup\" and choose the file.",
+    "Restoring replaces the current data.",
+    "The file stays with you; it isn't uploaded to any server."
    ],
    "keywords": [
     "النسخ الاحتياطي",
@@ -1329,6 +2152,13 @@
     "backup",
     "غيرت الموبايل"
    ],
+   "keywords_en": [
+    "backup",
+    "restore",
+    "new phone",
+    "transfer data",
+    "export"
+   ],
    "route": "settings:النسخ الاحتياطي",
    "covers": [
     "settings:النسخ الاحتياطي"
@@ -1338,17 +2168,30 @@
    "id": "updates",
    "group": "app",
    "title": "تحديث التطبيق",
+   "title_en": "Updating the App",
    "where": "الإعدادات › التحديثات",
+   "where_en": "Settings › Updates",
    "steps": [
     "يتحقق التطبيق عند فتحه من وجود إصدار أحدث ويعرض زر «تحديث».",
     "أو افتح الإعدادات › التحديثات واضغط «البحث عن تحديثات».",
     "يظهر هناك رقم الإصدار الحالي."
+   ],
+   "steps_en": [
+    "When opened, the app checks for a newer version and shows an \"Update\" button.",
+    "Or open Settings › Updates and tap \"Check for updates\".",
+    "The current version number appears there."
    ],
    "keywords": [
     "التحديث",
     "تحديث التطبيق",
     "اخر اصدار",
     "النسخة الجديدة"
+   ],
+   "keywords_en": [
+    "update",
+    "updates",
+    "new version",
+    "upgrade"
    ],
    "route": "settings:التحديثات",
    "covers": [
@@ -1359,11 +2202,18 @@
    "id": "about",
    "group": "app",
    "title": "حول التطبيق وسياسة الخصوصية",
+   "title_en": "About the App & Privacy Policy",
    "where": "الإعدادات › حول التطبيق",
+   "where_en": "Settings › About",
    "steps": [
     "يعرض مصادر نص القرآن وصفحات المصحف والخطوط والتسجيلات.",
     "رابط «سياسة الخصوصية» يشرح أن بياناتك تبقى على جهازك.",
     "التطبيق بلا حسابات ولا إعلانات ولا تتبع."
+   ],
+   "steps_en": [
+    "Shows the sources of the Quran text, the Mushaf pages, the fonts and the recordings.",
+    "The \"Privacy policy\" link explains that your data stays on your device.",
+    "The app has no accounts, no ads and no tracking."
    ],
    "keywords": [
     "حول التطبيق",
@@ -1371,6 +2221,13 @@
     "الخصوصية",
     "مصادر التطبيق",
     "بياناتي"
+   ],
+   "keywords_en": [
+    "about",
+    "privacy",
+    "privacy policy",
+    "sources",
+    "credits"
    ],
    "route": "settings:حول التطبيق",
    "covers": [
@@ -1381,10 +2238,16 @@
    "id": "guide",
    "group": "app",
    "title": "دليل الاستخدام المصوّر",
+   "title_en": "The Illustrated User Guide",
    "where": "المزيد › دليل الاستخدام",
+   "where_en": "More › User Guide",
    "steps": [
     "افتح المزيد › «دليل الاستخدام» ليفتح الدليل المصوّر في المتصفح مع فيديو قصير.",
     "أو اسأل «سبيل» عن أي ميزة («فين…» أو «ازاي…») فيعرض لك خطواتها."
+   ],
+   "steps_en": [
+    "Open More › \"User Guide\" to open the illustrated guide in the browser, with a short video.",
+    "Or ask Sabeel about any feature (\"where is…\" or \"how do I…\") and it shows you the steps."
    ],
    "keywords": [
     "دليل الاستخدام",
@@ -1392,6 +2255,14 @@
     "شرح التطبيق",
     "فيديو شرح",
     "طريقة الاستخدام"
+   ],
+   "keywords_en": [
+    "guide",
+    "user guide",
+    "help",
+    "manual",
+    "tutorial",
+    "video"
    ],
    "route": "guide",
    "covers": [
@@ -1403,13 +2274,22 @@
    "group": "faq",
    "img": "sabeel_adhan",
    "title": "الأذان مش شغال أو يتأخر",
+   "title_en": "The Adhan Doesn't Work or Is Late",
    "where": "المزيد › التطبيق › «الأذان لا يعمل؟» أو الإعدادات › الأذان",
+   "where_en": "More › App › \"Adhan not working?\" or Settings › Adhan",
    "steps": [
     "جرّب أولًا: الإعدادات › الأذان › «جرّب الأذان بعد دقيقة»، ثم أغلق التطبيق وأطفئ الشاشة.",
     "إن لم تسمعه: افتح «الأذان لا يعمل؟» من المزيد أو من نتيجة الاختبار، وطبّق ما يظهر باللون الأحمر.",
     "اسمح بـ«المنبهات والتذكيرات»، وأوقف توفير البطارية للتطبيق («غير مقيّد»)، واتبع خطوات نوع هاتفك.",
     "تأكد أن «الأذان أو التنبيه الصوتي في وقت كل صلاة» مفعّل وأن جرس الصلاة مفعّل في المواقيت.",
     "افتح التطبيق مرة بعد إعادة تشغيل الهاتف ليعيد جدولة الأذان."
+   ],
+   "steps_en": [
+    "First test it: \"Adhan not working?\" › \"Test the adhan in a minute\", then close the app and turn off the screen.",
+    "If you don't hear it: open \"Adhan not working?\" from More or from the test result, and fix what appears in red.",
+    "Allow \"Alarms & reminders\", turn off battery saving for the app (\"Unrestricted\"), and follow the steps for your phone model.",
+    "Make sure \"Adhan or voice alert at each prayer time\" is on and the prayer's bell is on in Prayer Times.",
+    "Open the app once after restarting the phone so it schedules the adhan again."
    ],
    "keywords": [
     "الاذان مش شغال",
@@ -1425,6 +2305,15 @@
     "جرب الاذان",
     "البطارية"
    ],
+   "keywords_en": [
+    "adhan not working",
+    "no adhan",
+    "adhan late",
+    "azan not working",
+    "didn't hear adhan",
+    "battery",
+    "not working"
+   ],
    "route": "adhan_guide",
    "covers": [
     "more:الأذان لا يعمل؟",
@@ -1435,17 +2324,30 @@
    "id": "faq_notifications",
    "group": "faq",
    "title": "الإشعارات لا تصل",
+   "title_en": "Notifications Don't Arrive",
    "where": "إعدادات الهاتف › التطبيقات › سبيل",
+   "where_en": "Phone settings › Apps › Sabeel",
    "steps": [
     "إعدادات الهاتف › التطبيقات › سبيل › الإشعارات: اسمح بها كلها.",
     "البطارية › «غير مقيّد» حتى لا يوقف النظام التذكيرات.",
     "تأكد من تفعيل التذكير نفسه في الإعدادات › التنبيهات أو في مخطط اليوم."
+   ],
+   "steps_en": [
+    "Phone settings › Apps › Sabeel › Notifications: allow them all.",
+    "Battery › \"Unrestricted\" so the system doesn't stop the reminders.",
+    "Make sure the reminder itself is on in Settings › Notifications or in the Day Planner."
    ],
    "keywords": [
     "الاشعارات مش بتوصل",
     "الاشعارات لا تعمل",
     "مفيش اشعارات",
     "التذكير مش شغال"
+   ],
+   "keywords_en": [
+    "notifications not working",
+    "no notifications",
+    "reminders not arriving",
+    "not working"
    ],
    "route": "settings:التنبيهات",
    "covers": []
@@ -1454,11 +2356,18 @@
    "id": "faq_times",
    "group": "faq",
    "title": "المواقيت مختلفة عن مسجدي",
+   "title_en": "The Times Differ from My Mosque",
    "where": "الإعدادات › الموقع وطريقة الحساب",
+   "where_en": "Settings › Location and Calculation Method",
    "steps": [
     "تأكد أن المدينة صحيحة في الإعدادات › الموقع.",
     "اختر طريقة الحساب المعتمدة في بلدك، ومذهب العصر المناسب.",
     "إن بقي فرق دقائق ثابت فاضبطه في «تعديل المواقيت يدويًا»."
+   ],
+   "steps_en": [
+    "Make sure the city is correct in Settings › Location.",
+    "Choose the calculation method used in your country, and the right Asr madhab.",
+    "If a fixed difference of minutes remains, set it in \"Manual Time Adjustments\"."
    ],
    "keywords": [
     "المواقيت غلط",
@@ -1467,6 +2376,13 @@
     "الفجر بدري",
     "المواقيت غير صحيحة"
    ],
+   "keywords_en": [
+    "wrong times",
+    "times differ",
+    "prayer times wrong",
+    "different from mosque",
+    "inaccurate"
+   ],
    "route": "settings:طريقة الحساب",
    "covers": []
   },
@@ -1474,11 +2390,18 @@
    "id": "faq_offline",
    "group": "faq",
    "title": "ما الذي يعمل بدون إنترنت؟",
+   "title_en": "What Works Without the Internet?",
    "where": "التطبيق كله",
+   "where_en": "The whole app",
    "steps": [
     "بلا إنترنت: المواقيت والأذان والقبلة بالبوصلة، ونص القرآن والتفاسير، والأحاديث، والأذكار، والسيرة، والفقه، و«سبيل».",
     "تحتاج إنترنت: التلاوات وقصص الأنبياء والغزوات الصوتية والإذاعة والخرائط والمساجد القريبة.",
     "نزّل التلاوات من القرآن › الاستماع دون إنترنت، والغزوات والقصص من أيقونة التنزيل في صفحتها."
+   ],
+   "steps_en": [
+    "Offline: prayer times, the adhan, the Qibla compass, the Quran text and tafsirs, hadiths, adhkar, the Seerah, fiqh and Sabeel.",
+    "Needs the internet: recitations, the Prophets' stories and battles audio, the radio, maps and nearby mosques.",
+    "Download recitations from Quran › Listen offline, and the battles and stories from the download icon on their pages."
    ],
    "keywords": [
     "بدون نت",
@@ -1488,6 +2411,12 @@
     "offline",
     "التنزيل بدون نت"
    ],
+   "keywords_en": [
+    "offline",
+    "without internet",
+    "no internet",
+    "internet needed"
+   ],
    "route": "downloads",
    "covers": []
   },
@@ -1495,12 +2424,20 @@
    "id": "faq_planner_reminders",
    "group": "faq",
    "title": "تذكيرات مخطط اليوم",
+   "title_en": "Day Planner Reminders",
    "where": "مخطط اليوم › إعدادات المخطط",
+   "where_en": "Day Planner › Planner settings",
    "steps": [
     "عند إضافة مهمة اختر تذكيرها، أو «بلا تذكير».",
     "من «إعدادات المخطط» فعّل «تذكير بالمهام»، و«خطة يومك بعد الفجر»، و«ملخص يومك بعد العشاء».",
     "«ترحيل ما لم يُنجز إلى الغد» ينقل المهام غير المنجزة تلقائيًا.",
     "إن لم تصل التذكيرات فاسمح بالإشعارات وأوقف توفير البطارية للتطبيق."
+   ],
+   "steps_en": [
+    "When adding a task, choose its reminder, or \"No reminder\".",
+    "In \"Planner settings\" turn on \"Task reminders\", \"Your day's plan after Fajr\" and \"Your day's summary after Isha\".",
+    "\"Carry unfinished tasks over to tomorrow\" moves unfinished tasks automatically.",
+    "If the reminders don't arrive, allow notifications and turn off battery saving for the app."
    ],
    "keywords": [
     "تذكير المهام",
@@ -1509,6 +2446,11 @@
     "تذكير مهمة",
     "ملخص اليوم بعد العشاء"
    ],
+   "keywords_en": [
+    "planner reminders",
+    "task reminder",
+    "planner notification"
+   ],
    "route": "planner",
    "covers": []
   },
@@ -1516,11 +2458,18 @@
    "id": "faq_storage",
    "group": "faq",
    "title": "مساحة التنزيلات وحذفها",
+   "title_en": "Download Storage & Deleting It",
    "where": "القرآن › الاستماع دون إنترنت",
+   "where_en": "Quran › Listen offline",
    "steps": [
     "التلاوات: القرآن › الاستماع دون إنترنت › «حذف التلاوات المحفوظة».",
     "الغزوات: صفحة الغزوات › أيقونة التنزيل › حذف الغزوات المحفوظة.",
     "القصص: قصص الأنبياء › أيقونة التنزيل › حذف القصص المحفوظة."
+   ],
+   "steps_en": [
+    "Recitations: Quran › Listen offline › \"Delete the saved recitations\".",
+    "Battles: the battles page › download icon › Delete the saved battles.",
+    "Stories: Stories of the Prophets › download icon › Delete the saved stories."
    ],
    "keywords": [
     "المساحة",
@@ -1528,6 +2477,13 @@
     "الموبايل مليان",
     "مساحة التخزين",
     "امسح التلاوات"
+   ],
+   "keywords_en": [
+    "storage",
+    "space",
+    "delete downloads",
+    "free space",
+    "remove downloads"
    ],
    "route": "downloads",
    "covers": []

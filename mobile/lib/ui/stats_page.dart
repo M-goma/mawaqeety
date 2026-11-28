@@ -5,9 +5,10 @@ import '../main.dart';
 import '../services/tracker.dart';
 import 'planner_page.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
-const _weekDays = ['الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'];
-const _months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+List<String> get _weekDays => [tr.wdMon, tr.wdTue, tr.wdWed, tr.wdThu, tr.wdFri, tr.wdSat, tr.wdSun];
+List<String> get _months => [tr.mJan, tr.mFeb, tr.mMar, tr.mApr, tr.mMay, tr.mJun, tr.mJul, tr.mAug, tr.mSep, tr.mOct, tr.mNov, tr.mDec];
 
 /// Statistics to encourage completing each day: weekly completion, streaks, how prayers were prayed, the month.
 class StatsPage extends StatefulWidget {
@@ -31,12 +32,12 @@ class _StatsPageState extends State<StatsPage> {
         final total = dist.values.fold<int>(0, (a, b) => a + b);
         final theme = Theme.of(context);
         return Scaffold(
-          appBar: AppBar(title: const Text('إحصائياتي')),
+          appBar: AppBar(title: Text(tr.statsTitle)),
           body: ListView(padding: const EdgeInsets.fromLTRB(12, 4, 12, 24), children: [
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 6),
               child: SegmentedButton<bool>(
-                segments: const [ButtonSegment(value: false, label: Text('آخر ٧ أيام')), ButtonSegment(value: true, label: Text('هذا الشهر'))],
+                segments: [ButtonSegment(value: false, label: Text(tr.last7Days)), ButtonSegment(value: true, label: Text(tr.thisMonth))],
                 selected: {_month},
                 showSelectedIcon: false,
                 onSelectionChanged: (v) => setState(() => _month = v.first),
@@ -44,18 +45,18 @@ class _StatsPageState extends State<StatsPage> {
             ),
             // Streaks
             Row(children: [
-              _Streak('🔥', t.prayersStreak(today), 'أيام الصلوات الخمس'),
-              _Streak('🕌', t.fajrMosqueStreak(today), 'الفجر في المسجد'),
-              _Streak('☀️', t.morningStreak(today), 'أذكار الصباح'),
+              _Streak('🔥', t.prayersStreak(today), tr.fivePrayerDays),
+              _Streak('🕌', t.fajrMosqueStreak(today), tr.fajrInMosque),
+              _Streak('☀️', t.morningStreak(today), tr.morningAdhkar),
             ]),
             // Daily completion
             Card3D(
               child: Padding(
                 padding: const EdgeInsets.all(14),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  const Text('اكتمال الأيام', style: TextStyle(fontWeight: FontWeight.w700)),
+                  Text(tr.completeDays, style: TextStyle(fontWeight: FontWeight.w700)),
                   const SizedBox(height: 4),
-                  Text('الصلوات الخمس + أذكار الصباح والمساء + وردك من التسبيح', style: TextStyle(fontSize: 11.5, color: theme.hintColor)),
+                  Text(tr.completeDaysSub, style: TextStyle(fontSize: 11.5, color: theme.hintColor)),
                   const SizedBox(height: 10),
                   if (!_month)
                     SizedBox(
@@ -75,10 +76,10 @@ class _StatsPageState extends State<StatsPage> {
               child: Padding(
                 padding: const EdgeInsets.all(14),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('صلواتك المسجّلة (${Arabic.digits(total)} صلاة)', style: const TextStyle(fontWeight: FontWeight.w700)),
+                  Text(tr.loggedPrayers(Arabic.digits(total)), style: const TextStyle(fontWeight: FontWeight.w700)),
                   const SizedBox(height: 8),
                   if (total == 0)
-                    Text('سجّل صلواتك من شاشة المواقيت لتظهر هنا.', style: TextStyle(color: theme.hintColor))
+                    Text(tr.logPrayersHint, style: TextStyle(color: theme.hintColor))
                   else
                     for (final l in PrayerLog.values.skip(1))
                       Padding(
@@ -91,7 +92,7 @@ class _StatsPageState extends State<StatsPage> {
                               child: LinearProgressIndicator(value: dist[l]! / total, minHeight: 8, color: _color(l)),
                             ),
                           ),
-                          SizedBox(width: 44, child: Text('${Arabic.digits((dist[l]! * 100 / total).round())}٪', textAlign: TextAlign.end, style: const TextStyle(fontSize: 12.5))),
+                          SizedBox(width: 44, child: Text(tr.percentT(Arabic.digits((dist[l]! * 100 / total).round())), textAlign: TextAlign.end, style: const TextStyle(fontSize: 12.5))),
                         ]),
                       ),
                 ]),
@@ -102,8 +103,8 @@ class _StatsPageState extends State<StatsPage> {
             Card3D(
               child: ListTile(
                 leading: const Text('📿', style: TextStyle(fontSize: 24)),
-                title: Text('${Arabic.digits(t.tasbeehBetween(from, today))} تسبيحة'),
-                subtitle: Text(_month ? 'هذا الشهر' : 'آخر ٧ أيام'),
+                title: Text(tr.tasbeehCount(Arabic.digits(t.tasbeehBetween(from, today)))),
+                subtitle: Text(_month ? tr.thisMonth : tr.last7Days),
               ),
             ),
             Builder(builder: (context) {
@@ -117,13 +118,13 @@ class _StatsPageState extends State<StatsPage> {
                 child: Column(children: [
                   ListTile(
                     leading: const Text('✨', style: TextStyle(fontSize: 24)),
-                    title: Text('${Arabic.digits(sunan)} من ${Arabic.digits(days * Sunnah.values.length)} سنة'),
-                    subtitle: const Text('الرواتب والضحى والوتر'),
+                    title: Text(tr.sunanOf(Arabic.digits(sunan), Arabic.digits(days * Sunnah.values.length))),
+                    subtitle: Text(tr.sunanSub),
                   ),
                   ListTile(
                     leading: const Text('📖', style: TextStyle(fontSize: 24)),
                     title: Text(Arabic.pages(pages)),
-                    subtitle: const Text('قرأتها من المصحف'),
+                    subtitle: Text(tr.readFromMushaf),
                   ),
                 ]),
               );
@@ -136,7 +137,7 @@ class _StatsPageState extends State<StatsPage> {
                 style: TextStyle(color: AppColors.gold, height: 1.8),
               ),
             ),
-            Text('البيانات محفوظة على جهازك فقط، ولا تُرسل لأي مكان.', textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: theme.hintColor)),
+            Text(tr.statsPrivacy, textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: theme.hintColor)),
           ]),
         );
       },
@@ -171,7 +172,7 @@ class _Streak extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
             child: Column(children: [
               Text('$icon ${Arabic.digits(days)}', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700)),
-              Text(days == 1 ? 'يوم' : 'أيام متتالية', style: TextStyle(fontSize: 11, color: AppColors.gold)),
+              Text(days == 1 ? tr.dayWord : tr.daysInRow, style: TextStyle(fontSize: 11, color: AppColors.gold)),
               Text(label, textAlign: TextAlign.center, style: TextStyle(fontSize: 11.5, color: Theme.of(context).hintColor)),
             ]),
           ),
@@ -187,7 +188,7 @@ class _Bar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Expanded(
         child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
-          Text(value > 0 ? '${Arabic.digits((value * 100).round())}٪' : '', style: const TextStyle(fontSize: 10)),
+          Text(value > 0 ? tr.percent(Arabic.digits((value * 100).round())) : '', style: const TextStyle(fontSize: 10)),
           const SizedBox(height: 2),
           Container(
             height: 6 + 86 * value,

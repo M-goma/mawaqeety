@@ -3,9 +3,11 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import 'core/settings.dart';
+import 'data/sabeel_library.dart';
 import 'services/app_state.dart';
 import 'services/media_controls.dart';
 import 'ui/home_shell.dart';
+import 'l10n/l10n.dart';
 import 'ui/theme.dart';
 
 final app = AppState();
@@ -16,6 +18,7 @@ final navigatorKey = GlobalKey<NavigatorState>();
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('ar');
+  await initializeDateFormatting('en');
   runApp(const MawaqeetyApp());
   await MediaControls.init();
   await app.init();
@@ -37,16 +40,22 @@ class MawaqeetyApp extends StatelessWidget {
         final palette = paletteById(app.settings.palette);
         AppColors.current = palette;
         UiScale.size = app.settings.iconSize;
+        // Settings › Language: switch the strings now, then rebuild every widget (no restart needed).
+        if (Lang.set(app.settings.language)) {
+          SabeelLibrary.reset();
+          WidgetsBinding.instance.addPostFrameCallback((_) => Lang.rebuildAll());
+        }
         return MaterialApp(
           navigatorKey: navigatorKey,
-          title: 'سبيل – رفيق المسلم',
+          title: tr.appTitle,
           debugShowCheckedModeBanner: false,
           theme: buildTheme(Brightness.light, palette),
           darkTheme: buildTheme(Brightness.dark, palette),
           themeMode: mode,
-          locale: const Locale('ar'),
-          supportedLocales: const [Locale('ar'), Locale('en')],
+          locale: Lang.locale,
+          supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: const [
+            AppLocalizations.delegate,
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
@@ -71,8 +80,8 @@ class _Splash extends StatelessWidget {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             Image.asset('assets/images/logo.png', width: 96),
             const SizedBox(height: 16),
-            const Text('سبيل', style: TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.w700)),
-            Text('رفيق المسلم', style: TextStyle(color: AppColors.gold, fontSize: 15)),
+            Text(tr.appName, style: TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.w700)),
+            Text(tr.appTagline, style: TextStyle(color: AppColors.gold, fontSize: 15)),
           ]),
         ),
       );

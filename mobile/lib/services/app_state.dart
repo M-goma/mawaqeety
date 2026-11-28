@@ -34,6 +34,7 @@ import 'tracker.dart';
 import 'radio.dart';
 import 'recitation.dart';
 import 'widget_service.dart';
+import '../l10n/l10n.dart';
 
 class PrayerStatus {
   final Prayer? current;
@@ -72,15 +73,22 @@ class AppState extends ChangeNotifier {
   Timer? _ticker;
   String? _lastAutoAdhan;
 
-  static const hijriMonths = [
+  static const hijriMonthsAr = [
     'محرم', 'صفر', 'ربيع الأول', 'ربيع الآخر', 'جمادى الأولى', 'جمادى الآخرة',
     'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة',
   ];
+
+  /// Hijri month names in the interface language (Muharram, Safar, Rabi' al-Awwal…).
+  static List<String> get hijriMonths => [
+        tr.hMuharram, tr.hSafar, tr.hRabi1, tr.hRabi2, tr.hJumada1, tr.hJumada2,
+        tr.hRajab, tr.hShaban, tr.ramadan, tr.hShawwal, tr.hDhulQadah, tr.hDhulHijjah,
+      ];
 
   Future<void> init() async {
     tzdata.initializeTimeZones();
     _prefs = await SharedPreferences.getInstance();
     settings = Settings.fromJsonString(_prefs.getString(_key));
+    Lang.set(settings.language);
     await repo.load();
     await downloads.init();
     await mushaf.load();
@@ -193,6 +201,7 @@ class AppState extends ChangeNotifier {
       final j = jsonDecode(text) as Map<String, dynamic>;
       if (j['app'] != 'sabeel' || j['settings'] is! Map) return false;
       settings = Settings.fromJsonString(jsonEncode(j['settings']));
+      Lang.set(settings.language);
       await _prefs.setString(_key, settings.toJsonString());
       await tracker.importJson((j['tracker'] ?? <String, dynamic>{}) as Map<String, dynamic>);
       if (j['hifz'] is Map) await hifz.importJson((j['hifz'] as Map).cast<String, dynamic>());
@@ -298,7 +307,7 @@ class AppState extends ChangeNotifier {
         _ => 0,
       };
 
-  String get hadithSlotName => const ['الفجر', 'الظهر', 'العصر', 'المغرب', 'العشاء'][hadithSlot];
+  String get hadithSlotName => [tr.fajr, tr.dhuhr, tr.asr, tr.maghrib, tr.isha][hadithSlot];
 
   PrayerStatus status() {
     final t = today;
@@ -334,7 +343,7 @@ class AppState extends ChangeNotifier {
   String hijri(DateTime date) {
     try {
       final h = HijriCalendar.fromDate(date.add(Duration(days: settings.hijriAdjust)));
-      return '${h.hDay} ${hijriMonths[h.hMonth - 1]} ${h.hYear} هـ';
+      return tr.hijriDate(h.hDay, hijriMonths[h.hMonth - 1], h.hYear);
     } catch (_) {
       return '';
     }
@@ -522,10 +531,10 @@ class AppState extends ChangeNotifier {
   // ---------------- location ----------------
   Future<String?> detectLocation() async {
     try {
-      if (!await Geolocator.isLocationServiceEnabled()) return 'خدمة الموقع متوقفة في الجهاز';
+      if (!await Geolocator.isLocationServiceEnabled()) return tr.locationOff;
       var perm = await Geolocator.checkPermission();
       if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
-      if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) return 'لم يتم السماح بالوصول للموقع';
+      if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) return tr.locationDenied;
       final pos = await Geolocator.getCurrentPosition(
           locationSettings: const LocationSettings(accuracy: LocationAccuracy.low, timeLimit: Duration(seconds: 20)));
       final near = repo.nearestCity(pos.latitude, pos.longitude);
@@ -535,7 +544,7 @@ class AppState extends ChangeNotifier {
           lat: pos.latitude, lng: pos.longitude, tz: tzId));
       return null;
     } catch (e) {
-      return 'تعذّر تحديد الموقع';
+      return tr.locationFailed;
     }
   }
 

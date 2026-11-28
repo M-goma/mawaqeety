@@ -5,6 +5,7 @@ import '../data/asma.dart';
 import '../main.dart';
 import 'share_card.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 /// Index of the name of the day (a different one each day).
 int asmaOfDay(DateTime d) => DateTime.utc(d.year, d.month, d.day).millisecondsSinceEpoch ~/ 86400000 % asmaAlHusna.length;
@@ -29,15 +30,15 @@ class _AsmaPageState extends State<AsmaPage> {
         if (q.isEmpty || Arabic.normalize(asmaAlHusna[i].$1).contains(q) || Arabic.normalize(asmaAlHusna[i].$2).contains(q)) i,
     ];
     return Scaffold(
-      appBar: AppBar(title: const Text('أسماء الله الحسنى')),
-      body: CustomScrollView(slivers: [
+      appBar: AppBar(title: Text(tr.asmaTitle)),
+      body: ArabicContent(note: true, child: CustomScrollView(slivers: [
         SliverToBoxAdapter(
           child: Container(
             margin: const EdgeInsets.fromLTRB(16, 8, 16, 6),
             padding: const EdgeInsets.all(18),
             decoration: hero3D(radius: 22),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('اسم اليوم', style: TextStyle(color: AppColors.heroText, fontSize: 14)),
+              Text(tr.nameOfDay, style: TextStyle(color: AppColors.heroText, fontSize: 14)),
               Text(dn, style: const TextStyle(fontFamily: 'AmiriQuran', color: Colors.white, fontSize: 36, height: 1.6)),
               Text(dm, style: TextStyle(color: AppColors.goldLight, fontSize: 14.5, height: 1.6)),
             ]),
@@ -49,7 +50,7 @@ class _AsmaPageState extends State<AsmaPage> {
             child: TextField(
               onChanged: (v) => setState(() => _q = v),
               decoration: InputDecoration(
-                hintText: 'ابحث عن اسم أو معنى',
+                hintText: tr.searchNameMeaning,
                 prefixIcon: const Icon(Icons.search),
                 isDense: true,
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
@@ -88,13 +89,12 @@ class _AsmaPageState extends State<AsmaPage> {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
             child: Text(
-              '«إن لله تسعةً وتسعين اسمًا، مائةً إلا واحدًا، من أحصاها دخل الجنة» — صحيح البخاري ٢٧٣٦، صحيح مسلم ٢٦٧٧.\n'
-              'هذا السرد هو المشهور في جامع الترمذي، وفي تعيين الأسماء فيه خلاف بين العلماء. والأسماء المتقابلة (القابض الباسط، الخافض الرافع، المعز المذل، الضار النافع، المعطي المانع) تُذكر مقترنة. المعاني مختصرة من شروح أهل العلم كما في موقعَي الإسلام سؤال وجواب وابن باز.',
+              tr.asmaNote,
               style: TextStyle(fontSize: 12, color: theme.hintColor, height: 1.7),
             ),
           ),
         ),
-      ]),
+      ])),
     );
   }
 
@@ -113,14 +113,14 @@ class _AsmaPageState extends State<AsmaPage> {
           if (disputed)
             Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: Text('مما اختلف العلماء في عدّه من الأسماء، والمعنى ثابت لله تعالى',
+              child: Text(tr.asmaDisputed,
                   textAlign: TextAlign.center, style: TextStyle(fontSize: 12.5, color: Theme.of(c).hintColor)),
             ),
           const SizedBox(height: 14),
           OutlinedButton.icon(
             icon: const Icon(Icons.share_outlined),
-            label: const Text('مشاركة كصورة'),
-            onPressed: () => shareAsImage(context, text: n, ref: m, title: 'من أسماء الله الحسنى'),
+            label: Text(tr.shareAsImage),
+            onPressed: () => shareAsImage(context, text: n, ref: m, title: tr.fromAsma),
           ),
         ]),
       ),

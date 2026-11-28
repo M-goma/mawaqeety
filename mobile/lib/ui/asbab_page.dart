@@ -6,27 +6,25 @@ import '../data/repository.dart';
 import '../main.dart';
 import 'hadith_page.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
-const _note = 'اقتصرنا هنا على روايات صحيحَي البخاري ومسلم التي تصرّح بأن الآية نزلت في واقعة بعينها '
-    '(«فنزلت»، «فأنزل الله»، «نزلت في…») وتذكر الآية نفسها. وقد يصحّ للآية سبب آخر في غير الصحيحين، '
-    'وقد تتعدد أسباب الآية الواحدة، ويرى بعض العلماء أن قول الصحابي «نزلت في كذا» قد يُراد به التفسير لا السبب. '
-    'وتصنيف السور إلى مكية ومدنية على ما في مصحف المدينة النبوية (مجمع الملك فهد)، وفي بعض السور خلاف بين العلماء.';
+String get _note => tr.asbabMethodNote;
 
 enum _Filter { all, meccan, medinan, asbab }
 
 String _ayat(int n) {
-  if (n == 1) return 'آية واحدة';
-  if (n == 2) return 'آيتان';
-  return n % 100 >= 3 && n % 100 <= 10 ? '${Arabic.digits(n)} آيات' : '${Arabic.digits(n)} آية';
+  if (n == 1) return tr.ayahOne;
+  if (n == 2) return tr.ayahTwo;
+  return n % 100 >= 3 && n % 100 <= 10 ? tr.ayatFew(Arabic.digits(n)) : tr.ayatMany(Arabic.digits(n));
 }
 
 String _narrations(int n) {
-  if (n == 1) return 'رواية واحدة';
-  if (n == 2) return 'روايتان';
-  return n >= 3 && n <= 10 ? '${Arabic.digits(n)} روايات' : '${Arabic.digits(n)} رواية';
+  if (n == 1) return tr.narrationOne;
+  if (n == 2) return tr.narrationTwo;
+  return n >= 3 && n <= 10 ? tr.narrationsFew(Arabic.digits(n)) : tr.narrationsMany(Arabic.digits(n));
 }
 
-String _type(Surah s) => s.meccan ? 'مكية' : 'مدنية';
+String _type(Surah s) => s.meccan ? tr.meccan : tr.medinan;
 
 Widget _typeBadge(Surah s) {
   final c = s.meccan ? AppColors.gold : AppColors.emerald;
@@ -54,7 +52,7 @@ class _AsbabPageState extends State<AsbabPage> {
     final surahs = app.repo.surahs;
     final meccan = surahs.where((s) => s.meccan).length;
     return Scaffold(
-      appBar: AppBar(title: const Text('أسباب النزول والمكي والمدني')),
+      appBar: AppBar(title: Text(tr.asbabFullTitle)),
       body: FutureBuilder(
         future: _future,
         builder: (context, snap) {
@@ -73,25 +71,25 @@ class _AsbabPageState extends State<AsbabPage> {
               decoration: hero3D(radius: 20),
               child: Column(children: [
                 Row(children: [
-                  _count(Arabic.digits(meccan), 'سورة مكية'),
+                  _count(Arabic.digits(meccan), tr.meccanSurah),
                   Container(width: 1, height: 40, color: Colors.white24),
-                  _count(Arabic.digits(surahs.length - meccan), 'سورة مدنية'),
+                  _count(Arabic.digits(surahs.length - meccan), tr.medinanSurah),
                   Container(width: 1, height: 40, color: Colors.white24),
-                  _count(Arabic.digits(a.all.length), 'رواية صحيحة'),
+                  _count(Arabic.digits(a.all.length), tr.sahihNarration),
                 ]),
                 const SizedBox(height: 10),
-                Text('أسباب نزول من صحيحَي البخاري ومسلم في ${Arabic.digits(a.surahs.length)} سورة',
+                Text(tr.asbabHeader(Arabic.digits(a.surahs.length)),
                     textAlign: TextAlign.center, style: TextStyle(color: AppColors.heroText, fontSize: 12.5)),
               ]),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 2, 16, 6),
               child: Wrap(spacing: 8, runSpacing: 6, children: [
-                for (final (f, label) in const [
-                  (_Filter.all, 'الكل'),
-                  (_Filter.meccan, 'مكية'),
-                  (_Filter.medinan, 'مدنية'),
-                  (_Filter.asbab, 'فيها سبب نزول صحيح'),
+                for (final (f, label) in [
+                  (_Filter.all, tr.all),
+                  (_Filter.meccan, tr.meccan),
+                  (_Filter.medinan, tr.medinan),
+                  (_Filter.asbab, tr.hasSabab),
                 ])
                   ChoiceChip(label: Text(label), selected: _filter == f, onSelected: (_) => setState(() => _filter = f)),
               ]),
@@ -125,11 +123,11 @@ class _AsbabPageState extends State<AsbabPage> {
           child: Text(Arabic.digits(s.number), style: TextStyle(fontSize: 13, color: AppColors.emerald, fontWeight: FontWeight.w700)),
         ),
         title: Row(children: [
-          Flexible(child: Text('سورة ${s.name}', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16))),
+          Flexible(child: Text(tr.surahName(s.name), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16))),
           const SizedBox(width: 8),
           _typeBadge(s),
         ]),
-        subtitle: Text(list.isEmpty ? _ayat(s.verses.length) : '${_ayat(s.verses.length)} • ${_narrations(list.length)} في سبب النزول'),
+        subtitle: Text(list.isEmpty ? _ayat(s.verses.length) : tr.asbabSurahInfo(_ayat(s.verses.length), _narrations(list.length))),
         trailing: Row(mainAxisSize: MainAxisSize.min, children: [
           if (list.isNotEmpty) Icon(Icons.auto_stories, size: 18, color: AppColors.gold),
           const Icon(Icons.chevron_left),
@@ -155,19 +153,19 @@ class SurahAsbabPage extends StatelessWidget {
       (groups[(s.from, s.to)] ??= []).add(s);
     }
     return Scaffold(
-      appBar: AppBar(title: Text('سورة ${surah.name}')),
-      body: ListView(padding: const EdgeInsets.fromLTRB(0, 6, 0, 24), children: [
+      appBar: AppBar(title: Text(tr.surahName(surah.name))),
+      body: ArabicContent(note: true, child: ListView(padding: const EdgeInsets.fromLTRB(0, 6, 0, 24), children: [
         Container(
           margin: const EdgeInsets.fromLTRB(16, 4, 16, 8),
           padding: const EdgeInsets.all(18),
           decoration: hero3D(radius: 22),
           child: Column(children: [
-            Text('سورة ${surah.name}', style: const TextStyle(fontFamily: 'AmiriQuran', color: Colors.white, fontSize: 26, height: 1.8)),
+            Text(tr.surahName(surah.name), style: const TextStyle(fontFamily: 'AmiriQuran', color: Colors.white, fontSize: 26, height: 1.8)),
             const SizedBox(height: 4),
-            Text('${surah.meccan ? 'مكية' : 'مدنية'} • ${_ayat(surah.verses.length)} • ترتيبها في المصحف ${Arabic.digits(surah.number)}',
+            Text(tr.asbabSurahInfo2(surah.meccan ? tr.meccan : tr.medinan, _ayat(surah.verses.length), Arabic.digits(surah.number)),
                 textAlign: TextAlign.center, style: TextStyle(color: AppColors.goldLight, fontWeight: FontWeight.w600)),
             const SizedBox(height: 6),
-            Text(asbab.isEmpty ? 'لا رواية فيها في الصحيحين ضمن ما جُمع هنا' : '${_narrations(asbab.length)} في سبب النزول من الصحيحين',
+            Text(asbab.isEmpty ? tr.noSababHere : tr.asbabCountSahihayn(_narrations(asbab.length)),
                 style: TextStyle(color: AppColors.heroText, fontSize: 13)),
           ]),
         ),
@@ -175,8 +173,7 @@ class SurahAsbabPage extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 16, 24, 8),
             child: Text(
-              'لم نجد في صحيحَي البخاري ومسلم رواية تصرّح بسبب نزول آية من هذه السورة وتذكرها. '
-              'ولا يعني ذلك أنه لا سبب لها؛ فأكثر القرآن نزل ابتداءً، وقد يصح السبب في غير الصحيحين.',
+              tr.noSababNote,
               textAlign: TextAlign.center,
               style: TextStyle(height: 1.9, color: hint),
             ),
@@ -186,7 +183,7 @@ class SurahAsbabPage extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
           child: Text(_note, textAlign: TextAlign.center, style: TextStyle(fontSize: 12, height: 1.7, color: hint)),
         ),
-      ]),
+      ])),
     );
   }
 
@@ -222,7 +219,7 @@ class SurahAsbabPage extends StatelessWidget {
               TextButton.icon(
                 style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
                 icon: const Icon(Icons.menu_book, size: 18),
-                label: const Text('الحديث كاملًا'),
+                label: Text(tr.fullHadith),
                 onPressed: () => _openHadith(context, s),
               ),
             ]),
@@ -240,7 +237,7 @@ class SurahAsbabPage extends StatelessWidget {
       MaterialPageRoute(
         builder: (_) => Scaffold(
           appBar: AppBar(title: Text(s.ref)),
-          body: ListView(padding: const EdgeInsets.only(top: 6, bottom: 20), children: [HadithCard(h)]),
+          body: ArabicContent(note: true, child: ListView(padding: const EdgeInsets.only(top: 6, bottom: 20), children: [HadithCard(h)])),
         ),
       ),
     );

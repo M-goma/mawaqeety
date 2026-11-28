@@ -7,6 +7,7 @@ import '../core/arabic.dart';
 import '../core/prayer_calculator.dart';
 import '../main.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 /// «جرّب الأذان بعد دقيقة»: schedules one test alert through the same path as a real prayer, counts down, then asks
 /// «هل سمعت الأذان؟» (when the time has passed, or when the user comes back to the app) and opens the
@@ -34,18 +35,18 @@ class AdhanTest with WidgetsBindingObserver {
     final messenger = ScaffoldMessenger.of(context);
     final android = !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
     if (!app.settings.adhanEnabled) {
-      messenger.showSnackBar(const SnackBar(content: Text('فعّل «الأذان أو التنبيه الصوتي في وقت كل صلاة» أولًا، ثم جرّب')));
+      messenger.showSnackBar(SnackBar(content: Text(tr.enableAdhanFirst)));
       return;
     }
     messenger.hideCurrentSnackBar();
-    messenger.showSnackBar(const SnackBar(content: Text('جارٍ تجهيز الاختبار…'), duration: Duration(seconds: 20)));
+    messenger.showSnackBar(SnackBar(content: Text(tr.preparingTest), duration: Duration(seconds: 20)));
     final at = await app.notifications.scheduleTest(app, prayer, after: delay);
     _at = at;
     messenger.hideCurrentSnackBar();
     messenger.showSnackBar(SnackBar(
       duration: at.difference(DateTime.now()) + const Duration(seconds: 2),
       content: _Countdown(at: at, android: android),
-      action: SnackBarAction(label: 'إخفاء', onPressed: messenger.hideCurrentSnackBar),
+      action: SnackBarAction(label: tr.hide, onPressed: messenger.hideCurrentSnackBar),
     ));
     if (!_observing) {
       WidgetsBinding.instance.addObserver(this);
@@ -75,11 +76,11 @@ class AdhanTest with WidgetsBindingObserver {
     final heard = await showDialog<bool>(
       context: ctx,
       builder: (c) => AlertDialog(
-        title: const Text('هل سمعت الأذان؟'),
-        content: const Text('إن لم يعمل في وقته والتطبيق مغلق والشاشة مطفأة، فغالبًا يوقفه نظام توفير البطارية في هاتفك.'),
+        title: Text(tr.didYouHear),
+        content: Text(tr.didYouHearSub),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('لا')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('نعم')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr.no)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(tr.yes)),
         ],
       ),
     );
@@ -87,7 +88,7 @@ class AdhanTest with WidgetsBindingObserver {
     final ctx2 = navigatorKey.currentContext;
     if (heard == null || ctx2 == null || !ctx2.mounted) return;
     if (heard) {
-      ScaffoldMessenger.of(ctx2).showSnackBar(const SnackBar(content: Text('الحمد لله، الأذان يعمل على هاتفك ✓')));
+      ScaffoldMessenger.of(ctx2).showSnackBar(SnackBar(content: Text(tr.adhanWorks)));
     } else {
       unawaited(Navigator.push(ctx2, MaterialPageRoute(builder: (_) => const BatteryGuidePage())));
     }
@@ -127,9 +128,9 @@ class _CountdownState extends State<_Countdown> {
         child: Text(
           left > 0
               ? (widget.android
-                  ? 'سيعمل الاختبار خلال ${Arabic.digits(left)} ثانية — أغلق التطبيق وأطفئ الشاشة'
-                  : 'سيعمل الاختبار خلال ${Arabic.digits(left)} ثانية')
-              : 'حان وقت الاختبار…',
+                  ? tr.testInClose(Arabic.digits(left))
+                  : tr.testIn(Arabic.digits(left)))
+              : tr.testNow,
         ),
       ),
     ]);
@@ -144,13 +145,13 @@ class AdhanTestTile extends StatelessWidget {
     final voice = app.settings.adhanMode == 'voice';
     return ListTile(
       leading: Tile3D(size: 40, gold: true, child: Icon(Icons.alarm_on, color: AppColors.current.bg, size: 22)),
-      title: const Text('جرّب الأذان بعد دقيقة', style: TextStyle(fontWeight: FontWeight.w700)),
+      title: Text(tr.testAdhan, style: TextStyle(fontWeight: FontWeight.w700)),
       subtitle: Text(
         voice
-            ? 'تنبيه «حان الآن موعد صلاة ${AdhanTest.prayer.nameAr}» بإعداداتك الحالية، كما في وقت الصلاة تمامًا'
+            ? tr.testVoiceSub(AdhanTest.prayer.nameAr)
             : (!kIsWeb && defaultTargetPlatform == TargetPlatform.android
-                ? 'الأذان بإعداداتك الحالية (الصامت والقلب وزر التشغيل)، كما في وقت الصلاة تمامًا'
-                : 'الأذان بإعداداتك الحالية، كما في وقت الصلاة تمامًا'),
+                ? tr.testAdhanSubAndroid
+                : tr.testAdhanSub),
         style: const TextStyle(fontSize: 12),
       ),
       trailing: const Icon(Icons.play_circle_outline),
@@ -167,38 +168,38 @@ class _Brand {
   const _Brand(this.key, this.name, this.steps, {this.autostart});
 }
 
-const _brands = <_Brand>[
-  _Brand('samsung', 'سامسونج Samsung', [
-    'الإعدادات ← التطبيقات ← سبيل ← البطارية ← اختر «غير مقيّد» (Unrestricted).',
-    'الإعدادات ← العناية بالجهاز ← البطارية ← حدود استخدام الخلفية: أزل سبيل من «التطبيقات الخاملة» و«الخاملة بعمق»، وأضفه إلى «تطبيقات لا تدخل في وضع السكون أبدًا».',
-    'أوقف «وضع السكون للتطبيقات غير المستخدمة» إن وُجد.',
-  ], autostart: 'افتح إعدادات البطارية في سامسونج'),
-  _Brand('xiaomi', 'شاومي Xiaomi / ريدمي Redmi / بوكو POCO', [
-    'الإعدادات ← التطبيقات ← إدارة التطبيقات ← سبيل ← فعّل «التشغيل التلقائي» (Autostart).',
-    'في الصفحة نفسها: توفير البطارية ← اختر «بلا قيود» (No restrictions).',
-    'الأذونات الأخرى: اسمح بـ«عرض النوافذ المنبثقة أثناء التشغيل في الخلفية» و«شاشة القفل».',
-    'افتح التطبيقات الأخيرة واسحب بطاقة سبيل للأسفل لقفلها 🔒 حتى لا يغلقها النظام.',
-  ], autostart: 'افتح صفحة التشغيل التلقائي'),
-  _Brand('oppo', 'أوبو OPPO / ريلمي realme', [
-    'الإعدادات ← التطبيقات ← إدارة التطبيقات ← سبيل ← استخدام البطارية: فعّل «السماح بالنشاط في الخلفية» و«السماح بالتشغيل التلقائي».',
-    'الإعدادات ← البطارية ← المزيد من الإعدادات: أوقف «تحسين وضع الاستعداد» إن أمكن.',
-    'اقفل سبيل في التطبيقات الأخيرة 🔒.',
-  ], autostart: 'افتح صفحة التشغيل التلقائي'),
-  _Brand('vivo', 'فيفو vivo / iQOO', [
-    'الإعدادات ← البطارية ← استهلاك الطاقة في الخلفية: اختر سبيل ← «السماح باستهلاك عالٍ في الخلفية».',
-    'iManager ← إدارة التطبيقات ← التشغيل التلقائي: فعّل سبيل.',
-    'اقفل سبيل في التطبيقات الأخيرة 🔒.',
-  ], autostart: 'افتح صفحة التشغيل في الخلفية'),
-  _Brand('huawei', 'هواوي Huawei / أونر Honor', [
-    'الإعدادات ← البطارية ← تشغيل التطبيقات (App launch) ← سبيل: أوقف «الإدارة التلقائية».',
-    'في النافذة التي تظهر فعّل الثلاثة: التشغيل التلقائي، والتشغيل الثانوي، والتشغيل في الخلفية.',
-    'اقفل سبيل في التطبيقات الأخيرة 🔒.',
-  ], autostart: 'افتح صفحة تشغيل التطبيقات'),
-  _Brand('oneplus', 'ون بلس OnePlus', [
-    'الإعدادات ← البطارية ← تحسين البطارية ← كل التطبيقات ← سبيل ← «عدم التحسين».',
-    'الإعدادات ← التطبيقات ← سبيل ← استخدام البطارية: فعّل «السماح بالنشاط في الخلفية».',
-    'اقفل سبيل في التطبيقات الأخيرة 🔒.',
-  ], autostart: 'افتح صفحة التشغيل التلقائي'),
+List<_Brand> get _brands => <_Brand>[
+  _Brand('samsung', tr.brandSamsung, [
+    tr.samsung1,
+    tr.samsung2,
+    tr.samsung3,
+  ], autostart: tr.samsungOpen),
+  _Brand('xiaomi', tr.brandXiaomi, [
+    tr.xiaomi1,
+    tr.xiaomi2,
+    tr.xiaomi3,
+    tr.xiaomi4,
+  ], autostart: tr.openAutostart),
+  _Brand('oppo', tr.brandOppo, [
+    tr.oppo1,
+    tr.oppo2,
+    tr.lockRecent,
+  ], autostart: tr.openAutostart),
+  _Brand('vivo', tr.brandVivo, [
+    tr.vivo1,
+    tr.vivo2,
+    tr.lockRecent,
+  ], autostart: tr.openBackgroundPage),
+  _Brand('huawei', tr.brandHuawei, [
+    tr.huawei1,
+    tr.huawei2,
+    tr.lockRecent,
+  ], autostart: tr.openAppLaunch),
+  _Brand('oneplus', tr.brandOneplus, [
+    tr.oneplus1,
+    tr.oneplus2,
+    tr.lockRecent,
+  ], autostart: tr.openAutostart),
 ];
 
 /// The maker of this phone as one of [_brands]' keys (null when unknown or another maker).
@@ -266,7 +267,7 @@ class _BatteryGuidePageState extends State<BatteryGuidePage> with WidgetsBinding
   Future<void> _open(String page, {String? brand}) async {
     final ok = await app.notifications.openSystemSettings(page, brand: brand);
     if (!ok && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('افتح إعدادات الهاتف يدويًا واتبع الخطوات')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr.openSettingsManually)));
     }
   }
 
@@ -281,8 +282,8 @@ class _BatteryGuidePageState extends State<BatteryGuidePage> with WidgetsBinding
       builder: (context, _) {
         final s = app.settings;
         return Scaffold(
-          appBar: AppBar(title: const Text('الأذان لا يعمل؟'), actions: [
-            IconButton(tooltip: 'إعادة الفحص', icon: const Icon(Icons.refresh), onPressed: _check),
+          appBar: AppBar(title: Text(tr.batteryTitle), actions: [
+            IconButton(tooltip: tr.recheck, icon: const Icon(Icons.refresh), onPressed: _check),
           ]),
           body: ListView(padding: const EdgeInsets.only(bottom: 28), children: [
             Container(
@@ -294,11 +295,11 @@ class _BatteryGuidePageState extends State<BatteryGuidePage> with WidgetsBinding
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    const Text('البطارية والأذونات',
+                    Text(tr.batteryPermissions,
                         style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700)),
                     const SizedBox(height: 4),
                     Text(
-                      'أنظمة توفير البطارية قد توقف الأذان والتطبيق مغلق. افحص ما يلي، ثم جرّب الأذان مرة أخرى.',
+                      tr.batteryIntro,
                       style: TextStyle(color: AppColors.goldLight, fontSize: 12.5, height: 1.5),
                     ),
                   ]),
@@ -306,70 +307,69 @@ class _BatteryGuidePageState extends State<BatteryGuidePage> with WidgetsBinding
               ]),
             ),
             Card3D(child: const AdhanTestTile()),
-            _header(context, 'الفحص', Icons.fact_check_outlined),
+            _header(context, tr.check, Icons.fact_check_outlined),
             Card3D(
               child: Column(children: [
                 _status(
                   context,
-                  title: 'الأذان مفعّل في التطبيق',
+                  title: tr.adhanEnabledInApp,
                   ok: s.adhanEnabled,
-                  help: 'الإعدادات ← الأذان ← «الأذان أو التنبيه الصوتي في وقت كل صلاة».',
-                  action: s.adhanEnabled ? null : ('فعّل', () => app.update((x) => x.adhanEnabled = true)),
+                  help: tr.adhanEnabledHow,
+                  action: s.adhanEnabled ? null : (tr.enable, () => app.update((x) => x.adhanEnabled = true)),
                 ),
                 _status(
                   context,
-                  title: 'الإشعارات مسموحة',
+                  title: tr.notificationsAllowed,
                   ok: _notes,
-                  help: 'بدونها لا يظهر إشعار الأذان ولا زر إيقافه.',
-                  action: _android ? ('افتح', () => _open('notifications')) : null,
+                  help: tr.notificationsWhy,
+                  action: _android ? (tr.open, () => _open('notifications')) : null,
                 ),
                 _status(
                   context,
-                  title: 'المنبّهات والتذكيرات (في الدقيقة نفسها)',
+                  title: tr.exactAlarms,
                   ok: _exact,
-                  help: 'بدونها قد يتأخر الأذان دقائق أو يمنعه النظام.',
-                  action: _android && _exact != true ? ('اسمح', app.notifications.requestExactAlarms) : null,
+                  help: tr.exactAlarmsWhy,
+                  action: _android && _exact != true ? (tr.allow, app.notifications.requestExactAlarms) : null,
                 ),
                 _status(
                   context,
-                  title: 'البطارية: بلا قيود (بدون تحسين)',
+                  title: tr.batteryUnrestricted,
                   ok: _battery,
-                  help: 'في الصفحة التي تفتح: اختر «كل التطبيقات» ثم سبيل ← «عدم التحسين» أو «غير مقيّد».',
-                  action: _android ? ('افتح', () => _open('battery')) : null,
+                  help: tr.batteryUnrestrictedHow,
+                  action: _android ? (tr.open, () => _open('battery')) : null,
                 ),
                 _status(
                   context,
-                  title: 'الأذان والهاتف صامت',
+                  title: tr.adhanWhenSilent,
                   ok: s.adhanSilent,
-                  okText: 'مفعّل',
-                  badText: 'متوقف',
+                  okText: tr.on,
+                  badText: tr.off,
                   help: s.adhanSilent
-                      ? 'يعمل بصوت المنبّه: تأكد أن مستوى «المنبّه» في إعدادات الصوت ليس صفرًا.'
-                      : 'في الوضع الصامت أو الاهتزاز يظهر الإشعار فقط دون صوت.',
-                  action: s.adhanSilent ? null : ('فعّل', () => app.update((x) => x.adhanSilent = true)),
+                      ? tr.adhanSilentOnHint
+                      : tr.adhanSilentOffHint,
+                  action: s.adhanSilent ? null : (tr.enable, () => app.update((x) => x.adhanSilent = true)),
                 ),
                 if (_android && _maker.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                    child: Text('هاتفك: $_maker $_model', textDirection: TextDirection.ltr,
+                    child: Text(tr.yourPhone(_maker, _model), textDirection: TextDirection.ltr,
                         style: TextStyle(fontSize: 12, color: theme.hintColor)),
                   ),
               ]),
             ),
-            _header(context, mine.isEmpty ? 'خطوات حسب نوع الهاتف' : 'خطوات هاتفك', Icons.phone_android),
+            _header(context, mine.isEmpty ? tr.stepsByPhone : tr.stepsForYourPhone, Icons.phone_android),
             for (final b in mine) _brandCard(context, b, expanded: true),
             if (mine.isEmpty)
               Card3D(
                 child: Padding(
                   padding: const EdgeInsets.all(14),
                   child: Text(
-                    'معظم الهواتف: الإعدادات ← التطبيقات ← سبيل ← البطارية ← «غير مقيّد». '
-                    'وإن كان هاتفك من الأنواع التالية فاتبع خطواته أيضًا.',
+                    tr.mostPhones,
                     style: const TextStyle(fontSize: 13, height: 1.6),
                   ),
                 ),
               ),
-            if (mine.isNotEmpty) _header(context, 'أنواع أخرى', Icons.devices_other),
+            if (mine.isNotEmpty) _header(context, tr.otherModels, Icons.devices_other),
             for (final b in others) _brandCard(context, b, expanded: false),
             Card3D(
               margin: const EdgeInsets.fromLTRB(16, 12, 16, 6),
@@ -378,10 +378,9 @@ class _BatteryGuidePageState extends State<BatteryGuidePage> with WidgetsBinding
                 child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Icon(Icons.info_outline, color: AppColors.gold),
                   const SizedBox(width: 10),
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      'هذه الإعدادات نفسها تُصلح أيضًا تذكيرات «مخطط اليوم» والتنبيه الصوتي «اقتربت صلاة…»، '
-                      'لأنها تعمل بمنبّهات الأذان نفسها. بعد ضبطها اضغط «جرّب الأذان بعد دقيقة» وأغلق التطبيق وأطفئ الشاشة.',
+                      tr.batteryFooter,
                       style: TextStyle(fontSize: 13, height: 1.6),
                     ),
                   ),
@@ -408,15 +407,17 @@ class _BatteryGuidePageState extends State<BatteryGuidePage> with WidgetsBinding
       required bool? ok,
       required String help,
       (String, VoidCallback)? action,
-      String okText = 'جاهز',
-      String badText = 'يحتاج ضبطًا'}) {
+      String? okText,
+      String? badText}) {
+    okText ??= tr.ready;
+    badText ??= tr.needsSetup;
     final hint = Theme.of(context).hintColor;
     final color = ok == null ? hint : (ok ? Colors.green.shade500 : Colors.orange.shade700);
     return ListTile(
       leading: Icon(ok == null ? Icons.help_outline : (ok ? Icons.check_circle : Icons.warning_amber_rounded), color: color, size: 28),
       title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
       subtitle: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(ok == null ? 'لا يمكن فحصه على هذا الجهاز' : (ok ? okText : badText),
+        Text(ok == null ? tr.cannotCheck : (ok ? okText : badText),
             style: TextStyle(color: color, fontWeight: FontWeight.w700, fontSize: 12.5)),
         Text(help, style: TextStyle(fontSize: 12, color: hint, height: 1.5)),
       ]),
@@ -450,7 +451,7 @@ class _BatteryGuidePageState extends State<BatteryGuidePage> with WidgetsBinding
               Wrap(spacing: 8, runSpacing: 8, children: [
                 if (b.autostart != null)
                   FilledButton.tonal(onPressed: () => _open('autostart', brand: b.key), child: Text(b.autostart!)),
-                OutlinedButton(onPressed: () => _open('app'), child: const Text('معلومات التطبيق')),
+                OutlinedButton(onPressed: () => _open('app'), child: Text(tr.appInfo)),
               ]),
           ],
         ),

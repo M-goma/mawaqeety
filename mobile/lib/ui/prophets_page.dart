@@ -9,6 +9,7 @@ import 'quran_pages.dart';
 import '../data/atlas.dart';
 import 'atlas_page.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 class ProphetsPage extends StatelessWidget {
   const ProphetsPage({super.key});
@@ -23,23 +24,23 @@ class ProphetsPage extends StatelessWidget {
         final voice = app.settings.narrationVoice;
         return Scaffold(
           appBar: AppBar(
-            title: const Text('قصص الأنبياء'),
+            title: Text(tr.prophetsTitle),
             actions: [
               IconButton(
-                tooltip: 'أطلس قصص الأنبياء',
+                tooltip: tr.prophetsAtlas,
                 icon: const Icon(Icons.map_outlined),
                 onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AtlasPage())),
               ),
               if (st.supported)
                 IconButton(
-                  tooltip: 'تنزيل القصص للاستماع دون إنترنت',
+                  tooltip: tr.downloadStoriesOffline,
                   icon: Icon(st.downloading ? Icons.downloading : Icons.download_for_offline_outlined),
                   onPressed: () => showStoryDownloads(context),
                 ),
             ],
           ),
           body: list.isEmpty
-              ? const Center(child: Text('سيتم إضافة القصص قريبًا'))
+              ? Center(child: Text(tr.storiesComingSoon))
               : ListView.builder(
                   padding: const EdgeInsets.only(bottom: 16),
                   itemCount: list.length + 1,
@@ -51,8 +52,8 @@ class ProphetsPage extends StatelessWidget {
                           margin: const EdgeInsets.fromLTRB(16, 8, 16, 4),
                           child: ListTile(
                             leading: const Tile3D(size: 44, child: Text('🗺️', style: TextStyle(fontSize: 21))),
-                            title: const Text('أطلس قصص الأنبياء', style: TextStyle(fontWeight: FontWeight.w700)),
-                            subtitle: const Text('أماكن القصص على الخريطة: مكة، بيت المقدس، مصر، مدين…'),
+                            title: Text(tr.prophetsAtlas, style: TextStyle(fontWeight: FontWeight.w700)),
+                            subtitle: Text(tr.prophetsAtlasSub),
                             trailing: const Icon(Icons.chevron_left),
                             onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AtlasPage())),
                           ),
@@ -75,11 +76,11 @@ class ProphetsPage extends StatelessWidget {
                             ? const Icon(Icons.chevron_left)
                             : saved
                                 ? Tooltip(
-                                    message: 'محفوظة على الهاتف',
+                                    message: tr.savedOnPhone,
                                     child: Icon(Icons.offline_pin, color: AppColors.emerald),
                                   )
                                 : IconButton(
-                                    tooltip: 'تنزيل هذه القصة',
+                                    tooltip: tr.downloadThisStory,
                                     icon: const Icon(Icons.download_outlined),
                                     onPressed: st.downloading ? null : () => st.download([voice], ids: [p.id]),
                                   ),
@@ -100,7 +101,7 @@ class _StoryProgress extends StatelessWidget {
   Widget build(BuildContext context) {
     final st = app.stories;
     final p = app.repo.prophets.where((x) => x.id == st.currentId).firstOrNull;
-    final voices = st.jobGenders.map((g) => Narration.recordedNames[g] ?? '').join(' و');
+    final voices = st.jobGenders.map((g) => Narration.recordedNames[g] ?? '').join(tr.andSep);
     return Container(
       margin: const EdgeInsets.fromLTRB(12, 8, 12, 4),
       padding: const EdgeInsets.all(14),
@@ -110,14 +111,14 @@ class _StoryProgress extends StatelessWidget {
         const SizedBox(width: 10),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('جارٍ تنزيل القصص بصوت $voices', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
-            Text('${p != null ? 'قصة ${p.nameAr} • ' : ''}${Arabic.digits((st.progress * 100).round())}٪',
+            Text(tr.downloadingStories(voices), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+            Text(tr.storyProgress(p != null ? tr.storyOfBullet(p.nameAr) : '', Arabic.digits((st.progress * 100).round())),
                 style: TextStyle(color: AppColors.heroText, fontSize: 12.5)),
             const SizedBox(height: 6),
             LinearProgressIndicator(value: st.progress, color: AppColors.gold, backgroundColor: Colors.white24),
           ]),
         ),
-        TextButton(onPressed: st.cancel, child: const Text('إيقاف', style: TextStyle(color: Colors.white))),
+        TextButton(onPressed: st.cancel, child: Text(tr.stop, style: TextStyle(color: Colors.white))),
       ]),
     );
   }
@@ -136,31 +137,31 @@ void showStoryDownloads(BuildContext context) {
               groupValue: choice,
               onChanged: (v) => set(() => choice = v!),
               title: Text(label),
-              subtitle: saved > 0 ? Text('محفوظ ${Arabic.digits(saved)} من ${Arabic.digits(st.storyCount('male'))} قصة') : null,
-              secondary: Text('${Arabic.digits(mb)} ميجابايت', style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w600)),
+              subtitle: saved > 0 ? Text(tr.storiesSaved(Arabic.digits(saved), Arabic.digits(st.storyCount('male')))) : null,
+              secondary: Text(tr.megabytes(Arabic.digits(mb)), style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w600)),
             );
         return SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(8, 16, 8, 8),
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Padding(
+              Padding(
                 padding: EdgeInsets.symmetric(horizontal: 12),
-                child: Text('تنزيل القصص للاستماع دون إنترنت', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                child: Text(tr.downloadStoriesOffline, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
               ),
-              const Padding(
+              Padding(
                 padding: EdgeInsets.fromLTRB(12, 4, 12, 8),
-                child: Text('٢٥ قصة مسجّلة. يُفضَّل التنزيل عبر Wi-Fi، ويستمر التنزيل إذا خرجت من التطبيق.', style: TextStyle(fontSize: 12.5)),
+                child: Text(tr.storiesDownloadHint, style: TextStyle(fontSize: 12.5)),
               ),
-              opt('male', 'صوت رجل (نبيل)', st.sizeMB('male'), st.savedStories('male')),
-              opt('female', 'صوت امرأة (عرين)', st.sizeMB('female'), st.savedStories('female')),
-              opt('both', 'الصوتان معًا', st.sizeMB('male') + st.sizeMB('female'), 0),
+              opt('male', tr.voiceMaleNabil, st.sizeMB('male'), st.savedStories('male')),
+              opt('female', tr.voiceFemaleAreen, st.sizeMB('female'), st.savedStories('female')),
+              opt('both', tr.bothVoices, st.sizeMB('male') + st.sizeMB('female'), 0),
               Padding(
                 padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
                 child: SizedBox(
                   width: double.infinity,
                   child: FilledButton.icon(
                     icon: const Icon(Icons.download),
-                    label: const Text('تنزيل كل القصص'),
+                    label: Text(tr.downloadAllStories),
                     onPressed: st.downloading
                         ? null
                         : () {
@@ -178,17 +179,17 @@ void showStoryDownloads(BuildContext context) {
                       final ok = await showDialog<bool>(
                         context: context,
                         builder: (d) => AlertDialog(
-                          title: const Text('حذف القصص المحفوظة'),
-                          content: const Text('ستُحذف تسجيلات القصص من الهاتف، ويمكنك تنزيلها مرة أخرى في أي وقت.'),
+                          title: Text(tr.deleteSavedStories),
+                          content: Text(tr.deleteSavedStoriesWarn),
                           actions: [
-                            TextButton(onPressed: () => Navigator.pop(d, false), child: const Text('إلغاء')),
-                            FilledButton(onPressed: () => Navigator.pop(d, true), child: const Text('حذف')),
+                            TextButton(onPressed: () => Navigator.pop(d, false), child: Text(tr.cancel)),
+                            FilledButton(onPressed: () => Navigator.pop(d, true), child: Text(tr.delete)),
                           ],
                         ),
                       );
                       if (ok == true) await st.deleteAll();
                     },
-                    child: const Text('حذف القصص المحفوظة', style: TextStyle(color: Colors.redAccent)),
+                    child: Text(tr.deleteSavedStories, style: TextStyle(color: Colors.redAccent)),
                   ),
                 ),
             ]),
@@ -246,7 +247,7 @@ class ProphetPage extends StatelessWidget {
         appBar: AppBar(title: Text(p.nameAr), actions: [
           if (atlasPlaces.any((x) => x.prophets.contains(p.id)))
             IconButton(
-              tooltip: 'أماكن القصة على الخريطة',
+              tooltip: tr.storyPlacesMap,
               icon: const Icon(Icons.map_outlined),
               onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => AtlasPage(prophetId: p.id))),
             ),
@@ -272,22 +273,22 @@ class ProphetPage extends StatelessWidget {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                      Text('القصة التالية: ${next.nameAr}',
+                      Text(tr.nextStory(next.nameAr),
                           style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
-                      Text('تبدأ بعد ${Arabic.digits(app.narration.secondsLeft)} ثوانٍ',
+                      Text(tr.startsInSeconds(Arabic.digits(app.narration.secondsLeft)),
                           style: TextStyle(color: AppColors.heroText, fontSize: 12)),
                     ]),
                   ),
                   TextButton(
                     onPressed: app.narration.cancelNext,
-                    child: Text('إلغاء', style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
+                    child: Text(tr.cancel, style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
                   ),
                 ]),
               ),
             );
           },
         ),
-        body: ListView(padding: const EdgeInsets.fromLTRB(18, 8, 18, 32), children: [
+        body: ArabicContent(note: true, child: ListView(padding: const EdgeInsets.fromLTRB(18, 8, 18, 32), children: [
           Container(
             padding: const EdgeInsets.all(18),
             decoration: hero3D(radius: 20),
@@ -309,7 +310,7 @@ class ProphetPage extends StatelessWidget {
                       }
                     },
                     icon: Icon(app.narration.speaking ? Icons.stop : Icons.headphones),
-                    label: Text(app.narration.speaking ? 'إيقاف القراءة' : 'استمع إلى القصة'),
+                    label: Text(app.narration.speaking ? tr.stopReading : tr.listenStory),
                   ),
                   SegmentedButton<String>(
                     showSelectedIcon: false,
@@ -317,9 +318,9 @@ class ProphetPage extends StatelessWidget {
                       foregroundColor: Colors.white, selectedForegroundColor: AppColors.navy,
                       selectedBackgroundColor: AppColors.goldLight, side: const BorderSide(color: Colors.white54),
                     ),
-                    segments: const [
-                      ButtonSegment(value: 'male', icon: Icon(Icons.man), label: Text('رجل')),
-                      ButtonSegment(value: 'female', icon: Icon(Icons.woman), label: Text('امرأة')),
+                    segments: [
+                      ButtonSegment(value: 'male', icon: Icon(Icons.man), label: Text(tr.male)),
+                      ButtonSegment(value: 'female', icon: Icon(Icons.woman), label: Text(tr.female)),
                     ],
                     selected: {app.settings.narrationVoice},
                     onSelectionChanged: (v) async {
@@ -340,14 +341,14 @@ class ProphetPage extends StatelessWidget {
                       if (!on) app.narration.cancelNext();
                       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                         duration: const Duration(seconds: 2),
-                        content: Text(on ? 'التشغيل التلقائي مفعّل: تبدأ القصة التالية بعد انتهاء الحالية' : 'تم إيقاف التشغيل التلقائي'),
+                        content: Text(on ? tr.autoplayOn : tr.autoplayOff),
                       ));
                     },
                     icon: const Icon(Icons.skip_next),
-                    label: const Text('تلقائي'),
+                    label: Text(tr.automatic),
                   ),
                   if (app.narration.hasRecording(p.id, app.settings.narrationVoice))
-                    Text('🎙 تسجيل بصوت ${Narration.recordedNames[app.settings.narrationVoice]}',
+                    Text(tr.recordedVoice(Narration.recordedNames[app.settings.narrationVoice] ?? ''),
                         style: TextStyle(color: AppColors.goldLight, fontSize: 13))
                   else
                   TextButton.icon(
@@ -358,7 +359,7 @@ class ProphetPage extends StatelessWidget {
                       builder: (_) => VoiceTuningSheet(gender: app.settings.narrationVoice),
                     ),
                     icon: const Icon(Icons.tune, size: 18),
-                    label: const Text('ضبط الصوت'),
+                    label: Text(tr.voiceSettings),
                   ),
                 ]),
               ),
@@ -386,13 +387,13 @@ class ProphetPage extends StatelessWidget {
           ],
           if (p.ayat.isNotEmpty) ...[
             const SizedBox(height: 18),
-            Text('من آيات القرآن الكريم', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+            Text(tr.fromQuranAyat, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
             for (final a in p.ayat) _AyatCard(a),
           ],
           if (p.lessons.isNotEmpty) ...[
             const SizedBox(height: 18),
-            Text('دروس وعبر', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+            Text(tr.lessons, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
             const SizedBox(height: 6),
             for (final l in p.lessons)
               Padding(
@@ -404,7 +405,7 @@ class ProphetPage extends StatelessWidget {
                 ]),
               ),
           ],
-        ]),
+        ])),
       ),
     );
   }
@@ -440,7 +441,7 @@ class _AyatCard extends StatelessWidget {
               textAlign: TextAlign.justify,
             ),
             const SizedBox(height: 6),
-            Text('سورة ${s.name} (${Arabic.digits(from)}${to > from ? '–${Arabic.digits(to)}' : ''})',
+            Text(tr.surahRange(s.name, Arabic.digits(from), to > from ? '–${Arabic.digits(to)}' : ''),
                 style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w600)),
             if (a.note.isNotEmpty) Text(a.note, style: TextStyle(color: Theme.of(context).hintColor, fontSize: 13)),
             Align(
@@ -452,7 +453,7 @@ class _AyatCard extends StatelessWidget {
                   app.recitation.play(app.repo, app.settings.reciterId, a.surah, from, to);
                 },
                 icon: const Icon(Icons.play_circle_outline),
-                label: const Text('استماع للتلاوة'),
+                label: Text(tr.listenRecitation),
               ),
             ),
           ]),
@@ -504,7 +505,7 @@ class _VoiceTuningSheetState extends State<VoiceTuningSheet> {
       }, reschedule: false);
 
   String _label(Map<String, String> v) {
-    final g = v['gender'] == 'male' ? ' • رجل' : v['gender'] == 'female' ? ' • امرأة' : '';
+    final g = v['gender'] == 'male' ? tr.maleSuffix : v['gender'] == 'female' ? tr.femaleSuffix : '';
     return '${v['name']} (${v['locale']})$g';
   }
 
@@ -516,46 +517,46 @@ class _VoiceTuningSheetState extends State<VoiceTuningSheet> {
         padding: EdgeInsets.fromLTRB(20, 16, 20, 20 + MediaQuery.of(context).viewInsets.bottom),
         child: SingleChildScrollView(
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            const Text('ضبط صوت قراءة القصص', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+            Text(tr.storyVoiceSettings, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
             const SizedBox(height: 12),
             SegmentedButton<String>(
-              segments: const [
-                ButtonSegment(value: 'male', icon: Icon(Icons.man), label: Text('صوت رجل')),
-                ButtonSegment(value: 'female', icon: Icon(Icons.woman), label: Text('صوت امرأة')),
+              segments: [
+                ButtonSegment(value: 'male', icon: Icon(Icons.man), label: Text(tr.maleVoice)),
+                ButtonSegment(value: 'female', icon: Icon(Icons.woman), label: Text(tr.femaleVoice)),
               ],
               selected: {_gender},
               onSelectionChanged: (v) => setState(() { _gender = v.first; _load(); }),
             ),
             const SizedBox(height: 14),
-            const Text('الصوت من أصوات الجهاز'),
+            Text(tr.deviceVoice),
             DropdownButton<String>(
               isExpanded: true,
               value: names.contains(_voice) ? _voice : '',
               items: [
-                const DropdownMenuItem(value: '', child: Text('تلقائي')),
+                DropdownMenuItem(value: '', child: Text(tr.automatic)),
                 for (final v in _voices) DropdownMenuItem(value: v['name'], child: Text(_label(v), overflow: TextOverflow.ellipsis)),
               ],
               onChanged: (v) => setState(() => _voice = v ?? ''),
             ),
             if (_voices.length <= 1)
-              Text('جهازك فيه صوت عربي واحد. للحصول على أصوات أكثر (منها أصوات رجال): الإعدادات ← تحويل النص إلى كلام ← محرك Google ← تثبيت بيانات الصوت ← العربية.',
+              Text(tr.oneArabicVoice,
                   style: TextStyle(fontSize: 12, color: AppColors.gold)),
             const SizedBox(height: 12),
             Row(children: [
-              const Text('طبقة الصوت'),
+              Text(tr.pitch),
               const Spacer(),
-              Text(_pitch < 0.8 ? 'عميق (أجش)' : _pitch > 1.05 ? 'رفيع' : 'طبيعي', style: TextStyle(color: AppColors.gold)),
+              Text(_pitch < 0.8 ? tr.pitchDeep : _pitch > 1.05 ? tr.pitchHigh : tr.pitchNormal, style: TextStyle(color: AppColors.gold)),
             ]),
             Row(children: [
-              const Text('أعمق', style: TextStyle(fontSize: 12)),
+              Text(tr.deeper, style: TextStyle(fontSize: 12)),
               Expanded(child: Slider(min: 0.5, max: 1.6, divisions: 22, value: _pitch.clamp(0.5, 1.6), onChanged: (v) => setState(() => _pitch = v))),
-              const Text('أرفع', style: TextStyle(fontSize: 12)),
+              Text(tr.higher, style: TextStyle(fontSize: 12)),
             ]),
-            const Text('سرعة القراءة'),
+            Text(tr.readingSpeed),
             Row(children: [
-              const Text('أبطأ', style: TextStyle(fontSize: 12)),
+              Text(tr.slower, style: TextStyle(fontSize: 12)),
               Expanded(child: Slider(min: 0.25, max: 0.7, divisions: 9, value: _rate.clamp(0.25, 0.7), onChanged: (v) => setState(() => _rate = v))),
-              const Text('أسرع', style: TextStyle(fontSize: 12)),
+              Text(tr.faster, style: TextStyle(fontSize: 12)),
             ]),
             const SizedBox(height: 8),
             Row(children: [
@@ -563,7 +564,7 @@ class _VoiceTuningSheetState extends State<VoiceTuningSheet> {
                 child: OutlinedButton.icon(
                   onPressed: () => app.narration.preview(_gender, voice: _voice, pitch: _pitch, rate: _rate),
                   icon: const Icon(Icons.play_arrow),
-                  label: const Text('تجربة'),
+                  label: Text(tr.tryIt),
                 ),
               ),
               const SizedBox(width: 10),
@@ -575,7 +576,7 @@ class _VoiceTuningSheetState extends State<VoiceTuningSheet> {
                     if (context.mounted) Navigator.pop(context);
                   },
                   icon: const Icon(Icons.check),
-                  label: const Text('حفظ'),
+                  label: Text(tr.save),
                 ),
               ),
             ]),
@@ -585,7 +586,7 @@ class _VoiceTuningSheetState extends State<VoiceTuningSheet> {
                 _pitch = _gender == 'female' ? 1.1 : 0.62;
                 _rate = _gender == 'female' ? 0.47 : 0.42;
               }),
-              child: const Text('استعادة الإعدادات الافتراضية'),
+              child: Text(tr.restoreDefaults),
             ),
           ]),
         ),

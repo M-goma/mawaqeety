@@ -10,6 +10,7 @@ import '../main.dart';
 import 'ayah_sheet.dart';
 import 'quran_pages.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 /// Reading colours for the printed pages. The page images are grey-scale (white paper, black ink);
 /// each tone maps paper → [bg] and ink → [fg].
@@ -19,12 +20,12 @@ class MushafTone {
   final bool dark;
   const MushafTone(this.id, this.label, this.bg, this.fg, {this.dark = false});
 
-  static const all = [
-    MushafTone('paper', 'ورق كريمي', Color(0xFFFBF5E6), Color(0xFF1F1A14)),
-    MushafTone('white', 'أبيض', Color(0xFFFFFFFF), Color(0xFF000000)),
-    MushafTone('navy', 'ليلي كحلي', Color(0xFF121821), Color(0xFFECE0C4), dark: true),
-    MushafTone('sepia', 'ليلي بنّي', Color(0xFF221B14), Color(0xFFF0E2C4), dark: true),
-    MushafTone('charcoal', 'ليلي فحمي', Color(0xFF1E1E1E), Color(0xFFDCDCDC), dark: true),
+  static List<MushafTone> get all => [
+    MushafTone('paper', tr.toneCream, Color(0xFFFBF5E6), Color(0xFF1F1A14)),
+    MushafTone('white', tr.toneWhite, Color(0xFFFFFFFF), Color(0xFF000000)),
+    MushafTone('navy', tr.toneNavy, Color(0xFF121821), Color(0xFFECE0C4), dark: true),
+    MushafTone('sepia', tr.toneBrown, Color(0xFF221B14), Color(0xFFF0E2C4), dark: true),
+    MushafTone('charcoal', tr.toneCharcoal, Color(0xFF1E1E1E), Color(0xFFDCDCDC), dark: true),
   ];
   static MushafTone byId(String id) => all.firstWhere((t) => t.id == id, orElse: () => all.first);
 
@@ -89,7 +90,7 @@ class _MushafPageState extends State<MushafPage> {
     if (!app.settings.mushafHint) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
-        _snack('اضغط مطوّلًا على أي آية لقراءة تفسيرها أو الاستماع إليها أو حفظها');
+        _snack(tr.mushafHint);
         app.update((x) => x.mushafHint = true, reschedule: false);
       });
     }
@@ -163,11 +164,11 @@ class _MushafPageState extends State<MushafPage> {
   void _toggleReadHere() {
     if (_readHere) {
       app.update((x) => x.lastRead = null, reschedule: false);
-      _snack('تمت إزالة موضع القراءة');
+      _snack(tr.readingPosRemoved);
     } else {
       final (s, a) = idx.startOf(_page);
       app.update((x) => x.lastRead = Bookmark(s, a), reschedule: false);
-      _snack('تم حفظ موضع القراءة: صفحة ${Arabic.digits(_page)}');
+      _snack(tr.readingPosSavedPage(Arabic.digits(_page)));
     }
     setState(() {});
   }
@@ -188,7 +189,7 @@ class _MushafPageState extends State<MushafPage> {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           ListTile(
             leading: Icon(Icons.play_circle_outline, color: AppColors.emerald),
-            title: const Text('استماع من أول الصفحة'),
+            title: Text(tr.listenFromPageStart),
             onTap: () {
               Navigator.pop(c);
               startQuranRecitation(s, a);
@@ -196,7 +197,7 @@ class _MushafPageState extends State<MushafPage> {
           ),
           ListTile(
             leading: Icon(_readHere ? Icons.bookmark_remove_outlined : Icons.bookmark_added_outlined),
-            title: Text(_readHere ? 'إزالة موضع القراءة' : 'حفظ موضع القراءة هنا'),
+            title: Text(_readHere ? tr.removeReadingPosition : tr.saveReadingPosHere),
             onTap: () {
               Navigator.pop(c);
               _toggleReadHere();
@@ -204,7 +205,7 @@ class _MushafPageState extends State<MushafPage> {
           ),
           ListTile(
             leading: Icon(marked ? Icons.bookmark_remove_outlined : Icons.bookmark_add_outlined),
-            title: Text(marked ? 'إزالة علامة الصفحة' : 'إضافة علامة على الصفحة'),
+            title: Text(marked ? tr.removePageBookmark : tr.addPageBookmark),
             onTap: () {
               app.update((x) => marked ? x.bookmarks.remove(b) : x.bookmarks.add(b), reschedule: false);
               Navigator.pop(c);
@@ -224,7 +225,7 @@ class _MushafPageState extends State<MushafPage> {
     showAyahSheet(context, b.surah, b.ayah, extra: (c) => [
           ListTile(
             leading: Icon(Icons.play_circle_outline, color: AppColors.emerald),
-            title: const Text('استماع من هذه الآية'),
+            title: Text(tr.listenFromAyah),
             onTap: () {
               Navigator.pop(c);
               startQuranRecitation(b.surah, b.ayah);
@@ -232,16 +233,16 @@ class _MushafPageState extends State<MushafPage> {
           ),
           ListTile(
             leading: Icon(isRead ? Icons.bookmark_remove_outlined : Icons.bookmark_added_outlined),
-            title: Text(isRead ? 'إزالة موضع القراءة' : 'حفظ موضع القراءة هنا'),
+            title: Text(isRead ? tr.removeReadingPosition : tr.saveReadingPosHere),
             onTap: () {
               Navigator.pop(c);
               app.update((x) => x.lastRead = isRead ? null : b, reschedule: false);
-              _snack(isRead ? 'تمت إزالة موضع القراءة' : 'تم حفظ موضع القراءة');
+              _snack(isRead ? tr.readingPosRemoved : tr.readingPosSaved);
             },
           ),
           ListTile(
             leading: Icon(marked ? Icons.bookmark_remove_outlined : Icons.bookmark_add_outlined),
-            title: Text(marked ? 'إزالة العلامة' : 'إضافة علامة على الآية'),
+            title: Text(marked ? tr.removeBookmark : tr.addAyahBookmark),
             onTap: () {
               Navigator.pop(c);
               app.update((x) => marked ? x.bookmarks.remove(b) : x.bookmarks.add(b), reschedule: false);
@@ -274,13 +275,13 @@ class _MushafPageState extends State<MushafPage> {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(18, 6, 18, 2),
                     child: Row(children: [
-                      Text('سورة ${surah.name}', style: info),
+                      Text(tr.surahName(surah.name), style: info),
                       const Spacer(),
-                      Text('الجزء ${Arabic.digits(idx.juzOf(_page))} • ${_quarterLabel(quarter)}الحزب ${Arabic.digits(hizb)}', style: info),
+                      Text(tr.juzHizb(Arabic.digits(idx.juzOf(_page)), _quarterLabel(quarter), Arabic.digits(hizb)), style: info),
                     ]),
                   ),
                   Expanded(
-                    child: PageView.builder(
+                    child: ArabicContent(child: PageView.builder(
                       controller: _ctrl,
                       physics: _zoomed ? const NeverScrollableScrollPhysics() : const PageScrollPhysics(),
                       itemCount: MushafIndex.pageCount,
@@ -300,7 +301,7 @@ class _MushafPageState extends State<MushafPage> {
                           if (z != _zoomed) setState(() => _zoomed = z);
                         },
                       ),
-                    ),
+                    )),
                   ),
                   Padding(
                     padding: const EdgeInsets.only(bottom: 4, top: 2),
@@ -333,7 +334,7 @@ class _MushafPageState extends State<MushafPage> {
     );
   }
 
-  static String _quarterLabel(int q) => const ['', 'ربع ', 'نصف ', 'ثلاثة أرباع '][q];
+  static String _quarterLabel(int q) => ['', tr.quarterOf, tr.halfOf, tr.threeQuartersOf][q];
 
   void _openLook() => showModalBottomSheet(context: context, builder: (_) => const MushafLookSheet());
 
@@ -371,22 +372,22 @@ class _Toolbar extends StatelessWidget {
         boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 10, offset: Offset(0, 3))],
       ),
       child: Row(children: [
-        IconButton(tooltip: 'رجوع', icon: Icon(Icons.arrow_forward, color: c), onPressed: () => Navigator.maybePop(context)),
+        IconButton(tooltip: tr.back, icon: Icon(Icons.arrow_forward, color: c), onPressed: () => Navigator.maybePop(context)),
         const Spacer(),
-        IconButton(tooltip: 'الفهرس', icon: Icon(Icons.list_alt, color: c), onPressed: onIndex),
+        IconButton(tooltip: tr.index, icon: Icon(Icons.list_alt, color: c), onPressed: onIndex),
         IconButton(
-          tooltip: readHere ? 'إزالة موضع القراءة' : 'حفظ موضع القراءة',
+          tooltip: readHere ? tr.removeReadingPosition : tr.saveReadingPos,
           icon: Icon(readHere ? Icons.bookmark : Icons.bookmark_border, color: readHere ? AppColors.emerald : c),
           onPressed: onReadHere,
         ),
         IconButton(
-          tooltip: playing ? 'إيقاف مؤقت' : 'استماع',
+          tooltip: playing ? tr.pause : tr.listen,
           icon: Icon(playing ? Icons.pause_circle_filled : Icons.play_circle_fill, color: AppColors.emerald, size: 32),
           onPressed: onPlay,
         ),
-        IconButton(tooltip: 'المظهر والسطوع', icon: Icon(Icons.brightness_6_outlined, color: c), onPressed: onLook),
+        IconButton(tooltip: tr.appearanceBrightness, icon: Icon(Icons.brightness_6_outlined, color: c), onPressed: onLook),
         IconButton(
-            tooltip: 'بحث في الآيات',
+            tooltip: tr.searchAyat,
             icon: Icon(Icons.search, color: c),
             onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const QuranSearchPage()))),
       ]),
@@ -409,11 +410,11 @@ class _RecitationBar extends StatelessWidget {
           Icon(Icons.graphic_eq, color: AppColors.gold),
           const SizedBox(width: 8),
           Expanded(
-            child: Text('${app.repo.reciter(app.settings.reciterId).name} • $name ${rec.ayah == 0 ? 'البسملة' : 'آية ${Arabic.digits(rec.ayah)}'}',
+            child: Text('${app.repo.reciter(app.settings.reciterId).name} • $name ${rec.ayah == 0 ? tr.basmala : tr.ayahShort(Arabic.digits(rec.ayah))}',
                 style: const TextStyle(color: Colors.white), overflow: TextOverflow.ellipsis),
           ),
           IconButton(
-              tooltip: 'القارئ',
+              tooltip: tr.reciter,
               icon: const Icon(Icons.record_voice_over_outlined, color: Colors.white),
               onPressed: () => showReciterPicker(context)),
           IconButton(icon: Icon(rec.playing ? Icons.pause : Icons.play_arrow, color: Colors.white), onPressed: rec.togglePause),
@@ -555,9 +556,9 @@ class _PageImageState extends State<_PageImage> {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Icon(Icons.cloud_off, color: t.muted, size: 40),
           const SizedBox(height: 8),
-          Text('تعذّر تحميل الصفحة ${Arabic.digits(widget.page)}\nتأكد من الاتصال بالإنترنت', textAlign: TextAlign.center, style: TextStyle(color: t.fg)),
+          Text(tr.pageLoadFailed(Arabic.digits(widget.page)), textAlign: TextAlign.center, style: TextStyle(color: t.fg)),
           const SizedBox(height: 8),
-          if (!kIsWeb) OutlinedButton(onPressed: _retry, child: const Text('إعادة المحاولة')),
+          if (!kIsWeb) OutlinedButton(onPressed: _retry, child: Text(tr.retry)),
         ]),
       );
 }
@@ -617,16 +618,16 @@ class MushafLookSheet extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('ألوان المصحف', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+              Text(tr.mushafColors, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
               const SizedBox(height: 12),
               Wrap(spacing: 14, runSpacing: 10, children: [
-                swatch('auto', 'تلقائي', Theme.of(context).colorScheme.surfaceContainerHighest, Theme.of(context).colorScheme.onSurface),
+                swatch('auto', tr.automatic, Theme.of(context).colorScheme.surfaceContainerHighest, Theme.of(context).colorScheme.onSurface),
                 for (final t in MushafTone.all) swatch(t.id, t.label, t.bg, t.fg),
               ]),
               if (s.mushafMode == 'auto')
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
-                  child: Text('نهارًا: ورق كريمي • ليلًا: ${MushafTone.byId(s.mushafNight).label} (حسب وضع التطبيق)',
+                  child: Text(tr.mushafAutoDesc(MushafTone.byId(s.mushafNight).label),
                       style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor)),
                 ),
               const SizedBox(height: 18),
@@ -636,13 +637,13 @@ class MushafLookSheet extends StatelessWidget {
                   child: Slider(
                     min: 0, max: 0.6, divisions: 12,
                     value: 0.6 - s.mushafDim,
-                    label: '${((1 - s.mushafDim) * 100).round()}٪',
+                    label: tr.mushafDimPct(((1 - s.mushafDim) * 100).round()),
                     onChanged: (v) => app.update((x) => x.mushafDim = double.parse((0.6 - v).toStringAsFixed(2)), reschedule: false),
                   ),
                 ),
                 const Icon(Icons.brightness_high, size: 20),
               ]),
-              Text('سطوع الصفحة (لا يغيّر سطوع الهاتف)', style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor)),
+              Text(tr.pageBrightness, style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor)),
             ]),
           ),
         );
@@ -668,7 +669,7 @@ class _IndexSheetState extends State<_IndexSheet> {
     return DefaultTabController(
       length: 3,
       child: Column(children: [
-        const TabBar(tabs: [Tab(text: 'السور'), Tab(text: 'الأجزاء'), Tab(text: 'الصفحات')]),
+        TabBar(tabs: [Tab(text: tr.surahs), Tab(text: tr.juzs), Tab(text: tr.pages)]),
         Expanded(
           child: TabBarView(children: [
             ListView(children: [
@@ -677,8 +678,8 @@ class _IndexSheetState extends State<_IndexSheet> {
                   dense: true,
                   selected: idx.surahOf(widget.current) == s.number,
                   leading: Text(Arabic.digits(s.number), style: const TextStyle(fontWeight: FontWeight.w700)),
-                  title: Text('سورة ${s.name}', style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600)),
-                  trailing: Text('ص ${Arabic.digits(idx.pageOf(s.number, 1))}'),
+                  title: Text(tr.surahName(s.name), style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600)),
+                  trailing: Text(tr.pageShortN(Arabic.digits(idx.pageOf(s.number, 1)))),
                   onTap: () => widget.onGo(idx.pageOf(s.number, 1)),
                 ),
             ]),
@@ -688,19 +689,19 @@ class _IndexSheetState extends State<_IndexSheet> {
                   dense: true,
                   selected: idx.juzOf(widget.current) == j,
                   leading: Text(Arabic.digits(j), style: const TextStyle(fontWeight: FontWeight.w700)),
-                  title: Text('الجزء ${Arabic.digits(j)}', style: const TextStyle(fontSize: 15.5)),
-                  subtitle: Text('يبدأ من سورة ${app.repo.surahs[idx.surahOf(idx.juzStartPage(j)) - 1].name}'),
-                  trailing: Text('ص ${Arabic.digits(idx.juzStartPage(j))}'),
+                  title: Text(tr.juzN(Arabic.digits(j)), style: const TextStyle(fontSize: 15.5)),
+                  subtitle: Text(tr.startsAtSurah(app.repo.surahs[idx.surahOf(idx.juzStartPage(j)) - 1].name)),
+                  trailing: Text(tr.pageShortJ(Arabic.digits(idx.juzStartPage(j)))),
                   onTap: () => widget.onGo(idx.juzStartPage(j)),
                 ),
             ]),
             Padding(
               padding: const EdgeInsets.all(24),
               child: Column(children: [
-                Text('صفحة ${Arabic.digits(_p.round())}', style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700)),
-                Text('سورة ${app.repo.surahs[idx.surahOf(_p.round()) - 1].name} • الجزء ${Arabic.digits(idx.juzOf(_p.round()))}'),
+                Text(tr.pageN(Arabic.digits(_p.round())), style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700)),
+                Text(tr.surahJuz(app.repo.surahs[idx.surahOf(_p.round()) - 1].name, Arabic.digits(idx.juzOf(_p.round())))),
                 Slider(min: 1, max: 604, divisions: 603, value: _p, onChanged: (v) => setState(() => _p = v)),
-                FilledButton(onPressed: () => widget.onGo(_p.round()), child: const Text('اذهب إلى الصفحة')),
+                FilledButton(onPressed: () => widget.onGo(_p.round()), child: Text(tr.goToPage)),
               ]),
             ),
           ]),

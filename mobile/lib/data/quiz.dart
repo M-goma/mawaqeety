@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:shared_preferences/shared_preferences.dart';
+import '../l10n/l10n.dart';
 
 /// مسابقات قصيرة (assets/data/quiz.json, built by tools/build_quiz.py) made only from the app's own content.
 ///
@@ -104,7 +105,7 @@ class QuizBank {
     return null;
   }
 
-  String categoryName(String id) => id == mixed ? 'منوّعة' : category(id)?.name ?? id;
+  String categoryName(String id) => id == mixed ? tr.mixed : category(id)?.name ?? id;
 
   /// [roundSize] random questions of the category (all categories for [mixed]), options shuffled.
   /// A mixed round takes the questions from as many categories as it can.

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'hadith.dart';
+import '../l10n/l10n.dart';
 
 /// Where a hadith of the Forty is found in the bundled Sahih data: collection id, the common hadith number
 /// and the row in the data file (checked at build time; [resolve] falls back to the number).
@@ -14,7 +15,7 @@ class SahihRef {
 
   factory SahihRef.fromJson(Map<String, dynamic> j) => SahihRef(j['c'] as String, j['n'] as int, j['i'] as int);
 
-  String get name => collection == 'bukhari' ? 'صحيح البخاري' : 'صحيح مسلم';
+  String get name => collection == 'bukhari' ? tr.bukhari : tr.muslim;
 
   Future<Hadith?> resolve() async {
     final c = await HadithCollection.load(collection);

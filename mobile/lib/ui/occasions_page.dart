@@ -7,6 +7,7 @@ import '../services/app_state.dart';
 import 'format.dart';
 import 'hajj_page.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 /// The next start of [o] on or after [from] (local days).
 DateTime nextOccasion(Occasion o, DateTime from) {
@@ -25,18 +26,18 @@ String? sunnahFastOn(DateTime d) {
   for (final o in occasions.where((o) => o.isFast && o.id != 'shawwal')) {
     if (h.hMonth == o.month && h.hDay == o.day) return o.name;
   }
-  if (h.hMonth == 10 && h.hDay >= 2) return 'ستٌّ من شوال';
-  if (h.hMonth != 9 && h.hDay >= 13 && h.hDay <= 15) return 'الأيام البيض';
-  if (h.hMonth != 9 && d.weekday == DateTime.monday) return 'صيام الاثنين';
-  if (h.hMonth != 9 && d.weekday == DateTime.thursday) return 'صيام الخميس';
+  if (h.hMonth == 10 && h.hDay >= 2) return tr.sixShawwal;
+  if (h.hMonth != 9 && h.hDay >= 13 && h.hDay <= 15) return tr.whiteDays;
+  if (h.hMonth != 9 && d.weekday == DateTime.monday) return tr.mondayFast;
+  if (h.hMonth != 9 && d.weekday == DateTime.thursday) return tr.thursdayFast;
   return null;
 }
 
 String _days(int n) {
-  if (n == 0) return 'اليوم';
-  if (n == 1) return 'غدًا';
-  if (n == 2) return 'بعد يومين';
-  return n <= 10 ? 'بعد ${Arabic.digits(n)} أيام' : 'بعد ${Arabic.digits(n)} يومًا';
+  if (n == 0) return tr.today;
+  if (n == 1) return tr.tomorrow;
+  if (n == 2) return tr.inTwoDays;
+  return n <= 10 ? tr.inNDaysFew(Arabic.digits(n)) : tr.inNDaysMany(Arabic.digits(n));
 }
 
 class OccasionsPage extends StatelessWidget {
@@ -62,7 +63,7 @@ class OccasionsPage extends StatelessWidget {
         final inProgress = !first.$2.isAfter(today);
 
         return Scaffold(
-          appBar: AppBar(title: const Text('المناسبات وصيام السنن')),
+          appBar: AppBar(title: Text(tr.occasionsFullTitle)),
           body: ListView(padding: const EdgeInsets.only(bottom: 24), children: [
             Container(
               margin: const EdgeInsets.fromLTRB(16, 8, 16, 6),
@@ -73,7 +74,7 @@ class OccasionsPage extends StatelessWidget {
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(inProgress ? 'الآن' : 'المناسبة القادمة', style: TextStyle(color: AppColors.heroText, fontSize: 14)),
+                    Text(inProgress ? tr.now : tr.nextOccasion, style: TextStyle(color: AppColors.heroText, fontSize: 14)),
                     Text(first.$1.name, style: const TextStyle(color: Colors.white, fontSize: 23, fontWeight: FontWeight.w700)),
                     Text(inProgress ? fmtGregorian(today) : '${_days(first.$2.difference(today).inDays)} • ${fmtGregorian(first.$2)}',
                         style: TextStyle(color: AppColors.goldLight, fontSize: 12.5)),
@@ -86,15 +87,15 @@ class OccasionsPage extends StatelessWidget {
                 margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                 child: CheckboxListTile(
                   secondary: const Text('🍽️', style: TextStyle(fontSize: 22)),
-                  title: Text('اليوم: $fastToday'),
-                  subtitle: const Text('هل صمت اليوم؟', style: TextStyle(fontSize: 12)),
+                  title: Text(tr.todayIs(fastToday)),
+                  subtitle: Text(tr.didYouFastToday, style: TextStyle(fontSize: 12)),
                   value: t.day(today).fast,
                   onChanged: (v) => t.setFast(today, v ?? false),
                 ),
               ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
-              child: Text('صمت هذا العام الهجري تطوعًا: ${Arabic.digits(count)} ${count >= 3 && count <= 10 ? 'أيام' : 'يومًا'}',
+              child: Text(tr.fastedThisYear(Arabic.digits(count), count >= 3 && count <= 10 ? tr.daysWord : tr.daysWord2),
                   style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
             ),
             for (final (o, d) in list) _OccasionTile(o, d, today),
@@ -103,7 +104,7 @@ class OccasionsPage extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 ListTile(
                   leading: const Text('📅', style: TextStyle(fontSize: 22)),
-                  title: const Text('صيام الاثنين والخميس'),
+                  title: Text(tr.monThuFast),
                   subtitle: Text('$monThuNote\n$monThuRef', style: const TextStyle(fontSize: 12, height: 1.6)),
                 ),
               ]),
@@ -113,14 +114,14 @@ class OccasionsPage extends StatelessWidget {
               child: Column(children: [
                 SwitchListTile(
                   secondary: const Icon(Icons.notifications_active_outlined),
-                  title: const Text('ذكّرني بالمناسبات وأيام الصيام'),
-                  subtitle: const Text('عرفة وعاشوراء وتاسوعاء وغيرها، مساء اليوم السابق', style: TextStyle(fontSize: 12)),
+                  title: Text(tr.remindOccasions),
+                  subtitle: Text(tr.remindOccasionsSub, style: TextStyle(fontSize: 12)),
                   value: app.settings.occasionsReminder,
                   onChanged: (v) => app.update((x) => x.occasionsReminder = v),
                 ),
                 SwitchListTile(
                   secondary: const Icon(Icons.event_repeat),
-                  title: const Text('ذكّرني بصيام الاثنين والخميس'),
+                  title: Text(tr.remindMonThu),
                   value: app.settings.monThuReminder,
                   onChanged: (v) => app.update((x) => x.monThuReminder = v),
                 ),
@@ -128,7 +129,7 @@ class OccasionsPage extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
-              child: Text('التواريخ بالحساب الفلكي، وقد تختلف يومًا عن رؤية الهلال في بلدك؛ يمكنك ضبطها من الإعدادات (تعديل التاريخ الهجري).',
+              child: Text(tr.hijriAstroNote,
                   style: TextStyle(fontSize: 12, color: theme.hintColor, height: 1.6)),
             ),
           ]),
@@ -155,7 +156,7 @@ class _OccasionTile extends StatelessWidget {
         title: Text(o.name, style: const TextStyle(fontWeight: FontWeight.w700)),
         subtitle: Text('${Arabic.digits(h.hDay)} ${AppState.hijriMonths[h.hMonth - 1]} • ${fmtGregorian(date)}',
             style: const TextStyle(fontSize: 12)),
-        trailing: Text(now ? 'الآن' : _days(date.difference(today).inDays),
+        trailing: Text(now ? tr.now : _days(date.difference(today).inDays),
             style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700, fontSize: 12.5)),
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
@@ -166,7 +167,7 @@ class _OccasionTile extends StatelessWidget {
             TextButton.icon(
               style: TextButton.styleFrom(foregroundColor: AppColors.gold, padding: EdgeInsets.zero, visualDensity: VisualDensity.compact),
               icon: const Icon(Icons.mosque_outlined, size: 18),
-              label: const Text('دليل الحج والعمرة خطوة بخطوة'),
+              label: Text(tr.hajjStepByStep),
               onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const HajjPage(initialTab: 1))),
             ),
         ],

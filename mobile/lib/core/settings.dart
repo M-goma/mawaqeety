@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../l10n/l10n.dart';
 import 'methods.dart';
 import 'prayer_calculator.dart';
 
@@ -12,7 +13,15 @@ class Place {
   static const cairo = Place(nameAr: 'القاهرة', nameEn: 'Cairo', countryAr: 'مصر', countryCode: 'EG',
       lat: 30.0444, lng: 31.2357, tz: 'Africa/Cairo');
 
-  String get display => countryAr.isEmpty ? nameAr : '$nameAr، $countryAr';
+  /// English country names by code (filled from assets/data/cities.json).
+  static Map<String, String> countriesEn = const {'EG': 'Egypt'};
+
+  String get countryLabel => Lang.isEn ? (countriesEn[countryCode] ?? '') : countryAr;
+  String get nameLabel => Lang.isEn && nameEn.isNotEmpty ? nameEn : nameAr;
+
+  String get display => Lang.isEn
+      ? (countryLabel.isEmpty ? nameLabel : '$nameLabel, $countryLabel')
+      : (countryAr.isEmpty ? nameAr : '$nameAr، $countryAr');
 
   Map<String, dynamic> toJson() =>
       {'nameAr': nameAr, 'nameEn': nameEn, 'countryAr': countryAr, 'cc': countryCode, 'lat': lat, 'lng': lng, 'tz': tz};
@@ -77,6 +86,8 @@ class Settings {
   List<String> homeShortcuts = List.of(defaultHomeShortcuts);
   static const defaultHomeSections = ['prayer', 'radio', 'harvest', 'kahf', 'hadith', 'shortcuts', 'ask'];
   static const defaultHomeShortcuts = ['prophets', 'companions', 'hadith', 'hisn', 'tasbeeh', 'qibla'];
+  /// Interface language: 'ar' (default) or 'en'. Religious content stays in Arabic.
+  String language = 'ar';
   bool storyAutoplay = false; // play the next prophet story when one ends // Android: persistent notification with the time left to the next prayer
   Bookmark? lastRead;
   List<Bookmark> bookmarks = [];
@@ -130,7 +141,7 @@ class Settings {
         'preAlert': preAlertMinutes, 'adhanEnabled': adhanEnabled, 'adhanMode': adhanMode, 'adhanFlip': adhanFlip, 'adhanPower': adhanPower, 'adhanSilent': adhanSilent, 'whiteDaysReminder': whiteDaysReminder, 'flipStopsAudio': flipStopsAudio, 'adhanId': adhanId, 'fajrAdhanId': fajrAdhanId,
         'hijriAdjust': hijriAdjust, 'use24h': use24h, 'theme': theme.name, 'palette': palette, 'quranFontSize': quranFontSize, 'reciterId': reciterId, 'tafsirId': tafsirId, 'continueNextSurah': continueNextSurah, 'narrationVoice': narrationVoice, 'voiceMale': voiceMale, 'voiceFemale': voiceFemale,
         'pitchMale': pitchMale, 'pitchFemale': pitchFemale, 'rateMale': rateMale, 'rateFemale': rateFemale,
-        'ongoingCountdown': ongoingCountdown, 'widgetStyle': widgetStyle, 'storyAutoplay': storyAutoplay, 'homeSections': homeSections, 'homeShortcuts': homeShortcuts,
+        'language': language, 'ongoingCountdown': ongoingCountdown, 'widgetStyle': widgetStyle, 'storyAutoplay': storyAutoplay, 'homeSections': homeSections, 'homeShortcuts': homeShortcuts,
         'mushafMode': mushafMode, 'mushafNight': mushafNight, 'mushafDim': mushafDim, 'mushafPage': mushafPage, 'mushafHint': mushafHint, 'wirdGoal': wirdGoal, 'prayerCheck': prayerCheck, 'fridayKahf': fridayKahf, 'fridayHour': fridayHour, 'kahfDay': kahfDay, 'kahfPages': kahfPages, 'hadithFull': hadithFull, 'iconSize': iconSize, 'hadithMarks': hadithMarks, 'tasbeehPhrase': tasbeehPhrase, 'tasbeehTarget': tasbeehTarget, 'tasbeehCustom': tasbeehCustom, 'tasbeehCount': tasbeehCount, 'tasbeehStep': tasbeehStep,
         'khatmaDays': khatmaDays, 'khatmaStart': khatmaStart, 'khatmaPage': khatmaPage, 'khatmaDone': khatmaDone, 'khatmaReminder': khatmaReminder,
         'quranDay': quranDay, 'quranPages': quranPages, 'occasionsReminder': occasionsReminder, 'monThuReminder': monThuReminder,
@@ -187,6 +198,7 @@ class Settings {
       r.pitchFemale = (j['pitchFemale'] ?? 1.1).toDouble();
       r.rateMale = (j['rateMale'] ?? 0.42).toDouble();
       r.rateFemale = (j['rateFemale'] ?? 0.47).toDouble();
+      r.language = j['language'] == 'en' ? 'en' : 'ar';
       r.ongoingCountdown = j['ongoingCountdown'] ?? true;
       r.widgetStyle = j['widgetStyle'] ?? 'clock';
       r.storyAutoplay = j['storyAutoplay'] ?? false;

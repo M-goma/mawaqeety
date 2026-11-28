@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 
 import 'hadith.dart';
+import '../l10n/l10n.dart';
 
 /// غزوات النبي ﷺ (assets/data/ghazawat.json): story sections, Qur'an passages, hadith numbers in the bundled Sahihs, lessons and references.
 class GhazwaSection {
@@ -24,7 +25,7 @@ class GhazwaHadith {
   final String collection, title, contains;
   final int number;
   const GhazwaHadith(this.collection, this.number, this.title, this.contains);
-  String get collectionName => collection == 'bukhari' ? 'صحيح البخاري' : 'صحيح مسلم';
+  String get collectionName => collection == 'bukhari' ? tr.bukhari : tr.muslim;
 }
 
 class GhazwaRef {

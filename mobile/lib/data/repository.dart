@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 import '../core/arabic.dart';
 import '../core/settings.dart';
+import '../l10n/l10n.dart';
 
 class Surah {
   final int number;
@@ -11,6 +12,9 @@ class Surah {
   final bool meccan;
   final List<String> verses;
   Surah(this.number, this.name, this.nameEn, this.meccan, this.verses);
+
+  /// The surah's name in the interface language (Arabic, or its transliteration: Al-Fatihah…).
+  String get label => Lang.isEn && nameEn.isNotEmpty ? nameEn : name;
 }
 
 class SearchHit {
@@ -41,7 +45,19 @@ class Prophet {
   Prophet(this.id, this.order, this.nameAr, this.nameEn, this.title, this.summary, this.sections, this.ayat, this.lessons, this.surahs);
 
   /// The name with its honorific: «محمد عليه أفضل الصلاة والسلام», the others «… عليه السلام».
-  String get displayName => id == 'muhammad' ? 'محمد عليه أفضل الصلاة والسلام' : '$nameAr عليه السلام';
+  String get displayName => Lang.isEn
+      ? (id == 'muhammad' ? 'Muhammad ﷺ' : '$label (peace be upon him)')
+      : (id == 'muhammad' ? 'محمد عليه أفضل الصلاة والسلام' : '$nameAr عليه السلام');
+
+  /// The prophet's name in the interface language: Arabic, or the transliteration Muslims use in English
+  /// (Nuh, Ibrahim, Musa… rather than the Biblical forms in prophets.json).
+  String get label => Lang.isAr || nameEn.isEmpty ? nameAr : (_islamicNames[nameEn] ?? nameEn);
+
+  static const _islamicNames = {
+    'Noah': 'Nuh', 'Abraham': 'Ibrahim', 'Lot': 'Lut', 'Ishmael': "Isma'il", 'Isaac': 'Ishaq', 'Jacob': "Ya'qub",
+    'Joseph': 'Yusuf', 'Job': 'Ayyub', 'Moses': 'Musa', 'Aaron': 'Harun', 'David': 'Dawud', 'Solomon': 'Sulayman',
+    'Elijah': 'Ilyas', 'Elisha': "Al-Yasa'", 'Jonah': 'Yunus', 'Zechariah': 'Zakariya', 'John': 'Yahya', 'Jesus': "'Isa",
+  };
 }
 
 class Reciter {
@@ -50,9 +66,12 @@ class Reciter {
 }
 
 class AdhanVoice {
-  final String id, nameAr, file;
+  final String id, nameAr, nameEn, file;
   final bool fajr;
-  AdhanVoice(this.id, this.nameAr, this.file, this.fajr);
+  AdhanVoice(this.id, this.nameAr, this.file, this.fajr, [this.nameEn = '']);
+
+  /// The muezzin's name in the interface language.
+  String get label => Lang.isEn && nameEn.isNotEmpty ? nameEn : nameAr;
   String get url => 'https://raw.githubusercontent.com/Kiwifu/adhan-mp3/main/${Uri.encodeComponent(file)}';
 }
 
@@ -84,6 +103,7 @@ class Repository {
 
     final c = jsonDecode(await rootBundle.loadString('assets/data/cities.json')) as Map<String, dynamic>;
     final countries = c['Countries'] as Map<String, dynamic>;
+    Place.countriesEn = {for (final e in countries.entries) e.key: (e.value['En'] ?? '') as String};
     cities = (c['Cities'] as List)
         .map((r) => Place(
               nameAr: r['Ar'], nameEn: r['En'], countryCode: r['Cc'],
@@ -92,7 +112,7 @@ class Repository {
         .toList();
 
     final v = jsonDecode(await rootBundle.loadString('assets/data/adhan_voices.json')) as List;
-    voices = v.map((e) => AdhanVoice(e['id'], e['ar'], e['file'], e['fajr'] == true)).toList();
+    voices = v.map((e) => AdhanVoice(e['id'], e['ar'], e['file'], e['fajr'] == true, e['en'] ?? '')).toList();
 
     final r = jsonDecode(await rootBundle.loadString('assets/data/reciters.json')) as List;
     reciters = r.map((e) => Reciter(e['id'], e['name'])).toList();

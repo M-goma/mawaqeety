@@ -5,6 +5,7 @@ import '../core/prayer_calculator.dart';
 import '../main.dart';
 import 'format.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 class MonthlyPage extends StatefulWidget {
   const MonthlyPage({super.key});
@@ -20,10 +21,10 @@ class _MonthlyPageState extends State<MonthlyPage> {
     final days = DateUtils.getDaysInMonth(_month.year, _month.month);
     final s = app.settings;
     final today = app.today;
-    const headers = ['اليوم', 'الفجر', 'الشروق', 'الظهر', 'العصر', 'المغرب', 'العشاء'];
+    final headers = [tr.today, tr.fajr, tr.sunrise, tr.dhuhr, tr.asr, tr.maghrib, tr.isha];
     return Scaffold(
       appBar: AppBar(
-        title: Text(DateFormat('MMMM y', 'ar').format(_month)),
+        title: Text(DateFormat('MMMM y', Lang.code).format(_month)),
         actions: [
           IconButton(icon: const Icon(Icons.chevron_right), onPressed: () => setState(() => _month = DateTime(_month.year, _month.month - 1))),
           IconButton(icon: const Icon(Icons.chevron_left), onPressed: () => setState(() => _month = DateTime(_month.year, _month.month + 1))),
@@ -48,7 +49,7 @@ class _MonthlyPageState extends State<MonthlyPage> {
                 color: isToday ? AppColors.goldSoft : (date.weekday == DateTime.friday ? AppColors.emerald.withValues(alpha: 0.08) : null),
                 padding: const EdgeInsets.symmetric(vertical: 9),
                 child: Row(children: [
-                  Expanded(child: Text('${DateFormat('E', 'ar').format(date)} ${i + 1}', textAlign: TextAlign.center,
+                  Expanded(child: Text('${DateFormat('E', Lang.code).format(date)} ${i + 1}', textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 12, fontWeight: isToday ? FontWeight.w700 : FontWeight.w400))),
                   for (final p in Prayer.values)
                     Expanded(child: Text(fmtTime(app.local(t[p]), true), textAlign: TextAlign.center,

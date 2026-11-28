@@ -112,8 +112,15 @@ class Sabeel {
 
   /// Answers [query] from the Quran, the tafsir, the two Sahihs and the app's own content ([library]).
   SabeelAnswer ask(String query) {
-    final a = _ask(query);
     final lib = library;
+    // A how-to question in English ("how do I change the adhan voice"): the help steps, from their English fields.
+    if (lib != null && SabeelLibrary.isEnglish(query)) {
+      final r = lib.searchEnglish(query);
+      if (r.entries.isNotEmpty) {
+        return SabeelAnswer('', const [], const [], library: r, byKeywords: true);
+      }
+    }
+    final a = _ask(query);
     if (lib == null) return a;
     // A named ayah or a surah: add only entries that name every word (e.g. «سبب نزول سورة …»).
     final r = lib.search(query, titleOnly: !a.byKeywords && !a.isEmpty);

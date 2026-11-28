@@ -13,6 +13,7 @@ import '../core/arabic.dart';
 import '../core/qibla.dart';
 import '../main.dart';
 import 'theme.dart';
+import '../l10n/l10n.dart';
 
 const _kaaba = LatLng(Qibla.kaabaLat, Qibla.kaabaLng);
 
@@ -117,19 +118,19 @@ class _QiblaMapState extends State<QiblaMap> {
             () {
               final at = LatLng((e['lat'] ?? e['center']['lat']).toDouble(), (e['lon'] ?? e['center']['lon']).toDouble());
               final t = (e['tags'] ?? {}) as Map;
-              return Mosque((t['name:ar'] ?? t['name'] ?? 'مسجد').toString(), at, dist(_me, at));
+              return Mosque((t['name:ar'] ?? t['name'] ?? tr.mosque).toString(), at, dist(_me, at));
             }(),
       ]..sort((a, b) => a.meters.compareTo(b.meters));
       if (!mounted) return;
       setState(() {
         _mosques = list;
-        _note = list.isEmpty ? 'لم نجد مساجد مسجّلة في الخريطة حولك' : null;
+        _note = list.isEmpty ? tr.noMosquesFound : null;
       });
       if (list.isNotEmpty) {
         _map.fitCamera(CameraFit.coordinates(coordinates: [_me, ...list.take(12).map((m) => m.at)], padding: const EdgeInsets.all(48)));
       }
     } catch (_) {
-      if (mounted) setState(() => _note = 'تعذّر تحميل المساجد، تأكد من الاتصال بالإنترنت');
+      if (mounted) setState(() => _note = tr.mosquesLoadFailed);
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -140,7 +141,7 @@ class _QiblaMapState extends State<QiblaMap> {
         mode: LaunchMode.externalApplication,
       );
 
-  String _dist(double m) => m < 1000 ? '${Arabic.digits(m.round())} م' : '${Arabic.digits((m / 1000).toStringAsFixed(1))} كم';
+  String _dist(double m) => m < 1000 ? tr.meters(Arabic.digits(m.round())) : tr.kilometers(Arabic.digits((m / 1000).toStringAsFixed(1)));
 
   @override
   Widget build(BuildContext context) {
@@ -216,7 +217,7 @@ class _QiblaMapState extends State<QiblaMap> {
                   Container(width: 22, height: 5, decoration: BoxDecoration(color: gold, borderRadius: BorderRadius.circular(3))),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text('الخط الذهبي يتجه إلى الكعبة • ${Arabic.digits(q.round())}° من الشمال',
+                    child: Text(tr.goldLineKaaba(Arabic.digits(q.round())),
                         style: const TextStyle(color: Colors.white, fontSize: 12.5, fontWeight: FontWeight.w600)),
                   ),
                 ]),
@@ -226,10 +227,10 @@ class _QiblaMapState extends State<QiblaMap> {
               bottom: 26,
               right: 10,
               child: Column(children: [
-                _fab(_satellite ? Icons.map_outlined : Icons.satellite_alt_outlined, _satellite ? 'الخريطة' : 'قمر صناعي',
+                _fab(_satellite ? Icons.map_outlined : Icons.satellite_alt_outlined, _satellite ? tr.map : tr.satellite,
                     () => setState(() => _satellite = !_satellite)),
                 const SizedBox(height: 8),
-                _fab(Icons.my_location, 'موقعي', () { _map.move(_me, 17); if (!_precise) _locate(); }),
+                _fab(Icons.my_location, tr.myLocation, () { _map.move(_me, 17); if (!_precise) _locate(); }),
               ]),
             ),
           ]),
@@ -239,14 +240,14 @@ class _QiblaMapState extends State<QiblaMap> {
       if (!_precise)
         Padding(
           padding: const EdgeInsets.only(bottom: 6),
-          child: Text(kIsWeb ? 'الخريطة على موقع مدينتك؛ اسمح للمتصفح بتحديد موقعك لدقة أكبر.' : 'الخريطة على موقع مدينتك؛ فعّل تحديد الموقع لدقة أكبر.',
+          child: Text(kIsWeb ? tr.mapCityWeb : tr.mapCity,
               textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor)),
         ),
       Row(children: [
         Expanded(
           child: FilledButton.icon(
             icon: _loading ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white)) : const Text('🕌'),
-            label: Text(_mosques == null ? 'المساجد القريبة' : 'تحديث المساجد'),
+            label: Text(_mosques == null ? tr.nearbyMosques : tr.refreshMosques),
             onPressed: _loading ? null : _findMosques,
           ),
         ),
@@ -281,7 +282,7 @@ class _QiblaMapState extends State<QiblaMap> {
           ),
         Padding(
           padding: const EdgeInsets.all(16),
-          child: Text('بيانات المساجد من OpenStreetMap، وقد لا تشمل كل المساجد.',
+          child: Text(tr.osmNote,
               style: TextStyle(fontSize: 12, color: Theme.of(c).hintColor)),
         ),
       ]),

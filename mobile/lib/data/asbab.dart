@@ -4,6 +4,7 @@ import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/arabic.dart';
 import 'hadith.dart';
+import '../l10n/l10n.dart';
 
 /// A sahih occasion of revelation (سبب نزول): a narration in Sahih al-Bukhari or Sahih Muslim that
 /// says verses [from]–[to] of [surah] came down for an event and quotes them
@@ -24,13 +25,13 @@ class Sabab {
 
   bool covers(int ayah) => ayah >= from && ayah <= to;
 
-  String get collectionName => collection == 'bukhari' ? 'صحيح البخاري' : 'صحيح مسلم';
+  String get collectionName => collection == 'bukhari' ? tr.bukhari : tr.muslim;
 
   /// «صحيح البخاري ٤٩٧١».
   String get ref => '$collectionName ${Arabic.digits(number)}';
 
   /// «الآية ٥» or «الآيات ١–٣».
-  String get ayahLabel => from == to ? 'الآية ${Arabic.digits(from)}' : 'الآيات ${Arabic.digits(from)}–${Arabic.digits(to)}';
+  String get ayahLabel => from == to ? tr.ayahFrom(Arabic.digits(from)) : tr.ayatFromTo(Arabic.digits(from), Arabic.digits(to));
 
   /// The full hadith in the bundled collection.
   Future<Hadith?> hadith() async {
