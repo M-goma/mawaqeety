@@ -1,4 +1,4 @@
-"""App icon v2: the mihrab-and-crescent mark with «مواقيتي» on a gold band. Writes every size for
+"""App icon v2: the mihrab-and-crescent mark with «سبيل» on a gold band. Writes every size for
 Android, the web app, the desktop app (.ico/.png) and the installer splash.
 Usage: python3 tools/make_icon.py"""
 import os
@@ -41,7 +41,7 @@ def master(S=1024, rounded=True, safe=1.0):
     img.paste(band, (0, y0))
     d = ImageDraw.Draw(img)
     f = ImageFont.truetype(FONT, int(inner * .15), layout_engine=ImageFont.Layout.RAQM)
-    d.text((S / 2, y0 + band_h / 2 - inner * .03), "مواقيتي", font=f, fill=(11, 31, 58), anchor="mm", direction="rtl", language="ar")
+    d.text((S / 2, y0 + band_h / 2 - inner * .03), "سبيل", font=f, fill=(11, 31, 58), anchor="mm", direction="rtl", language="ar")
     if rounded:
         mask = Image.new("L", (S, S), 0)
         ImageDraw.Draw(mask).rounded_rectangle([0, 0, S - 1, S - 1], radius=int(S * .22), fill=255)
