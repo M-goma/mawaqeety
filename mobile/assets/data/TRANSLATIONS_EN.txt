@@ -19,6 +19,8 @@ hadith_muslim_en.json.gz   Sahih Muslim — translated by Abdul Hamid Siddiqui (
                            editions and the app number of each row (Muslim: Abdul-Baqi, tools/muslim_numbers.json) is
                            stored with its English; 38 well-known hadith pairs and 16 random pairs were read side by side
                            (e.g. al-Bukhari 1, 8, 50, 6018, 7563; Muslim 8, 1907, 2564, 2999).
+                           Edits: whitespace; al-Bukhari 5723 «Narrated Nazi':» → «Narrated Nafi':» (a typing slip;
+                           the Arabic has «قال نافع»).
 
 hisn_en.json               Fortress of the Muslim (Hisn al-Muslim), Sa'id bin Ali bin Wahf al-Qahtani — the official
                            English of hisnmuslim.com (its JSON API, /api/en/), as dumped in

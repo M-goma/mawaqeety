@@ -76,7 +76,7 @@ class _AsmaPageState extends State<AsmaPage> {
             crossAxisCount: 3,
             mainAxisSpacing: 8,
             crossAxisSpacing: 8,
-            childAspectRatio: 1.25,
+            childAspectRatio: Lang.isEn ? 1.0 : 1.25,
             children: [
               for (final i in list)
                 Card3D(
@@ -91,9 +91,12 @@ class _AsmaPageState extends State<AsmaPage> {
                           child: Text(asmaAlHusna[i].$1, style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 22, height: 1.7)),
                         ),
                         if (Lang.isEn)
-                          FittedBox(
-                            child: Text(asmaEnglish[i].$1,
-                                textDirection: TextDirection.ltr, style: TextStyle(fontSize: 11, color: Theme.of(context).hintColor)),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 8),
+                            child: FittedBox(
+                              child: Text(asmaEnglish[i].$1,
+                                  textDirection: TextDirection.ltr, style: TextStyle(fontSize: 11, color: Theme.of(context).hintColor)),
+                            ),
                           ),
                       ]),
                     ),

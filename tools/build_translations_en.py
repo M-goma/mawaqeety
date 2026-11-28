@@ -23,7 +23,7 @@ row, and the build stops when a row does not line up with the app's Arabic data.
     in the same order), fawazahmed0/hadith-api eng-tirmidhi (sunnah.com / Darussalam English). Output:
     mobile/lib/data/asma_en.dart, one (transliteration, meaning) per name of lib/data/asma.dart.
 
-Edits (formatting only, each listed): whitespace is collapsed; hisnmuslim.com's «AA» (its ASCII spelling of ʿayn,
+Edits (each listed): whitespace is collapsed; one typing slip in al-Bukhari (HADITH_FIX); hisnmuslim.com's «AA» (its ASCII spelling of ʿayn,
 «rakAAah», «AAumar») is written «‘»; chapter titles start with a capital letter; and the fixes in HISN_FIX below.
 Sources and checks are summarised in mobile/assets/data/TRANSLATIONS_EN.txt.
 
@@ -50,6 +50,10 @@ def tidy(s):
 # ───────────────────────── the two Sahihs ─────────────────────────
 MUSLIM_FIX = {int(k): v["n"] for k, v in json.load(open(os.path.join(ROOT, "tools/muslim_numbers.json"), encoding="utf-8")).items()}
 TRANSLATOR = {"bukhari": "Muhammad Muhsin Khan", "muslim": "Abdul Hamid Siddiqui"}
+# Typing slips in the source's English, each checked against the Arabic: (collection, number) → (old, new, why).
+HADITH_FIX = {
+    ("bukhari", 5723): ("Narrated Nazi':", "Narrated Nafi':", "the narrator is Nafi' (the Arabic has «قال نافع»)"),
+}
 for cid in ("bukhari", "muslim"):
     ara, eng = ed(f"ara-{cid}"), ed(f"eng-{cid}")
     em = {h["hadithnumber"]: h for h in eng}
@@ -68,10 +72,14 @@ for cid in ("bukhari", "muslim"):
         assert e.get("arabicnumber") == h.get("arabicnumber") and e["reference"] == h["reference"], (cid, h["hadithnumber"])
         t = tidy(e["text"])
         assert t, (cid, h["hadithnumber"])
+        if (cid, num) in HADITH_FIX:
+            old, new, _why = HADITH_FIX[(cid, num)]
+            assert t.count(old) == 1, (cid, num)
+            t = t.replace(old, new)
         nums.append(num)
         texts.append(t)
     out = {"id": cid, "translator": TRANSLATOR[cid], "source": HADITH_API.format(f"eng-{cid}"), "n": nums, "t": texts}
-    data = gzip.compress(json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode(), 9)
+    data = gzip.compress(json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode(), 9, mtime=0)
     open(os.path.join(DATA, f"hadith_{cid}_en.json.gz"), "wb").write(data)
     print(cid, len(texts), "English rows,", len(data) // 1024, "KB")
 
