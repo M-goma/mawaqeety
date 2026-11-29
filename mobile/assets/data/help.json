@@ -971,7 +971,9 @@
     "معنى كلمة",
     "اغير التفسير",
     "ترجمة معاني القران",
-    "الترجمة الانجليزية"
+    "الترجمة الانجليزية",
+    "خواطر الشعراوي",
+    "تفسير الشعراوي"
    ],
    "keywords_en": [
     "tafsir",
@@ -984,7 +986,9 @@
     "meaning in english",
     "saheeh international",
     "sahih international",
-    "mukhtasar english"
+    "mukhtasar english",
+    "shaarawi",
+    "khawatir"
    ],
    "route": "tab:quran",
    "covers": []

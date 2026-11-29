@@ -203,6 +203,21 @@ class _ScholarPageState extends State<ScholarPage> {
                 ),
               ),
           ],
+          if (s.references.isNotEmpty) ...[
+            _Header(tr.scholarReferences, sub: tr.scholarReferencesSub),
+            for (final r in s.references)
+              Card3D(
+                child: ListTile(
+                  leading: Icon(
+                      r.kind == 'book' ? Icons.menu_book_rounded : r.kind == 'search' ? Icons.search_rounded : Icons.open_in_new_rounded,
+                      color: AppColors.gold),
+                  title: Text(r.label),
+                  subtitle: r.note.isEmpty ? null : Text(r.note, style: const TextStyle(fontSize: 12)),
+                  trailing: const Icon(Icons.open_in_new_rounded, size: 18),
+                  onTap: () => _open(r.url),
+                ),
+              ),
+          ],
           _Header(tr.scholarLatestVideos, sub: c == null ? null : tr.scholarLatestFrom),
           if (c == null)
             _Note(tr.scholarNoChannel)

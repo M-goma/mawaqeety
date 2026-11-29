@@ -4823,4 +4823,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sadaqahAsk => 'لا نطلب منكم إلا الدعاء للجميع.';
+
+  @override
+  String get shaarawiOnAyah => 'خواطر الشعراوي حول هذه الآية';
+
+  @override
+  String get scholarReferences => 'اقرأ واستمع';
+
+  @override
+  String get scholarReferencesSub => 'روابط خارجية؛ المحتوى ملك ناشريه';
 }

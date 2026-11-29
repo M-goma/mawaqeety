@@ -4886,4 +4886,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sadaqahAsk =>
       'All we ask is that you remember everyone in your du\'a.';
+
+  @override
+  String get shaarawiOnAyah => 'Al-Shaarawi\'s reflections on this verse';
+
+  @override
+  String get scholarReferences => 'Read & listen';
+
+  @override
+  String get scholarReferencesSub =>
+      'External links; the content belongs to its publishers';
 }

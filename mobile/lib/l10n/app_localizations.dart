@@ -8340,6 +8340,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All we ask is that you remember everyone in your du\'a.'**
   String get sadaqahAsk;
+
+  /// No description provided for @shaarawiOnAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Al-Shaarawi\'s reflections on this verse'**
+  String get shaarawiOnAyah;
+
+  /// No description provided for @scholarReferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Read & listen'**
+  String get scholarReferences;
+
+  /// No description provided for @scholarReferencesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'External links; the content belongs to its publishers'**
+  String get scholarReferencesSub;
 }
 
 class _AppLocalizationsDelegate

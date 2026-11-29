@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../core/arabic.dart';
 import '../data/hifz.dart';
@@ -117,11 +118,23 @@ class AyahSheet extends StatelessWidget {
         ]),
       ),
       TafsirCard(surah: surah, ayah: ayah),
+      // Al-Shaarawi's reflections on this ayah: an external page (the book's rights stay with its publisher).
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 2, 16, 4),
+        child: OutlinedButton.icon(
+          onPressed: () => launchUrl(Uri.parse(shaarawiAyahUrl(surah, ayah)), mode: LaunchMode.externalApplication),
+          icon: const Icon(Icons.open_in_new_rounded, size: 18),
+          label: Text(tr.shaarawiOnAyah),
+        ),
+      ),
       WordMeaningsCard(surah: surah, ayah: ayah),
       if (extra.isNotEmpty) ...[const SizedBox(height: 4), ...extra],
     ]);
   }
 }
+
+/// «تفسير الشعراوي – الخواطر» (أخبار اليوم) for one ayah on quranpedia.net (book 18), opened externally.
+String shaarawiAyahUrl(int surah, int ayah) => 'https://quranpedia.net/ayahs/$surah/$ayah/1/18';
 
 /// English interface only: `\n\n<meaning> (Saheeh International)` to add to a copied ayah ('' in Arabic).
 Future<String> translationForCopy(int surah, int ayah) async {

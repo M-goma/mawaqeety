@@ -80,6 +80,9 @@ class Scholar {
   final bool deceased;
   final ScholarChannel? youtube;
   final List<ScholarLink> links, playlists;
+
+  /// Where to read or find their work (external pages, not official channels; the content stays with its owners).
+  final List<ScholarLink> references;
   final List<String> keywords;
   const Scholar({
     required this.id,
@@ -90,6 +93,7 @@ class Scholar {
     required this.deceased,
     required this.youtube,
     required this.links,
+    this.references = const [],
     required this.playlists,
     required this.keywords,
   });
@@ -106,6 +110,7 @@ class Scholar {
       deceased: j['deceased'] == true,
       youtube: yt == null ? null : ScholarChannel.fromJson(yt),
       links: [for (final l in (j['links'] as List? ?? const [])) ScholarLink.fromJson(l as Map<String, dynamic>)],
+      references: [for (final l in (j['references'] as List? ?? const [])) ScholarLink.fromJson(l as Map<String, dynamic>)],
       playlists: [for (final l in (j['playlists'] as List? ?? const [])) ScholarLink.fromJson(l as Map<String, dynamic>)],
       keywords: [for (final k in (j['keywords'] as List? ?? const [])) k as String],
     );
