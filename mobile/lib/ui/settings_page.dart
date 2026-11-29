@@ -26,7 +26,7 @@ class SettingsPage extends StatefulWidget {
   /// The groups' titles, in order (help routes «settings:…» and test/help_test.dart use them).
   static const sections = [
     'اللغة', 'الموقع', 'طريقة الحساب', 'تعديل المواقيت يدويًا (دقائق)', 'التنبيهات', 'الأذان', 'التلاوة', 'المظهر',
-    'النسخ الاحتياطي', 'التحديثات', 'حول التطبيق',
+    'النسخ الاحتياطي', 'التحديثات', 'حول التطبيق', 'صدقة جارية',
   ];
 
   /// A group's title in the interface language (the Arabic title is its id).
@@ -42,6 +42,7 @@ class SettingsPage extends StatefulWidget {
         'النسخ الاحتياطي' => tr.secBackup,
         'التحديثات' => tr.secUpdates,
         'حول التطبيق' => tr.secAbout,
+        'صدقة جارية' => tr.secSadaqah,
         _ => id,
       };
 
@@ -397,6 +398,29 @@ class _SettingsPageState extends State<SettingsPage> {
                   tr.aboutText,
                   style: TextStyle(height: 1.7, fontSize: 13),
                 ),
+              ),
+            ),
+            // A dedication: the app is a sadaqah jariyah; all we ask is du'a.
+            _h('صدقة جارية', Icons.volunteer_activism_outlined),
+            Card3D(
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(18),
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [AppColors.gold.withValues(alpha: 0.14), Colors.transparent],
+                  ),
+                ),
+                child: Column(children: [
+                  const Text('🤲', style: TextStyle(fontSize: 34)),
+                  const SizedBox(height: 8),
+                  Text(tr.sadaqahText, textAlign: TextAlign.center, style: const TextStyle(height: 1.9, fontSize: 15)),
+                  const SizedBox(height: 10),
+                  Text(tr.sadaqahAsk, textAlign: TextAlign.center,
+                      style: TextStyle(height: 1.7, fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.gold)),
+                ]),
               ),
             ),
           ]),

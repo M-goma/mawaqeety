@@ -2895,5 +2895,8 @@
   "scholarOfficialLinks": "Official links",
   "scholarPlaylists": "Selected series",
   "scholarHasChannel": "Official channel",
-  "scholarsCopyright": "The app does not download or re-host their recordings: every link opens their official channels or websites."
+  "scholarsCopyright": "The app does not download or re-host their recordings: every link opens their official channels or websites.",
+  "secSadaqah": "Sadaqah Jariyah",
+  "sadaqahText": "This app is a sadaqah jariyah (ongoing charity), made with the help of some friends, on behalf of them, their families, and our brothers and sisters in Gaza.",
+  "sadaqahAsk": "All we ask is that you remember everyone in your du'a."
 }

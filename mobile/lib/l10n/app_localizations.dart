@@ -8322,6 +8322,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The app does not download or re-host their recordings: every link opens their official channels or websites.'**
   String get scholarsCopyright;
+
+  /// No description provided for @secSadaqah.
+  ///
+  /// In en, this message translates to:
+  /// **'Sadaqah Jariyah'**
+  String get secSadaqah;
+
+  /// No description provided for @sadaqahText.
+  ///
+  /// In en, this message translates to:
+  /// **'This app is a sadaqah jariyah (ongoing charity), made with the help of some friends, on behalf of them, their families, and our brothers and sisters in Gaza.'**
+  String get sadaqahText;
+
+  /// No description provided for @sadaqahAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'All we ask is that you remember everyone in your du\'a.'**
+  String get sadaqahAsk;
 }
 
 class _AppLocalizationsDelegate

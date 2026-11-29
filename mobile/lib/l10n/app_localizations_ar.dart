@@ -4813,4 +4813,14 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get scholarsCopyright =>
       'لا يحمّل التطبيق مقاطعهم ولا يعيد نشرها: كل رابط يفتح قنواتهم أو مواقعهم الرسمية.';
+
+  @override
+  String get secSadaqah => 'صدقة جارية';
+
+  @override
+  String get sadaqahText =>
+      'هذا التطبيق صدقةٌ جاريةٌ بمشاركة بعض الأصدقاء، عنهم وعن ذويهم، وعن إخواننا في غزة.';
+
+  @override
+  String get sadaqahAsk => 'لا نطلب منكم إلا الدعاء للجميع.';
 }

@@ -2330,6 +2330,42 @@
    ]
   },
   {
+   "id": "sadaqah",
+   "group": "app",
+   "title": "صدقة جارية",
+   "title_en": "Sadaqah Jariyah",
+   "where": "الإعدادات › صدقة جارية",
+   "where_en": "Settings › Sadaqah Jariyah",
+   "steps": [
+    "التطبيق صدقة جارية بمشاركة بعض الأصدقاء، عنهم وعن ذويهم وعن إخواننا في غزة.",
+    "التطبيق مجاني بلا إعلانات؛ كل ما نطلبه هو الدعاء للجميع."
+   ],
+   "steps_en": [
+    "The app is a sadaqah jariyah made with the help of some friends, on behalf of them, their families and our brothers and sisters in Gaza.",
+    "It is free with no ads; all we ask is your du'a for everyone."
+   ],
+   "keywords": [
+    "صدقة جارية",
+    "صدقه جاريه",
+    "التبرع",
+    "ادعم التطبيق",
+    "غزة",
+    "الدعاء"
+   ],
+   "keywords_en": [
+    "sadaqah",
+    "charity",
+    "donate",
+    "support",
+    "gaza",
+    "dua"
+   ],
+   "route": "settings:صدقة جارية",
+   "covers": [
+    "settings:صدقة جارية"
+   ]
+  },
+  {
    "id": "guide",
    "group": "app",
    "title": "دليل الاستخدام المصوّر",

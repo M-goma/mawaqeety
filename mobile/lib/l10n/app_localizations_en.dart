@@ -4875,4 +4875,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scholarsCopyright =>
       'The app does not download or re-host their recordings: every link opens their official channels or websites.';
+
+  @override
+  String get secSadaqah => 'Sadaqah Jariyah';
+
+  @override
+  String get sadaqahText =>
+      'This app is a sadaqah jariyah (ongoing charity), made with the help of some friends, on behalf of them, their families, and our brothers and sisters in Gaza.';
+
+  @override
+  String get sadaqahAsk =>
+      'All we ask is that you remember everyone in your du\'a.';
 }
