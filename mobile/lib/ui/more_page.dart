@@ -20,6 +20,7 @@ import 'settings_page.dart';
 import 'stats_page.dart';
 import 'theme.dart';
 import 'tile_grid.dart';
+import 'tour_page.dart';
 import 'zakat_page.dart';
 import '../l10n/l10n.dart';
 
@@ -100,6 +101,7 @@ class MorePage extends StatelessWidget {
           item('⚙️', tr.settingsTitle, tr.moreSettingsSub, const SettingsPage()),
           item('🔋', tr.batteryTitle, tr.moreBatterySub, const BatteryGuidePage()),
           guide,
+          item('🧭', tr.tourTitle, tr.moreTourSub, const TourPage()),
         ]),
       ]),
     );

@@ -8364,6 +8364,318 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We couldn\'t get your location, so we searched around the middle of the map. Move the map to your area and tap \"Refresh mosques\", or turn on location (GPS).'**
   String get mosquesAroundMapCenter;
+
+  /// No description provided for @tourTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App tour'**
+  String get tourTitle;
+
+  /// No description provided for @moreTourSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Get to know Sabeel in a minute, and what\'s new'**
+  String get moreTourSub;
+
+  /// No description provided for @tourSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get tourSkip;
+
+  /// No description provided for @tourNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get tourNext;
+
+  /// No description provided for @tourBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get tourBack;
+
+  /// No description provided for @tourStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get tourStart;
+
+  /// No description provided for @tourChooseCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your city for accurate times'**
+  String get tourChooseCity;
+
+  /// No description provided for @tourPageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{page} of {total}'**
+  String tourPageOf(Object page, Object total);
+
+  /// No description provided for @tourWelcomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Sabeel'**
+  String get tourWelcomeTitle;
+
+  /// No description provided for @tourWelcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily companion in one place: prayer times and the adhan, the Quran, adhkar, the Seerah and more.'**
+  String get tourWelcomeBody;
+
+  /// No description provided for @tourPrayerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer times & the adhan'**
+  String get tourPrayerTitle;
+
+  /// No description provided for @tourPrayerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your city\'s times are calculated on your device, offline. Choose the full adhan or a short voice alert by Mazen, and check it with \"Test the adhan in a minute\".'**
+  String get tourPrayerBody;
+
+  /// No description provided for @tourQuranTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The Quran'**
+  String get tourQuranTitle;
+
+  /// No description provided for @tourQuranBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The Mushaf with recitations. Long-press any verse for its tafsir, word meanings and a published English translation; the memorization helper helps you review.'**
+  String get tourQuranBody;
+
+  /// No description provided for @tourSabeelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Sabeel'**
+  String get tourSabeelTitle;
+
+  /// No description provided for @tourSabeelBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a question and Sabeel answers from the app\'s own content with its sources, and shows how to use any feature: \"how do I change the adhan voice?\"'**
+  String get tourSabeelBody;
+
+  /// No description provided for @tourMoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get tourMoreTitle;
+
+  /// No description provided for @tourMoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The Seerah and the battles, the Hajj & Umrah guide, scholars & preachers, the day planner, zakat, quizzes… all in the \"More\" tab.'**
+  String get tourMoreBody;
+
+  /// No description provided for @tourHomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Home, your way'**
+  String get tourHomeTitle;
+
+  /// No description provided for @tourHomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'In Settings › Appearance › \"Customize the Home Page\", pick and order its sections and shortcuts: Hisn al-Muslim, Tasbeeh, Qibla, the radio and more.'**
+  String get tourHomeBody;
+
+  /// No description provided for @tourPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Language & privacy'**
+  String get tourPrivacyTitle;
+
+  /// No description provided for @tourPrivacyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the app in Arabic or English from Settings › Language. Your data stays on your device: no accounts, no ads, no tracking.'**
+  String get tourPrivacyBody;
+
+  /// No description provided for @tourDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re all set'**
+  String get tourDoneTitle;
+
+  /// No description provided for @tourDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can always find this tour in More › App tour, and in Settings › About.'**
+  String get tourDoneBody;
+
+  /// No description provided for @whatsNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s new in Sabeel'**
+  String get whatsNewTitle;
+
+  /// No description provided for @whatsNewVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String whatsNewVersion(Object version);
+
+  /// No description provided for @whatsNewShowTour.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the tour'**
+  String get whatsNewShowTour;
+
+  /// No description provided for @whatsNewOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get whatsNewOk;
+
+  /// No description provided for @whatsNewSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s new'**
+  String get whatsNewSettings;
+
+  /// No description provided for @whatsNewSettingsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'The app\'s latest features'**
+  String get whatsNewSettingsSub;
+
+  /// No description provided for @wnEnglishTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'English interface'**
+  String get wnEnglishTitle;
+
+  /// No description provided for @wnEnglishBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch the language in Settings › Language; religious content stays in Arabic.'**
+  String get wnEnglishBody;
+
+  /// No description provided for @wnTranslationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Published English translations'**
+  String get wnTranslationsTitle;
+
+  /// No description provided for @wnTranslationsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'In the English interface: the Quran\'s meanings (Saheeh International) and Al-Mukhtasar, hadith, Hisn al-Muslim and the Forty Hadith, and translation audio.'**
+  String get wnTranslationsBody;
+
+  /// No description provided for @wnScholarsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scholars & Preachers'**
+  String get wnScholarsTitle;
+
+  /// No description provided for @wnScholarsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sourced bios, official links and the latest videos, in More › Scholars & Preachers.'**
+  String get wnScholarsBody;
+
+  /// No description provided for @wnShaarawiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Al-Shaarawi\'s reflections'**
+  String get wnShaarawiTitle;
+
+  /// No description provided for @wnShaarawiBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A link in every verse\'s sheet, plus his books and sermons on his page.'**
+  String get wnShaarawiBody;
+
+  /// No description provided for @wnVoiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice alert'**
+  String get wnVoiceTitle;
+
+  /// No description provided for @wnVoiceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'At prayer time: the full adhan or a short alert in Mazen\'s voice, in Settings › Adhan.'**
+  String get wnVoiceBody;
+
+  /// No description provided for @wnHisnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hisn al-Muslim'**
+  String get wnHisnTitle;
+
+  /// No description provided for @wnHisnBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All its chapters with their references, from Home › Hisn al-Muslim.'**
+  String get wnHisnBody;
+
+  /// No description provided for @wnTafsirTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tafsir & word meanings'**
+  String get wnTafsirTitle;
+
+  /// No description provided for @wnTafsirBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press a verse in the Mushaf: Al-Muyassar, As-Sa\'di or Al-Mukhtasar, and its word meanings.'**
+  String get wnTafsirBody;
+
+  /// No description provided for @wnPlannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Day Planner'**
+  String get wnPlannerTitle;
+
+  /// No description provided for @wnPlannerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Arranges your tasks around the prayer times and reminds you, in More › Day Planner.'**
+  String get wnPlannerBody;
+
+  /// No description provided for @wnHomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Customize Home'**
+  String get wnHomeTitle;
+
+  /// No description provided for @wnHomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick and order Home\'s sections and shortcuts, in Settings › Appearance.'**
+  String get wnHomeBody;
+
+  /// No description provided for @wnSadaqahTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sadaqah jariyah'**
+  String get wnSadaqahTitle;
+
+  /// No description provided for @wnSadaqahBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A dedication in Settings › Sadaqah Jariyah; all we ask is your du\'a.'**
+  String get wnSadaqahBody;
+
+  /// No description provided for @wnTourTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App tour'**
+  String get wnTourTitle;
+
+  /// No description provided for @wnTourBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Get to know the app in a minute, from More › App tour.'**
+  String get wnTourBody;
 }
 
 class _AppLocalizationsDelegate

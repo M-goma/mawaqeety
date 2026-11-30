@@ -4837,4 +4837,182 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get mosquesAroundMapCenter =>
       'لم نتمكن من تحديد موقعك، فبحثنا حول منتصف الخريطة. حرّك الخريطة إلى منطقتك ثم اضغط «تحديث المساجد»، أو فعّل الموقع (GPS).';
+
+  @override
+  String get tourTitle => 'جولة في التطبيق';
+
+  @override
+  String get moreTourSub => 'تعرّف على سبيل في دقيقة، وما الجديد';
+
+  @override
+  String get tourSkip => 'تخطَّ';
+
+  @override
+  String get tourNext => 'التالي';
+
+  @override
+  String get tourBack => 'السابق';
+
+  @override
+  String get tourStart => 'ابدأ';
+
+  @override
+  String get tourChooseCity => 'اختر مدينتك لمواقيت دقيقة';
+
+  @override
+  String tourPageOf(Object page, Object total) {
+    return '$page من $total';
+  }
+
+  @override
+  String get tourWelcomeTitle => 'أهلًا بك في سبيل';
+
+  @override
+  String get tourWelcomeBody =>
+      'رفيقك اليومي في مكان واحد: المواقيت والأذان، والقرآن الكريم، والأذكار، والسيرة، وأكثر.';
+
+  @override
+  String get tourPrayerTitle => 'المواقيت والأذان';
+
+  @override
+  String get tourPrayerBody =>
+      'مواقيت مدينتك تُحسب على جهازك دون إنترنت. اختر الأذان كاملًا أو تنبيهًا صوتيًا قصيرًا بصوت مازن، وتأكّد بزر «جرّب الأذان بعد دقيقة».';
+
+  @override
+  String get tourQuranTitle => 'القرآن الكريم';
+
+  @override
+  String get tourQuranBody =>
+      'المصحف بالرسم العثماني والتلاوات. اضغط مطولًا على أي آية لتفسيرها ومعاني كلماتها، ومساعد الحفظ يعينك على الحفظ والمراجعة.';
+
+  @override
+  String get tourSabeelTitle => 'اسأل سبيل';
+
+  @override
+  String get tourSabeelBody =>
+      'اكتب سؤالك فيجيبك سبيل من محتوى التطبيق نفسه بمصادره، ويشرح لك طريقة استخدام أي ميزة: «ازاي أغيّر صوت الأذان؟».';
+
+  @override
+  String get tourMoreTitle => 'المزيد';
+
+  @override
+  String get tourMoreBody =>
+      'السيرة النبوية والغزوات، ودليل الحج والعمرة، وعلماء ودعاة، ومخطط اليوم، والزكاة والمسابقات… كلها في تبويب «المزيد».';
+
+  @override
+  String get tourHomeTitle => 'الرئيسية كما تحب';
+
+  @override
+  String get tourHomeBody =>
+      'من الإعدادات › المظهر › «تخصيص الصفحة الرئيسية» اختر الأقسام والاختصارات ورتّبها: حصن المسلم، والسبحة، والقبلة، والإذاعة وغيرها.';
+
+  @override
+  String get tourPrivacyTitle => 'لغتك وخصوصيتك';
+
+  @override
+  String get tourPrivacyBody =>
+      'الواجهة بالعربية أو الإنجليزية من الإعدادات › اللغة. وبياناتك تبقى على جهازك: بلا حسابات ولا إعلانات ولا تتبع.';
+
+  @override
+  String get tourDoneTitle => 'كل شيء جاهز';
+
+  @override
+  String get tourDoneBody =>
+      'تجد هذه الجولة دائمًا في المزيد › جولة في التطبيق، وفي الإعدادات › حول التطبيق.';
+
+  @override
+  String get whatsNewTitle => 'ما الجديد في سبيل';
+
+  @override
+  String whatsNewVersion(Object version) {
+    return 'الإصدار $version';
+  }
+
+  @override
+  String get whatsNewShowTour => 'اعرض الجولة';
+
+  @override
+  String get whatsNewOk => 'حسنًا';
+
+  @override
+  String get whatsNewSettings => 'ما الجديد';
+
+  @override
+  String get whatsNewSettingsSub => 'أحدث ميزات التطبيق';
+
+  @override
+  String get wnEnglishTitle => 'الواجهة الإنجليزية';
+
+  @override
+  String get wnEnglishBody =>
+      'غيّر لغة الواجهة من الإعدادات › اللغة؛ ويبقى المحتوى الديني بالعربية.';
+
+  @override
+  String get wnTranslationsTitle => 'ترجمات إنجليزية منشورة';
+
+  @override
+  String get wnTranslationsBody =>
+      'في الواجهة الإنجليزية: معاني القرآن (Saheeh International) والمختصر في التفسير، والأحاديث وحصن المسلم والأربعون النووية، وتلاوة الترجمة.';
+
+  @override
+  String get wnScholarsTitle => 'علماء ودعاة';
+
+  @override
+  String get wnScholarsBody =>
+      'سِيَر موثّقة وروابط رسمية وأحدث المقاطع، في المزيد › علماء ودعاة.';
+
+  @override
+  String get wnShaarawiTitle => 'خواطر الشعراوي';
+
+  @override
+  String get wnShaarawiBody =>
+      'رابط «خواطر الشعراوي حول هذه الآية» في نافذة كل آية، وكتبه وخطبه في صفحته.';
+
+  @override
+  String get wnVoiceTitle => 'التنبيه الصوتي';
+
+  @override
+  String get wnVoiceBody =>
+      'عند دخول الوقت: الأذان كاملًا أو تنبيه قصير بصوت مازن، من الإعدادات › الأذان.';
+
+  @override
+  String get wnHisnTitle => 'حصن المسلم';
+
+  @override
+  String get wnHisnBody => 'أبوابه كاملة بتخريجها، من الرئيسية › حصن المسلم.';
+
+  @override
+  String get wnTafsirTitle => 'التفسير ومعاني الكلمات';
+
+  @override
+  String get wnTafsirBody =>
+      'اضغط مطولًا على آية في المصحف: الميسر أو السعدي أو المختصر، ومعاني كلماتها.';
+
+  @override
+  String get wnPlannerTitle => 'مخطط اليوم';
+
+  @override
+  String get wnPlannerBody =>
+      'ينظّم مهامك حول مواقيت الصلاة ويذكّرك بها، في المزيد › مخطط اليوم.';
+
+  @override
+  String get wnHomeTitle => 'تخصيص الرئيسية';
+
+  @override
+  String get wnHomeBody =>
+      'اختر أقسام الرئيسية واختصاراتها ورتّبها، من الإعدادات › المظهر.';
+
+  @override
+  String get wnSadaqahTitle => 'صدقة جارية';
+
+  @override
+  String get wnSadaqahBody =>
+      'إهداء في الإعدادات › صدقة جارية؛ لا نطلب إلا الدعاء.';
+
+  @override
+  String get wnTourTitle => 'جولة في التطبيق';
+
+  @override
+  String get wnTourBody =>
+      'تعرّف على التطبيق في دقيقة، من المزيد › جولة في التطبيق.';
 }

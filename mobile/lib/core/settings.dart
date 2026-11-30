@@ -129,6 +129,10 @@ class Settings {
   // Zakat
   double goldPrice = 0, silverPrice = 0; // per gram (24k gold, pure silver), entered by the user
   bool nisabSilver = false; // nisab by silver (595 g) instead of gold (85 g)
+  // The welcome tour and «ما الجديد» (services/intro.dart decides when each one opens by itself).
+  bool tourSeen = false; // the tour was shown (and closed) at least once
+  int tourVersion = 0; // the tour version last shown: it opens by itself again only when Intro.tourVersion grows
+  String lastSeenVersion = ''; // app version at the last launch ('' = first install, '0' = from before the tour)
 
   CalculationOptions get options {
     var m = CalculationMethod.get(method);
@@ -149,6 +153,7 @@ class Settings {
         'khatmaDays': khatmaDays, 'khatmaStart': khatmaStart, 'khatmaPage': khatmaPage, 'khatmaDone': khatmaDone, 'khatmaReminder': khatmaReminder,
         'quranDay': quranDay, 'quranPages': quranPages, 'occasionsReminder': occasionsReminder, 'monThuReminder': monThuReminder,
         'goldPrice': goldPrice, 'silverPrice': silverPrice, 'nisabSilver': nisabSilver,
+        'tourSeen': tourSeen, 'tourVersion': tourVersion, 'lastSeenVersion': lastSeenVersion,
         'lastRead': lastRead?.toJson(), 'bookmarks': bookmarks.map((b) => b.toJson()).toList(),
       };
 
@@ -234,6 +239,16 @@ class Settings {
       r.goldPrice = (j['goldPrice'] ?? 0).toDouble();
       r.silverPrice = (j['silverPrice'] ?? 0).toDouble();
       r.nisabSilver = j['nisabSilver'] ?? false;
+      if (j.containsKey('tourVersion')) {
+        r.tourSeen = j['tourSeen'] ?? false;
+        r.tourVersion = j['tourVersion'] ?? 0;
+        r.lastSeenVersion = j['lastSeenVersion'] ?? '';
+      } else {
+        // Saved before the tour existed (1.31 and earlier): an existing user, who gets «ما الجديد» rather than the
+        // tour (it stays in More › App tour).
+        r.tourVersion = 1;
+        r.lastSeenVersion = '0';
+      }
       r.tasbeehPhrase = j['tasbeehPhrase'] ?? 0;
       r.tasbeehTarget = j['tasbeehTarget'] ?? 33;
       r.tasbeehCustom = ((j['tasbeehCustom'] ?? []) as List).cast<String>();
