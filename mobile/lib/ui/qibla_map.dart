@@ -72,28 +72,47 @@ class _QiblaMapState extends State<QiblaMap> {
     _locate();
   }
 
-  Future<void> _locate() async {
+  /// Your real position: the last known fix first (instant), then a fresh one. Indoors a high-accuracy GPS fix can
+  /// take long or fail, so a medium-accuracy (network) fix with a longer wait is used. Returns true when found.
+  Future<bool> _locate({bool move = true}) async {
     try {
       var perm = await Geolocator.checkPermission();
       if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
-      if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) return;
-      final p = await Geolocator.getCurrentPosition(locationSettings: const LocationSettings(accuracy: LocationAccuracy.high))
-          .timeout(const Duration(seconds: 12));
-      if (!mounted) return;
-      setState(() {
-        _me = LatLng(p.latitude, p.longitude);
-        _precise = true;
-      });
-      _map.move(_me, 17);
+      if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) return false;
+      Position? p;
+      if (!kIsWeb) {
+        try {
+          p = await Geolocator.getLastKnownPosition();
+        } catch (_) {}
+        // A stale fix (older than 10 minutes) is only a starting point.
+        if (p != null && DateTime.now().difference(p.timestamp).inMinutes < 10) _setMe(p, move);
+      }
+      p = await Geolocator.getCurrentPosition(locationSettings: const LocationSettings(accuracy: LocationAccuracy.medium))
+          .timeout(const Duration(seconds: 25));
+      _setMe(p, move);
+      return true;
     } catch (_) {
-      // Keep the chosen city.
+      return _precise; // keep a recent last-known fix if there was one; otherwise the chosen city
     }
+  }
+
+  void _setMe(Position p, bool move) {
+    if (!mounted) return;
+    setState(() {
+      _me = LatLng(p.latitude, p.longitude);
+      _precise = true;
+    });
+    if (move) _map.move(_me, 16);
   }
 
   Future<void> _findMosques() async {
     setState(() { _loading = true; _note = null; });
+    // Search around where you really are. Without a location fix, never silently use the city centre: search
+    // around the middle of the map instead (move the map to your area first), and say so.
+    if (!_precise) await _locate(move: false);
+    final center = _precise ? _me : _map.camera.center;
     final q = '[out:json][timeout:25];'
-        'nwr["amenity"="place_of_worship"]["religion"="muslim"](around:2500,${_me.latitude},${_me.longitude});out center 80;';
+        'nwr["amenity"="place_of_worship"]["religion"="muslim"](around:2500,${center.latitude},${center.longitude});out center 80;';
     try {
       // Several public Overpass servers: the next one is tried when one is busy or refuses.
       Map<String, dynamic>? data;
@@ -118,16 +137,16 @@ class _QiblaMapState extends State<QiblaMap> {
             () {
               final at = LatLng((e['lat'] ?? e['center']['lat']).toDouble(), (e['lon'] ?? e['center']['lon']).toDouble());
               final t = (e['tags'] ?? {}) as Map;
-              return Mosque((t['name:ar'] ?? t['name'] ?? tr.mosque).toString(), at, dist(_me, at));
+              return Mosque((t['name:ar'] ?? t['name'] ?? tr.mosque).toString(), at, dist(center, at));
             }(),
       ]..sort((a, b) => a.meters.compareTo(b.meters));
       if (!mounted) return;
       setState(() {
         _mosques = list;
-        _note = list.isEmpty ? tr.noMosquesFound : null;
+        _note = list.isEmpty ? tr.noMosquesFound : (_precise ? null : tr.mosquesAroundMapCenter);
       });
       if (list.isNotEmpty) {
-        _map.fitCamera(CameraFit.coordinates(coordinates: [_me, ...list.take(12).map((m) => m.at)], padding: const EdgeInsets.all(48)));
+        _map.fitCamera(CameraFit.coordinates(coordinates: [center, ...list.take(12).map((m) => m.at)], padding: const EdgeInsets.all(48)));
       }
     } catch (_) {
       if (mounted) setState(() => _note = tr.mosquesLoadFailed);

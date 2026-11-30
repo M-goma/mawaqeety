@@ -4057,11 +4057,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapCityWeb =>
-      'The map is at your city\'s location; allow the browser to detect your location for more accuracy.';
+      'Your location isn\'t known yet; allow the browser to detect it, or move the map to your area before searching for mosques.';
 
   @override
   String get mapCity =>
-      'The map is at your city\'s location; turn on location for more accuracy.';
+      'Your location isn\'t known yet; turn on location (GPS), or move the map to your area before searching for mosques.';
 
   @override
   String get nearbyMosques => 'Nearby mosques';
@@ -4896,4 +4896,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scholarReferencesSub =>
       'External links; the content belongs to its publishers';
+
+  @override
+  String get mosquesAroundMapCenter =>
+      'We couldn\'t get your location, so we searched around the middle of the map. Move the map to your area and tap \"Refresh mosques\", or turn on location (GPS).';
 }

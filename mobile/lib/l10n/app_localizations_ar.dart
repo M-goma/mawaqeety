@@ -4003,10 +4003,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mapCityWeb =>
-      'الخريطة على موقع مدينتك؛ اسمح للمتصفح بتحديد موقعك لدقة أكبر.';
+      'لم يُحدَّد موقعك بعد؛ اسمح للمتصفح بتحديد موقعك، أو حرّك الخريطة إلى منطقتك قبل البحث عن المساجد.';
 
   @override
-  String get mapCity => 'الخريطة على موقع مدينتك؛ فعّل تحديد الموقع لدقة أكبر.';
+  String get mapCity =>
+      'لم يُحدَّد موقعك بعد؛ فعّل الموقع (GPS)، أو حرّك الخريطة إلى منطقتك قبل البحث عن المساجد.';
 
   @override
   String get nearbyMosques => 'المساجد القريبة';
@@ -4832,4 +4833,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get scholarReferencesSub => 'روابط خارجية؛ المحتوى ملك ناشريه';
+
+  @override
+  String get mosquesAroundMapCenter =>
+      'لم نتمكن من تحديد موقعك، فبحثنا حول منتصف الخريطة. حرّك الخريطة إلى منطقتك ثم اضغط «تحديث المساجد»، أو فعّل الموقع (GPS).';
 }

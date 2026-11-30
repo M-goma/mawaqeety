@@ -6959,13 +6959,13 @@ abstract class AppLocalizations {
   /// No description provided for @mapCityWeb.
   ///
   /// In en, this message translates to:
-  /// **'The map is at your city\'s location; allow the browser to detect your location for more accuracy.'**
+  /// **'Your location isn\'t known yet; allow the browser to detect it, or move the map to your area before searching for mosques.'**
   String get mapCityWeb;
 
   /// No description provided for @mapCity.
   ///
   /// In en, this message translates to:
-  /// **'The map is at your city\'s location; turn on location for more accuracy.'**
+  /// **'Your location isn\'t known yet; turn on location (GPS), or move the map to your area before searching for mosques.'**
   String get mapCity;
 
   /// No description provided for @nearbyMosques.
@@ -8358,6 +8358,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'External links; the content belongs to its publishers'**
   String get scholarReferencesSub;
+
+  /// No description provided for @mosquesAroundMapCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t get your location, so we searched around the middle of the map. Move the map to your area and tap \"Refresh mosques\", or turn on location (GPS).'**
+  String get mosquesAroundMapCenter;
 }
 
 class _AppLocalizationsDelegate
