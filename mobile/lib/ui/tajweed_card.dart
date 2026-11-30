@@ -220,17 +220,6 @@ Future<void> showTajweedRule(BuildContext context, Tajweed t, TajweedRule r, Str
                   Text('«${r.def}»', style: const TextStyle(fontSize: 15, height: 1.8)),
                 ]),
               ),
-              if (Lang.isEn) ...[
-                const SizedBox(height: 8),
-                Directionality(
-                  textDirection: TextDirection.ltr,
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                    Text(r.defEn, style: const TextStyle(fontSize: 14.5, height: 1.5)),
-                    const SizedBox(height: 2),
-                    Text(tr.tajweedEnNote, style: hint),
-                  ]),
-                ),
-              ],
               const SizedBox(height: 10),
               Text(tr.tajweedRuleSource(Lang.isEn ? t.bookEn : t.book), style: hint),
               SelectableText(r.url.replaceFirst('https://www.', ''), textDirection: TextDirection.ltr, style: hint),

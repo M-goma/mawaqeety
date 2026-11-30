@@ -190,7 +190,7 @@ void main() {
     }
   });
 
-  testWidgets('English: names in English, the Arabic quote with its translation under it', (tester) async {
+  testWidgets('English: names in English, only the sourced Arabic quote (no self-made translation)', (tester) async {
     Lang.set('en');
     await pumpCard(tester, 2, 6);
     expect(find.text('Tajweed rules'), findsOneWidget);
@@ -198,8 +198,8 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('tajweed-rule-ikhfa')));
     await tester.pumpAndSettle();
     expect(find.textContaining('على صفة بين الإظهار والإدغام'), findsOneWidget);
-    expect(find.textContaining('between clear pronunciation (izhar) and merging'), findsOneWidget);
-    expect(find.text('English: a translation of the Arabic quote above.'), findsOneWidget);
+    // No self-made English translation of the definition: only the sourced Arabic quote is shown.
+    expect(find.textContaining('between clear pronunciation (izhar) and merging'), findsNothing);
   });
 
   testWidgets('an ayah that cannot be aligned says so', (tester) async {
