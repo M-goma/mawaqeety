@@ -187,11 +187,16 @@ class SabeelLibrary {
   /// the English interface and searched by [Sabeel] for English queries, like the Quran text itself.
   static const translationAssets = {'assets/data/quran_en_sahih.json.gz'};
 
+  /// The tajweed colouring of the ayat and the rules' explanations ([Tajweed.asset]): shown in the ayah sheet's
+  /// «أحكام التجويد» card, not indexed as library entries.
+  static const tajweedAssets = {'assets/data/tajweed.json.gz'};
+
   /// Data assets that are not «content» to quote: the Quran text and tafsirs ([tafsirAssets], quoted by [Sabeel]
   /// with each ayah), the two Sahihs (searched by [Sabeel]), the quiz (made from the sections above) and app data.
   static const notContent = {
     ...tafsirAssets,
     ...translationAssets,
+    ...tajweedAssets,
     'assets/data/quran.json', 'assets/data/mushaf.json', 'assets/data/mushaf_ayahs.json',
     'assets/data/hadith_bukhari.json.gz', 'assets/data/hadith_muslim.json.gz',
     // Their published English (English interface): searched by [Sabeel] with the Arabic, not indexed as entries.

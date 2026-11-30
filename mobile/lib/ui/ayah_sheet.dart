@@ -9,6 +9,7 @@ import '../data/sabeel.dart';
 import '../main.dart';
 import 'hifz_page.dart';
 import 'share_card.dart';
+import 'tajweed_card.dart';
 import 'theme.dart';
 import '../l10n/l10n.dart';
 
@@ -20,7 +21,8 @@ void playSingleAyah(int surah, int ayah) {
   app.recitation.play(app.repo, app.settings.reciterId, surah, ayah, ayah);
 }
 
-/// Bottom sheet of an ayah: its text (words with a meaning are tappable), the chosen tafsir, «معاني الكلمات», and actions (copy, share, listen, memorize).
+/// Bottom sheet of an ayah: its text (words with a meaning are tappable), the chosen tafsir, «معاني الكلمات»,
+/// «أحكام التجويد» (the ayah coloured by its tajweed rules), and actions (copy, share, listen, memorize).
 /// [extra] adds the caller's own actions below (e.g. the Mushaf's reading position and bookmarks).
 Future<void> showAyahSheet(BuildContext context, int surah, int ayah,
     {List<Widget> Function(BuildContext sheet)? extra, bool hifz = true}) {
@@ -128,6 +130,7 @@ class AyahSheet extends StatelessWidget {
         ),
       ),
       WordMeaningsCard(surah: surah, ayah: ayah),
+      TajweedCard(surah: surah, ayah: ayah, text: text),
       if (extra.isNotEmpty) ...[const SizedBox(height: 4), ...extra],
     ]);
   }

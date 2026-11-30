@@ -994,6 +994,57 @@
    "covers": []
   },
   {
+   "id": "tajweed",
+   "group": "quran",
+   "title": "أحكام التجويد",
+   "title_en": "Tajweed Rules",
+   "where": "المصحف › اضغط مطولًا على الآية › أحكام التجويد",
+   "where_en": "Mushaf › long-press the verse › Tajweed rules",
+   "steps": [
+    "في المصحف اضغط مطولًا على الآية، ثم انزل في النافذة إلى «أحكام التجويد».",
+    "تظهر الآية ملوّنة بألوان مصحف التجويد: المدود بالأحمر والبرتقالي، والغنة والإخفاء والإقلاب بالأخضر، وما لا يُنطق بالرمادي، والقلقلة بالأزرق.",
+    "اضغط على حرف ملوّن أو على حكم من قائمة «في هذه الآية» لترى اسم الحكم وتعريفه من كتاب «هداية القاري» مع رابط المصدر.",
+    "اضغط «دليل الألوان» لترى كل الألوان وأحكامها."
+   ],
+   "steps_en": [
+    "In the Mushaf, long-press the verse, then scroll down the window to \"Tajweed rules\".",
+    "The verse is coloured like a tajweed mushaf: the madd in red and orange, ghunnah, ikhfa' and iqlab in green, silent letters in grey, qalqalah in blue.",
+    "Tap a coloured letter, or a rule in the \"In this verse\" list, to see the rule's name and its definition from \"Hidayat al-Qari\" with a link to the source.",
+    "Tap \"Colour key\" to see every colour and its rule."
+   ],
+   "keywords": [
+    "أحكام التجويد",
+    "تجويد",
+    "التجويد",
+    "احكام التجويد",
+    "مصحف التجويد",
+    "الوان التجويد",
+    "تلوين الآية",
+    "الغنة",
+    "الإخفاء",
+    "الإدغام",
+    "الإقلاب",
+    "القلقلة",
+    "المد",
+    "ازاي اعرف احكام التجويد"
+   ],
+   "keywords_en": [
+    "tajweed",
+    "tajwid",
+    "tajweed rules",
+    "colour coded quran",
+    "color coded",
+    "ghunnah",
+    "ikhfa",
+    "idgham",
+    "iqlab",
+    "qalqalah",
+    "madd"
+   ],
+   "route": "tab:quran",
+   "covers": []
+  },
+  {
    "id": "reciter",
    "group": "quran",
    "title": "اختيار القارئ",

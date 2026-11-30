@@ -1405,5 +1405,15 @@
   "sadaqahAsk": "لا نطلب منكم إلا الدعاء للجميع.",
   "shaarawiOnAyah": "خواطر الشعراوي حول هذه الآية",
   "scholarReferences": "اقرأ واستمع",
-  "scholarReferencesSub": "روابط خارجية؛ المحتوى ملك ناشريه"
+  "scholarReferencesSub": "روابط خارجية؛ المحتوى ملك ناشريه",
+  "tajweedTitle": "أحكام التجويد",
+  "tajweedTapHint": "اضغط على حرف ملوّن أو على حكم من القائمة لترى شرحه.",
+  "tajweedInAyah": "في هذه الآية",
+  "tajweedKey": "دليل الألوان",
+  "tajweedNone": "لا توجد أحكام ملوّنة في هذه الآية.",
+  "tajweedUnavailable": "تلوين التجويد غير متاح لهذه الآية (رسمها يختلف عن النص المُعلَّم).",
+  "tajweedLoadFailed": "تعذّر تحميل تلوين التجويد.",
+  "tajweedSource": "التلوين: {data}، على طريقة مصحف التجويد (دار المعرفة) برواية حفص.",
+  "tajweedRuleSource": "المصدر: {book}",
+  "tajweedEnNote": "النص الإنجليزي ترجمة للنص العربي المنقول أعلاه."
 }

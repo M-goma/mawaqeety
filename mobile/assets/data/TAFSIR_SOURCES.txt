@@ -78,3 +78,33 @@ tafsir_mukhtasar_en.json.gz
                           Terms (QuranEnc.com): re-published without modification, addition or deletion, credited to
                           the publisher (Tafsir Center for Quranic Studies) and the source (QuranEnc.com), with no
                           inappropriate advertising.
+
+
+Tajweed colouring (the «أحكام التجويد» card of the ayah sheet)
+==============================================================
+
+tajweed.json.gz           Built by tools/build_tajweed.py.
+                          Annotations: cpfair/quran-tajweed by Collin Fair (https://github.com/cpfair/quran-tajweed),
+                          commit 496f71cd191da00fa2a37ded79dbbddb033bb0ad,
+                          output/tajweed.hafs.uthmani-pause-sajdah.json (SHA-256 151d616a…c4e5ebf67) — licensed under
+                          the Creative Commons Attribution 4.0 International License (CC BY 4.0,
+                          https://creativecommons.org/licenses/by/4.0/). Rules of Hafs 'an 'Asim, made by its author
+                          after the Dar al-Ma'rifah tajweed mushaf and ReciteQuran.com. Changes made here: the
+                          character ranges are moved from the Tanzil.net Uthmani text onto this app's Quran text, and
+                          a colour is given to each rule (the colour families of the Dar al-Ma'rifah mushaf).
+                          Annotated text: Tanzil.net «quran-uthmani» v1.0.2 (Last Update: June 4, 2010), as kept by
+                          GlobalQuran/data commit 51ac5aef17561b1d53560a770a4d24fd8bb99edf (Quran/quran-uthmani.txt,
+                          SHA-256 d4cbd3ec…a1106b06ddf), with the small meem of idgham/ikhfa tanween, the pause marks
+                          and the rub' el-hizb sign removed, as in the copy the author annotated; the build checks
+                          that every annotation lands on its letters.
+                          Alignment with quran.json: 60,055 of 60,057 annotations cover the same letters in both
+                          texts. 6234 of 6236 ayat are coloured; 17:7 and 52:21 are spelled differently in the two
+                          editions (لِيَسُـُٔواْ, بِإِيمَٰنٍ) and are left uncoloured (the card says so). Nothing is guessed.
+                          Rule explanations: quoted (condensed with « … ») from «هداية القاري إلى تجويد كلام الباري»،
+                          الشيخ عبد الفتاح السيد عجمي المرصفي، as published by islamweb.net (المكتبة الإسلامية،
+                          الكتاب 231): https://www.islamweb.net/ar/library/content/231/<page> — pages 16 (القلقلة),
+                          28 (أحكام النون الساكنة والتنوين), 29 (الغنة، الإخفاء), 30 (الميم الساكنة), 31 (لام التعريف),
+                          36 (المتجانسان والمتقاربان), 53 (المد الطبيعي), 54 (المتصل والمنفصل), 56 (العارض للسكون),
+                          58 (المد اللازم), 77 (همزة الوصل), 84 (حروف ترسم ولا تقرأ); each rule records its page.
+                          The build checks that every quoted part is on its page (--verify-cache). The English
+                          explanations translate those quotes (marked as a translation in the app); no ruling is added.

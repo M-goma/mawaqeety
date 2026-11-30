@@ -2901,5 +2901,25 @@
   "sadaqahAsk": "All we ask is that you remember everyone in your du'a.",
   "shaarawiOnAyah": "Al-Shaarawi's reflections on this verse",
   "scholarReferences": "Read & listen",
-  "scholarReferencesSub": "External links; the content belongs to its publishers"
+  "scholarReferencesSub": "External links; the content belongs to its publishers",
+  "tajweedTitle": "Tajweed rules",
+  "tajweedTapHint": "Tap a coloured letter, or a rule below, to see its explanation.",
+  "tajweedInAyah": "In this verse",
+  "tajweedKey": "Colour key",
+  "tajweedNone": "This verse has no coloured rule.",
+  "tajweedUnavailable": "Tajweed colouring is not available for this verse (its spelling differs from the annotated text).",
+  "tajweedLoadFailed": "Could not load the tajweed colouring.",
+  "tajweedSource": "Colouring: {data}, after the Dar al-Ma'rifah tajweed mushaf (Hafs).",
+  "@tajweedSource": {
+    "placeholders": {
+      "data": {}
+    }
+  },
+  "tajweedRuleSource": "Source: {book}",
+  "@tajweedRuleSource": {
+    "placeholders": {
+      "book": {}
+    }
+  },
+  "tajweedEnNote": "English: a translation of the Arabic quote above."
 }

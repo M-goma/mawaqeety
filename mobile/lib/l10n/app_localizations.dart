@@ -8358,6 +8358,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'External links; the content belongs to its publishers'**
   String get scholarReferencesSub;
+
+  /// No description provided for @tajweedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed rules'**
+  String get tajweedTitle;
+
+  /// No description provided for @tajweedTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a coloured letter, or a rule below, to see its explanation.'**
+  String get tajweedTapHint;
+
+  /// No description provided for @tajweedInAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'In this verse'**
+  String get tajweedInAyah;
+
+  /// No description provided for @tajweedKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour key'**
+  String get tajweedKey;
+
+  /// No description provided for @tajweedNone.
+  ///
+  /// In en, this message translates to:
+  /// **'This verse has no coloured rule.'**
+  String get tajweedNone;
+
+  /// No description provided for @tajweedUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed colouring is not available for this verse (its spelling differs from the annotated text).'**
+  String get tajweedUnavailable;
+
+  /// No description provided for @tajweedLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the tajweed colouring.'**
+  String get tajweedLoadFailed;
+
+  /// No description provided for @tajweedSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Colouring: {data}, after the Dar al-Ma\'rifah tajweed mushaf (Hafs).'**
+  String tajweedSource(Object data);
+
+  /// No description provided for @tajweedRuleSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {book}'**
+  String tajweedRuleSource(Object book);
+
+  /// No description provided for @tajweedEnNote.
+  ///
+  /// In en, this message translates to:
+  /// **'English: a translation of the Arabic quote above.'**
+  String get tajweedEnNote;
 }
 
 class _AppLocalizationsDelegate
