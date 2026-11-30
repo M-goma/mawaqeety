@@ -24,6 +24,7 @@ import '../l10n/l10n.dart';
 import '../ui/adhkar_page.dart';
 import '../ui/asbab_page.dart';
 import '../ui/asma_page.dart';
+import '../ui/tour_page.dart';
 import '../ui/atlas_page.dart';
 import '../ui/battery_guide_page.dart';
 import '../ui/calendar_page.dart';
@@ -677,12 +678,14 @@ Future<List<LibraryEntry>> _scholars(Repository repo) async => [
 
 /// The app's pages as entries, so «كيف أحفظ القرآن» suggests مساعد الحفظ and «حاسبة الزكاة» opens the calculator.
 Future<List<LibraryEntry>> _features(Repository repo) async {
-  LibraryEntry f(String id, String title, String snippet, String keywords, Widget Function() page) => LibraryEntry(
+  LibraryEntry f(String id, String title, String snippet, String keywords, Widget Function() page, {String english = ''}) =>
+      LibraryEntry(
         id: 'feature:$id',
         section: 'ميزات التطبيق',
         title: title,
         snippet: snippet,
         keywords: keywords,
+        english: english,
         feature: true,
         open: (c) => _push(c, page()),
       );
@@ -729,6 +732,11 @@ Future<List<LibraryEntry>> _features(Repository repo) async {
         'زر «جرّب الأذان بعد دقيقة»: يعمل الأذان أو التنبيه الصوتي بإعداداتك بعد ستين ثانية كما في وقت الصلاة، لتتأكد أنه يعمل والتطبيق مغلق.',
         'تجربه الاذان اختبار الاذان جرب الاذان تشغيل الاذان الان', () => const BatteryGuidePage()),
     f('stats', 'إحصائياتي', 'صلواتك وأذكارك ووردك.', 'احصائيات متابعه', () => const StatsPage()),
+    f('tour', 'جولة في التطبيق وما الجديد',
+        'تعريف سريع بالتطبيق في صفحات قصيرة (المواقيت والأذان، والقرآن، وسبيل، والمزيد، وتخصيص الرئيسية، والخصوصية)، وما الجديد في آخر إصدار.',
+        'جوله جوله في التطبيق تعريف بالتطبيق التعريف بالتطبيق ما الجديد الجديد اخر التحديثات مميزات التطبيق شرح سريع',
+        () => const TourPage(),
+        english: "app tour tour introduction what's new whats new new features"),
     f('prophets', 'قصص الأنبياء', 'قصص الأنبياء من القرآن والسنة الصحيحة.', 'قصص الانبياء', () => const ProphetsPage()),
   ];
 }

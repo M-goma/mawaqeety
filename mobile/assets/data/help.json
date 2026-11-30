@@ -2405,6 +2405,50 @@
    ]
   },
   {
+   "id": "tour",
+   "group": "app",
+   "title": "جولة في التطبيق وما الجديد",
+   "title_en": "App Tour and What's New",
+   "where": "المزيد › التطبيق › جولة في التطبيق (أو الإعدادات › حول التطبيق)",
+   "where_en": "More › App › App tour (or Settings › About)",
+   "steps": [
+    "تظهر الجولة وحدها عند أول تشغيل للتطبيق، ويمكنك فتحها في أي وقت من المزيد › «جولة في التطبيق».",
+    "اسحب الصفحات أو اضغط «التالي» و«السابق»، أو «تخطَّ» لإغلاقها، و«ابدأ» في آخرها.",
+    "بعد كل تحديث تظهر نافذة «ما الجديد» مرة واحدة بأحدث الميزات، ومنها «اعرض الجولة».",
+    "لفتح «ما الجديد» مرة أخرى: الإعدادات › حول التطبيق › «ما الجديد»."
+   ],
+   "steps_en": [
+    "The tour opens by itself the first time you launch the app, and you can open it any time from More › \"App tour\".",
+    "Swipe the pages or tap \"Next\" and \"Back\", \"Skip\" to close it, and \"Get started\" on the last page.",
+    "After each update, a \"What's new\" sheet shows the latest features once, with \"Show the tour\".",
+    "To open \"What's new\" again: Settings › About › \"What's new\"."
+   ],
+   "keywords": [
+    "جولة في التطبيق",
+    "جولة",
+    "تعريف بالتطبيق",
+    "ما الجديد",
+    "الجديد في التطبيق",
+    "مميزات التطبيق",
+    "ازاي استخدم التطبيق",
+    "شرح سريع للتطبيق",
+    "ايه الجديد"
+   ],
+   "keywords_en": [
+    "tour",
+    "app tour",
+    "what's new",
+    "whats new",
+    "introduction",
+    "new features",
+    "onboarding"
+   ],
+   "route": "tour",
+   "covers": [
+    "more:جولة في التطبيق"
+   ]
+  },
+  {
    "id": "faq_adhan",
    "group": "faq",
    "img": "sabeel_adhan",

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../main.dart';
@@ -7,6 +9,7 @@ import 'prayer_page.dart';
 import 'more_page.dart';
 import 'quran_pages.dart';
 import 'home_page.dart';
+import 'tour_page.dart';
 import '../l10n/l10n.dart';
 
 class HomeShell extends StatefulWidget {
@@ -30,6 +33,8 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await app.notifications.requestPermissions();
+      // The welcome tour on first install, or «ما الجديد» after an update (in parallel with the scheduling below).
+      if (mounted) unawaited(runIntro(context));
       await app.reschedule();
       // Quiet check at startup: offer the update if one is available.
       final r = await app.updater.check(apply: false);

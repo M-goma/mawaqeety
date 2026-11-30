@@ -16,6 +16,7 @@ import 'battery_guide_page.dart';
 import 'quran_pages.dart' show EnglishAudioTile, ReciterTile;
 import 'home_layout.dart';
 import 'theme.dart';
+import 'tour_page.dart' show openTour, showWhatsNew;
 import '../l10n/l10n.dart';
 
 class SettingsPage extends StatefulWidget {
@@ -382,6 +383,25 @@ class _SettingsPageState extends State<SettingsPage> {
             _h('التحديثات', Icons.system_update_outlined),
             const _UpdateCard(),
             _h('حول التطبيق', Icons.info_outline),
+            Card3D(
+              child: Column(children: [
+                ListTile(
+                  leading: const Icon(Icons.explore_outlined),
+                  title: Text(tr.tourTitle),
+                  subtitle: Text(tr.moreTourSub, style: const TextStyle(fontSize: 12)),
+                  onTap: () => openTour(context),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.new_releases_outlined),
+                  title: Text(tr.whatsNewSettings),
+                  subtitle: Text(tr.whatsNewSettingsSub, style: const TextStyle(fontSize: 12)),
+                  onTap: () async {
+                    final version = (await app.updater.info()).version;
+                    if (context.mounted) await showWhatsNew(context, version: version);
+                  },
+                ),
+              ]),
+            ),
             Card3D(
               child: ListTile(
                 leading: const Icon(Icons.privacy_tip_outlined),

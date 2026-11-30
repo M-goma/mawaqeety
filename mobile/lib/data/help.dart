@@ -11,6 +11,7 @@ import '../ui/home_shell.dart';
 import '../ui/monthly_page.dart';
 import '../ui/sabeel_page.dart';
 import '../ui/settings_page.dart';
+import '../ui/tour_page.dart';
 
 /// «طريقة الاستخدام»: how to use each page, from assets/data/help.json — the single source of the in-app help
 /// («سبيل» answers how-to questions from it) and of the web guide (tools/build_guide.py builds web/guide/ from it).
@@ -92,6 +93,7 @@ final Map<String, Widget Function()> _pages = {
   'downloads': () => const DownloadsPage(),
   'monthly': () => const MonthlyPage(),
   'sabeel': () => const SabeelPage(),
+  'tour': () => const TourPage(),
 };
 
 /// True when [openHelpRoute] knows [route] (checked for every entry by test/help_test.dart).

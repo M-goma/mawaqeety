@@ -4896,4 +4896,183 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scholarReferencesSub =>
       'External links; the content belongs to its publishers';
+
+  @override
+  String get tourTitle => 'App tour';
+
+  @override
+  String get moreTourSub => 'Get to know Sabeel in a minute, and what\'s new';
+
+  @override
+  String get tourSkip => 'Skip';
+
+  @override
+  String get tourNext => 'Next';
+
+  @override
+  String get tourBack => 'Back';
+
+  @override
+  String get tourStart => 'Get started';
+
+  @override
+  String get tourChooseCity => 'Choose your city for accurate times';
+
+  @override
+  String tourPageOf(Object page, Object total) {
+    return '$page of $total';
+  }
+
+  @override
+  String get tourWelcomeTitle => 'Welcome to Sabeel';
+
+  @override
+  String get tourWelcomeBody =>
+      'Your daily companion in one place: prayer times and the adhan, the Quran, adhkar, the Seerah and more.';
+
+  @override
+  String get tourPrayerTitle => 'Prayer times & the adhan';
+
+  @override
+  String get tourPrayerBody =>
+      'Your city\'s times are calculated on your device, offline. Choose the full adhan or a short voice alert by Mazen, and check it with \"Test the adhan in a minute\".';
+
+  @override
+  String get tourQuranTitle => 'The Quran';
+
+  @override
+  String get tourQuranBody =>
+      'The Mushaf with recitations. Long-press any verse for its tafsir, word meanings and a published English translation; the memorization helper helps you review.';
+
+  @override
+  String get tourSabeelTitle => 'Ask Sabeel';
+
+  @override
+  String get tourSabeelBody =>
+      'Type a question and Sabeel answers from the app\'s own content with its sources, and shows how to use any feature: \"how do I change the adhan voice?\"';
+
+  @override
+  String get tourMoreTitle => 'More';
+
+  @override
+  String get tourMoreBody =>
+      'The Seerah and the battles, the Hajj & Umrah guide, scholars & preachers, the day planner, zakat, quizzes… all in the \"More\" tab.';
+
+  @override
+  String get tourHomeTitle => 'Your Home, your way';
+
+  @override
+  String get tourHomeBody =>
+      'In Settings › Appearance › \"Customize the Home Page\", pick and order its sections and shortcuts: Hisn al-Muslim, Tasbeeh, Qibla, the radio and more.';
+
+  @override
+  String get tourPrivacyTitle => 'Language & privacy';
+
+  @override
+  String get tourPrivacyBody =>
+      'Use the app in Arabic or English from Settings › Language. Your data stays on your device: no accounts, no ads, no tracking.';
+
+  @override
+  String get tourDoneTitle => 'You\'re all set';
+
+  @override
+  String get tourDoneBody =>
+      'You can always find this tour in More › App tour, and in Settings › About.';
+
+  @override
+  String get whatsNewTitle => 'What\'s new in Sabeel';
+
+  @override
+  String whatsNewVersion(Object version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get whatsNewShowTour => 'Show the tour';
+
+  @override
+  String get whatsNewOk => 'OK';
+
+  @override
+  String get whatsNewSettings => 'What\'s new';
+
+  @override
+  String get whatsNewSettingsSub => 'The app\'s latest features';
+
+  @override
+  String get wnEnglishTitle => 'English interface';
+
+  @override
+  String get wnEnglishBody =>
+      'Switch the language in Settings › Language; religious content stays in Arabic.';
+
+  @override
+  String get wnTranslationsTitle => 'Published English translations';
+
+  @override
+  String get wnTranslationsBody =>
+      'In the English interface: the Quran\'s meanings (Saheeh International) and Al-Mukhtasar, hadith, Hisn al-Muslim and the Forty Hadith, and translation audio.';
+
+  @override
+  String get wnScholarsTitle => 'Scholars & Preachers';
+
+  @override
+  String get wnScholarsBody =>
+      'Sourced bios, official links and the latest videos, in More › Scholars & Preachers.';
+
+  @override
+  String get wnShaarawiTitle => 'Al-Shaarawi\'s reflections';
+
+  @override
+  String get wnShaarawiBody =>
+      'A link in every verse\'s sheet, plus his books and sermons on his page.';
+
+  @override
+  String get wnVoiceTitle => 'Voice alert';
+
+  @override
+  String get wnVoiceBody =>
+      'At prayer time: the full adhan or a short alert in Mazen\'s voice, in Settings › Adhan.';
+
+  @override
+  String get wnHisnTitle => 'Hisn al-Muslim';
+
+  @override
+  String get wnHisnBody =>
+      'All its chapters with their references, from Home › Hisn al-Muslim.';
+
+  @override
+  String get wnTafsirTitle => 'Tafsir & word meanings';
+
+  @override
+  String get wnTafsirBody =>
+      'Long-press a verse in the Mushaf: Al-Muyassar, As-Sa\'di or Al-Mukhtasar, and its word meanings.';
+
+  @override
+  String get wnPlannerTitle => 'Day Planner';
+
+  @override
+  String get wnPlannerBody =>
+      'Arranges your tasks around the prayer times and reminds you, in More › Day Planner.';
+
+  @override
+  String get wnHomeTitle => 'Customize Home';
+
+  @override
+  String get wnHomeBody =>
+      'Pick and order Home\'s sections and shortcuts, in Settings › Appearance.';
+
+  @override
+  String get wnSadaqahTitle => 'Sadaqah jariyah';
+
+  @override
+  String get wnSadaqahBody =>
+      'A dedication in Settings › Sadaqah Jariyah; all we ask is your du\'a.';
+
+  @override
+  String get wnTourTitle => 'App tour';
+
+  @override
+  String get wnTourBody =>
+      'Get to know the app in a minute, from More › App tour.';
 }
