@@ -5122,4 +5122,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ruqyahLoadError => 'Couldn\'t load the content.';
+
+  @override
+  String get tajweedTitle => 'Tajweed rules';
+
+  @override
+  String get tajweedTapHint =>
+      'Tap a coloured letter, or a rule below, to see its explanation.';
+
+  @override
+  String get tajweedInAyah => 'In this verse';
+
+  @override
+  String get tajweedKey => 'Colour key';
+
+  @override
+  String get tajweedNone => 'This verse has no coloured rule.';
+
+  @override
+  String get tajweedUnavailable =>
+      'Tajweed colouring is not available for this verse (its spelling differs from the annotated text).';
+
+  @override
+  String get tajweedLoadFailed => 'Could not load the tajweed colouring.';
+
+  @override
+  String tajweedSource(Object data) {
+    return 'Colouring: $data, after the Dar al-Ma\'rifah tajweed mushaf (Hafs).';
+  }
+
+  @override
+  String tajweedRuleSource(Object book) {
+    return 'Source: $book';
+  }
+
+  @override
+  String get tajweedEnNote =>
+      'English: a translation of the Arabic quote above.';
 }

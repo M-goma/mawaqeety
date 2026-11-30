@@ -5057,4 +5057,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ruqyahLoadError => 'تعذّر تحميل المحتوى.';
+
+  @override
+  String get tajweedTitle => 'أحكام التجويد';
+
+  @override
+  String get tajweedTapHint =>
+      'اضغط على حرف ملوّن أو على حكم من القائمة لترى شرحه.';
+
+  @override
+  String get tajweedInAyah => 'في هذه الآية';
+
+  @override
+  String get tajweedKey => 'دليل الألوان';
+
+  @override
+  String get tajweedNone => 'لا توجد أحكام ملوّنة في هذه الآية.';
+
+  @override
+  String get tajweedUnavailable =>
+      'تلوين التجويد غير متاح لهذه الآية (رسمها يختلف عن النص المُعلَّم).';
+
+  @override
+  String get tajweedLoadFailed => 'تعذّر تحميل تلوين التجويد.';
+
+  @override
+  String tajweedSource(Object data) {
+    return 'التلوين: $data، على طريقة مصحف التجويد (دار المعرفة) برواية حفص.';
+  }
+
+  @override
+  String tajweedRuleSource(Object book) {
+    return 'المصدر: $book';
+  }
+
+  @override
+  String get tajweedEnNote => 'النص الإنجليزي ترجمة للنص العربي المنقول أعلاه.';
 }

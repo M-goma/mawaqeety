@@ -66,6 +66,7 @@ flutter:
     - assets/data/gharib_muyassar.json.gz
     - assets/data/quran_en_sahih.json.gz
     - assets/data/tafsir_mukhtasar_en.json.gz
+    - assets/data/tajweed.json.gz
     - assets/data/asbab.json
     - assets/data/fiqh.json
     - assets/data/arbaeen.json

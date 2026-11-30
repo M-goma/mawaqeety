@@ -2987,5 +2987,25 @@
   "ruqyahTapHint": "Tap a card to count the repetitions; copy and share are below it.",
   "ruqyahSourcesNote": "The list of verses and the notes are quoted from these pages (in Arabic):",
   "ruqyahCopied": "Text copied",
-  "ruqyahLoadError": "Couldn't load the content."
+  "ruqyahLoadError": "Couldn't load the content.",
+  "tajweedTitle": "Tajweed rules",
+  "tajweedTapHint": "Tap a coloured letter, or a rule below, to see its explanation.",
+  "tajweedInAyah": "In this verse",
+  "tajweedKey": "Colour key",
+  "tajweedNone": "This verse has no coloured rule.",
+  "tajweedUnavailable": "Tajweed colouring is not available for this verse (its spelling differs from the annotated text).",
+  "tajweedLoadFailed": "Could not load the tajweed colouring.",
+  "tajweedSource": "Colouring: {data}, after the Dar al-Ma'rifah tajweed mushaf (Hafs).",
+  "@tajweedSource": {
+    "placeholders": {
+      "data": {}
+    }
+  },
+  "tajweedRuleSource": "Source: {book}",
+  "@tajweedRuleSource": {
+    "placeholders": {
+      "book": {}
+    }
+  },
+  "tajweedEnNote": "English: a translation of the Arabic quote above."
 }
