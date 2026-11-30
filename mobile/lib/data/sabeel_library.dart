@@ -17,6 +17,7 @@ import '../data/nasab.dart';
 import '../data/occasions.dart';
 import '../data/quiz.dart' show QuizRef;
 import '../data/repository.dart';
+import '../data/ruqyah.dart';
 import '../data/sabeel.dart';
 import '../data/scholars.dart';
 import '../data/seerah.dart';
@@ -46,6 +47,7 @@ import '../ui/quiz_page.dart';
 import '../ui/quran_pages.dart';
 import '../ui/radio_page.dart';
 import '../ui/ramadan_page.dart';
+import '../ui/ruqyah_page.dart';
 import '../ui/scholars_page.dart';
 import '../ui/seerah_page.dart';
 import '../ui/stats_page.dart';
@@ -171,6 +173,7 @@ class SabeelLibrary {
     const LibrarySource('atlas', 'أطلس قصص الأنبياء', _atlas),
     const LibrarySource('hajj', 'دليل الحج والعمرة', _hajj, assets: ['assets/data/hajj.json']),
     const LibrarySource('scholars', 'علماء ودعاة', _scholars, assets: [ScholarsData.asset]),
+    const LibrarySource('ruqyah', 'الرقية الشرعية', _ruqyah, assets: [RuqyahData.asset]),
     const LibrarySource('features', 'ميزات التطبيق', _features),
   ];
 
@@ -674,6 +677,60 @@ Future<List<LibraryEntry>> _scholars(Repository repo) async => [
           open: (c) => _push(c, ScholarPage(scholar: s)),
         ),
     ];
+
+/// الرقية الشرعية (assets/data/ruqyah.json): the page itself («رقية» / «ruqyah»), each list of ayat, each Prophetic dua
+/// (quoted from the app's Sahihs or «حصن المسلم») and each etiquette note (quoted from its fatwa page).
+Future<List<LibraryEntry>> _ruqyah(Repository repo) async {
+  const section = 'الرقية الشرعية';
+  final d = await RuqyahData.load();
+  final r = await d.resolveAll();
+  void Function(BuildContext) open(int tab) => (c) => _push(c, RuqyahPage(initialTab: tab));
+  String excerpt(String t) => t.split(' ').take(6).join(' ');
+  return [
+    LibraryEntry(
+      id: 'ruqyah:page',
+      section: section,
+      title: 'الرقية الشرعية',
+      snippet: [for (final a in d.ayat) 'سورة ${repo.surahs[a.surah - 1].name}'].join('، '),
+      keywords: 'رقيه الرقيه الشرعيه رقيه شرعيه العين الحسد السحر المس العلاج بالقران ايات الرقيه ادعيه الرقيه',
+      source: [for (final s in d.sources.values) s.ar].join(' • '),
+      english: 'Ruqyah ruqya ruqiyah healing verses evil eye envy magic',
+      englishText: 'Prophetic duas for the sick, verses recited for healing',
+      open: open(0),
+    ),
+    for (final a in d.ayat)
+      LibraryEntry(
+        id: 'ruqyah:ayat:${a.id}',
+        section: section,
+        title: 'من آيات الرقية: سورة ${repo.surahs[a.surah - 1].name} '
+            '(${Arabic.digits(a.from)}${a.to > a.from ? '–${Arabic.digits(a.to)}' : ''})',
+        snippet: repo.surahs[a.surah - 1].verses.sublist(a.from - 1, a.to).join(' '),
+        keywords: 'رقيه',
+        source: [for (final s in a.sources) s.ar].join(' • '),
+        open: open(0),
+      ),
+    for (final (i, t) in r.duas.indexed)
+      LibraryEntry(
+        id: 'ruqyah:dua:$i',
+        section: section,
+        title: 'من أدعية الرقية: ${excerpt(t.text)}',
+        snippet: t.text,
+        keywords: 'رقيه دعاء المريض',
+        source: t.source,
+        open: open(1),
+      ),
+    for (final (i, t) in r.adab.indexed)
+      LibraryEntry(
+        id: 'ruqyah:adab:$i',
+        section: section,
+        title: 'من آداب الرقية: ${excerpt(t.text)}',
+        snippet: t.text,
+        keywords: 'رقيه حكم الرقيه شروط الرقيه',
+        source: t.source,
+        open: open(2),
+      ),
+  ];
+}
 
 /// The app's pages as entries, so «كيف أحفظ القرآن» suggests مساعد الحفظ and «حاسبة الزكاة» opens the calculator.
 Future<List<LibraryEntry>> _features(Repository repo) async {

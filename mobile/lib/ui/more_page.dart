@@ -14,6 +14,7 @@ import 'occasions_page.dart';
 import 'planner_page.dart';
 import 'quiz_page.dart';
 import 'ramadan_page.dart';
+import 'ruqyah_page.dart';
 import 'scholars_page.dart';
 import 'seerah_page.dart';
 import 'settings_page.dart';
@@ -79,6 +80,7 @@ class MorePage extends StatelessWidget {
         grid([
           item('📖', tr.asbabTitle, tr.moreAsbabSub, const AsbabPage()),
           item('✨', tr.asmaTitle, tr.moreAsmaSub, const AsmaPage()),
+          item('🛡️', tr.ruqyahTitle, tr.moreRuqyahSub, const RuqyahPage()),
         ]),
         band(Icons.event_note_outlined, tr.moreBandSeasons),
         grid([

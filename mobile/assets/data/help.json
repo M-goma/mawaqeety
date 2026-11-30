@@ -1293,6 +1293,51 @@
    ]
   },
   {
+   "id": "ruqyah",
+   "group": "quran",
+   "title": "الرقية الشرعية",
+   "title_en": "Ruqyah",
+   "where": "المزيد › القرآن والعقيدة › الرقية الشرعية",
+   "where_en": "More › Quran & Creed › Ruqyah",
+   "steps": [
+    "«آيات الرقية»: الآيات التي ذكرتها صفحات الفتوى المذكورة، من مصحف التطبيق، وتحت كل منها مصدرها.",
+    "«استمع» يشغّل الآيات بالترتيب بصوت القارئ الذي اخترته، والمسه مرة أخرى للإيقاف.",
+    "«الأدعية النبوية» من صحيحي البخاري ومسلم وحصن المسلم برقم الحديث؛ المس البطاقة لتعدّ، وانسخها أو شاركها كصورة.",
+    "«آداب الرقية» منقولة بنصها من صفحات الفتوى، وروابطها في آخر الصفحة.",
+    "لتضعها على الرئيسية (اختياري): الإعدادات › المظهر › تخصيص الصفحة الرئيسية › الاختصارات › «الرقية الشرعية»."
+   ],
+   "steps_en": [
+    "\"Verses\": the verses listed by the fatwa pages named, from the app's Mushaf, each with its source.",
+    "\"Listen\" plays the verses in order with the reciter you chose; tap it again to stop.",
+    "\"Prophetic duas\" are from Sahih al-Bukhari, Sahih Muslim and Hisn al-Muslim with the hadith number; tap a card to count, copy it or share it as an image.",
+    "\"Etiquette\" is quoted word for word from the fatwa pages, linked at the end of the page.",
+    "To put it on Home (optional): Settings › Appearance › Customize the Home Page › Shortcuts › \"Ruqyah\"."
+   ],
+   "keywords": [
+    "الرقية الشرعية",
+    "رقية",
+    "الرقيه",
+    "رقية العين",
+    "رقية الحسد",
+    "رقية المريض",
+    "ايات الرقية",
+    "ادعية الرقية",
+    "ارقي نفسي"
+   ],
+   "keywords_en": [
+    "ruqyah",
+    "ruqya",
+    "evil eye",
+    "healing verses",
+    "duas for the sick"
+   ],
+   "route": "ruqyah",
+   "covers": [
+    "more:الرقية الشرعية",
+    "shortcut:ruqyah"
+   ]
+  },
+  {
    "id": "hisn",
    "group": "worship",
    "img": "hisn",

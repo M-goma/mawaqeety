@@ -8358,6 +8358,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'External links; the content belongs to its publishers'**
   String get scholarReferencesSub;
+
+  /// No description provided for @ruqyahTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ruqyah'**
+  String get ruqyahTitle;
+
+  /// No description provided for @moreRuqyahSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Verses and Prophetic duas with their sources, and its etiquette'**
+  String get moreRuqyahSub;
+
+  /// No description provided for @ruqyahTabAyat.
+  ///
+  /// In en, this message translates to:
+  /// **'Verses'**
+  String get ruqyahTabAyat;
+
+  /// No description provided for @ruqyahTabDuas.
+  ///
+  /// In en, this message translates to:
+  /// **'Prophetic duas'**
+  String get ruqyahTabDuas;
+
+  /// No description provided for @ruqyahTabAdab.
+  ///
+  /// In en, this message translates to:
+  /// **'Etiquette'**
+  String get ruqyahTabAdab;
+
+  /// No description provided for @ruqyahListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get ruqyahListen;
+
+  /// No description provided for @ruqyahListenSub.
+  ///
+  /// In en, this message translates to:
+  /// **'The verses in order, recited by {reciter}'**
+  String ruqyahListenSub(Object reciter);
+
+  /// No description provided for @ruqyahListedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Listed by: {sources}'**
+  String ruqyahListedBy(Object sources);
+
+  /// No description provided for @ruqyahTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a card to count the repetitions; copy and share are below it.'**
+  String get ruqyahTapHint;
+
+  /// No description provided for @ruqyahSourcesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The list of verses and the notes are quoted from these pages (in Arabic):'**
+  String get ruqyahSourcesNote;
+
+  /// No description provided for @ruqyahCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Text copied'**
+  String get ruqyahCopied;
+
+  /// No description provided for @ruqyahLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the content.'**
+  String get ruqyahLoadError;
 }
 
 class _AppLocalizationsDelegate

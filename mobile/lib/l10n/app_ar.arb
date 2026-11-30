@@ -1405,5 +1405,17 @@
   "sadaqahAsk": "لا نطلب منكم إلا الدعاء للجميع.",
   "shaarawiOnAyah": "خواطر الشعراوي حول هذه الآية",
   "scholarReferences": "اقرأ واستمع",
-  "scholarReferencesSub": "روابط خارجية؛ المحتوى ملك ناشريه"
+  "scholarReferencesSub": "روابط خارجية؛ المحتوى ملك ناشريه",
+  "ruqyahTitle": "الرقية الشرعية",
+  "moreRuqyahSub": "آيات وأدعية نبوية بمصادرها، وآداب الرقية",
+  "ruqyahTabAyat": "آيات الرقية",
+  "ruqyahTabDuas": "الأدعية النبوية",
+  "ruqyahTabAdab": "آداب الرقية",
+  "ruqyahListen": "استمع",
+  "ruqyahListenSub": "الآيات بالترتيب بصوت {reciter}",
+  "ruqyahListedBy": "ذكرها: {sources}",
+  "ruqyahTapHint": "المس البطاقة لتعدّ التكرار، وأسفلها النسخ والمشاركة.",
+  "ruqyahSourcesNote": "قائمة الآيات والآداب منقولة من هذه الصفحات (بالعربية):",
+  "ruqyahCopied": "نُسخ النص",
+  "ruqyahLoadError": "تعذّر تحميل المحتوى."
 }

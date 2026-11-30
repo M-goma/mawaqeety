@@ -2901,5 +2901,27 @@
   "sadaqahAsk": "All we ask is that you remember everyone in your du'a.",
   "shaarawiOnAyah": "Al-Shaarawi's reflections on this verse",
   "scholarReferences": "Read & listen",
-  "scholarReferencesSub": "External links; the content belongs to its publishers"
+  "scholarReferencesSub": "External links; the content belongs to its publishers",
+  "ruqyahTitle": "Ruqyah",
+  "moreRuqyahSub": "Verses and Prophetic duas with their sources, and its etiquette",
+  "ruqyahTabAyat": "Verses",
+  "ruqyahTabDuas": "Prophetic duas",
+  "ruqyahTabAdab": "Etiquette",
+  "ruqyahListen": "Listen",
+  "ruqyahListenSub": "The verses in order, recited by {reciter}",
+  "@ruqyahListenSub": {
+    "placeholders": {
+      "reciter": {}
+    }
+  },
+  "ruqyahListedBy": "Listed by: {sources}",
+  "@ruqyahListedBy": {
+    "placeholders": {
+      "sources": {}
+    }
+  },
+  "ruqyahTapHint": "Tap a card to count the repetitions; copy and share are below it.",
+  "ruqyahSourcesNote": "The list of verses and the notes are quoted from these pages (in Arabic):",
+  "ruqyahCopied": "Text copied",
+  "ruqyahLoadError": "Couldn't load the content."
 }
