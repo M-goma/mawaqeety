@@ -26,6 +26,7 @@ import 'qibla_page.dart';
 import 'quiz_page.dart';
 import 'radio_page.dart';
 import 'ramadan_page.dart';
+import 'ruqyah_page.dart';
 import 'scholars_page.dart';
 import 'seerah_page.dart';
 import 'stats_page.dart';
@@ -75,6 +76,7 @@ List<HomeShortcut> get homeShortcuts => <HomeShortcut>[
   HomeShortcut('fiqh', '⚖️', tr.fiqhTitle, () => const FiqhPage()),
   HomeShortcut('asbab', '📖', tr.asbabTitle, () => const AsbabPage()),
   HomeShortcut('asma', '✨', tr.asmaTitle, () => const AsmaPage()),
+  HomeShortcut('ruqyah', '🛡️', tr.ruqyahTitle, () => const RuqyahPage()),
   HomeShortcut('hifz', '🧠', tr.hifzTitle, () => const HifzPage()),
   HomeShortcut('khatma', '📗', tr.khatmaTitle, () => const KhatmaPage()),
   HomeShortcut('radio', '📻', tr.radioTitle, () => const RadioPage()),

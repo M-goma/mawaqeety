@@ -2965,5 +2965,27 @@
   "wnSadaqahTitle": "Sadaqah jariyah",
   "wnSadaqahBody": "A dedication in Settings › Sadaqah Jariyah; all we ask is your du'a.",
   "wnTourTitle": "App tour",
-  "wnTourBody": "Get to know the app in a minute, from More › App tour."
+  "wnTourBody": "Get to know the app in a minute, from More › App tour.",
+  "ruqyahTitle": "Ruqyah",
+  "moreRuqyahSub": "Verses and Prophetic duas with their sources, and its etiquette",
+  "ruqyahTabAyat": "Verses",
+  "ruqyahTabDuas": "Prophetic duas",
+  "ruqyahTabAdab": "Etiquette",
+  "ruqyahListen": "Listen",
+  "ruqyahListenSub": "The verses in order, recited by {reciter}",
+  "@ruqyahListenSub": {
+    "placeholders": {
+      "reciter": {}
+    }
+  },
+  "ruqyahListedBy": "Listed by: {sources}",
+  "@ruqyahListedBy": {
+    "placeholders": {
+      "sources": {}
+    }
+  },
+  "ruqyahTapHint": "Tap a card to count the repetitions; copy and share are below it.",
+  "ruqyahSourcesNote": "The list of verses and the notes are quoted from these pages (in Arabic):",
+  "ruqyahCopied": "Text copied",
+  "ruqyahLoadError": "Couldn't load the content."
 }

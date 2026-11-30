@@ -5015,4 +5015,46 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get wnTourBody =>
       'تعرّف على التطبيق في دقيقة، من المزيد › جولة في التطبيق.';
+
+  @override
+  String get ruqyahTitle => 'الرقية الشرعية';
+
+  @override
+  String get moreRuqyahSub => 'آيات وأدعية نبوية بمصادرها، وآداب الرقية';
+
+  @override
+  String get ruqyahTabAyat => 'آيات الرقية';
+
+  @override
+  String get ruqyahTabDuas => 'الأدعية النبوية';
+
+  @override
+  String get ruqyahTabAdab => 'آداب الرقية';
+
+  @override
+  String get ruqyahListen => 'استمع';
+
+  @override
+  String ruqyahListenSub(Object reciter) {
+    return 'الآيات بالترتيب بصوت $reciter';
+  }
+
+  @override
+  String ruqyahListedBy(Object sources) {
+    return 'ذكرها: $sources';
+  }
+
+  @override
+  String get ruqyahTapHint =>
+      'المس البطاقة لتعدّ التكرار، وأسفلها النسخ والمشاركة.';
+
+  @override
+  String get ruqyahSourcesNote =>
+      'قائمة الآيات والآداب منقولة من هذه الصفحات (بالعربية):';
+
+  @override
+  String get ruqyahCopied => 'نُسخ النص';
+
+  @override
+  String get ruqyahLoadError => 'تعذّر تحميل المحتوى.';
 }

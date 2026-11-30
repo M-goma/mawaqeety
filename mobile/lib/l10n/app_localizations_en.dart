@@ -5079,4 +5079,47 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wnTourBody =>
       'Get to know the app in a minute, from More › App tour.';
+
+  @override
+  String get ruqyahTitle => 'Ruqyah';
+
+  @override
+  String get moreRuqyahSub =>
+      'Verses and Prophetic duas with their sources, and its etiquette';
+
+  @override
+  String get ruqyahTabAyat => 'Verses';
+
+  @override
+  String get ruqyahTabDuas => 'Prophetic duas';
+
+  @override
+  String get ruqyahTabAdab => 'Etiquette';
+
+  @override
+  String get ruqyahListen => 'Listen';
+
+  @override
+  String ruqyahListenSub(Object reciter) {
+    return 'The verses in order, recited by $reciter';
+  }
+
+  @override
+  String ruqyahListedBy(Object sources) {
+    return 'Listed by: $sources';
+  }
+
+  @override
+  String get ruqyahTapHint =>
+      'Tap a card to count the repetitions; copy and share are below it.';
+
+  @override
+  String get ruqyahSourcesNote =>
+      'The list of verses and the notes are quoted from these pages (in Arabic):';
+
+  @override
+  String get ruqyahCopied => 'Text copied';
+
+  @override
+  String get ruqyahLoadError => 'Couldn\'t load the content.';
 }
