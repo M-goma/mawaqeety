@@ -5327,4 +5327,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fontScheherazade => 'شهرزاد الجديد';
+
+  @override
+  String get wnQiraatTitle => 'الروايات والخطوط';
+
+  @override
+  String get wnQiraatBody =>
+      'اقرأ المصحف بروايات حفص وورش وقالون وغيرها، بخط مجمع الملك فهد أو خط آخر — من «المزيد».';
+
+  @override
+  String get wnTourFullTitle => 'جولة كاملة';
+
+  @override
+  String get wnTourFullBody =>
+      'الجولة الترحيبية تعرّفك الآن بكل ميزات التطبيق، واضغط أي ميزة لتفتحها — من الإعدادات.';
 }

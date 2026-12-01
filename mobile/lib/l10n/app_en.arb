@@ -3100,5 +3100,9 @@
   "countKfgqpc": "numbering of the KFGQPC Mushaf of this riwayah",
   "fontKfgqpc": "KFGQPC Uthmanic Hafs",
   "fontAmiri": "Amiri Quran",
-  "fontScheherazade": "Scheherazade New"
+  "fontScheherazade": "Scheherazade New",
+  "wnQiraatTitle": "Riwayat & fonts",
+  "wnQiraatBody": "Read the Mushaf in Hafs, Warsh, Qalun and more, in the King Fahd Complex script or another font — from More.",
+  "wnTourFullTitle": "Full tour",
+  "wnTourFullBody": "The welcome tour now introduces every feature; tap any one to open it — from Settings."
 }

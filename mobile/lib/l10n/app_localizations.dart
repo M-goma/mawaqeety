@@ -9228,6 +9228,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scheherazade New'**
   String get fontScheherazade;
+
+  /// No description provided for @wnQiraatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Riwayat & fonts'**
+  String get wnQiraatTitle;
+
+  /// No description provided for @wnQiraatBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the Mushaf in Hafs, Warsh, Qalun and more, in the King Fahd Complex script or another font — from More.'**
+  String get wnQiraatBody;
+
+  /// No description provided for @wnTourFullTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Full tour'**
+  String get wnTourFullTitle;
+
+  /// No description provided for @wnTourFullBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The welcome tour now introduces every feature; tap any one to open it — from Settings.'**
+  String get wnTourFullBody;
 }
 
 class _AppLocalizationsDelegate

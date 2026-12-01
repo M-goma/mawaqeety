@@ -5395,4 +5395,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fontScheherazade => 'Scheherazade New';
+
+  @override
+  String get wnQiraatTitle => 'Riwayat & fonts';
+
+  @override
+  String get wnQiraatBody =>
+      'Read the Mushaf in Hafs, Warsh, Qalun and more, in the King Fahd Complex script or another font — from More.';
+
+  @override
+  String get wnTourFullTitle => 'Full tour';
+
+  @override
+  String get wnTourFullBody =>
+      'The welcome tour now introduces every feature; tap any one to open it — from Settings.';
 }
