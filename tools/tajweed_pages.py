@@ -16,6 +16,10 @@ API = ['https://api.quran.com/api/v4', 'https://api.qurancdn.com/api/qdc']
 FONT = ['https://static.qurancdn.com/fonts/quran/hafs/v4/colrv1/ttf/p{p}.ttf',
         'https://verses.quran.foundation/fonts/quran/hafs/v4/colrv1/ttf/p{p}.ttf',
         'https://static.qurancdn.com/fonts/quran/hafs/v4/colrv1/woff2/p{p}.woff2']
+# The plain (black) QPC V2 font of the same page: same glyph codes; used only for the ayah-number markers.
+FONT_PLAIN = ['https://verses.quran.foundation/fonts/quran/hafs/v2/ttf/p{p}.ttf',
+              'https://static.qurancdn.com/fonts/quran/hafs/v2/ttf/p{p}.ttf',
+              'https://verses.quran.foundation/fonts/quran/hafs/v2/woff2/p{p}.woff2']
 HERE = os.path.dirname(os.path.abspath(__file__))
 UA = {'User-Agent': 'Sabeel-build (github.com/M-goma/mawaqeety)'}
 
@@ -66,6 +70,10 @@ async def render(out, pages):
             fu, font = first([f.format(p=p) for f in FONT], binary=True)
             fpath = os.path.join(out, f'p{p}.font')
             open(fpath, 'wb').write(font)
+            pu, plain = first([f.format(p=p) for f in FONT_PLAIN], binary=True)
+            ppath = os.path.join(out, f'p{p}.plain')
+            open(ppath, 'wb').write(plain)
+            print(f'  plain font {pu} ({len(plain)} bytes)')
             print(f'page {p}: {len(ws)} words from {src}; font {fu} ({len(font)} bytes); sample {ws[:2]}')
             lines = {}
             for w in ws:
@@ -77,7 +85,7 @@ async def render(out, pages):
             for n in (range(1, 16) if p > 2 else range(1, max(lines) + 1)):
                 if n in lines:
                     l = lines[n]
-                    spans = ''.join(f'<span class=w data-k="{w["key"]}">{w["code"]}</span>' for w in l)
+                    spans = ''.join(f'<span class="w{" end" if w["type"] == "end" else ""}" data-k="{w["key"]}">{w["code"]}</span>' for w in l)
                     full = (n + 1 in lines or n == 15) and p > 2  # pages 1–2 are centred, short lines
                     html_lines.append(f'<div class="line {"full" if full else "short"}">{spans}</div>')
                 else:
@@ -98,6 +106,8 @@ async def render(out, pages):
             html = f'''<!doctype html><html dir=rtl><head><meta charset=utf-8><style>
 .page.opening{{justify-content:center;gap:14px;inset:40px 150px}}
 @font-face{{font-family:pg;src:url("file://{fpath}")}}
+@font-face{{font-family:plain;src:url("file://{ppath}")}}
+.w.end{{font-family:plain;color:#000}}
 @font-face{{font-family:hafs;src:url("file://{hafs}")}}
 html,body{{margin:0;background:#fffdf5}}
 .page{{position:absolute;inset:40px 46px;display:flex;flex-direction:column;justify-content:space-between}}
@@ -111,6 +121,9 @@ justify-content:center;font-family:hafs;font-size:40px;color:#1e4d3a;background:
             open(hp, 'w', encoding='utf-8').write(html)
             await pg.goto('file://' + hp)
             await pg.wait_for_timeout(400)
+            await pg.evaluate('''() => document.querySelectorAll('.line.full').forEach(l => {
+              const w = [...l.children].reduce((a, c) => a + c.getBoundingClientRect().width, 0);
+              if (w < l.clientWidth * 0.8) { l.classList.remove('full'); l.classList.add('short'); } })''')
             await pg.screenshot(path=os.path.join(out, f'{p:03}.png'))
             boxes = await pg.evaluate('''() => [...document.querySelectorAll('.w')].map(e => {
               const r = e.getBoundingClientRect(); return [e.dataset.k, Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)] })''')
