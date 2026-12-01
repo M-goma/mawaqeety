@@ -9252,6 +9252,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The welcome tour now introduces every feature; tap any one to open it — from Settings.'**
   String get wnTourFullBody;
+
+  /// No description provided for @mosquesOnGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby mosques in Google Maps'**
+  String get mosquesOnGoogle;
+
+  /// No description provided for @mosquesGoogleQuery.
+  ///
+  /// In en, this message translates to:
+  /// **'mosque'**
+  String get mosquesGoogleQuery;
 }
 
 class _AppLocalizationsDelegate

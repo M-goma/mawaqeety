@@ -5409,4 +5409,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wnTourFullBody =>
       'The welcome tour now introduces every feature; tap any one to open it — from Settings.';
+
+  @override
+  String get mosquesOnGoogle => 'Nearby mosques in Google Maps';
+
+  @override
+  String get mosquesGoogleQuery => 'mosque';
 }

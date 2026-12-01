@@ -87,8 +87,14 @@ class _QiblaMapState extends State<QiblaMap> {
         // A stale fix (older than 10 minutes) is only a starting point.
         if (p != null && DateTime.now().difference(p.timestamp).inMinutes < 10) _setMe(p, move);
       }
-      p = await Geolocator.getCurrentPosition(locationSettings: const LocationSettings(accuracy: LocationAccuracy.medium))
-          .timeout(const Duration(seconds: 25));
+      // A precise (GPS) fix first; indoors, where GPS can fail, a network fix from Google's location service.
+      try {
+        p = await Geolocator.getCurrentPosition(locationSettings: const LocationSettings(accuracy: LocationAccuracy.high))
+            .timeout(const Duration(seconds: 12));
+      } catch (_) {
+        p = await Geolocator.getCurrentPosition(locationSettings: const LocationSettings(accuracy: LocationAccuracy.medium))
+            .timeout(const Duration(seconds: 20));
+      }
       _setMe(p, move);
       return true;
     } catch (_) {
@@ -159,6 +165,27 @@ class _QiblaMapState extends State<QiblaMap> {
         Uri.parse('https://www.google.com/maps/dir/?api=1&destination=${m.at.latitude},${m.at.longitude}'),
         mode: LaunchMode.externalApplication,
       );
+
+  /// Mosques around you in Google Maps (its own, fuller map data). With no location fix, Google Maps uses its own.
+  void _openGoogleMaps() {
+    final q = Uri.encodeComponent(tr.mosquesGoogleQuery);
+    final at = _precise ? '${_me.latitude},${_me.longitude}' : '0,0';
+    final geo = Uri.parse('geo:$at?q=$q');
+    final web = Uri.parse(_precise
+        ? 'https://www.google.com/maps/search/$q/@${_me.latitude},${_me.longitude},15z'
+        : 'https://www.google.com/maps/search/?api=1&query=$q');
+    if (kIsWeb) {
+      launchUrl(web, mode: LaunchMode.externalApplication);
+      return;
+    }
+    () async {
+      var ok = false;
+      try {
+        ok = await launchUrl(geo, mode: LaunchMode.externalApplication);
+      } catch (_) {}
+      if (!ok) await launchUrl(web, mode: LaunchMode.externalApplication);
+    }();
+  }
 
   String _dist(double m) => m < 1000 ? tr.meters(Arabic.digits(m.round())) : tr.kilometers(Arabic.digits((m / 1000).toStringAsFixed(1)));
 
@@ -275,6 +302,15 @@ class _QiblaMapState extends State<QiblaMap> {
           OutlinedButton.icon(icon: const Icon(Icons.list), label: Text(Arabic.digits(_mosques!.length)), onPressed: () => _list(context)),
         ],
       ]),
+      const SizedBox(height: 6),
+      SizedBox(
+        width: double.infinity,
+        child: OutlinedButton.icon(
+          icon: const Icon(Icons.map_outlined),
+          label: Text(tr.mosquesOnGoogle),
+          onPressed: _openGoogleMaps,
+        ),
+      ),
       if (_note != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(_note!, style: const TextStyle(fontSize: 12.5))),
     ]);
   }

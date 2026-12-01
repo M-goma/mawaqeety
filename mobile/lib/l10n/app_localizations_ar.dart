@@ -5341,4 +5341,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get wnTourFullBody =>
       'الجولة الترحيبية تعرّفك الآن بكل ميزات التطبيق، واضغط أي ميزة لتفتحها — من الإعدادات.';
+
+  @override
+  String get mosquesOnGoogle => 'المساجد القريبة في خرائط جوجل';
+
+  @override
+  String get mosquesGoogleQuery => 'مسجد';
 }

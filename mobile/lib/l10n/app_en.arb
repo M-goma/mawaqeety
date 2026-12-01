@@ -3104,5 +3104,7 @@
   "wnQiraatTitle": "Riwayat & fonts",
   "wnQiraatBody": "Read the Mushaf in Hafs, Warsh, Qalun and more, in the King Fahd Complex script or another font — from More.",
   "wnTourFullTitle": "Full tour",
-  "wnTourFullBody": "The welcome tour now introduces every feature; tap any one to open it — from Settings."
+  "wnTourFullBody": "The welcome tour now introduces every feature; tap any one to open it — from Settings.",
+  "mosquesOnGoogle": "Nearby mosques in Google Maps",
+  "mosquesGoogleQuery": "mosque"
 }
