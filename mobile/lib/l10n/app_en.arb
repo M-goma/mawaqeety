@@ -3106,5 +3106,12 @@
   "wnTourFullTitle": "Full tour",
   "wnTourFullBody": "The welcome tour now introduces every feature; tap any one to open it — from Settings.",
   "mosquesOnGoogle": "Nearby mosques in Google Maps",
-  "mosquesGoogleQuery": "mosque"
+  "mosquesGoogleQuery": "mosque",
+  "locServiceOff": "Location (GPS) is off on this phone, so your position is unknown.",
+  "locDenied": "The app isn't allowed to know your location.",
+  "locFailed": "Couldn't find your location right now. Try near a window or outdoors.",
+  "locSearching": "Finding your location…",
+  "locTurnOn": "Turn on",
+  "locOpenSettings": "Open settings",
+  "locRetry": "Try again"
 }

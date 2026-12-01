@@ -1,36 +1,18 @@
-import 'dart:convert';
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform, TargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../core/arabic.dart';
 import '../core/qibla.dart';
 import '../main.dart';
-import 'theme.dart';
 import '../l10n/l10n.dart';
 
 const _kaaba = LatLng(Qibla.kaabaLat, Qibla.kaabaLng);
-
-const _overpass = [
-  'https://overpass-api.de/api/interpreter',
-  'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
-  'https://overpass.kumi.systems/api/interpreter',
-  'https://overpass.private.coffee/api/interpreter',
-];
-
-/// A mosque found near the user (OpenStreetMap data via the Overpass API).
-class Mosque {
-  final String name;
-  final LatLng at;
-  final double meters;
-  const Mosque(this.name, this.at, this.meters);
-}
 
 /// Points along the great circle from [a] to the Kaaba, so the line is the real qibla direction everywhere.
 List<LatLng> _greatCircle(LatLng a, {int n = 128}) {
@@ -62,9 +44,7 @@ class QiblaMap extends StatefulWidget {
 class _QiblaMapState extends State<QiblaMap> {
   final _map = MapController();
   late LatLng _me = LatLng(app.settings.place.lat, app.settings.place.lng);
-  bool _precise = false, _satellite = false, _loading = false;
-  List<Mosque>? _mosques;
-  String? _note;
+  bool _precise = false, _satellite = false;
 
   @override
   void initState() {
@@ -72,34 +52,71 @@ class _QiblaMapState extends State<QiblaMap> {
     _locate();
   }
 
-  /// Your real position: the last known fix first (instant), then a fresh one. Indoors a high-accuracy GPS fix can
-  /// take long or fail, so a medium-accuracy (network) fix with a longer wait is used. Returns true when found.
+  /// Why your position is not known yet (shown with a button that fixes it), or null.
+  _LocIssue? _issue;
+
+  /// Your real position: a recent last-known fix first (instant), then a fresh one — GPS first, then the network
+  /// fix, then (phones without Google services) Android's own location manager. Returns true when found.
   Future<bool> _locate({bool move = true}) async {
     try {
+      if (!kIsWeb && !await Geolocator.isLocationServiceEnabled()) {
+        _setIssue(_LocIssue.serviceOff);
+        return false;
+      }
       var perm = await Geolocator.checkPermission();
       if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
-      if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) return false;
+      if (perm == LocationPermission.deniedForever) {
+        _setIssue(_LocIssue.deniedForever);
+        return false;
+      }
+      if (perm == LocationPermission.denied) {
+        _setIssue(_LocIssue.denied);
+        return false;
+      }
       Position? p;
       if (!kIsWeb) {
         try {
           p = await Geolocator.getLastKnownPosition();
         } catch (_) {}
-        // A stale fix (older than 10 minutes) is only a starting point.
-        if (p != null && DateTime.now().difference(p.timestamp).inMinutes < 10) _setMe(p, move);
+        // A fix from the last hour is a good start while a fresh one comes.
+        if (p != null && DateTime.now().difference(p.timestamp).inMinutes < 60) _setMe(p, move);
       }
-      // A precise (GPS) fix first; indoors, where GPS can fail, a network fix from Google's location service.
-      try {
-        p = await Geolocator.getCurrentPosition(locationSettings: const LocationSettings(accuracy: LocationAccuracy.high))
-            .timeout(const Duration(seconds: 12));
-      } catch (_) {
-        p = await Geolocator.getCurrentPosition(locationSettings: const LocationSettings(accuracy: LocationAccuracy.medium))
-            .timeout(const Duration(seconds: 20));
+      final tries = <LocationSettings>[
+        const LocationSettings(accuracy: LocationAccuracy.high),
+        const LocationSettings(accuracy: LocationAccuracy.medium),
+        if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
+          AndroidSettings(accuracy: LocationAccuracy.high, forceLocationManager: true),
+      ];
+      for (var k = 0; k < tries.length; k++) {
+        try {
+          p = await Geolocator.getCurrentPosition(locationSettings: tries[k]).timeout(Duration(seconds: k == 0 ? 15 : 20));
+          _setMe(p, move);
+          return true;
+        } catch (_) {}
       }
-      _setMe(p, move);
-      return true;
+      if (!_precise) _setIssue(_LocIssue.failed);
+      return _precise;
     } catch (_) {
+      if (!_precise) _setIssue(_LocIssue.failed);
       return _precise; // keep a recent last-known fix if there was one; otherwise the chosen city
     }
+  }
+
+  void _setIssue(_LocIssue i) {
+    if (mounted) setState(() => _issue = i);
+  }
+
+  Future<void> _fixIssue() async {
+    switch (_issue) {
+      case _LocIssue.serviceOff:
+        await Geolocator.openLocationSettings();
+      case _LocIssue.deniedForever:
+        await Geolocator.openAppSettings();
+      default:
+        break;
+    }
+    setState(() => _issue = null);
+    await _locate();
   }
 
   void _setMe(Position p, bool move) {
@@ -107,87 +124,30 @@ class _QiblaMapState extends State<QiblaMap> {
     setState(() {
       _me = LatLng(p.latitude, p.longitude);
       _precise = true;
+      _issue = null;
     });
     if (move) _map.move(_me, 16);
   }
 
-  Future<void> _findMosques() async {
-    setState(() { _loading = true; _note = null; });
-    // Search around where you really are. Without a location fix, never silently use the city centre: search
-    // around the middle of the map instead (move the map to your area first), and say so.
-    if (!_precise) await _locate(move: false);
-    final center = _precise ? _me : _map.camera.center;
-    final q = '[out:json][timeout:25];'
-        'nwr["amenity"="place_of_worship"]["religion"="muslim"](around:2500,${center.latitude},${center.longitude});out center 80;';
-    try {
-      // Several public Overpass servers: the next one is tried when one is busy or refuses.
-      Map<String, dynamic>? data;
-      for (final host in _overpass) {
-        try {
-          final r = await http.get(Uri.parse('$host?data=${Uri.encodeQueryComponent(q)}'),
-              headers: const {'User-Agent': 'Sabeel/1.24 (com.mawaqeety.app; Islamic companion app)', 'Accept': 'application/json'})
-              .timeout(const Duration(seconds: 20));
-          if (r.statusCode != 200) continue;
-          data = jsonDecode(utf8.decode(r.bodyBytes)) as Map<String, dynamic>;
-          break;
-        } catch (_) {
-          continue;
-        }
-      }
-      if (data == null) throw Exception('no server');
-      final els = (data['elements'] as List?) ?? const [];
-      const dist = Distance();
-      final list = <Mosque>[
-        for (final e in els)
-          if ((e['lat'] ?? e['center']?['lat']) != null)
-            () {
-              final at = LatLng((e['lat'] ?? e['center']['lat']).toDouble(), (e['lon'] ?? e['center']['lon']).toDouble());
-              final t = (e['tags'] ?? {}) as Map;
-              return Mosque((t['name:ar'] ?? t['name'] ?? tr.mosque).toString(), at, dist(center, at));
-            }(),
-      ]..sort((a, b) => a.meters.compareTo(b.meters));
-      if (!mounted) return;
-      setState(() {
-        _mosques = list;
-        _note = list.isEmpty ? tr.noMosquesFound : (_precise ? null : tr.mosquesAroundMapCenter);
-      });
-      if (list.isNotEmpty) {
-        _map.fitCamera(CameraFit.coordinates(coordinates: [center, ...list.take(12).map((m) => m.at)], padding: const EdgeInsets.all(48)));
-      }
-    } catch (_) {
-      if (mounted) setState(() => _note = tr.mosquesLoadFailed);
-    } finally {
-      if (mounted) setState(() => _loading = false);
-    }
-  }
-
-  void _directions(Mosque m) => launchUrl(
-        Uri.parse('https://www.google.com/maps/dir/?api=1&destination=${m.at.latitude},${m.at.longitude}'),
-        mode: LaunchMode.externalApplication,
-      );
-
-  /// Mosques around you in Google Maps (its own, fuller map data). With no location fix, Google Maps uses its own.
-  void _openGoogleMaps() {
+  /// Mosques around you in Google Maps (its own, fuller map data). One https link works on every phone: Android
+  /// hands it to the Google Maps app when it is installed, otherwise (Huawei, no Maps app, iPhone) it opens in the
+  /// browser. With no location fix, Google Maps searches around where it finds you.
+  Uri get googleMapsUrl {
     final q = Uri.encodeComponent(tr.mosquesGoogleQuery);
-    final at = _precise ? '${_me.latitude},${_me.longitude}' : '0,0';
-    final geo = Uri.parse('geo:$at?q=$q');
-    final web = Uri.parse(_precise
-        ? 'https://www.google.com/maps/search/$q/@${_me.latitude},${_me.longitude},15z'
+    return Uri.parse(_precise
+        ? 'https://www.google.com/maps/search/$q/@${_me.latitude.toStringAsFixed(6)},${_me.longitude.toStringAsFixed(6)},15z'
         : 'https://www.google.com/maps/search/?api=1&query=$q');
-    if (kIsWeb) {
-      launchUrl(web, mode: LaunchMode.externalApplication);
-      return;
-    }
-    () async {
-      var ok = false;
-      try {
-        ok = await launchUrl(geo, mode: LaunchMode.externalApplication);
-      } catch (_) {}
-      if (!ok) await launchUrl(web, mode: LaunchMode.externalApplication);
-    }();
   }
 
-  String _dist(double m) => m < 1000 ? tr.meters(Arabic.digits(m.round())) : tr.kilometers(Arabic.digits((m / 1000).toStringAsFixed(1)));
+  Future<void> _openGoogleMaps() async {
+    try {
+      if (await launchUrl(googleMapsUrl, mode: LaunchMode.externalApplication)) return;
+    } catch (_) {}
+    try {
+      if (await launchUrl(googleMapsUrl, mode: LaunchMode.platformDefault)) return;
+    } catch (_) {}
+    if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr.mosquesLoadFailed)));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -218,20 +178,6 @@ class _QiblaMapState extends State<QiblaMap> {
                   Polyline(points: _greatCircle(_me), color: gold, strokeWidth: 5),
                 ]),
                 MarkerLayer(markers: [
-                  for (final m in _mosques ?? const <Mosque>[])
-                    Marker(
-                      point: m.at,
-                      width: 34,
-                      height: 34,
-                      child: GestureDetector(
-                        onTap: () => _directions(m),
-                        child: Container(
-                          decoration: BoxDecoration(color: AppColors.current.primary, shape: BoxShape.circle,
-                              border: Border.all(color: Colors.white, width: 2), boxShadow: const [BoxShadow(color: Colors.black45, blurRadius: 4)]),
-                          child: const Center(child: Text('🕌', style: TextStyle(fontSize: 16))),
-                        ),
-                      ),
-                    ),
                   Marker(
                     point: _me,
                     width: 26,
@@ -286,32 +232,36 @@ class _QiblaMapState extends State<QiblaMap> {
       if (!_precise)
         Padding(
           padding: const EdgeInsets.only(bottom: 6),
-          child: Text(kIsWeb ? tr.mapCityWeb : tr.mapCity,
-              textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor)),
+          child: Row(children: [
+            Expanded(
+              child: Text(
+                  switch (_issue) {
+                    _LocIssue.serviceOff => tr.locServiceOff,
+                    _LocIssue.denied || _LocIssue.deniedForever => tr.locDenied,
+                    _LocIssue.failed => tr.locFailed,
+                    null => tr.locSearching,
+                  },
+                  style: TextStyle(fontSize: 12.5, color: Theme.of(context).hintColor)),
+            ),
+            if (_issue != null)
+              TextButton(
+                onPressed: _fixIssue,
+                child: Text(switch (_issue) {
+                  _LocIssue.serviceOff => tr.locTurnOn,
+                  _LocIssue.deniedForever => tr.locOpenSettings,
+                  _ => tr.locRetry,
+                }),
+              ),
+          ]),
         ),
-      Row(children: [
-        Expanded(
-          child: FilledButton.icon(
-            icon: _loading ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white)) : const Text('🕌'),
-            label: Text(_mosques == null ? tr.nearbyMosques : tr.refreshMosques),
-            onPressed: _loading ? null : _findMosques,
-          ),
-        ),
-        if (_mosques != null && _mosques!.isNotEmpty) ...[
-          const SizedBox(width: 8),
-          OutlinedButton.icon(icon: const Icon(Icons.list), label: Text(Arabic.digits(_mosques!.length)), onPressed: () => _list(context)),
-        ],
-      ]),
-      const SizedBox(height: 6),
       SizedBox(
         width: double.infinity,
-        child: OutlinedButton.icon(
-          icon: const Icon(Icons.map_outlined),
+        child: FilledButton.icon(
+          icon: const Text('🕌'),
           label: Text(tr.mosquesOnGoogle),
           onPressed: _openGoogleMaps,
         ),
       ),
-      if (_note != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(_note!, style: const TextStyle(fontSize: 12.5))),
     ]);
   }
 
@@ -321,26 +271,6 @@ class _QiblaMapState extends State<QiblaMap> {
         elevation: 4,
         child: IconButton(tooltip: tip, icon: Icon(icon, color: Colors.black87), onPressed: onTap),
       );
-
-  void _list(BuildContext context) {
-    showModalBottomSheet(
-      context: context,
-      showDragHandle: true,
-      builder: (c) => ListView(padding: const EdgeInsets.only(bottom: 20), children: [
-        for (final m in _mosques!)
-          ListTile(
-            leading: const Text('🕌', style: TextStyle(fontSize: 22)),
-            title: Text(m.name),
-            subtitle: Text(_dist(m.meters)),
-            trailing: const Icon(Icons.directions),
-            onTap: () => _directions(m),
-          ),
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: Text(tr.osmNote,
-              style: TextStyle(fontSize: 12, color: Theme.of(c).hintColor)),
-        ),
-      ]),
-    );
-  }
 }
+
+enum _LocIssue { serviceOff, denied, deniedForever, failed }

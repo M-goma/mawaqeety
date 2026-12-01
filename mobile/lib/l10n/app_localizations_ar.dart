@@ -5347,4 +5347,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mosquesGoogleQuery => 'مسجد';
+
+  @override
+  String get locServiceOff =>
+      'خدمة الموقع (GPS) مغلقة في الهاتف، فلم يُحدَّد موقعك.';
+
+  @override
+  String get locDenied => 'لم يُسمح للتطبيق بمعرفة موقعك.';
+
+  @override
+  String get locFailed =>
+      'تعذّر تحديد موقعك الآن. جرّب قرب نافذة أو في مكان مفتوح.';
+
+  @override
+  String get locSearching => 'جارٍ تحديد موقعك…';
+
+  @override
+  String get locTurnOn => 'تشغيل الموقع';
+
+  @override
+  String get locOpenSettings => 'فتح الإعدادات';
+
+  @override
+  String get locRetry => 'إعادة المحاولة';
 }

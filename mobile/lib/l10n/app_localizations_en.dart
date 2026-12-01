@@ -5415,4 +5415,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mosquesGoogleQuery => 'mosque';
+
+  @override
+  String get locServiceOff =>
+      'Location (GPS) is off on this phone, so your position is unknown.';
+
+  @override
+  String get locDenied => 'The app isn\'t allowed to know your location.';
+
+  @override
+  String get locFailed =>
+      'Couldn\'t find your location right now. Try near a window or outdoors.';
+
+  @override
+  String get locSearching => 'Finding your location…';
+
+  @override
+  String get locTurnOn => 'Turn on';
+
+  @override
+  String get locOpenSettings => 'Open settings';
+
+  @override
+  String get locRetry => 'Try again';
 }

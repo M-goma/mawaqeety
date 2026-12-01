@@ -1612,14 +1612,12 @@
     "«البوصلة»: ضع الهاتف أفقيًا بعيدًا عن المعادن، والسهم يشير إلى القبلة.",
     "إن ظهرت «دقة البوصلة منخفضة» حرّك الهاتف على شكل الرقم 8.",
     "«الخريطة»: خط من موقعك إلى الكعبة لتطابقه مع معالم حولك.",
-    "زر «المساجد القريبة» يعرض المساجد حولك على الخريطة (يحتاج إنترنت).",
     "زر «المساجد القريبة في خرائط جوجل» يفتح خرائط جوجل على المساجد حول موقعك الفعلي، مع الاتجاهات."
    ],
    "steps_en": [
     "\"Compass\": lay the phone flat away from metal; the arrow points to the Qibla.",
     "If \"Low compass accuracy\" appears, move the phone in a figure 8.",
     "\"Map\": a line from your location to the Kaaba to match it with landmarks around you.",
-    "The \"Nearby mosques\" button shows the mosques around you on the map (needs the internet).",
     "\"Nearby mosques in Google Maps\" opens Google Maps on the mosques around where you really are, with directions."
    ],
    "keywords": [

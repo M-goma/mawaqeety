@@ -9264,6 +9264,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'mosque'**
   String get mosquesGoogleQuery;
+
+  /// No description provided for @locServiceOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Location (GPS) is off on this phone, so your position is unknown.'**
+  String get locServiceOff;
+
+  /// No description provided for @locDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'The app isn\'t allowed to know your location.'**
+  String get locDenied;
+
+  /// No description provided for @locFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t find your location right now. Try near a window or outdoors.'**
+  String get locFailed;
+
+  /// No description provided for @locSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your location…'**
+  String get locSearching;
+
+  /// No description provided for @locTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get locTurnOn;
+
+  /// No description provided for @locOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get locOpenSettings;
+
+  /// No description provided for @locRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get locRetry;
 }
 
 class _AppLocalizationsDelegate
