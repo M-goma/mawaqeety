@@ -96,6 +96,7 @@ class AppState extends ChangeNotifier {
     await repo.load();
     await downloads.init();
     await mushaf.load();
+    mushaf.tajweedOn = () => settings.mushafTajweed;
     await mushafStore.init(mushaf);
     await tajweedStore.init(mushaf);
     await narration.loadRecordings();

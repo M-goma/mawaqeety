@@ -24,7 +24,7 @@ class MushafStore extends ChangeNotifier {
         folder: 'mushaf_tajweed',
         base: 'https://raw.githubusercontent.com/M-goma/mawaqeety/mushaf-tajweed/pages/',
         mirror: 'https://cdn.jsdelivr.net/gh/M-goma/mawaqeety@mushaf-tajweed/pages/',
-        bundles: 'https://github.com/M-goma/mawaqeety/releases/download/mushaf-tajweed-v1/mushaf-tajweed-',
+        bundles: 'https://raw.githubusercontent.com/M-goma/mawaqeety/mushaf-tajweed/bundles/mushaf-tajweed-',
       );
 
   /// Address of a page on the internet (also used on the web).

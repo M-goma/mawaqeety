@@ -39,9 +39,25 @@ async function get(url, binary) {
   }
 }
 
+// The API groups ayat by the pages of the older (1405) Madinah print; the V2/V4 glyphs and their lines belong to the
+// 1441 print, whose page breaks differ on a few pages. So words are taken by their own v2_page, from the API page
+// and its neighbours. WORDS_DIR (optional) holds saved API answers p<N>.json.
+const cache = {};
+async function apiPage(p) {
+  if (p < 1 || p > 604) return { verses: [] };
+  if (cache[p]) return cache[p];
+  const f = process.env.WORDS_DIR && path.join(process.env.WORDS_DIR, `p${p}.json`);
+  cache[p] = f && fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8'))
+    : await get(`${API}/verses/by_page/${p}?words=true&per_page=50&word_fields=code_v2,line_v2,v2_page,char_type_name`);
+  return cache[p];
+}
 async function wordsOf(p) {
-  const j = await get(`${API}/verses/by_page/${p}?words=true&per_page=50&word_fields=code_v2,line_number,char_type_name`);
-  return j.verses.flatMap(v => v.words.map(w => ({ key: v.verse_key, code: w.code_v2, line: w.line_number, type: w.char_type_name })));
+  const out = [];
+  for (const q of [p - 1, p, p + 1])
+    for (const v of (await apiPage(q)).verses)
+      for (const w of v.words)
+        if (w.v2_page === p) out.push({ key: v.verse_key, code: w.code_v2, line: w.line_v2, type: w.char_type_name });
+  return out;
 }
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -125,6 +141,7 @@ display:flex;align-items:center;justify-content:center;background:#f3efe0}
       row[0] = Math.min(row[0], l); row[2] = Math.max(row[2], r);
       rows.set(key, row);
     }
+    (all.starts ||= Array(604).fill(null))[p - 1] = ws.find(w => w.type === 'word').key.split(':').map(Number);
     all.pages[p - 1] = [...ayahs].map(([k, rows]) => {
       const [s, a] = k.split(':').map(Number);
       return [s, a, [...rows.values()].flatMap(([l, t, r, bt]) =>

@@ -14,7 +14,12 @@ class AyahBox {
 class MushafIndex {
   static const pageCount = 604;
   late final String base;
-  late final List<int> _pages; // key (surah*1000+ayah) of each page's first ayah
+  // key (surah*1000+ayah) of each page's first ayah: of the plain pages, and of the tajweed-coloured ones (from the
+  // 1441 print, whose page breaks differ on a few pages).
+  late final List<int> _plainPages, _tajweedPages;
+  /// True while the tajweed-coloured pages are shown (set by the app from its settings).
+  bool Function() tajweedOn = () => false;
+  List<int> get _pages => tajweedOn() ? _tajweedPages : _plainPages;
   late final List<int> _juz, _quarters;
 
   /// Size of the page images the ayah boxes refer to.
@@ -56,7 +61,8 @@ class MushafIndex {
     final j = jsonDecode(await rootBundle.loadString('assets/data/mushaf.json')) as Map<String, dynamic>;
     int key(dynamic e) => (e[0] as int) * 1000 + (e[1] as int);
     base = j['base'];
-    _pages = (j['pages'] as List).map(key).toList();
+    _plainPages = (j['pages'] as List).map(key).toList();
+    _tajweedPages = (j['tajweed_pages'] as List?)?.map(key).toList() ?? _plainPages;
     _juz = (j['juz'] as List).map(key).toList();
     _quarters = (j['quarters'] as List).map(key).toList();
   }
