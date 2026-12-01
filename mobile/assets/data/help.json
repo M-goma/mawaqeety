@@ -65,6 +65,8 @@
    "img": "home",
    "title": "الصفحة الرئيسية",
    "title_en": "The Home Page",
+   "short": "الرئيسية",
+   "short_en": "Home",
    "where": "تبويب «الرئيسية»",
    "where_en": "The \"Home\" tab",
    "steps": [
@@ -103,6 +105,8 @@
    "group": "basics",
    "title": "بطاقة الصلاة القادمة والعدّ التنازلي",
    "title_en": "Next Prayer Card & Countdown",
+   "short": "الصلاة القادمة",
+   "short_en": "Next prayer",
    "where": "الرئيسية › الصلاة القادمة",
    "where_en": "Home › Next prayer",
    "steps": [
@@ -138,6 +142,8 @@
    "group": "basics",
    "title": "حصاد اليوم",
    "title_en": "Today's Harvest",
+   "short": "حصاد اليوم",
+   "short_en": "Today's harvest",
    "where": "الرئيسية › حصاد اليوم",
    "where_en": "Home › Today's Harvest",
    "steps": [
@@ -172,6 +178,8 @@
    "group": "basics",
    "title": "تذكير الكهف يوم الجمعة",
    "title_en": "Al-Kahf Reminder on Friday",
+   "short": "تذكير الكهف",
+   "short_en": "Al-Kahf reminder",
    "where": "الرئيسية › تذكير الكهف (يوم الجمعة)",
    "where_en": "Home › Al-Kahf reminder (on Friday)",
    "steps": [
@@ -206,6 +214,8 @@
    "group": "basics",
    "title": "حديث الصلاة",
    "title_en": "Prayer Hadith",
+   "short": "حديث الصلاة",
+   "short_en": "Prayer hadith",
    "where": "الرئيسية › حديث الصلاة",
    "where_en": "Home › Prayer hadith",
    "steps": [
@@ -236,6 +246,8 @@
    "group": "basics",
    "title": "اختصارات الصفحة الرئيسية",
    "title_en": "Home Page Shortcuts",
+   "short": "الاختصارات",
+   "short_en": "Shortcuts",
    "where": "الرئيسية › الاختصارات",
    "where_en": "Home › Shortcuts",
    "steps": [
@@ -271,6 +283,8 @@
    "img": "customize",
    "title": "تخصيص الصفحة الرئيسية",
    "title_en": "Customize the Home Page",
+   "short": "تخصيص الرئيسية",
+   "short_en": "Customize Home",
    "where": "الإعدادات › المظهر › تخصيص الصفحة الرئيسية",
    "where_en": "Settings › Appearance › Customize the Home Page",
    "steps": [
@@ -312,6 +326,8 @@
    "img": "sabeel",
    "title": "اسأل سبيل",
    "title_en": "Ask Sabeel",
+   "short": "اسأل سبيل",
+   "short_en": "Ask Sabeel",
    "where": "الرئيسية › اسأل سبيل",
    "where_en": "Home › Ask Sabeel",
    "steps": [
@@ -352,6 +368,8 @@
    "img": "prayer",
    "title": "مواقيت الصلاة",
    "title_en": "Prayer Times",
+   "short": "المواقيت",
+   "short_en": "Prayer times",
    "where": "تبويب «المواقيت»",
    "where_en": "The \"Prayer Times\" tab",
    "steps": [
@@ -392,6 +410,8 @@
    "group": "basics",
    "title": "مواقيت الشهر",
    "title_en": "Monthly Timetable",
+   "short": "مواقيت الشهر",
+   "short_en": "Monthly timetable",
    "where": "المواقيت › مواقيت الشهر",
    "where_en": "Prayer Times › Monthly Timetable",
    "steps": [
@@ -427,6 +447,8 @@
    "img": "quran",
    "title": "القرآن الكريم",
    "title_en": "The Noble Quran",
+   "short": "القرآن",
+   "short_en": "Quran",
    "where": "تبويب «القرآن»",
    "where_en": "The \"Quran\" tab",
    "steps": [
@@ -467,6 +489,8 @@
    "img": "adhkar",
    "title": "أذكار الصباح والمساء",
    "title_en": "Morning & Evening Adhkar",
+   "short": "الأذكار",
+   "short_en": "Adhkar",
    "where": "تبويب «الأذكار»",
    "where_en": "The \"Adhkar\" tab",
    "steps": [
@@ -503,6 +527,8 @@
    "img": "more",
    "title": "تبويب المزيد",
    "title_en": "The More Tab",
+   "short": "المزيد",
+   "short_en": "More",
    "where": "تبويب «المزيد»",
    "where_en": "The \"More\" tab",
    "steps": [
@@ -538,6 +564,8 @@
    "img": "seerah",
    "title": "السيرة النبوية",
    "title_en": "The Prophet's Seerah",
+   "short": "السيرة النبوية",
+   "short_en": "Seerah",
    "where": "المزيد › السيرة النبوية",
    "where_en": "More › The Prophet's Seerah",
    "steps": [
@@ -575,6 +603,8 @@
    "img": "ghazawat",
    "title": "غزوات النبي ﷺ بصوت مازن",
    "title_en": "The Prophet's Battles ﷺ in Mazen's Voice",
+   "short": "الغزوات بصوت مازن",
+   "short_en": "Battles (audio)",
    "where": "المزيد › غزوات النبي ﷺ",
    "where_en": "More › The Prophet's Battles ﷺ",
    "steps": [
@@ -619,6 +649,8 @@
    "img": "nasab",
    "title": "النسب الشريف",
    "title_en": "The Noble Lineage",
+   "short": "النسب الشريف",
+   "short_en": "Noble lineage",
    "where": "المزيد › النسب الشريف",
    "where_en": "More › The Noble Lineage",
    "steps": [
@@ -655,6 +687,8 @@
    "img": "companions_islam",
    "title": "كيف أسلم الصحابة",
    "title_en": "How the Companions Embraced Islam",
+   "short": "كيف أسلم الصحابة",
+   "short_en": "How they embraced Islam",
    "where": "المزيد › كيف أسلم الصحابة",
    "where_en": "More › How the Companions Embraced Islam",
    "steps": [
@@ -688,6 +722,8 @@
    "img": "prophets",
    "title": "قصص الأنبياء",
    "title_en": "Stories of the Prophets",
+   "short": "قصص الأنبياء",
+   "short_en": "Prophets' stories",
    "where": "الرئيسية › قصص الأنبياء",
    "where_en": "Home › Stories of the Prophets",
    "steps": [
@@ -723,6 +759,8 @@
    "group": "seerah",
    "title": "العشرة المبشرون بالجنة",
    "title_en": "The Ten Promised Paradise",
+   "short": "العشرة المبشرون",
+   "short_en": "The Ten Promised",
    "where": "الرئيسية › العشرة المبشرون",
    "where_en": "Home › The Ten Promised Paradise",
    "steps": [
@@ -756,6 +794,8 @@
    "img": "atlas",
    "title": "أطلس الأنبياء والسيرة",
    "title_en": "Atlas of the Prophets & Seerah",
+   "short": "الأطلس",
+   "short_en": "Atlas",
    "where": "قصص الأنبياء › أيقونة الخريطة (أو اختصار «أطلس الأنبياء»)",
    "where_en": "Stories of the Prophets › map icon (or the \"Atlas of the Prophets\" shortcut)",
    "steps": [
@@ -794,6 +834,8 @@
    "img": "arbaeen",
    "title": "الأربعون النووية",
    "title_en": "An-Nawawi's Forty Hadith",
+   "short": "الأربعون النووية",
+   "short_en": "Forty Hadith",
    "where": "المزيد › الأربعون النووية",
    "where_en": "More › An-Nawawi's Forty Hadith",
    "steps": [
@@ -830,6 +872,8 @@
    "img": "fiqh",
    "title": "فقه العبادات",
    "title_en": "Fiqh of Worship",
+   "short": "فقه العبادات",
+   "short_en": "Fiqh of worship",
    "where": "المزيد › فقه العبادات",
    "where_en": "More › Fiqh of Worship",
    "steps": [
@@ -868,6 +912,8 @@
    "img": "hadith",
    "title": "الأحاديث الصحيحة (البخاري ومسلم)",
    "title_en": "Authentic Hadiths (Bukhari & Muslim)",
+   "short": "البخاري ومسلم",
+   "short_en": "Bukhari & Muslim",
    "where": "الرئيسية › الأحاديث",
    "where_en": "Home › Hadith",
    "steps": [
@@ -906,6 +952,8 @@
    "group": "quran",
    "title": "المصحف والاستماع للتلاوة",
    "title_en": "The Mushaf & Listening to Recitation",
+   "short": "المصحف",
+   "short_en": "Mushaf",
    "where": "القرآن › اختر السورة",
    "where_en": "Quran › choose the surah",
    "steps": [
@@ -945,6 +993,8 @@
    "group": "quran",
    "title": "التفاسير ومعاني الكلمات",
    "title_en": "Tafsirs & Word Meanings",
+   "short": "التفاسير",
+   "short_en": "Tafsirs",
    "where": "المصحف › اضغط مطولًا على الآية",
    "where_en": "Mushaf › long-press the verse",
    "steps": [
@@ -998,6 +1048,8 @@
    "group": "quran",
    "title": "أحكام التجويد",
    "title_en": "Tajweed Rules",
+   "short": "أحكام التجويد",
+   "short_en": "Tajweed",
    "where": "المصحف › اضغط مطولًا على الآية › أحكام التجويد",
    "where_en": "Mushaf › long-press the verse › Tajweed rules",
    "steps": [
@@ -1049,6 +1101,8 @@
    "group": "quran",
    "title": "اختيار القارئ",
    "title_en": "Choosing the Reciter",
+   "short": "القرّاء",
+   "short_en": "Reciters",
    "where": "الإعدادات › التلاوة (أو أيقونة «القارئ» في المصحف)",
    "where_en": "Settings › Recitation (or the \"Reciter\" icon in the Mushaf)",
    "steps": [
@@ -1086,6 +1140,8 @@
    "group": "quran",
    "title": "تلاوة الترجمة الإنجليزية (معاني القرآن مسموعة)",
    "title_en": "English Translation Audio",
+   "short": "الترجمة مسموعة",
+   "short_en": "English audio",
    "where": "الإعدادات › التلاوة › «تلاوة الترجمة الإنجليزية» (أو قائمة اختيار القارئ)",
    "where_en": "Settings › Recitation › \"English translation audio\" (or the reciter picker)",
    "steps": [
@@ -1127,6 +1183,8 @@
    "group": "quran",
    "title": "الاستماع دون إنترنت (تنزيل التلاوات)",
    "title_en": "Listening Offline (Downloading Recitations)",
+   "short": "التنزيل دون إنترنت",
+   "short_en": "Offline downloads",
    "where": "القرآن › أيقونة «الاستماع والقراءة دون إنترنت»",
    "where_en": "Quran › the \"Listen and read offline\" icon",
    "steps": [
@@ -1168,6 +1226,8 @@
    "img": "hifz",
    "title": "مساعد الحفظ",
    "title_en": "Memorization Helper",
+   "short": "مساعد الحفظ",
+   "short_en": "Memorization",
    "where": "الرئيسية › مساعد الحفظ (اختصار)",
    "where_en": "Home › Memorization Helper (shortcut)",
    "steps": [
@@ -1209,6 +1269,8 @@
    "img": "khatma",
    "title": "الورد والختمة",
    "title_en": "Daily Wird & Khatma",
+   "short": "الورد والختمة",
+   "short_en": "Wird & khatma",
    "where": "الرئيسية › الورد والختمة (اختصار)",
    "where_en": "Home › Daily Wird & Khatma (shortcut)",
    "steps": [
@@ -1245,6 +1307,8 @@
    "group": "quran",
    "title": "إذاعة القرآن الكريم",
    "title_en": "Holy Quran Radio",
+   "short": "إذاعة القرآن",
+   "short_en": "Quran radio",
    "where": "الرئيسية › إذاعة القرآن الكريم",
    "where_en": "Home › Holy Quran Radio",
    "steps": [
@@ -1281,6 +1345,8 @@
    "img": "asbab",
    "title": "أسباب النزول",
    "title_en": "Reasons for Revelation",
+   "short": "أسباب النزول",
+   "short_en": "Reasons for revelation",
    "where": "المزيد › أسباب النزول",
    "where_en": "More › Reasons for Revelation",
    "steps": [
@@ -1316,6 +1382,8 @@
    "group": "quran",
    "title": "أسماء الله الحسنى",
    "title_en": "The Most Beautiful Names of Allah",
+   "short": "أسماء الله الحسنى",
+   "short_en": "Names of Allah",
    "where": "المزيد › أسماء الله الحسنى",
    "where_en": "More › The Most Beautiful Names of Allah",
    "steps": [
@@ -1348,6 +1416,8 @@
    "group": "quran",
    "title": "الرقية الشرعية",
    "title_en": "Ruqyah",
+   "short": "الرقية الشرعية",
+   "short_en": "Ruqyah",
    "where": "المزيد › القرآن والعقيدة › الرقية الشرعية",
    "where_en": "More › Quran & Creed › Ruqyah",
    "steps": [
@@ -1394,6 +1464,8 @@
    "img": "hisn",
    "title": "حصن المسلم كاملًا",
    "title_en": "The Complete Hisn al-Muslim",
+   "short": "حصن المسلم",
+   "short_en": "Hisn al-Muslim",
    "where": "الرئيسية › حصن المسلم",
    "where_en": "Home › Hisn al-Muslim",
    "steps": [
@@ -1432,6 +1504,8 @@
    "img": "tasbeeh",
    "title": "السبحة",
    "title_en": "Tasbeeh",
+   "short": "السبحة",
+   "short_en": "Tasbeeh",
    "where": "الرئيسية › السبحة",
    "where_en": "Home › Tasbeeh",
    "steps": [
@@ -1468,6 +1542,8 @@
    "img": "qibla",
    "title": "القبلة: البوصلة والخريطة والمساجد القريبة",
    "title_en": "Qibla: Compass, Map & Nearby Mosques",
+   "short": "القبلة",
+   "short_en": "Qibla",
    "where": "الرئيسية › القبلة",
    "where_en": "Home › Qibla",
    "steps": [
@@ -1511,6 +1587,8 @@
    "img": "ramadan",
    "title": "رمضان",
    "title_en": "Ramadan",
+   "short": "رمضان",
+   "short_en": "Ramadan",
    "where": "المزيد › رمضان",
    "where_en": "More › Ramadan",
    "steps": [
@@ -1548,6 +1626,8 @@
    "group": "worship",
    "title": "الأيام البيض",
    "title_en": "The White Days",
+   "short": "الأيام البيض",
+   "short_en": "White days",
    "where": "المزيد › الأيام البيض",
    "where_en": "More › The White Days",
    "steps": [
@@ -1582,6 +1662,8 @@
    "group": "worship",
    "title": "المناسبات والصيام",
    "title_en": "Occasions & Fasting",
+   "short": "المناسبات والصيام",
+   "short_en": "Occasions & fasting",
    "where": "المزيد › المناسبات والصيام",
    "where_en": "More › Occasions & Fasting",
    "steps": [
@@ -1622,6 +1704,8 @@
    "img": "zakat",
    "title": "حاسبة الزكاة",
    "title_en": "Zakat Calculator",
+   "short": "حاسبة الزكاة",
+   "short_en": "Zakat",
    "where": "المزيد › حاسبة الزكاة",
    "where_en": "More › Zakat Calculator",
    "steps": [
@@ -1661,6 +1745,8 @@
    "img": "hajj",
    "title": "دليل الحج والعمرة",
    "title_en": "Hajj & Umrah Guide",
+   "short": "الحج والعمرة",
+   "short_en": "Hajj & Umrah",
    "where": "المزيد › دليل الحج والعمرة",
    "where_en": "More › Hajj & Umrah Guide",
    "steps": [
@@ -1703,6 +1789,8 @@
    "img": "calendar",
    "title": "التقويم الميلادي والهجري",
    "title_en": "Gregorian & Hijri Calendar",
+   "short": "التقويم",
+   "short_en": "Calendar",
    "where": "المواقيت › التقويم الميلادي",
    "where_en": "Prayer Times › Gregorian Calendar",
    "steps": [
@@ -1739,6 +1827,8 @@
    "img": "quiz",
    "title": "مسابقات",
    "title_en": "Quizzes",
+   "short": "مسابقات",
+   "short_en": "Quizzes",
    "where": "المزيد › مسابقات",
    "where_en": "More › Quizzes",
    "steps": [
@@ -1777,6 +1867,8 @@
    "img": "stats",
    "title": "إحصائياتي",
    "title_en": "My Statistics",
+   "short": "إحصائياتي",
+   "short_en": "My stats",
    "where": "المزيد › إحصائياتي",
    "where_en": "More › My Statistics",
    "steps": [
@@ -1814,6 +1906,8 @@
    "img": "planner",
    "title": "مخطط اليوم الذكي",
    "title_en": "The Smart Day Planner",
+   "short": "مخطط اليوم",
+   "short_en": "Day planner",
    "where": "المزيد › مخطط اليوم",
    "where_en": "More › Day Planner",
    "steps": [
@@ -1857,6 +1951,8 @@
    "group": "progress",
    "title": "علماء ودعاة",
    "title_en": "Scholars & Preachers",
+   "short": "علماء ودعاة",
+   "short_en": "Scholars",
    "where": "المزيد › علماء ودعاة",
    "where_en": "More › Scholars & Preachers",
    "steps": [
@@ -1902,6 +1998,8 @@
    "img": "settings",
    "title": "الإعدادات",
    "title_en": "Settings",
+   "short": "الإعدادات",
+   "short_en": "Settings",
    "where": "المزيد › الإعدادات",
    "where_en": "More › Settings",
    "steps": [
@@ -1935,6 +2033,8 @@
    "group": "app",
    "title": "تغيير المدينة أو الموقع",
    "title_en": "Changing the City or Location",
+   "short": "المدينة",
+   "short_en": "City",
    "where": "الإعدادات › الموقع",
    "where_en": "Settings › Location",
    "steps": [
@@ -1977,6 +2077,8 @@
    "group": "app",
    "title": "طريقة الحساب ومذهب العصر",
    "title_en": "Calculation Method & Asr Madhab",
+   "short": "طريقة الحساب",
+   "short_en": "Calculation method",
    "where": "الإعدادات › طريقة الحساب",
    "where_en": "Settings › Calculation Method",
    "steps": [
@@ -2018,6 +2120,8 @@
    "group": "app",
    "title": "تعديل التاريخ الهجري",
    "title_en": "Hijri Date Adjustment",
+   "short": "تعديل الهجري",
+   "short_en": "Hijri adjustment",
    "where": "الإعدادات › طريقة الحساب › تعديل التاريخ الهجري",
    "where_en": "Settings › Calculation Method › Hijri date adjustment",
    "steps": [
@@ -2051,6 +2155,8 @@
    "group": "app",
    "title": "تعديل المواقيت يدويًا",
    "title_en": "Manual Time Adjustments",
+   "short": "تعديل المواقيت",
+   "short_en": "Adjust times",
    "where": "الإعدادات › تعديل المواقيت يدويًا",
    "where_en": "Settings › Manual Time Adjustments",
    "steps": [
@@ -2087,6 +2193,8 @@
    "group": "app",
    "title": "التنبيهات والتذكيرات",
    "title_en": "Notifications & Reminders",
+   "short": "التنبيهات",
+   "short_en": "Notifications",
    "where": "الإعدادات › التنبيهات",
    "where_en": "Settings › Notifications",
    "steps": [
@@ -2124,6 +2232,8 @@
    "group": "app",
    "title": "أداة الشاشة الرئيسية (الويدجت)",
    "title_en": "Home-Screen Widget",
+   "short": "الويدجت",
+   "short_en": "Widget",
    "where": "الشاشة الرئيسية للهاتف › اضغط مطولًا › الأدوات",
    "where_en": "Phone home screen › long-press › Widgets",
    "steps": [
@@ -2158,6 +2268,8 @@
    "img": "adhan",
    "title": "الأذان وصوته",
    "title_en": "The Adhan & Its Voice",
+   "short": "صوت الأذان",
+   "short_en": "Adhan voice",
    "where": "الإعدادات › الأذان",
    "where_en": "Settings › Adhan",
    "steps": [
@@ -2202,6 +2314,8 @@
    "group": "app",
    "title": "التنبيه الصوتي بصوت مازن أم الأذان كاملًا",
    "title_en": "Mazen's Voice Alert or the Full Adhan",
+   "short": "تنبيه بصوت مازن",
+   "short_en": "Voice alert",
    "where": "الإعدادات › الأذان › عند دخول وقت الصلاة",
    "where_en": "Settings › Adhan › When the prayer time begins",
    "steps": [
@@ -2241,6 +2355,8 @@
    "img": "appearance",
    "title": "المظهر: الوضع الليلي والألوان وحجم الخط",
    "title_en": "Appearance: Dark Mode, Colors & Text Size",
+   "short": "المظهر",
+   "short_en": "Appearance",
    "where": "الإعدادات › المظهر",
    "where_en": "Settings › Appearance",
    "steps": [
@@ -2285,6 +2401,8 @@
    "group": "app",
    "title": "تغيير اللغة",
    "title_en": "Changing the Language",
+   "short": "اللغة",
+   "short_en": "Language",
    "where": "الإعدادات › اللغة",
    "where_en": "Settings › Language",
    "steps": [
@@ -2324,6 +2442,8 @@
    "group": "app",
    "title": "النسخ الاحتياطي والاستعادة",
    "title_en": "Backup & Restore",
+   "short": "النسخ الاحتياطي",
+   "short_en": "Backup",
    "where": "الإعدادات › النسخ الاحتياطي",
    "where_en": "Settings › Backup",
    "steps": [
@@ -2364,6 +2484,8 @@
    "group": "app",
    "title": "تحديث التطبيق",
    "title_en": "Updating the App",
+   "short": "التحديثات",
+   "short_en": "Updates",
    "where": "الإعدادات › التحديثات",
    "where_en": "Settings › Updates",
    "steps": [
@@ -2398,6 +2520,8 @@
    "group": "app",
    "title": "حول التطبيق وسياسة الخصوصية",
    "title_en": "About the App & Privacy Policy",
+   "short": "الخصوصية",
+   "short_en": "Privacy",
    "where": "الإعدادات › حول التطبيق",
    "where_en": "Settings › About",
    "steps": [
@@ -2434,6 +2558,8 @@
    "group": "app",
    "title": "صدقة جارية",
    "title_en": "Sadaqah Jariyah",
+   "short": "صدقة جارية",
+   "short_en": "Sadaqah jariyah",
    "where": "الإعدادات › صدقة جارية",
    "where_en": "Settings › Sadaqah Jariyah",
    "steps": [
@@ -2470,6 +2596,8 @@
    "group": "app",
    "title": "دليل الاستخدام المصوّر",
    "title_en": "The Illustrated User Guide",
+   "short": "الدليل المصوّر",
+   "short_en": "Illustrated guide",
    "where": "المزيد › دليل الاستخدام",
    "where_en": "More › User Guide",
    "steps": [
@@ -2505,17 +2633,21 @@
    "group": "app",
    "title": "جولة في التطبيق وما الجديد",
    "title_en": "App Tour and What's New",
+   "short": "جولة في التطبيق",
+   "short_en": "App tour",
    "where": "المزيد › التطبيق › جولة في التطبيق (أو الإعدادات › حول التطبيق)",
    "where_en": "More › App › App tour (or Settings › About)",
    "steps": [
     "تظهر الجولة وحدها عند أول تشغيل للتطبيق، ويمكنك فتحها في أي وقت من المزيد › «جولة في التطبيق».",
     "اسحب الصفحات أو اضغط «التالي» و«السابق»، أو «تخطَّ» لإغلاقها، و«ابدأ» في آخرها.",
+    "كل صفحة تعرّف بمجموعة من الميزات؛ اضغط أي ميزة لتغلق الجولة وتفتحها مباشرة.",
     "بعد كل تحديث تظهر نافذة «ما الجديد» مرة واحدة بأحدث الميزات، ومنها «اعرض الجولة».",
     "لفتح «ما الجديد» مرة أخرى: الإعدادات › حول التطبيق › «ما الجديد»."
    ],
    "steps_en": [
     "The tour opens by itself the first time you launch the app, and you can open it any time from More › \"App tour\".",
     "Swipe the pages or tap \"Next\" and \"Back\", \"Skip\" to close it, and \"Get started\" on the last page.",
+    "Each page introduces a group of features; tap any feature to close the tour and open it.",
     "After each update, a \"What's new\" sheet shows the latest features once, with \"Show the tour\".",
     "To open \"What's new\" again: Settings › About › \"What's new\"."
    ],
@@ -2550,6 +2682,8 @@
    "img": "sabeel_adhan",
    "title": "الأذان مش شغال أو يتأخر",
    "title_en": "The Adhan Doesn't Work or Is Late",
+   "short": "الأذان لا يعمل؟",
+   "short_en": "Adhan not working?",
    "where": "المزيد › التطبيق › «الأذان لا يعمل؟» أو الإعدادات › الأذان",
    "where_en": "More › App › \"Adhan not working?\" or Settings › Adhan",
    "steps": [
@@ -2600,6 +2734,8 @@
    "group": "faq",
    "title": "الإشعارات لا تصل",
    "title_en": "Notifications Don't Arrive",
+   "short": "الإشعارات لا تصل",
+   "short_en": "Missing notifications",
    "where": "إعدادات الهاتف › التطبيقات › سبيل",
    "where_en": "Phone settings › Apps › Sabeel",
    "steps": [
@@ -2632,6 +2768,8 @@
    "group": "faq",
    "title": "المواقيت مختلفة عن مسجدي",
    "title_en": "The Times Differ from My Mosque",
+   "short": "فرق المواقيت",
+   "short_en": "Times differ?",
    "where": "الإعدادات › الموقع وطريقة الحساب",
    "where_en": "Settings › Location and Calculation Method",
    "steps": [
@@ -2666,6 +2804,8 @@
    "group": "faq",
    "title": "ما الذي يعمل بدون إنترنت؟",
    "title_en": "What Works Without the Internet?",
+   "short": "بلا إنترنت",
+   "short_en": "What works offline",
    "where": "التطبيق كله",
    "where_en": "The whole app",
    "steps": [
@@ -2700,6 +2840,8 @@
    "group": "faq",
    "title": "تذكيرات مخطط اليوم",
    "title_en": "Day Planner Reminders",
+   "short": "تذكيرات المخطط",
+   "short_en": "Planner reminders",
    "where": "مخطط اليوم › إعدادات المخطط",
    "where_en": "Day Planner › Planner settings",
    "steps": [
@@ -2734,6 +2876,8 @@
    "group": "faq",
    "title": "مساحة التنزيلات وحذفها",
    "title_en": "Download Storage & Deleting It",
+   "short": "مساحة التنزيلات",
+   "short_en": "Download storage",
    "where": "القرآن › الاستماع دون إنترنت",
    "where_en": "Quran › Listen offline",
    "steps": [

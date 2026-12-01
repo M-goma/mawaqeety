@@ -25,15 +25,19 @@ class HelpEntry {
   final String id, group, title, where, route;
   final List<String> steps, keywords, covers;
   final String titleEn, whereEn;
+  /// A short name (a chip in the welcome tour); falls back to the title.
+  final String short, shortEn;
   final List<String> stepsEn, keywordsEn;
   final String? img;
   const HelpEntry({
     required this.id, required this.group, required this.title, required this.where, required this.route,
     required this.steps, required this.keywords, required this.covers, this.img,
     this.titleEn = '', this.whereEn = '', this.stepsEn = const [], this.keywordsEn = const [],
+    this.short = '', this.shortEn = '',
   });
 
   String get titleL => Lang.isEn && titleEn.isNotEmpty ? titleEn : title;
+  String get shortL => Lang.isEn ? (shortEn.isNotEmpty ? shortEn : titleL) : (short.isNotEmpty ? short : title);
   String get whereL => Lang.isEn && whereEn.isNotEmpty ? whereEn : where;
   List<String> get stepsL => Lang.isEn && stepsEn.isNotEmpty ? stepsEn : steps;
 
@@ -48,6 +52,8 @@ class HelpEntry {
         covers: [for (final s in (j['covers'] as List? ?? const [])) s as String],
         img: j['img'] as String?,
         titleEn: j['title_en'] as String? ?? '',
+        short: j['short'] as String? ?? '',
+        shortEn: j['short_en'] as String? ?? '',
         whereEn: j['where_en'] as String? ?? '',
         stepsEn: [for (final s in (j['steps_en'] as List? ?? const [])) s as String],
         keywordsEn: [for (final s in (j['keywords_en'] as List? ?? const [])) s as String],
@@ -78,7 +84,18 @@ class HelpData {
   }
 
   static Future<HelpData>? _loading;
-  static Future<HelpData> load() => _loading ??= rootBundle.loadString(asset).then(HelpData.parse);
+  static Future<HelpData> load() =>
+      _loading ??= rootBundle.loadString(asset).then(HelpData.parse).then((h) => cached = h);
+
+  /// The help once [load] has finished (the welcome tour reads its feature names from it).
+  static HelpData? cached;
+
+  HelpEntry? byId(String id) {
+    for (final e in entries) {
+      if (e.id == id) return e;
+    }
+    return null;
+  }
 }
 
 /// The tabs of [HomeShell], by route name («tab:prayer»).
