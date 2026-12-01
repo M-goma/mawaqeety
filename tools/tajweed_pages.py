@@ -74,11 +74,11 @@ async def render(out, pages):
             starts = sorted({int(w['key'].split(':')[0]) for w in ws if w['key'].endswith(':1')})
             html_lines = []
             pending = list(starts)
-            for n in range(1, 16):
+            for n in (range(1, 16) if p > 2 else range(1, max(lines) + 1)):
                 if n in lines:
                     l = lines[n]
                     spans = ''.join(f'<span class=w data-k="{w["key"]}">{w["code"]}</span>' for w in l)
-                    full = n + 1 in lines or n == 15
+                    full = (n + 1 in lines or n == 15) and p > 2  # pages 1–2 are centred, short lines
                     html_lines.append(f'<div class="line {"full" if full else "short"}">{spans}</div>')
                 else:
                     nxt = next((k for k in range(n + 1, 16) if k in lines), None)
@@ -96,6 +96,7 @@ async def render(out, pages):
                     else:
                         html_lines.append('<div class="line"></div>')
             html = f'''<!doctype html><html dir=rtl><head><meta charset=utf-8><style>
+.page.opening{{justify-content:center;gap:14px;inset:40px 150px}}
 @font-face{{font-family:pg;src:url("file://{fpath}")}}
 @font-face{{font-family:hafs;src:url("file://{hafs}")}}
 html,body{{margin:0;background:#fffdf5}}
@@ -105,7 +106,7 @@ html,body{{margin:0;background:#fffdf5}}
 .head{{height:84px;margin:6px 0;border:3px double #1e6b4f;border-radius:14px;display:flex;align-items:center;
 justify-content:center;font-family:hafs;font-size:40px;color:#1e4d3a;background:#eef6ee}}
 .bsm{{height:96px;display:flex;align-items:center;justify-content:center;font-family:hafs;font-size:46px}}
-</style></head><body><div class=page>{"".join(html_lines)}</div></body></html>'''
+</style></head><body><div class="page{' opening' if p <= 2 else ''}">{"".join(html_lines)}</div></body></html>'''
             hp = os.path.join(out, f'{p:03}.html')
             open(hp, 'w', encoding='utf-8').write(html)
             await pg.goto('file://' + hp)
