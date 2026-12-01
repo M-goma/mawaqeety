@@ -13,3 +13,5 @@ Nothing of the text was written or generated: every word is one glyph of the off
 * Ayah-number markers: the plain QPC V2 font of the same page, so they are black.
 * Word glyph codes, lines and page breaks (1441H print): Quran.com API v4.
 * Surah names: Quran.com API; basmala: the app's quran.json (Tanzil) in the KFGQPC Hafs font.
+
+* `bundles/mushaf-tajweed-NN.zip`: the same pages in 13 zips of 50, for the app's offline download.
