@@ -4905,7 +4905,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tourTitle => 'App tour';
 
   @override
-  String get moreTourSub => 'Get to know Sabeel in a minute, and what\'s new';
+  String get moreTourSub =>
+      'Get to know all of Sabeel\'s features, and what\'s new';
 
   @override
   String get tourSkip => 'Skip';
@@ -4928,53 +4929,119 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tourHint => 'Tap a feature to open it';
+
+  @override
   String get tourWelcomeTitle => 'Welcome to Sabeel';
 
   @override
   String get tourWelcomeBody =>
-      'Your daily companion in one place: prayer times and the adhan, the Quran, adhkar, the Seerah and more.';
+      'Your daily companion in one place, with five tabs at the bottom of the screen. Here is a quick tour of all it offers.';
 
   @override
-  String get tourPrayerTitle => 'Prayer times & the adhan';
+  String get tourPrayerTitle => 'Prayer times';
 
   @override
   String get tourPrayerBody =>
-      'Your city\'s times are calculated on your device, offline. Choose the full adhan or a short voice alert by Mazen, and check it with \"Test the adhan in a minute\".';
+      'Calculated for your city on your device, offline; fine-tune the method and the minutes.';
+
+  @override
+  String get tourAdhanTitle => 'The adhan & reminders';
+
+  @override
+  String get tourAdhanBody =>
+      'The full adhan or a short voice alert by Mazen; test it in a minute to be sure it works with the app closed.';
 
   @override
   String get tourQuranTitle => 'The Quran';
 
   @override
   String get tourQuranBody =>
-      'The Mushaf with recitations. Long-press any verse for its tafsir, word meanings and a published English translation; the memorization helper helps you review.';
+      'The Uthmani Mushaf in colors easy on your eyes, recitations by renowned reciters, and the Quran radio.';
+
+  @override
+  String get tourAyahTitle => 'Long-press any verse';
+
+  @override
+  String get tourAyahBody =>
+      'Its tafsir, word meanings and tajweed, plus listening to it and memorizing it.';
+
+  @override
+  String get tourHifzTitle => 'Memorize & reflect';
+
+  @override
+  String get tourHifzBody =>
+      'A helper to memorize and review, a daily wird and khatma, reasons for revelation and the Names of Allah.';
+
+  @override
+  String get tourAdhkarTitle => 'Adhkar & supplication';
+
+  @override
+  String get tourAdhkarBody =>
+      'Morning and evening adhkar, the complete Hisn al-Muslim, the tasbeeh and ruqyah.';
+
+  @override
+  String get tourQiblaTitle => 'Qibla & mosques';
+
+  @override
+  String get tourQiblaBody =>
+      'A compass and a map pointing to the Kaaba, and the mosques near you.';
+
+  @override
+  String get tourSeerahTitle => 'Seerah & stories';
+
+  @override
+  String get tourSeerahBody =>
+      'The Seerah on a timeline, the battles in audio, stories of the Prophets and the Companions, and the atlas.';
+
+  @override
+  String get tourHadithTitle => 'Hadith & fiqh';
+
+  @override
+  String get tourHadithBody =>
+      'The two Sahihs, the Forty Hadith, and the fiqh of worship from published fatwas with their sources.';
+
+  @override
+  String get tourSeasonsTitle => 'Seasons & worship';
+
+  @override
+  String get tourSeasonsBody =>
+      'Ramadan, the white days and occasions, the calendar, a zakat calculator and the Hajj & Umrah guide.';
 
   @override
   String get tourSabeelTitle => 'Ask Sabeel';
 
   @override
   String get tourSabeelBody =>
-      'Type a question and Sabeel answers from the app\'s own content with its sources, and shows how to use any feature: \"how do I change the adhan voice?\"';
+      'Type a question and Sabeel answers from the app\'s content with its sources, and explains how to use any feature.';
 
   @override
-  String get tourMoreTitle => 'More';
+  String get tourLearnTitle => 'Learn & plan your day';
 
   @override
-  String get tourMoreBody =>
-      'The Seerah and the battles, the Hajj & Umrah guide, scholars & preachers, the day planner, zakat, quizzes… all in the \"More\" tab.';
+  String get tourLearnBody =>
+      'Quizzes, talks by scholars and preachers, a day planner around the prayers, and your stats.';
 
   @override
   String get tourHomeTitle => 'Your Home, your way';
 
   @override
   String get tourHomeBody =>
-      'In Settings › Appearance › \"Customize the Home Page\", pick and order its sections and shortcuts: Hisn al-Muslim, Tasbeeh, Qibla, the radio and more.';
+      'Pick and order the Home sections and shortcuts, change the colors and text size, and add the widget.';
+
+  @override
+  String get tourOfflineTitle => 'Offline & safe';
+
+  @override
+  String get tourOfflineBody =>
+      'Download recitations to listen offline, and keep a backup of your data.';
 
   @override
   String get tourPrivacyTitle => 'Language & privacy';
 
   @override
   String get tourPrivacyBody =>
-      'Use the app in Arabic or English from Settings › Language. Your data stays on your device: no accounts, no ads, no tracking.';
+      'Arabic or English interface, with the translation of meanings to read and hear; your data stays on your device: no accounts, no tracking.';
 
   @override
   String get tourDoneTitle => 'You\'re all set';
@@ -4982,6 +5049,42 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tourDoneBody =>
       'You can always find this tour in More › App tour, and in Settings › About.';
+
+  @override
+  String get tourChipTestAdhan => 'Test the adhan';
+
+  @override
+  String get tourChipMushafColors => 'Mushaf colors';
+
+  @override
+  String get tourChipBookmarks => 'Bookmarks';
+
+  @override
+  String get tourChipWordMeanings => 'Word meanings';
+
+  @override
+  String get tourChipTranslation => 'English meanings';
+
+  @override
+  String get tourChipShaarawi => 'Al-Shaarawi';
+
+  @override
+  String get tourChipListen => 'Listen';
+
+  @override
+  String get tourChipMemorize => 'Memorize';
+
+  @override
+  String get tourChipCompass => 'Compass';
+
+  @override
+  String get tourChipMap => 'Map';
+
+  @override
+  String get tourChipMosques => 'Nearby mosques';
+
+  @override
+  String get tourChipHowTo => 'How-to';
 
   @override
   String get whatsNewTitle => 'What\'s new in Sabeel';

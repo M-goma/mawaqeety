@@ -8374,7 +8374,7 @@ abstract class AppLocalizations {
   /// No description provided for @moreTourSub.
   ///
   /// In en, this message translates to:
-  /// **'Get to know Sabeel in a minute, and what\'s new'**
+  /// **'Get to know all of Sabeel\'s features, and what\'s new'**
   String get moreTourSub;
 
   /// No description provided for @tourSkip.
@@ -8413,6 +8413,12 @@ abstract class AppLocalizations {
   /// **'{page} of {total}'**
   String tourPageOf(Object page, Object total);
 
+  /// No description provided for @tourHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a feature to open it'**
+  String get tourHint;
+
   /// No description provided for @tourWelcomeTitle.
   ///
   /// In en, this message translates to:
@@ -8422,20 +8428,32 @@ abstract class AppLocalizations {
   /// No description provided for @tourWelcomeBody.
   ///
   /// In en, this message translates to:
-  /// **'Your daily companion in one place: prayer times and the adhan, the Quran, adhkar, the Seerah and more.'**
+  /// **'Your daily companion in one place, with five tabs at the bottom of the screen. Here is a quick tour of all it offers.'**
   String get tourWelcomeBody;
 
   /// No description provided for @tourPrayerTitle.
   ///
   /// In en, this message translates to:
-  /// **'Prayer times & the adhan'**
+  /// **'Prayer times'**
   String get tourPrayerTitle;
 
   /// No description provided for @tourPrayerBody.
   ///
   /// In en, this message translates to:
-  /// **'Your city\'s times are calculated on your device, offline. Choose the full adhan or a short voice alert by Mazen, and check it with \"Test the adhan in a minute\".'**
+  /// **'Calculated for your city on your device, offline; fine-tune the method and the minutes.'**
   String get tourPrayerBody;
+
+  /// No description provided for @tourAdhanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The adhan & reminders'**
+  String get tourAdhanTitle;
+
+  /// No description provided for @tourAdhanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The full adhan or a short voice alert by Mazen; test it in a minute to be sure it works with the app closed.'**
+  String get tourAdhanBody;
 
   /// No description provided for @tourQuranTitle.
   ///
@@ -8446,8 +8464,92 @@ abstract class AppLocalizations {
   /// No description provided for @tourQuranBody.
   ///
   /// In en, this message translates to:
-  /// **'The Mushaf with recitations. Long-press any verse for its tafsir, word meanings and a published English translation; the memorization helper helps you review.'**
+  /// **'The Uthmani Mushaf in colors easy on your eyes, recitations by renowned reciters, and the Quran radio.'**
   String get tourQuranBody;
+
+  /// No description provided for @tourAyahTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press any verse'**
+  String get tourAyahTitle;
+
+  /// No description provided for @tourAyahBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its tafsir, word meanings and tajweed, plus listening to it and memorizing it.'**
+  String get tourAyahBody;
+
+  /// No description provided for @tourHifzTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorize & reflect'**
+  String get tourHifzTitle;
+
+  /// No description provided for @tourHifzBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A helper to memorize and review, a daily wird and khatma, reasons for revelation and the Names of Allah.'**
+  String get tourHifzBody;
+
+  /// No description provided for @tourAdhkarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhkar & supplication'**
+  String get tourAdhkarTitle;
+
+  /// No description provided for @tourAdhkarBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning and evening adhkar, the complete Hisn al-Muslim, the tasbeeh and ruqyah.'**
+  String get tourAdhkarBody;
+
+  /// No description provided for @tourQiblaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Qibla & mosques'**
+  String get tourQiblaTitle;
+
+  /// No description provided for @tourQiblaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A compass and a map pointing to the Kaaba, and the mosques near you.'**
+  String get tourQiblaBody;
+
+  /// No description provided for @tourSeerahTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Seerah & stories'**
+  String get tourSeerahTitle;
+
+  /// No description provided for @tourSeerahBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The Seerah on a timeline, the battles in audio, stories of the Prophets and the Companions, and the atlas.'**
+  String get tourSeerahBody;
+
+  /// No description provided for @tourHadithTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadith & fiqh'**
+  String get tourHadithTitle;
+
+  /// No description provided for @tourHadithBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The two Sahihs, the Forty Hadith, and the fiqh of worship from published fatwas with their sources.'**
+  String get tourHadithBody;
+
+  /// No description provided for @tourSeasonsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Seasons & worship'**
+  String get tourSeasonsTitle;
+
+  /// No description provided for @tourSeasonsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ramadan, the white days and occasions, the calendar, a zakat calculator and the Hajj & Umrah guide.'**
+  String get tourSeasonsBody;
 
   /// No description provided for @tourSabeelTitle.
   ///
@@ -8458,20 +8560,20 @@ abstract class AppLocalizations {
   /// No description provided for @tourSabeelBody.
   ///
   /// In en, this message translates to:
-  /// **'Type a question and Sabeel answers from the app\'s own content with its sources, and shows how to use any feature: \"how do I change the adhan voice?\"'**
+  /// **'Type a question and Sabeel answers from the app\'s content with its sources, and explains how to use any feature.'**
   String get tourSabeelBody;
 
-  /// No description provided for @tourMoreTitle.
+  /// No description provided for @tourLearnTitle.
   ///
   /// In en, this message translates to:
-  /// **'More'**
-  String get tourMoreTitle;
+  /// **'Learn & plan your day'**
+  String get tourLearnTitle;
 
-  /// No description provided for @tourMoreBody.
+  /// No description provided for @tourLearnBody.
   ///
   /// In en, this message translates to:
-  /// **'The Seerah and the battles, the Hajj & Umrah guide, scholars & preachers, the day planner, zakat, quizzes… all in the \"More\" tab.'**
-  String get tourMoreBody;
+  /// **'Quizzes, talks by scholars and preachers, a day planner around the prayers, and your stats.'**
+  String get tourLearnBody;
 
   /// No description provided for @tourHomeTitle.
   ///
@@ -8482,8 +8584,20 @@ abstract class AppLocalizations {
   /// No description provided for @tourHomeBody.
   ///
   /// In en, this message translates to:
-  /// **'In Settings › Appearance › \"Customize the Home Page\", pick and order its sections and shortcuts: Hisn al-Muslim, Tasbeeh, Qibla, the radio and more.'**
+  /// **'Pick and order the Home sections and shortcuts, change the colors and text size, and add the widget.'**
   String get tourHomeBody;
+
+  /// No description provided for @tourOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline & safe'**
+  String get tourOfflineTitle;
+
+  /// No description provided for @tourOfflineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Download recitations to listen offline, and keep a backup of your data.'**
+  String get tourOfflineBody;
 
   /// No description provided for @tourPrivacyTitle.
   ///
@@ -8494,7 +8608,7 @@ abstract class AppLocalizations {
   /// No description provided for @tourPrivacyBody.
   ///
   /// In en, this message translates to:
-  /// **'Use the app in Arabic or English from Settings › Language. Your data stays on your device: no accounts, no ads, no tracking.'**
+  /// **'Arabic or English interface, with the translation of meanings to read and hear; your data stays on your device: no accounts, no tracking.'**
   String get tourPrivacyBody;
 
   /// No description provided for @tourDoneTitle.
@@ -8508,6 +8622,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can always find this tour in More › App tour, and in Settings › About.'**
   String get tourDoneBody;
+
+  /// No description provided for @tourChipTestAdhan.
+  ///
+  /// In en, this message translates to:
+  /// **'Test the adhan'**
+  String get tourChipTestAdhan;
+
+  /// No description provided for @tourChipMushafColors.
+  ///
+  /// In en, this message translates to:
+  /// **'Mushaf colors'**
+  String get tourChipMushafColors;
+
+  /// No description provided for @tourChipBookmarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks'**
+  String get tourChipBookmarks;
+
+  /// No description provided for @tourChipWordMeanings.
+  ///
+  /// In en, this message translates to:
+  /// **'Word meanings'**
+  String get tourChipWordMeanings;
+
+  /// No description provided for @tourChipTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'English meanings'**
+  String get tourChipTranslation;
+
+  /// No description provided for @tourChipShaarawi.
+  ///
+  /// In en, this message translates to:
+  /// **'Al-Shaarawi'**
+  String get tourChipShaarawi;
+
+  /// No description provided for @tourChipListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get tourChipListen;
+
+  /// No description provided for @tourChipMemorize.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorize'**
+  String get tourChipMemorize;
+
+  /// No description provided for @tourChipCompass.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass'**
+  String get tourChipCompass;
+
+  /// No description provided for @tourChipMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get tourChipMap;
+
+  /// No description provided for @tourChipMosques.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby mosques'**
+  String get tourChipMosques;
+
+  /// No description provided for @tourChipHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'How-to'**
+  String get tourChipHowTo;
 
   /// No description provided for @whatsNewTitle.
   ///

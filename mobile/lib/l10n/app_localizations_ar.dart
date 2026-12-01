@@ -4842,7 +4842,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tourTitle => 'جولة في التطبيق';
 
   @override
-  String get moreTourSub => 'تعرّف على سبيل في دقيقة، وما الجديد';
+  String get moreTourSub => 'تعرّف على كل ميزات سبيل، وما الجديد';
 
   @override
   String get tourSkip => 'تخطَّ';
@@ -4865,53 +4865,119 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get tourHint => 'اضغط أي ميزة لفتحها';
+
+  @override
   String get tourWelcomeTitle => 'أهلًا بك في سبيل';
 
   @override
   String get tourWelcomeBody =>
-      'رفيقك اليومي في مكان واحد: المواقيت والأذان، والقرآن الكريم، والأذكار، والسيرة، وأكثر.';
+      'رفيقك اليومي في مكان واحد، بخمسة تبويبات في أسفل الشاشة. هذه جولة سريعة في كل ميزاته.';
 
   @override
-  String get tourPrayerTitle => 'المواقيت والأذان';
+  String get tourPrayerTitle => 'مواقيت الصلاة';
 
   @override
   String get tourPrayerBody =>
-      'مواقيت مدينتك تُحسب على جهازك دون إنترنت. اختر الأذان كاملًا أو تنبيهًا صوتيًا قصيرًا بصوت مازن، وتأكّد بزر «جرّب الأذان بعد دقيقة».';
+      'تُحسب لمدينتك على جهازك دون إنترنت، ولك أن تضبط طريقة الحساب والدقائق.';
+
+  @override
+  String get tourAdhanTitle => 'الأذان والتنبيهات';
+
+  @override
+  String get tourAdhanBody =>
+      'الأذان كاملًا أو تنبيه قصير بصوت مازن، وجرّبه بعد دقيقة لتطمئن أنه يعمل والتطبيق مغلق.';
 
   @override
   String get tourQuranTitle => 'القرآن الكريم';
 
   @override
   String get tourQuranBody =>
-      'المصحف بالرسم العثماني والتلاوات. اضغط مطولًا على أي آية لتفسيرها ومعاني كلماتها، ومساعد الحفظ يعينك على الحفظ والمراجعة.';
+      'المصحف بالرسم العثماني بألوان تريح عينك، وتلاوات القرّاء، وإذاعة القرآن.';
+
+  @override
+  String get tourAyahTitle => 'اضغط مطولًا على أي آية';
+
+  @override
+  String get tourAyahBody =>
+      'تفسيرها ومعاني كلماتها وأحكام تجويدها، والاستماع إليها وحفظها.';
+
+  @override
+  String get tourHifzTitle => 'الحفظ والتدبّر';
+
+  @override
+  String get tourHifzBody =>
+      'مساعد للحفظ والمراجعة، وورد يومي وختمة، وأسباب النزول وأسماء الله الحسنى.';
+
+  @override
+  String get tourAdhkarTitle => 'الأذكار والدعاء';
+
+  @override
+  String get tourAdhkarBody =>
+      'أذكار الصباح والمساء، وحصن المسلم كاملًا، والسبحة، والرقية الشرعية.';
+
+  @override
+  String get tourQiblaTitle => 'القبلة والمساجد';
+
+  @override
+  String get tourQiblaBody =>
+      'بوصلة وخريطة تشيران إلى الكعبة، والمساجد القريبة منك.';
+
+  @override
+  String get tourSeerahTitle => 'السيرة والقصص';
+
+  @override
+  String get tourSeerahBody =>
+      'السيرة على خط زمني، والغزوات مسموعة، وقصص الأنبياء والصحابة، والأطلس.';
+
+  @override
+  String get tourHadithTitle => 'الحديث والفقه';
+
+  @override
+  String get tourHadithBody =>
+      'الصحيحان والأربعون النووية، وفقه العبادات من فتاوى منشورة بمصادرها.';
+
+  @override
+  String get tourSeasonsTitle => 'المواسم والعبادات';
+
+  @override
+  String get tourSeasonsBody =>
+      'رمضان والأيام البيض والمناسبات، والتقويم، وحاسبة الزكاة، ودليل الحج والعمرة.';
 
   @override
   String get tourSabeelTitle => 'اسأل سبيل';
 
   @override
   String get tourSabeelBody =>
-      'اكتب سؤالك فيجيبك سبيل من محتوى التطبيق نفسه بمصادره، ويشرح لك طريقة استخدام أي ميزة: «ازاي أغيّر صوت الأذان؟».';
+      'اكتب سؤالك فيجيبك من محتوى التطبيق بمصادره، ويشرح طريقة استخدام أي ميزة.';
 
   @override
-  String get tourMoreTitle => 'المزيد';
+  String get tourLearnTitle => 'تعلّم ونظّم يومك';
 
   @override
-  String get tourMoreBody =>
-      'السيرة النبوية والغزوات، ودليل الحج والعمرة، وعلماء ودعاة، ومخطط اليوم، والزكاة والمسابقات… كلها في تبويب «المزيد».';
+  String get tourLearnBody =>
+      'مسابقات، ودروس العلماء والدعاة، ومخطط ليومك حول الصلوات، وإحصائياتك.';
 
   @override
   String get tourHomeTitle => 'الرئيسية كما تحب';
 
   @override
   String get tourHomeBody =>
-      'من الإعدادات › المظهر › «تخصيص الصفحة الرئيسية» اختر الأقسام والاختصارات ورتّبها: حصن المسلم، والسبحة، والقبلة، والإذاعة وغيرها.';
+      'اختر أقسام الرئيسية واختصاراتها ورتّبها، وغيّر الألوان وحجم الخط، وأضف الويدجت.';
+
+  @override
+  String get tourOfflineTitle => 'دون إنترنت وبأمان';
+
+  @override
+  String get tourOfflineBody =>
+      'نزّل التلاوات لتستمع دون إنترنت، واحفظ نسخة احتياطية من بياناتك.';
 
   @override
   String get tourPrivacyTitle => 'لغتك وخصوصيتك';
 
   @override
   String get tourPrivacyBody =>
-      'الواجهة بالعربية أو الإنجليزية من الإعدادات › اللغة. وبياناتك تبقى على جهازك: بلا حسابات ولا إعلانات ولا تتبع.';
+      'الواجهة بالعربية أو الإنجليزية مع ترجمة المعاني مقروءة ومسموعة، وبياناتك على جهازك بلا حسابات ولا تتبع.';
 
   @override
   String get tourDoneTitle => 'كل شيء جاهز';
@@ -4919,6 +4985,42 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get tourDoneBody =>
       'تجد هذه الجولة دائمًا في المزيد › جولة في التطبيق، وفي الإعدادات › حول التطبيق.';
+
+  @override
+  String get tourChipTestAdhan => 'جرّب الأذان';
+
+  @override
+  String get tourChipMushafColors => 'ألوان المصحف';
+
+  @override
+  String get tourChipBookmarks => 'العلامات';
+
+  @override
+  String get tourChipWordMeanings => 'معاني الكلمات';
+
+  @override
+  String get tourChipTranslation => 'ترجمة المعاني';
+
+  @override
+  String get tourChipShaarawi => 'خواطر الشعراوي';
+
+  @override
+  String get tourChipListen => 'استمع للآية';
+
+  @override
+  String get tourChipMemorize => 'احفظ الآية';
+
+  @override
+  String get tourChipCompass => 'البوصلة';
+
+  @override
+  String get tourChipMap => 'الخريطة';
+
+  @override
+  String get tourChipMosques => 'المساجد القريبة';
+
+  @override
+  String get tourChipHowTo => 'طريقة الاستخدام';
 
   @override
   String get whatsNewTitle => 'ما الجديد في سبيل';
