@@ -8808,6 +8808,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'English: a translation of the Arabic quote above.'**
   String get tajweedEnNote;
+
+  /// No description provided for @wnTajweedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed rules'**
+  String get wnTajweedTitle;
+
+  /// No description provided for @wnTajweedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press any verse: it is colour-coded by tajweed rule, with each rule\'s definition from «Hidayat al-Qari».'**
+  String get wnTajweedBody;
+
+  /// No description provided for @wnRuqyahTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ruqyah'**
+  String get wnRuqyahTitle;
+
+  /// No description provided for @wnRuqyahBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Ruqyah verses, Prophetic supplications and etiquette with their sources, in More › Quran & Creed.'**
+  String get wnRuqyahBody;
+
+  /// No description provided for @wnMosquesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More accurate nearby mosques'**
+  String get wnMosquesTitle;
+
+  /// No description provided for @wnMosquesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Searches around your actual location; if it can\'t be found, around the middle of the map — and tells you.'**
+  String get wnMosquesBody;
 }
 
 class _AppLocalizationsDelegate

@@ -5159,4 +5159,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tajweedEnNote =>
       'English: a translation of the Arabic quote above.';
+
+  @override
+  String get wnTajweedTitle => 'Tajweed rules';
+
+  @override
+  String get wnTajweedBody =>
+      'Long-press any verse: it is colour-coded by tajweed rule, with each rule\'s definition from «Hidayat al-Qari».';
+
+  @override
+  String get wnRuqyahTitle => 'Ruqyah';
+
+  @override
+  String get wnRuqyahBody =>
+      'Ruqyah verses, Prophetic supplications and etiquette with their sources, in More › Quran & Creed.';
+
+  @override
+  String get wnMosquesTitle => 'More accurate nearby mosques';
+
+  @override
+  String get wnMosquesBody =>
+      'Searches around your actual location; if it can\'t be found, around the middle of the map — and tells you.';
 }

@@ -5093,4 +5093,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tajweedEnNote => 'النص الإنجليزي ترجمة للنص العربي المنقول أعلاه.';
+
+  @override
+  String get wnTajweedTitle => 'أحكام التجويد';
+
+  @override
+  String get wnTajweedBody =>
+      'اضغط مطوّلًا على أي آية: تظهر ملوّنة بأحكام التجويد مع شرح كل حكم من «هداية القاري».';
+
+  @override
+  String get wnRuqyahTitle => 'الرقية الشرعية';
+
+  @override
+  String get wnRuqyahBody =>
+      'آيات الرقية والأدعية النبوية وآدابها بمصادرها، في المزيد › القرآن والعقيدة.';
+
+  @override
+  String get wnMosquesTitle => 'المساجد القريبة أدق';
+
+  @override
+  String get wnMosquesBody =>
+      'يبحث حول موقعك الفعلي، وإن لم يُحدَّد يبحث حول منتصف الخريطة وينبّهك.';
 }

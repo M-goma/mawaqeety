@@ -3007,5 +3007,11 @@
       "book": {}
     }
   },
-  "tajweedEnNote": "English: a translation of the Arabic quote above."
+  "tajweedEnNote": "English: a translation of the Arabic quote above.",
+  "wnTajweedTitle": "Tajweed rules",
+  "wnTajweedBody": "Long-press any verse: it is colour-coded by tajweed rule, with each rule's definition from «Hidayat al-Qari».",
+  "wnRuqyahTitle": "Ruqyah",
+  "wnRuqyahBody": "Ruqyah verses, Prophetic supplications and etiquette with their sources, in More › Quran & Creed.",
+  "wnMosquesTitle": "More accurate nearby mosques",
+  "wnMosquesBody": "Searches around your actual location; if it can't be found, around the middle of the map — and tells you."
 }
