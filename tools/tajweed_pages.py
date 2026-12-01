@@ -56,6 +56,7 @@ async def render(out, pages):
     _, ch = first([f'{a}/chapters?language=ar' for a in API])
     names = {c['id']: c['name_arabic'] for c in ch['chapters']}
     hafs = os.path.join(HERE, '..', 'mobile', 'assets', 'fonts', 'qiraat', 'KFGQPC-Hafs-18.ttf')
+    out = os.path.abspath(out)
     os.makedirs(out, exist_ok=True)
     async with async_playwright() as pw:
         b = await pw.chromium.launch()
