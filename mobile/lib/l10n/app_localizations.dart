@@ -8844,6 +8844,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Searches around your actual location; if it can\'t be found, around the middle of the map — and tells you.'**
   String get wnMosquesBody;
+
+  /// No description provided for @qiraatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mushaf by Riwayah & Font'**
+  String get qiraatTitle;
+
+  /// No description provided for @moreQiraatSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Warsh, Qalun, Shu\'bah and more, in the KFGQPC script'**
+  String get moreQiraatSub;
+
+  /// No description provided for @qiraatCardSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Text reading in the riwayah of {riwayah} — choose the riwayah and font'**
+  String qiraatCardSub(Object riwayah);
+
+  /// No description provided for @qiraatRiwayah.
+  ///
+  /// In en, this message translates to:
+  /// **'Riwayah'**
+  String get qiraatRiwayah;
+
+  /// No description provided for @qiraatFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Font'**
+  String get qiraatFont;
+
+  /// No description provided for @qiraatRiwayahFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Riwayah & font'**
+  String get qiraatRiwayahFont;
+
+  /// No description provided for @qiraatLookSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the text Mushaf in the riwayah and font you choose'**
+  String get qiraatLookSub;
+
+  /// No description provided for @qiraatTextSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get qiraatTextSize;
+
+  /// No description provided for @qiraatFontFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Each riwayah is shown in the KFGQPC font made for it; the font can be chosen for Hafs.'**
+  String get qiraatFontFixed;
+
+  /// No description provided for @qiraatFontOfRiwayah.
+  ///
+  /// In en, this message translates to:
+  /// **'The riwayah\'s own KFGQPC font'**
+  String get qiraatFontOfRiwayah;
+
+  /// No description provided for @qiraatCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayat: {count} — {counting}'**
+  String qiraatCount(Object count, Object counting);
+
+  /// No description provided for @qiraatSourceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The riwayat texts and fonts are from the King Fahd Glorious Quran Printing Complex (fonts.qurancomplex.gov.sa), unmodified; each riwayah keeps its own ayah numbering. Scheherazade New is by SIL (OFL licence).'**
+  String get qiraatSourceNote;
+
+  /// No description provided for @qiraatOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the Mushaf by riwayah'**
+  String get qiraatOpen;
+
+  /// No description provided for @qiraatOpenSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Text reading surah by surah; the page-image Mushaf stays as it is'**
+  String get qiraatOpenSub;
+
+  /// No description provided for @qiraatLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the text'**
+  String get qiraatLoadFailed;
+
+  /// No description provided for @qiraatHafsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The tafsir and translation here follow Hafs numbering: ayah {ayah} in the riwayah of {riwayah} is ayah {hafs} in Hafs, and the text above is Hafs.'**
+  String qiraatHafsNote(Object riwayah, Object ayah, Object hafs);
+
+  /// No description provided for @qiraatNoHafsMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'This ayah starts or ends differently in the riwayah of {riwayah} than in Hafs, so its tafsir and translation (numbered by Hafs) are not shown. Open the surah in the Hafs Mushaf to see them.'**
+  String qiraatNoHafsMatch(Object riwayah);
+
+  /// No description provided for @qiraatOpenHafsMushaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the surah in the Mushaf (Hafs)'**
+  String get qiraatOpenHafsMushaf;
+
+  /// No description provided for @riwayahHafs.
+  ///
+  /// In en, this message translates to:
+  /// **'Hafs from \'Asim'**
+  String get riwayahHafs;
+
+  /// No description provided for @riwayahShouba.
+  ///
+  /// In en, this message translates to:
+  /// **'Shu\'bah from \'Asim'**
+  String get riwayahShouba;
+
+  /// No description provided for @riwayahWarsh.
+  ///
+  /// In en, this message translates to:
+  /// **'Warsh from Nafi\''**
+  String get riwayahWarsh;
+
+  /// No description provided for @riwayahQaloon.
+  ///
+  /// In en, this message translates to:
+  /// **'Qalun from Nafi\''**
+  String get riwayahQaloon;
+
+  /// No description provided for @riwayahDoori.
+  ///
+  /// In en, this message translates to:
+  /// **'al-Duri from Abu \'Amr'**
+  String get riwayahDoori;
+
+  /// No description provided for @riwayahSoosi.
+  ///
+  /// In en, this message translates to:
+  /// **'al-Susi from Abu \'Amr'**
+  String get riwayahSoosi;
+
+  /// No description provided for @riwayahBazzi.
+  ///
+  /// In en, this message translates to:
+  /// **'al-Bazzi from Ibn Kathir'**
+  String get riwayahBazzi;
+
+  /// No description provided for @riwayahQumbul.
+  ///
+  /// In en, this message translates to:
+  /// **'Qunbul from Ibn Kathir'**
+  String get riwayahQumbul;
+
+  /// No description provided for @countKufi.
+  ///
+  /// In en, this message translates to:
+  /// **'Kufan count'**
+  String get countKufi;
+
+  /// No description provided for @countMadaniLast.
+  ///
+  /// In en, this message translates to:
+  /// **'later Madinan count'**
+  String get countMadaniLast;
+
+  /// No description provided for @countMakki.
+  ///
+  /// In en, this message translates to:
+  /// **'Makkan count'**
+  String get countMakki;
+
+  /// No description provided for @countKfgqpc.
+  ///
+  /// In en, this message translates to:
+  /// **'numbering of the KFGQPC Mushaf of this riwayah'**
+  String get countKfgqpc;
+
+  /// No description provided for @fontKfgqpc.
+  ///
+  /// In en, this message translates to:
+  /// **'KFGQPC Uthmanic Hafs'**
+  String get fontKfgqpc;
+
+  /// No description provided for @fontAmiri.
+  ///
+  /// In en, this message translates to:
+  /// **'Amiri Quran'**
+  String get fontAmiri;
+
+  /// No description provided for @fontScheherazade.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheherazade New'**
+  String get fontScheherazade;
 }
 
 class _AppLocalizationsDelegate

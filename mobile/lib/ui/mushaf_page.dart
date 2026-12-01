@@ -8,6 +8,7 @@ import '../core/settings.dart';
 import '../data/mushaf.dart';
 import '../main.dart';
 import 'ayah_sheet.dart';
+import 'qiraat_page.dart';
 import 'quran_pages.dart';
 import 'theme.dart';
 import '../l10n/l10n.dart';
@@ -583,7 +584,9 @@ class _AyahHighlight extends CustomPainter {
 
 /// Colours and brightness of the Mushaf.
 class MushafLookSheet extends StatelessWidget {
-  const MushafLookSheet({super.key});
+  /// Also offer «الرواية والخط» (the text Mushaf by riwayah); off inside that page itself.
+  final bool qiraat;
+  const MushafLookSheet({super.key, this.qiraat = true});
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -644,6 +647,21 @@ class MushafLookSheet extends StatelessWidget {
                 const Icon(Icons.brightness_high, size: 20),
               ]),
               Text(tr.pageBrightness, style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor)),
+              if (qiraat) ...[
+                const Divider(height: 24),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.auto_stories_outlined),
+                  title: Text(tr.qiraatRiwayahFont, style: const TextStyle(fontWeight: FontWeight.w700)),
+                  subtitle: Text(tr.qiraatLookSub, style: const TextStyle(fontSize: 12)),
+                  trailing: ChevronIcon(Icons.chevron_left),
+                  onTap: () {
+                    final nav = Navigator.of(context);
+                    nav.pop();
+                    nav.push(MaterialPageRoute(builder: (_) => const QiraatReaderPage()));
+                  },
+                ),
+              ],
             ]),
           ),
         );

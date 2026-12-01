@@ -5114,4 +5114,115 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get wnMosquesBody =>
       'يبحث حول موقعك الفعلي، وإن لم يُحدَّد يبحث حول منتصف الخريطة وينبّهك.';
+
+  @override
+  String get qiraatTitle => 'المصحف بالروايات والخطوط';
+
+  @override
+  String get moreQiraatSub => 'ورش وقالون وشعبة وغيرها، بخط مجمع الملك فهد';
+
+  @override
+  String qiraatCardSub(Object riwayah) {
+    return 'قراءة نصية برواية $riwayah — اختر الرواية والخط';
+  }
+
+  @override
+  String get qiraatRiwayah => 'الرواية';
+
+  @override
+  String get qiraatFont => 'الخط';
+
+  @override
+  String get qiraatRiwayahFont => 'الرواية والخط';
+
+  @override
+  String get qiraatLookSub =>
+      'افتح المصحف النصي بالرواية والخط اللذين تختارهما';
+
+  @override
+  String get qiraatTextSize => 'حجم الخط';
+
+  @override
+  String get qiraatFontFixed =>
+      'تُعرض كل رواية بخط مجمع الملك فهد المصمَّم لها، واختيار الخط متاح لرواية حفص.';
+
+  @override
+  String get qiraatFontOfRiwayah => 'خط مجمع الملك فهد الخاص بالرواية';
+
+  @override
+  String qiraatCount(Object count, Object counting) {
+    return 'عدد الآيات: $count — $counting';
+  }
+
+  @override
+  String get qiraatSourceNote =>
+      'نصوص الروايات وخطوطها من مجمع الملك فهد لطباعة المصحف الشريف (fonts.qurancomplex.gov.sa) دون تعديل، ولكل رواية ترقيم آياتها. خط «شهرزاد الجديد» من SIL (رخصة OFL).';
+
+  @override
+  String get qiraatOpen => 'افتح المصحف بالروايات';
+
+  @override
+  String get qiraatOpenSub =>
+      'قراءة نصية سورةً سورة، والمصحف المصوَّر يبقى كما هو';
+
+  @override
+  String get qiraatLoadFailed => 'تعذّر تحميل النص';
+
+  @override
+  String qiraatHafsNote(Object riwayah, Object ayah, Object hafs) {
+    return 'التفسير والترجمة هنا مرقّمة برواية حفص: الآية $ayah في رواية $riwayah هي الآية $hafs في رواية حفص، والنص المعروض أعلاه برواية حفص.';
+  }
+
+  @override
+  String qiraatNoHafsMatch(Object riwayah) {
+    return 'يختلف بدء هذه الآية أو نهايتها في رواية $riwayah عن رواية حفص، فلا يُعرض لها التفسير والترجمة (المرقّمان برواية حفص). افتح السورة في المصحف برواية حفص لتراهما.';
+  }
+
+  @override
+  String get qiraatOpenHafsMushaf => 'افتح السورة في المصحف (حفص)';
+
+  @override
+  String get riwayahHafs => 'حفص عن عاصم';
+
+  @override
+  String get riwayahShouba => 'شعبة عن عاصم';
+
+  @override
+  String get riwayahWarsh => 'ورش عن نافع';
+
+  @override
+  String get riwayahQaloon => 'قالون عن نافع';
+
+  @override
+  String get riwayahDoori => 'الدوري عن أبي عمرو';
+
+  @override
+  String get riwayahSoosi => 'السوسي عن أبي عمرو';
+
+  @override
+  String get riwayahBazzi => 'البزي عن ابن كثير';
+
+  @override
+  String get riwayahQumbul => 'قنبل عن ابن كثير';
+
+  @override
+  String get countKufi => 'العدد الكوفي';
+
+  @override
+  String get countMadaniLast => 'العدد المدني الأخير';
+
+  @override
+  String get countMakki => 'العدد المكي';
+
+  @override
+  String get countKfgqpc => 'ترقيم مصحف المجمع لهذه الرواية';
+
+  @override
+  String get fontKfgqpc => 'خط مجمع الملك فهد (حفص)';
+
+  @override
+  String get fontAmiri => 'أميري قرآن';
+
+  @override
+  String get fontScheherazade => 'شهرزاد الجديد';
 }

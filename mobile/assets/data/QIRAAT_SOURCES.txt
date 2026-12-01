@@ -1,0 +1,74 @@
+Sources of «المصحف بالروايات والخطوط» (assets/data/qiraat/, assets/fonts/qiraat/, ScheherazadeNew-Regular.ttf)
+============================================================================================================
+
+Quran text of eight riwayat and their fonts
+-------------------------------------------
+King Fahd Glorious Quran Printing Complex (KFGQPC), Al-Madinah Al-Munawwarah — مجمع الملك فهد لطباعة المصحف الشريف
+https://qurancomplex.gov.sa/en/techquran/dev/   https://fonts.qurancomplex.gov.sa/
+
+Taken unmodified from the redistribution thetruetruth/quran-data-kfgqpc
+(https://github.com/thetruetruth/quran-data-kfgqpc), commit 281dbbe8eed1370daa5a023b6cd81655cbfd6473 (2022-02-15).
+Built by tools/build_qiraat.py, which checks the SHA-256 of every input file. The ayah texts are copied verbatim;
+only the layout changes (one list of ayat per surah, in the riwayah's own numbering). The fonts are copied byte
+for byte.
+
+  file (assets/data/qiraat/)  riwayah                      KFGQPC data / font            ayat
+  hafs.json.gz                حفص عن عاصم                  hafsData_v18 / hafs.18        6236 (Kufan count)
+  shouba.json.gz              شعبة عن عاصم                 ShoubaData08 / shouba.8       6236 (Kufan count)
+  warsh.json.gz               ورش عن نافع                  warshData_v10 / warsh.10      6214 (later Madinan count)
+  qaloon.json.gz              قالون عن نافع                QaloonData_v10 / qaloon.10    6214 (later Madinan count)
+  doori.json.gz               الدوري عن أبي عمرو           DooriData_v09 / doori.9       6217 (as numbered by KFGQPC)
+  soosi.json.gz               السوسي عن أبي عمرو           SoosiData09 / soosi.9         6217 (as numbered by KFGQPC)
+  bazzi.json.gz               البزي عن ابن كثير            BazziData_v07 / bazzi.7       6220 (Makkan count)
+  qumbul.json.gz              قنبل عن ابن كثير             QumbulData_v07 / qumbul.7     6220 (Makkan count)
+
+Fonts (assets/fonts/qiraat/): KFGQPC-Hafs-18.ttf, KFGQPC-Shouba-8.ttf, KFGQPC-Warsh-10.ttf, KFGQPC-Qaloon-10.ttf,
+KFGQPC-Doori-9.ttf, KFGQPC-Soosi-9.ttf, KFGQPC-Bazzi-7.ttf, KFGQPC-Qumbul-7.ttf (renamed files; contents unchanged).
+SHA-256 of the fonts:
+  KFGQPC-Hafs-18.ttf    a0636e68e375af9552470d67773936f54d536e6586ce2608311b2fe7f9cbec3a
+  KFGQPC-Shouba-8.ttf   9d13404a4a309f2d08501a15fed39d05baf83d3fa5e77bf43f0aac8c8614e118
+  KFGQPC-Warsh-10.ttf   e6347a1b4cf0ca32e9cb187a7db8c9ecee0d5e384269ca6a943373a34ff747fb
+  KFGQPC-Qaloon-10.ttf  95e7f9268fd4ab9f8b79d2ed3827e0c8a78f80195c02c6cbadb97c90d837b1e3
+  KFGQPC-Doori-9.ttf    8a3c14c522ba4ef99d2ece6711ea45c5d7994568d98cf862c448e025592bf746
+  KFGQPC-Soosi-9.ttf    8aaaa595cb13faf1d5f3232d60e74fe7a52a07b4ef84e3570f21b57472dbffcf
+  KFGQPC-Bazzi-7.ttf    7a34ffeef98b57f19e36ed2bea00a2d9dd3bbf7b330c3a6602808ecbef828791
+  KFGQPC-Qumbul-7.ttf   a9ca4c7b40a7c295236271dd8559caa4ae45cc226c14ab039b5c1021cbc10c9d
+
+Copyright notice (from the fonts):
+The digitally signed machine readable Typeface(Font) licensed to you is copyrighted, (2010), King Fahd Glorious Quran Printing Complex.
+ISBN: 978-603-8010-15-0, Accession No. 1430/7278
+All rights reserved. This Font is the property of King Fahd Glorious Quran Printing Complex, and may not be reproduced, modified without the express written approval of King Fahd Glorious Quran Printing Complex.
+
+Licence of the KFGQPC fonts (as embedded in each font; the Warsh and Qaloon fonts carry the same terms with a 2008
+copyright line):
+
+ELECTRONIC END-USER LICENSE AGREEMENT
+
+By installing this Font You accept all the terms and conditions of this Agreement.
+
+Copyright (c) 2010 by King Fahd Glorious Quran Printing Complex (KFGQPC), AlMadinah AlMunawarrah, Kingdom of Saudi Arabia. All Rights Reserved. KFGQPC retains full title and ownership of this Typeface both as artwork and font software. This Agreement does not grant you any intellectual property rights in the Font.
+
+Permission is hereby granted, Free of Cost, to any person obtaining a copy of this Font accompanying this license, the rights to Use, Copy, Distribute, subject to the following conditions:
+
+1.    The Font Software cannot be Sold, Modified, Altered, Translated, Reverse Engineered, Decompiled, Disassembled, Reproduced or Attempted to discover the Source Code of this Font in no means.
+
+2.    The Font Software is provided "AS IS", and KFGQPC makes no warranties as to its use or performance, fitness for a particular purpose. KFGQPC does not and cannot warrant the performance or results you may obtain by using the Font. In no event shall KFGQPC be liable for any Claims, Damages or other Liability, including any Damages, arising from, out of the use or inability to use the Font or from other dealings in the Font.
+
+In the app: the source is named in the riwayah & font window of the text Mushaf.
+
+Hafs fonts
+----------
+- KFGQPC Uthmanic Hafs (above), with the KFGQPC Hafs text.
+- Amiri Quran (assets/fonts/AmiriQuran-Regular.ttf, already in the app; SIL Open Font License 1.1), with the app's
+  Hafs text (quran.json, QuranEnc — see QURAN_TEXT_LICENSE.txt).
+- Scheherazade New 4.500 (assets/fonts/ScheherazadeNew-Regular.ttf), SIL Global — SIL Open Font License 1.1
+  (full text: assets/fonts/OFL-ScheherazadeNew.txt), from google/fonts
+  (https://github.com/google/fonts/tree/3be84ecb1cb6f259e6766badc72d86fcb28f5232/ofl/scheherazadenew),
+  SHA-256 794bac8dc9e83d1d620bc471ea694f5f31d0965ce8006490a79dfc51a2d283b3. With the app's Hafs text.
+
+Numbering
+---------
+Each riwayah keeps its own ayah numbering. The ayah sheet, tafsir, translations and hifz use Hafs numbering;
+"hafs" in each file maps an ayah to the Hafs ayah with exactly the same start and end (0 when they differ), found
+by aligning the words' letter skeletons with the KFGQPC Hafs text. The basmala shown above the surahs of a riwayah
+is quoted from that riwayah's own text of an-Naml 27:30.

@@ -38,6 +38,7 @@ import '../ui/hadith_page.dart';
 import '../ui/hifz_page.dart';
 import '../ui/hisn_page.dart';
 import '../ui/khatma_page.dart';
+import '../ui/qiraat_page.dart';
 import '../ui/monthly_page.dart';
 import '../ui/nasab_page.dart';
 import '../ui/occasions_page.dart';
@@ -197,8 +198,17 @@ class SabeelLibrary {
 
   /// Data assets that are not «content» to quote: the Quran text and tafsirs ([tafsirAssets], quoted by [Sabeel]
   /// with each ayah), the two Sahihs (searched by [Sabeel]), the quiz (made from the sections above) and app data.
+  /// The Quran text of the riwayat («المصحف بالروايات», KFGQPC): Quran text like quran.json, read in its own page;
+  /// «سبيل» quotes the Hafs text, which the tafsirs and translations are numbered by.
+  static const qiraatAssets = {
+    'assets/data/qiraat/hafs.json.gz', 'assets/data/qiraat/shouba.json.gz', 'assets/data/qiraat/warsh.json.gz',
+    'assets/data/qiraat/qaloon.json.gz', 'assets/data/qiraat/doori.json.gz', 'assets/data/qiraat/soosi.json.gz',
+    'assets/data/qiraat/bazzi.json.gz', 'assets/data/qiraat/qumbul.json.gz',
+  };
+
   static const notContent = {
     ...tafsirAssets,
+    ...qiraatAssets,
     ...translationAssets,
     ...tajweedAssets,
     'assets/data/quran.json', 'assets/data/mushaf.json', 'assets/data/mushaf_ayahs.json',
@@ -768,6 +778,11 @@ Future<List<LibraryEntry>> _features(Repository repo) async {
         () => const QuranIndexPage()),
     f('mushaf', 'المصحف', 'قراءة القرآن الكريم بالرسم العثماني والاستماع إلى التلاوة.', 'المصحف قراءه القران تلاوه سور القران',
         () => const QuranIndexPage()),
+    f('qiraat', 'المصحف بالروايات والخطوط',
+        'اقرأ القرآن نصًّا برواية حفص أو شعبة أو ورش أو قالون أو الدوري أو السوسي أو البزي أو قنبل، بخط مجمع الملك فهد الخاص بكل رواية، واختر خط رواية حفص.',
+        'الروايات القراءات القراءات العشر رواية ورش قالون الدوري السوسي البزي قنبل شعبه خط المصحف تغيير الخط مصحف ورش',
+        () => const QiraatReaderPage(),
+        english: 'riwayat qiraat warsh qalun duri susi bazzi qunbul shubah quran font mushaf font'),
     f('khatma', 'ورد القرآن والختمة', 'خطة ختمة ووردك اليومي من القرآن.', 'ختمه ختم القران ورد يومي', () => const KhatmaPage()),
     f('quiz', 'مسابقات', 'أسئلة قصيرة من محتوى التطبيق بمصادرها.', 'مسابقه اسئله اختبر معلوماتك سؤال وجواب', () => const QuizPage()),
     f('calendar', 'التقويم', 'التقويم الميلادي مع التاريخ الهجري والأيام البيض.', 'التقويم الهجري التاريخ الهجري الميلادي', () => const CalendarPage()),

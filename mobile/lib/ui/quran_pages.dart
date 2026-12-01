@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/arabic.dart';
 import '../core/settings.dart';
+import '../data/qiraat.dart';
 import '../data/repository.dart';
 import '../data/translation.dart';
 import '../main.dart';
@@ -10,6 +11,7 @@ import 'downloads_page.dart';
 import 'hifz_page.dart';
 import 'khatma_page.dart';
 import 'mushaf_page.dart';
+import 'qiraat_page.dart';
 import 'theme.dart';
 import '../l10n/l10n.dart';
 
@@ -69,6 +71,15 @@ class _QuranIndexPageState extends State<QuranIndexPage> {
                     style: TextStyle(color: AppColors.heroText)),
                 trailing: ChevronIcon(Icons.chevron_left, color: Colors.white),
                 onTap: () => openMushaf(context, page),
+              ),
+            ),
+            Card3D(
+              child: ListTile(
+                leading: const Tile3D(size: 40, child: Text('📚', style: TextStyle(fontSize: 19))),
+                title: Text(tr.qiraatTitle, style: TextStyle(fontWeight: FontWeight.w700)),
+                subtitle: Text(tr.qiraatCardSub(Qiraat.riwayah(app.settings.riwayah).name)),
+                trailing: ChevronIcon(Icons.chevron_left),
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const QiraatReaderPage())),
               ),
             ),
             const KhatmaCard(),

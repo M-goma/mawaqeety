@@ -5180,4 +5180,116 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wnMosquesBody =>
       'Searches around your actual location; if it can\'t be found, around the middle of the map — and tells you.';
+
+  @override
+  String get qiraatTitle => 'Mushaf by Riwayah & Font';
+
+  @override
+  String get moreQiraatSub =>
+      'Warsh, Qalun, Shu\'bah and more, in the KFGQPC script';
+
+  @override
+  String qiraatCardSub(Object riwayah) {
+    return 'Text reading in the riwayah of $riwayah — choose the riwayah and font';
+  }
+
+  @override
+  String get qiraatRiwayah => 'Riwayah';
+
+  @override
+  String get qiraatFont => 'Font';
+
+  @override
+  String get qiraatRiwayahFont => 'Riwayah & font';
+
+  @override
+  String get qiraatLookSub =>
+      'Open the text Mushaf in the riwayah and font you choose';
+
+  @override
+  String get qiraatTextSize => 'Text size';
+
+  @override
+  String get qiraatFontFixed =>
+      'Each riwayah is shown in the KFGQPC font made for it; the font can be chosen for Hafs.';
+
+  @override
+  String get qiraatFontOfRiwayah => 'The riwayah\'s own KFGQPC font';
+
+  @override
+  String qiraatCount(Object count, Object counting) {
+    return 'Ayat: $count — $counting';
+  }
+
+  @override
+  String get qiraatSourceNote =>
+      'The riwayat texts and fonts are from the King Fahd Glorious Quran Printing Complex (fonts.qurancomplex.gov.sa), unmodified; each riwayah keeps its own ayah numbering. Scheherazade New is by SIL (OFL licence).';
+
+  @override
+  String get qiraatOpen => 'Open the Mushaf by riwayah';
+
+  @override
+  String get qiraatOpenSub =>
+      'Text reading surah by surah; the page-image Mushaf stays as it is';
+
+  @override
+  String get qiraatLoadFailed => 'Could not load the text';
+
+  @override
+  String qiraatHafsNote(Object riwayah, Object ayah, Object hafs) {
+    return 'The tafsir and translation here follow Hafs numbering: ayah $ayah in the riwayah of $riwayah is ayah $hafs in Hafs, and the text above is Hafs.';
+  }
+
+  @override
+  String qiraatNoHafsMatch(Object riwayah) {
+    return 'This ayah starts or ends differently in the riwayah of $riwayah than in Hafs, so its tafsir and translation (numbered by Hafs) are not shown. Open the surah in the Hafs Mushaf to see them.';
+  }
+
+  @override
+  String get qiraatOpenHafsMushaf => 'Open the surah in the Mushaf (Hafs)';
+
+  @override
+  String get riwayahHafs => 'Hafs from \'Asim';
+
+  @override
+  String get riwayahShouba => 'Shu\'bah from \'Asim';
+
+  @override
+  String get riwayahWarsh => 'Warsh from Nafi\'';
+
+  @override
+  String get riwayahQaloon => 'Qalun from Nafi\'';
+
+  @override
+  String get riwayahDoori => 'al-Duri from Abu \'Amr';
+
+  @override
+  String get riwayahSoosi => 'al-Susi from Abu \'Amr';
+
+  @override
+  String get riwayahBazzi => 'al-Bazzi from Ibn Kathir';
+
+  @override
+  String get riwayahQumbul => 'Qunbul from Ibn Kathir';
+
+  @override
+  String get countKufi => 'Kufan count';
+
+  @override
+  String get countMadaniLast => 'later Madinan count';
+
+  @override
+  String get countMakki => 'Makkan count';
+
+  @override
+  String get countKfgqpc => 'numbering of the KFGQPC Mushaf of this riwayah';
+
+  @override
+  String get fontKfgqpc => 'KFGQPC Uthmanic Hafs';
+
+  @override
+  String get fontAmiri => 'Amiri Quran';
+
+  @override
+  String get fontScheherazade => 'Scheherazade New';
 }

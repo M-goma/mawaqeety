@@ -15,6 +15,7 @@ import '../main.dart';
 import 'battery_guide_page.dart';
 import 'quran_pages.dart' show EnglishAudioTile, ReciterTile;
 import 'home_layout.dart';
+import 'qiraat_page.dart';
 import 'theme.dart';
 import 'tour_page.dart' show openTour, showWhatsNew;
 import '../l10n/l10n.dart';
@@ -321,6 +322,7 @@ class _SettingsPageState extends State<SettingsPage> {
             _h('التلاوة', Icons.record_voice_over_outlined),
             const ReciterTile(margin: EdgeInsets.symmetric(horizontal: 16, vertical: 6)),
             const EnglishAudioTile(margin: EdgeInsets.symmetric(horizontal: 16, vertical: 6)),
+            const QiraatTile(margin: EdgeInsets.symmetric(horizontal: 16, vertical: 6)),
             _h('المظهر', Icons.palette_outlined),
             Card3D(
               child: Column(children: [

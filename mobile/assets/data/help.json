@@ -1045,6 +1045,66 @@
    "covers": []
   },
   {
+   "id": "qiraat",
+   "group": "quran",
+   "title": "المصحف بالروايات والخطوط",
+   "title_en": "Mushaf by Riwayah & Font",
+   "where": "المزيد › المصحف بالروايات والخطوط (أو القرآن، أو المصحف › المظهر والسطوع › الرواية والخط، أو الإعدادات › التلاوة)",
+   "where_en": "More › Mushaf by Riwayah & Font (or Quran, or Mushaf › Appearance & brightness › Riwayah & font, or Settings › Recitation)",
+   "steps": [
+    "افتح «المصحف بالروايات والخطوط»: تظهر السورة نصًّا، واسحب يمينًا ويسارًا للانتقال بين السور، وزر الفهرس لاختيار سورة.",
+    "اضغط زر «الرواية والخط» واختر الرواية: حفص أو شعبة عن عاصم، أو ورش أو قالون عن نافع، أو الدوري أو السوسي عن أبي عمرو، أو البزي أو قنبل عن ابن كثير.",
+    "لرواية حفص اختر الخط: خط مجمع الملك فهد أو أميري قرآن أو شهرزاد الجديد؛ أما بقية الروايات فتُعرض بخط المجمع الخاص بكل رواية. ومن النافذة نفسها غيّر حجم الخط.",
+    "اضغط مطولًا على آية لترى تفسيرها وترجمتها (برواية حفص)؛ وإذا اختلف بدء الآية أو نهايتها عن رواية حفص يظهر تنبيه بذلك.",
+    "زر «المظهر والسطوع» يغيّر الألوان كما في المصحف، والمصحف المصوَّر يبقى برواية حفص كما هو."
+   ],
+   "steps_en": [
+    "Open \"Mushaf by Riwayah & Font\": the surah appears as text; swipe left and right to move between surahs, and use the index button to pick a surah.",
+    "Tap the \"Riwayah & font\" button and choose the riwayah: Hafs or Shu'bah from 'Asim, Warsh or Qalun from Nafi', al-Duri or al-Susi from Abu 'Amr, al-Bazzi or Qunbul from Ibn Kathir.",
+    "For Hafs, choose the font: KFGQPC Uthmanic, Amiri Quran or Scheherazade New; the other riwayat use the KFGQPC font made for each. Change the text size in the same window.",
+    "Long-press a verse to see its tafsir and translation (Hafs numbering); when the verse starts or ends differently from Hafs, a note says so.",
+    "The \"Appearance & brightness\" button changes the colours as in the Mushaf; the page-image Mushaf stays in Hafs as it is."
+   ],
+   "keywords": [
+    "الروايات",
+    "القراءات",
+    "رواية ورش",
+    "مصحف ورش",
+    "قالون",
+    "الدوري",
+    "السوسي",
+    "البزي",
+    "قنبل",
+    "شعبة",
+    "خط المصحف",
+    "تغيير الخط",
+    "تغيير خط القرآن",
+    "ازاي اقرا برواية ورش",
+    "عايز اغير خط المصحف",
+    "القراءة برواية أخرى"
+   ],
+   "keywords_en": [
+    "riwayah",
+    "riwayat",
+    "qiraat",
+    "warsh",
+    "qalun",
+    "duri",
+    "susi",
+    "bazzi",
+    "qunbul",
+    "shubah",
+    "quran font",
+    "mushaf font",
+    "change font"
+   ],
+   "route": "qiraat",
+   "covers": [
+    "more:المصحف بالروايات والخطوط",
+    "shortcut:qiraat"
+   ]
+  },
+  {
    "id": "reciter",
    "group": "quran",
    "title": "اختيار القارئ",

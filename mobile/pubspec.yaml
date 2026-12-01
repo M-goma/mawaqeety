@@ -76,6 +76,14 @@ flutter:
     - assets/data/scholars.json
     - assets/data/ruqyah.json
     - assets/data/help.json
+    - assets/data/qiraat/hafs.json.gz
+    - assets/data/qiraat/shouba.json.gz
+    - assets/data/qiraat/warsh.json.gz
+    - assets/data/qiraat/qaloon.json.gz
+    - assets/data/qiraat/doori.json.gz
+    - assets/data/qiraat/soosi.json.gz
+    - assets/data/qiraat/bazzi.json.gz
+    - assets/data/qiraat/qumbul.json.gz
     - assets/images/logo.png
     - assets/sounds/chime.wav
     - assets/sounds/alerts/
@@ -90,3 +98,32 @@ flutter:
     - family: AmiriQuran
       fonts:
         - asset: assets/fonts/AmiriQuran-Regular.ttf
+    # «المصحف بالروايات»: KFGQPC Uthmanic fonts (unmodified; licence in assets/data/QIRAAT_SOURCES.txt) and
+    # Scheherazade New (SIL Open Font License 1.1).
+    - family: KFGQPC Hafs
+      fonts:
+        - asset: assets/fonts/qiraat/KFGQPC-Hafs-18.ttf
+    - family: KFGQPC Shouba
+      fonts:
+        - asset: assets/fonts/qiraat/KFGQPC-Shouba-8.ttf
+    - family: KFGQPC Warsh
+      fonts:
+        - asset: assets/fonts/qiraat/KFGQPC-Warsh-10.ttf
+    - family: KFGQPC Qaloon
+      fonts:
+        - asset: assets/fonts/qiraat/KFGQPC-Qaloon-10.ttf
+    - family: KFGQPC Doori
+      fonts:
+        - asset: assets/fonts/qiraat/KFGQPC-Doori-9.ttf
+    - family: KFGQPC Soosi
+      fonts:
+        - asset: assets/fonts/qiraat/KFGQPC-Soosi-9.ttf
+    - family: KFGQPC Bazzi
+      fonts:
+        - asset: assets/fonts/qiraat/KFGQPC-Bazzi-7.ttf
+    - family: KFGQPC Qumbul
+      fonts:
+        - asset: assets/fonts/qiraat/KFGQPC-Qumbul-7.ttf
+    - family: ScheherazadeNew
+      fonts:
+        - asset: assets/fonts/ScheherazadeNew-Regular.ttf

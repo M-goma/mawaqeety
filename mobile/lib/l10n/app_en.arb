@@ -3013,5 +3013,61 @@
   "wnRuqyahTitle": "Ruqyah",
   "wnRuqyahBody": "Ruqyah verses, Prophetic supplications and etiquette with their sources, in More › Quran & Creed.",
   "wnMosquesTitle": "More accurate nearby mosques",
-  "wnMosquesBody": "Searches around your actual location; if it can't be found, around the middle of the map — and tells you."
+  "wnMosquesBody": "Searches around your actual location; if it can't be found, around the middle of the map — and tells you.",
+  "qiraatTitle": "Mushaf by Riwayah & Font",
+  "moreQiraatSub": "Warsh, Qalun, Shu'bah and more, in the KFGQPC script",
+  "qiraatCardSub": "Text reading in the riwayah of {riwayah} — choose the riwayah and font",
+  "@qiraatCardSub": {
+    "placeholders": {
+      "riwayah": {}
+    }
+  },
+  "qiraatRiwayah": "Riwayah",
+  "qiraatFont": "Font",
+  "qiraatRiwayahFont": "Riwayah & font",
+  "qiraatLookSub": "Open the text Mushaf in the riwayah and font you choose",
+  "qiraatTextSize": "Text size",
+  "qiraatFontFixed": "Each riwayah is shown in the KFGQPC font made for it; the font can be chosen for Hafs.",
+  "qiraatFontOfRiwayah": "The riwayah's own KFGQPC font",
+  "qiraatCount": "Ayat: {count} — {counting}",
+  "@qiraatCount": {
+    "placeholders": {
+      "count": {},
+      "counting": {}
+    }
+  },
+  "qiraatSourceNote": "The riwayat texts and fonts are from the King Fahd Glorious Quran Printing Complex (fonts.qurancomplex.gov.sa), unmodified; each riwayah keeps its own ayah numbering. Scheherazade New is by SIL (OFL licence).",
+  "qiraatOpen": "Open the Mushaf by riwayah",
+  "qiraatOpenSub": "Text reading surah by surah; the page-image Mushaf stays as it is",
+  "qiraatLoadFailed": "Could not load the text",
+  "qiraatHafsNote": "The tafsir and translation here follow Hafs numbering: ayah {ayah} in the riwayah of {riwayah} is ayah {hafs} in Hafs, and the text above is Hafs.",
+  "@qiraatHafsNote": {
+    "placeholders": {
+      "riwayah": {},
+      "ayah": {},
+      "hafs": {}
+    }
+  },
+  "qiraatNoHafsMatch": "This ayah starts or ends differently in the riwayah of {riwayah} than in Hafs, so its tafsir and translation (numbered by Hafs) are not shown. Open the surah in the Hafs Mushaf to see them.",
+  "@qiraatNoHafsMatch": {
+    "placeholders": {
+      "riwayah": {}
+    }
+  },
+  "qiraatOpenHafsMushaf": "Open the surah in the Mushaf (Hafs)",
+  "riwayahHafs": "Hafs from 'Asim",
+  "riwayahShouba": "Shu'bah from 'Asim",
+  "riwayahWarsh": "Warsh from Nafi'",
+  "riwayahQaloon": "Qalun from Nafi'",
+  "riwayahDoori": "al-Duri from Abu 'Amr",
+  "riwayahSoosi": "al-Susi from Abu 'Amr",
+  "riwayahBazzi": "al-Bazzi from Ibn Kathir",
+  "riwayahQumbul": "Qunbul from Ibn Kathir",
+  "countKufi": "Kufan count",
+  "countMadaniLast": "later Madinan count",
+  "countMakki": "Makkan count",
+  "countKfgqpc": "numbering of the KFGQPC Mushaf of this riwayah",
+  "fontKfgqpc": "KFGQPC Uthmanic Hafs",
+  "fontAmiri": "Amiri Quran",
+  "fontScheherazade": "Scheherazade New"
 }
