@@ -13,7 +13,6 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
-import android.os.SystemClock
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
 
@@ -207,29 +206,19 @@ private class CompassStream(context: Context) : EventChannel.StreamHandler, Sens
     }
 }
 
-/** Emits once each time the phone is turned face down (held for half a second). */
-private class FlipStream(context: Context) : EventChannel.StreamHandler, SensorEventListener {
+/** Emits once each time the phone is turned face down (held for half a second); see [FaceDown]. */
+private class FlipStream(context: Context) : EventChannel.StreamHandler {
     private val sm = context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
     private var sink: EventChannel.EventSink? = null
-    private var since = 0L
-    private var fired = false
+    private val flip = FaceDown { sink?.success(1) }
 
     override fun onListen(arguments: Any?, events: EventChannel.EventSink) {
         sink = events
-        sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)?.let { sm.registerListener(this, it, SensorManager.SENSOR_DELAY_NORMAL) }
+        flip.start(sm)
     }
 
     override fun onCancel(arguments: Any?) {
-        sm.unregisterListener(this)
+        flip.stop(sm)
         sink = null
-    }
-
-    override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) {}
-
-    override fun onSensorChanged(e: SensorEvent) {
-        if (e.values[2] < -8.0f) {
-            if (since == 0L) since = SystemClock.elapsedRealtime()
-            else if (!fired && SystemClock.elapsedRealtime() - since > 500) { fired = true; sink?.success(1) }
-        } else { since = 0L; fired = false }
     }
 }

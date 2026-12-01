@@ -21,6 +21,8 @@ import android.media.MediaPlayer
 import android.net.Uri
 import android.os.Build
 import android.os.IBinder
+import android.os.Handler
+import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
 import org.json.JSONArray
@@ -148,7 +150,7 @@ class AdhanReceiver : BroadcastReceiver() {
     }
 }
 
-class AdhanService : Service(), SensorEventListener {
+class AdhanService : Service() {
     companion object {
         const val CHANNEL = "adhan_full_v1"
         const val STOP = "com.mawaqeety.ADHAN_STOP"
@@ -161,7 +163,7 @@ class AdhanService : Service(), SensorEventListener {
     // Texts in the app's interface language, sent with each adhan by the Dart side.
     private var stopLabel = "إيقاف الأذان"
     private var silenceHint = "اقلب الهاتف على وجهه أو اضغط زر التشغيل لإسكات الأذان."
-    private var faceDownSince = 0L
+    private val flip = FaceDown { stopAdhan() }
     private var wake: PowerManager.WakeLock? = null
 
     private val screen = object : BroadcastReceiver() {
@@ -206,7 +208,7 @@ class AdhanService : Service(), SensorEventListener {
         }
         if (o.optBoolean("flip", true)) {
             sensors = getSystemService(Context.SENSOR_SERVICE) as SensorManager
-            sensors?.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)?.let { sensors?.registerListener(this, it, SensorManager.SENSOR_DELAY_NORMAL) }
+            sensors?.let { flip.start(it) }
         }
         return START_NOT_STICKY
     }
@@ -229,21 +231,11 @@ class AdhanService : Service(), SensorEventListener {
         }
     }
 
-    override fun onSensorChanged(e: SensorEvent) {
-        // Face down: gravity points out of the screen (z ≈ −9.8) for half a second.
-        if (e.values[2] < -8.0f) {
-            if (faceDownSince == 0L) faceDownSince = SystemClock.elapsedRealtime()
-            else if (SystemClock.elapsedRealtime() - faceDownSince > 500) stopAdhan()
-        } else faceDownSince = 0L
-    }
-
-    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
-
     private fun stopAdhan() {
         try { player?.stop() } catch (_: Exception) {}
         player?.release()
         player = null
-        sensors?.unregisterListener(this)
+        sensors?.let { flip.stop(it) }
         sensors = null
         try { unregisterReceiver(screen) } catch (_: Exception) {}
         wake?.let { if (it.isHeld) it.release() }
@@ -289,4 +281,42 @@ class AdhanService : Service(), SensorEventListener {
             .addAction(Notification.Action.Builder(null, stopLabel, stop).build())
         return b.build()
     }
+}
+
+/**
+ * Calls [onFaceDown] once when the phone lies face down for half a second (flip to silence).
+ *
+ * Robust on phones that throttle sensors while the screen is off:
+ * - the wake-up accelerometer when the phone has one (it keeps reporting with the screen off), no batching;
+ * - a timer decides after the half second, so a phone that stops sending samples once it lies still
+ *   (several makers do this) is still silenced — the old check waited for a later sample that never came;
+ * - "face down" allows a tilt of about 40° (a case, a pillow, an uneven table), not only a flat table.
+ */
+class FaceDown(private val onFaceDown: () -> Unit) : SensorEventListener {
+    private val main = Handler(Looper.getMainLooper())
+    private var down = false
+    private var fired = false
+    private val check = Runnable { if (down && !fired) { fired = true; onFaceDown() } }
+
+    fun start(sm: SensorManager) {
+        fired = false
+        down = false
+        val acc = sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER, true) ?: sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER) ?: return
+        sm.registerListener(this, acc, 100_000, 0, main)
+    }
+
+    fun stop(sm: SensorManager) {
+        sm.unregisterListener(this)
+        main.removeCallbacks(check)
+        down = false
+    }
+
+    override fun onSensorChanged(e: SensorEvent) {
+        val nowDown = e.values[2] < -7.0f
+        if (nowDown && !down) main.postDelayed(check, 500)
+        if (!nowDown) { main.removeCallbacks(check); if (down) fired = false }
+        down = nowDown
+    }
+
+    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
 }
