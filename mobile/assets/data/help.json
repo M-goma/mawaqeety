@@ -1154,7 +1154,9 @@
    "covers": [
     "more:المصحف بالروايات والخطوط",
     "shortcut:qiraat"
-   ]
+   ],
+   "short": "الروايات والخطوط",
+   "short_en": "Riwayat & fonts"
   },
   {
    "id": "reciter",
