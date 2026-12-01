@@ -9330,6 +9330,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Directions in Google Maps'**
   String get mosqueDirections;
+
+  /// No description provided for @tajweedMushaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour-coded tajweed Mushaf'**
+  String get tajweedMushaf;
+
+  /// No description provided for @tajweedMushafSub.
+  ///
+  /// In en, this message translates to:
+  /// **'The Madinah Mushaf pages with the tajweed rules in colour'**
+  String get tajweedMushafSub;
+
+  /// No description provided for @tajweedMushafOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On — tap for the colour key'**
+  String get tajweedMushafOn;
+
+  /// No description provided for @tajweedMushafOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed rules in colour on the Mushaf pages — tap for the colour key'**
+  String get tajweedMushafOff;
+
+  /// No description provided for @tajweedLegendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tajweed colour key'**
+  String get tajweedLegendTitle;
+
+  /// No description provided for @tajweedMushafSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Colours of the «Tajweed Mushaf» by Dar Al-Maarifa (Damascus, Dr. Eng. Subhi Taha), in the King Fahd Quran Printing Complex fonts (QPC V4) as published by Quran.com, with the permission of the Complex and Dar Al-Maarifa.'**
+  String get tajweedMushafSource;
+
+  /// No description provided for @sourceLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get sourceLink;
+
+  /// No description provided for @tajweedPagesForReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour-coded tajweed Mushaf pages'**
+  String get tajweedPagesForReading;
+
+  /// No description provided for @downloadWholeTajweedMushaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the whole tajweed Mushaf (about 85 MB)'**
+  String get downloadWholeTajweedMushaf;
 }
 
 class _AppLocalizationsDelegate

@@ -5386,4 +5386,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mosqueDirections => 'الاتجاهات في خرائط جوجل';
+
+  @override
+  String get tajweedMushaf => 'مصحف التجويد الملوّن';
+
+  @override
+  String get tajweedMushafSub => 'صفحات مصحف المدينة بألوان أحكام التجويد';
+
+  @override
+  String get tajweedMushafOn => 'مفعَّل — اضغط لدليل الألوان';
+
+  @override
+  String get tajweedMushafOff =>
+      'أحكام التجويد ملوّنة في صفحات المصحف — اضغط لدليل الألوان';
+
+  @override
+  String get tajweedLegendTitle => 'دليل ألوان التجويد';
+
+  @override
+  String get tajweedMushafSource =>
+      'ألوان «مصحف التجويد» لدار المعرفة (دمشق، د. م. صبحي طه)، في خطوط مجمع الملك فهد لطباعة المصحف الشريف (QPC V4) كما تنشرها Quran.com، بإذن من المجمع ودار المعرفة.';
+
+  @override
+  String get sourceLink => 'المصدر';
+
+  @override
+  String get tajweedPagesForReading => 'صفحات مصحف التجويد الملوّن';
+
+  @override
+  String get downloadWholeTajweedMushaf =>
+      'تحميل مصحف التجويد كاملًا (نحو ٨٥ م.ب)';
 }

@@ -5454,4 +5454,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mosqueDirections => 'Directions in Google Maps';
+
+  @override
+  String get tajweedMushaf => 'Colour-coded tajweed Mushaf';
+
+  @override
+  String get tajweedMushafSub =>
+      'The Madinah Mushaf pages with the tajweed rules in colour';
+
+  @override
+  String get tajweedMushafOn => 'On — tap for the colour key';
+
+  @override
+  String get tajweedMushafOff =>
+      'Tajweed rules in colour on the Mushaf pages — tap for the colour key';
+
+  @override
+  String get tajweedLegendTitle => 'Tajweed colour key';
+
+  @override
+  String get tajweedMushafSource =>
+      'Colours of the «Tajweed Mushaf» by Dar Al-Maarifa (Damascus, Dr. Eng. Subhi Taha), in the King Fahd Quran Printing Complex fonts (QPC V4) as published by Quran.com, with the permission of the Complex and Dar Al-Maarifa.';
+
+  @override
+  String get sourceLink => 'Source';
+
+  @override
+  String get tajweedPagesForReading => 'Colour-coded tajweed Mushaf pages';
+
+  @override
+  String get downloadWholeTajweedMushaf =>
+      'Download the whole tajweed Mushaf (about 85 MB)';
 }

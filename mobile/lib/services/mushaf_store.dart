@@ -11,8 +11,25 @@ import '../data/mushaf.dart';
 import '../l10n/l10n.dart';
 
 /// Mushaf page images: kept on the device after the first view, or all at once for offline reading.
-/// Files: <app support>/mushaf/<NNN>.png
+/// Files: <app support>/<folder>/<NNN>.png. Two sets: the plain Madinah Mushaf and the tajweed-coloured one.
 class MushafStore extends ChangeNotifier {
+  /// [base] and [mirror] serve <NNN>.png; [bundles] + NN.zip are the 13 offline bundles. Without [base], the plain
+  /// Mushaf's address from mushaf.json is used.
+  MushafStore({this.folder = 'mushaf', this.base, this.mirror = _plainMirror, this.bundles = _plainBundles});
+  final String folder, mirror, bundles;
+  final String? base;
+
+  /// The tajweed-coloured Mushaf (pages rendered by tools/tajweed_pages.js; branch mushaf-tajweed).
+  factory MushafStore.tajweed() => MushafStore(
+        folder: 'mushaf_tajweed',
+        base: 'https://raw.githubusercontent.com/M-goma/mawaqeety/mushaf-tajweed/pages/',
+        mirror: 'https://cdn.jsdelivr.net/gh/M-goma/mawaqeety@mushaf-tajweed/pages/',
+        bundles: 'https://github.com/M-goma/mawaqeety/releases/download/mushaf-tajweed-v1/mushaf-tajweed-',
+      );
+
+  /// Address of a page on the internet (also used on the web).
+  String url(int page) => base == null ? index!.url(page) : '$base${page.toString().padLeft(3, '0')}.png';
+
   MushafIndex? index;
   Directory? _dir;
   final _have = <int>{};
@@ -32,7 +49,7 @@ class MushafStore extends ChangeNotifier {
     index = idx;
     if (!supported) return;
     try {
-      _dir = Directory('${(await getApplicationSupportDirectory()).path}/mushaf');
+      _dir = Directory('${(await getApplicationSupportDirectory()).path}/$folder');
       await _dir!.create(recursive: true);
       await for (final f in _dir!.list()) {
         final n = int.tryParse(f.uri.pathSegments.last.replaceAll('.png', ''));
@@ -56,11 +73,11 @@ class MushafStore extends ChangeNotifier {
   }
 
   /// A copy of the pages on a CDN, used when GitHub refuses or is slow (it limits many requests in a row).
-  static const _mirror = 'https://cdn.jsdelivr.net/gh/M-goma/mawaqeety@mushaf-pages/pages/';
+  static const _plainMirror = 'https://cdn.jsdelivr.net/gh/M-goma/mawaqeety@mushaf-pages/pages/';
   DateTime _coolDownUntil = DateTime(2000);
 
   String _urlFor(int page, int attempt) =>
-      attempt.isEven ? index!.url(page) : '$_mirror${page.toString().padLeft(3, '0')}.png';
+      attempt.isEven ? url(page) : '$mirror${page.toString().padLeft(3, '0')}.png';
 
   Future<Uint8List?> _fetch(int page, {bool bulk = false}) async {
     final attempts = bulk ? 8 : 3;
@@ -97,7 +114,7 @@ class MushafStore extends ChangeNotifier {
 
   /// The pages in 13 zip bundles of 50 (GitHub release): 13 large downloads instead of 604 small ones,
   /// which the page host rate-limits (especially on mobile networks where many users share one address).
-  static const _bundles = 'https://github.com/M-goma/mawaqeety/releases/download/mushaf-pages-v1/mushaf-';
+  static const _plainBundles = 'https://github.com/M-goma/mawaqeety/releases/download/mushaf-pages-v1/mushaf-';
   static const _perBundle = 50;
 
   /// Bytes of the bundle being downloaded, for a smooth progress bar.
@@ -151,7 +168,7 @@ class MushafStore extends ChangeNotifier {
 
   Future<Uint8List?> _fetchBundle(http.Client client, int k) async {
     try {
-      final req = http.Request('GET', Uri.parse('$_bundles${k.toString().padLeft(2, '0')}.zip'));
+      final req = http.Request('GET', Uri.parse('$bundles${k.toString().padLeft(2, '0')}.zip'));
       final res = await client.send(req).timeout(const Duration(seconds: 30));
       if (res.statusCode != 200) return null;
       bundleTotal = res.contentLength ?? 0;

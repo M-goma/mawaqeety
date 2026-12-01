@@ -211,7 +211,7 @@ class SabeelLibrary {
     ...qiraatAssets,
     ...translationAssets,
     ...tajweedAssets,
-    'assets/data/quran.json', 'assets/data/mushaf.json', 'assets/data/mushaf_ayahs.json',
+    'assets/data/quran.json', 'assets/data/mushaf.json', 'assets/data/mushaf_ayahs.json', 'assets/data/mushaf_tajweed_ayahs.json',
     'assets/data/hadith_bukhari.json.gz', 'assets/data/hadith_muslim.json.gz',
     // Their published English (English interface): searched by [Sabeel] with the Arabic, not indexed as entries.
     'assets/data/hadith_bukhari_en.json.gz', 'assets/data/hadith_muslim_en.json.gz',

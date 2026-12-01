@@ -19,29 +19,38 @@ class MushafIndex {
 
   /// Size of the page images the ayah boxes refer to.
   double imageW = 1440, imageH = 2330;
-  List<List<AyahBox>>? _ayahs;
+  List<List<AyahBox>>? _ayahs, _tajweedAyahs;
   Future<void>? _ayahsLoading;
   bool get ayahsReady => _ayahs != null;
 
-  /// Ayah positions on every page (detected from the ayah-end markers of the page images).
+  /// Ayah positions on every page: of the plain pages (detected from their ayah-end markers) and of the
+  /// tajweed-coloured pages (recorded when they were rendered by tools/tajweed_pages.js). Both are 1440 × 2330.
   Future<void> loadAyahs() => _ayahsLoading ??= () async {
         final j = jsonDecode(await rootBundle.loadString('assets/data/mushaf_ayahs.json')) as Map<String, dynamic>;
         imageW = (j['w'] as num).toDouble();
         imageH = (j['h'] as num).toDouble();
-        _ayahs = [
-          for (final page in j['pages'] as List)
-            [
-              for (final a in page as List)
-                AyahBox(a[0], a[1], [
-                  for (var i = 0; i + 3 < (a[2] as List).length; i += 4)
-                    Rect.fromLTRB((a[2][i] as num).toDouble(), (a[2][i + 1] as num).toDouble(),
-                        (a[2][i + 2] as num).toDouble(), (a[2][i + 3] as num).toDouble()),
-                ]),
-            ],
-        ];
+        _ayahs = _boxes(j);
+        try {
+          _tajweedAyahs = _boxes(jsonDecode(await rootBundle.loadString('assets/data/mushaf_tajweed_ayahs.json')));
+        } catch (_) {}
       }();
 
-  List<AyahBox> ayahsOn(int page) => _ayahs == null ? const [] : _ayahs![page - 1];
+  static List<List<AyahBox>> _boxes(Map<String, dynamic> j) => [
+        for (final page in j['pages'] as List)
+          [
+            for (final a in page as List)
+              AyahBox(a[0], a[1], [
+                for (var i = 0; i + 3 < (a[2] as List).length; i += 4)
+                  Rect.fromLTRB((a[2][i] as num).toDouble(), (a[2][i + 1] as num).toDouble(),
+                      (a[2][i + 2] as num).toDouble(), (a[2][i + 3] as num).toDouble()),
+              ]),
+          ],
+      ];
+
+  List<AyahBox> ayahsOn(int page, {bool tajweed = false}) {
+    final all = tajweed ? _tajweedAyahs : _ayahs;
+    return all == null ? const [] : all[page - 1];
+  }
 
   Future<void> load() async {
     final j = jsonDecode(await rootBundle.loadString('assets/data/mushaf.json')) as Map<String, dynamic>;

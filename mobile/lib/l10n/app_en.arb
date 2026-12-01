@@ -3117,5 +3117,14 @@
   "mosquesLoading": "Loading nearby mosques…",
   "mosquesNearCount": "Mosques around you (3 km): {n} — tap one for directions",
   "mosquesShown": "Mosques on the map: {n}",
-  "mosqueDirections": "Directions in Google Maps"
+  "mosqueDirections": "Directions in Google Maps",
+  "tajweedMushaf": "Colour-coded tajweed Mushaf",
+  "tajweedMushafSub": "The Madinah Mushaf pages with the tajweed rules in colour",
+  "tajweedMushafOn": "On — tap for the colour key",
+  "tajweedMushafOff": "Tajweed rules in colour on the Mushaf pages — tap for the colour key",
+  "tajweedLegendTitle": "Tajweed colour key",
+  "tajweedMushafSource": "Colours of the «Tajweed Mushaf» by Dar Al-Maarifa (Damascus, Dr. Eng. Subhi Taha), in the King Fahd Quran Printing Complex fonts (QPC V4) as published by Quran.com, with the permission of the Complex and Dar Al-Maarifa.",
+  "sourceLink": "Source",
+  "tajweedPagesForReading": "Colour-coded tajweed Mushaf pages",
+  "downloadWholeTajweedMushaf": "Download the whole tajweed Mushaf (about 85 MB)"
 }

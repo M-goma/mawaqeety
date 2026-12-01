@@ -1159,6 +1159,48 @@
    "short_en": "Riwayat & fonts"
   },
   {
+   "id": "tajweed_mushaf",
+   "group": "quran",
+   "title": "مصحف التجويد الملوّن ودليل الألوان",
+   "title_en": "Colour-coded Tajweed Mushaf & Colour Key",
+   "short": "مصحف التجويد",
+   "short_en": "Tajweed Mushaf",
+   "where": "القرآن › مصحف التجويد الملوّن (أو المصحف › المظهر والسطوع)",
+   "where_en": "Quran › Colour-coded tajweed Mushaf (or Mushaf › Appearance & brightness)",
+   "steps": [
+    "في تبويب «القرآن» فعّل مفتاح «مصحف التجويد الملوّن»، فتظهر صفحات المصحف بألوان أحكام التجويد.",
+    "اضغط البطاقة نفسها لترى «دليل ألوان التجويد»: معنى كل لون (المدود، الغنة والإخفاء، الإدغام وما لا يُلفظ، التفخيم، القلقلة).",
+    "داخل المصحف: أيقونة «المظهر والسطوع» فيها المفتاح نفسه وزر دليل الألوان.",
+    "تُحمَّل كل صفحة عند فتحها وتبقى للقراءة بلا إنترنت، ويمكن تحميل المصحف الملوّن كاملًا من «التحميلات»."
+   ],
+   "steps_en": [
+    "In the «Quran» tab, turn on «Colour-coded tajweed Mushaf»: the Mushaf pages show the tajweed rules in colour.",
+    "Tap the same card for the «Tajweed colour key»: what each colour marks (the madd lengths, ghunnah and ikhfa, idgham and silent letters, tafkheem, qalqalah).",
+    "Inside the Mushaf, the «Appearance & brightness» icon has the same switch and the colour key.",
+    "Each page downloads when you open it and stays for offline reading; the whole coloured Mushaf can be downloaded from «Downloads»."
+   ],
+   "keywords": [
+    "مصحف التجويد",
+    "المصحف الملون",
+    "ألوان التجويد",
+    "دليل الألوان",
+    "معنى الألوان",
+    "التجويد ملون",
+    "مصحف ملون",
+    "الألوان في المصحف"
+   ],
+   "keywords_en": [
+    "tajweed mushaf",
+    "colour coded",
+    "color coded",
+    "tajweed colors",
+    "colour key",
+    "legend"
+   ],
+   "route": "tab:quran",
+   "covers": []
+  },
+  {
    "id": "reciter",
    "group": "quran",
    "title": "اختيار القارئ",

@@ -100,6 +100,7 @@ class Settings {
   double mushafDim = 0; // 0..0.6 extra dimming inside the Mushaf
   int mushafPage = 1; // last page opened
   bool mushafHint = false; // the long-press tip was shown
+  bool mushafTajweed = false; // the tajweed-coloured Mushaf pages instead of the plain ones
   /// «المصحف بالروايات» (text reading view): the riwayah ('hafs' default; ids in data/qiraat.dart), the font used
   /// for Hafs ('kfgqpc' default, 'amiri', 'scheherazade' — the other riwayat always use their own KFGQPC font),
   /// the text size and the last surah read there. The image Mushaf above is not affected.
@@ -156,7 +157,7 @@ class Settings {
         'hijriAdjust': hijriAdjust, 'use24h': use24h, 'theme': theme.name, 'palette': palette, 'quranFontSize': quranFontSize, 'reciterId': reciterId, 'enAudio': enAudio, 'tafsirId': tafsirId, 'continueNextSurah': continueNextSurah, 'narrationVoice': narrationVoice, 'voiceMale': voiceMale, 'voiceFemale': voiceFemale,
         'pitchMale': pitchMale, 'pitchFemale': pitchFemale, 'rateMale': rateMale, 'rateFemale': rateFemale,
         'language': language, 'ongoingCountdown': ongoingCountdown, 'widgetStyle': widgetStyle, 'storyAutoplay': storyAutoplay, 'homeSections': homeSections, 'homeShortcuts': homeShortcuts,
-        'mushafMode': mushafMode, 'mushafNight': mushafNight, 'mushafDim': mushafDim, 'mushafPage': mushafPage, 'mushafHint': mushafHint, 'riwayah': riwayah, 'quranFont': quranFont, 'qiraatFontSize': qiraatFontSize, 'qiraatSurah': qiraatSurah, 'wirdGoal': wirdGoal, 'prayerCheck': prayerCheck, 'fridayKahf': fridayKahf, 'fridayHour': fridayHour, 'kahfDay': kahfDay, 'kahfPages': kahfPages, 'hadithFull': hadithFull, 'iconSize': iconSize, 'hadithMarks': hadithMarks, 'tasbeehPhrase': tasbeehPhrase, 'tasbeehTarget': tasbeehTarget, 'tasbeehCustom': tasbeehCustom, 'tasbeehCount': tasbeehCount, 'tasbeehStep': tasbeehStep,
+        'mushafMode': mushafMode, 'mushafNight': mushafNight, 'mushafDim': mushafDim, 'mushafPage': mushafPage, 'mushafHint': mushafHint, 'mushafTajweed': mushafTajweed, 'riwayah': riwayah, 'quranFont': quranFont, 'qiraatFontSize': qiraatFontSize, 'qiraatSurah': qiraatSurah, 'wirdGoal': wirdGoal, 'prayerCheck': prayerCheck, 'fridayKahf': fridayKahf, 'fridayHour': fridayHour, 'kahfDay': kahfDay, 'kahfPages': kahfPages, 'hadithFull': hadithFull, 'iconSize': iconSize, 'hadithMarks': hadithMarks, 'tasbeehPhrase': tasbeehPhrase, 'tasbeehTarget': tasbeehTarget, 'tasbeehCustom': tasbeehCustom, 'tasbeehCount': tasbeehCount, 'tasbeehStep': tasbeehStep,
         'khatmaDays': khatmaDays, 'khatmaStart': khatmaStart, 'khatmaPage': khatmaPage, 'khatmaDone': khatmaDone, 'khatmaReminder': khatmaReminder,
         'quranDay': quranDay, 'quranPages': quranPages, 'occasionsReminder': occasionsReminder, 'monThuReminder': monThuReminder,
         'goldPrice': goldPrice, 'silverPrice': silverPrice, 'nisabSilver': nisabSilver,
@@ -225,6 +226,7 @@ class Settings {
       r.mushafDim = (j['mushafDim'] ?? 0).toDouble();
       r.mushafPage = j['mushafPage'] ?? 1;
       r.mushafHint = j['mushafHint'] ?? false;
+      r.mushafTajweed = j['mushafTajweed'] ?? false;
       r.riwayah = j['riwayah'] is String ? j['riwayah'] : 'hafs';
       r.quranFont = j['quranFont'] is String ? j['quranFont'] : 'kfgqpc';
       r.qiraatFontSize = ((j['qiraatFontSize'] ?? 27) as num).toDouble().clamp(18, 48).toDouble();

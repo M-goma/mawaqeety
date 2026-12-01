@@ -79,6 +79,7 @@ class TourPage extends StatefulWidget {
     TourSlide('📖', const ['🎧', '📻', '🎨'], () => tr.tourQuranTitle, () => tr.tourQuranBody, [
       const TourChip('📖', 'mushaf'),
       const TourChip('🖋️', 'qiraat'),
+          const TourChip('🎨', 'tajweed_mushaf'),
       TourChip.part('🎨', () => tr.tourChipMushafColors, 'tab:quran'),
       TourChip.part('🔖', () => tr.tourChipBookmarks, 'tab:quran'),
       const TourChip('🎧', 'reciter'),

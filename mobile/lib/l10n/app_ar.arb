@@ -1567,5 +1567,14 @@
   "mosquesLoading": "جارٍ تحميل المساجد القريبة…",
   "mosquesNearCount": "المساجد حولك (٣ كم): {n} — اضغط أي مسجد للاتجاهات",
   "mosquesShown": "المساجد على الخريطة: {n}",
-  "mosqueDirections": "الاتجاهات في خرائط جوجل"
+  "mosqueDirections": "الاتجاهات في خرائط جوجل",
+  "tajweedMushaf": "مصحف التجويد الملوّن",
+  "tajweedMushafSub": "صفحات مصحف المدينة بألوان أحكام التجويد",
+  "tajweedMushafOn": "مفعَّل — اضغط لدليل الألوان",
+  "tajweedMushafOff": "أحكام التجويد ملوّنة في صفحات المصحف — اضغط لدليل الألوان",
+  "tajweedLegendTitle": "دليل ألوان التجويد",
+  "tajweedMushafSource": "ألوان «مصحف التجويد» لدار المعرفة (دمشق، د. م. صبحي طه)، في خطوط مجمع الملك فهد لطباعة المصحف الشريف (QPC V4) كما تنشرها Quran.com، بإذن من المجمع ودار المعرفة.",
+  "sourceLink": "المصدر",
+  "tajweedPagesForReading": "صفحات مصحف التجويد الملوّن",
+  "downloadWholeTajweedMushaf": "تحميل مصحف التجويد كاملًا (نحو ٨٥ م.ب)"
 }

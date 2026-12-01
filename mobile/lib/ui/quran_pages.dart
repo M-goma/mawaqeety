@@ -12,6 +12,7 @@ import 'hifz_page.dart';
 import 'khatma_page.dart';
 import 'mushaf_page.dart';
 import 'qiraat_page.dart';
+import 'tajweed_legend.dart';
 import 'theme.dart';
 import '../l10n/l10n.dart';
 
@@ -82,6 +83,7 @@ class _QuranIndexPageState extends State<QuranIndexPage> {
                 onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const QiraatReaderPage())),
               ),
             ),
+            const TajweedMushafCard(),
             const KhatmaCard(),
             const HifzCard(),
             const ReciterTile(),

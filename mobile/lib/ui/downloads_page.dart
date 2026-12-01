@@ -81,6 +81,7 @@ class _DownloadsPageState extends State<DownloadsPage> {
               child: Text(tr.downloadsIntro, style: TextStyle(fontSize: 13)),
             ),
             const _MushafPagesCard(),
+            if (app.settings.mushafTajweed || app.tajweedStore.savedCount > 0) const _MushafPagesCard(tajweed: true),
             _ReciterCard(id: current.id, name: current.name, isCurrent: true, size: _sizes[current.id],
                 onDelete: () => _confirmDelete(current.id, current.name), onChanged: _refreshSizes),
             if (others.isNotEmpty)
@@ -183,20 +184,22 @@ class _ReciterCard extends StatelessWidget {
 
 /// Printed Mushaf pages for reading without internet.
 class _MushafPagesCard extends StatelessWidget {
-  const _MushafPagesCard();
+  const _MushafPagesCard({this.tajweed = false});
+  /// The tajweed-coloured pages instead of the plain ones.
+  final bool tajweed;
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-        listenable: app.mushafStore,
+        listenable: tajweed ? app.tajweedStore : app.mushafStore,
         builder: (context, _) {
-          final m = app.mushafStore;
+          final m = tajweed ? app.tajweedStore : app.mushafStore;
           return Card3D(
             child: Padding(
               padding: const EdgeInsets.all(14),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
-                  Icon(Icons.menu_book, color: AppColors.emerald),
+                  Icon(tajweed ? Icons.palette_outlined : Icons.menu_book, color: AppColors.emerald),
                   const SizedBox(width: 8),
-                  Expanded(child: Text(tr.mushafPagesForReading, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5))),
+                  Expanded(child: Text(tajweed ? tr.tajweedPagesForReading : tr.mushafPagesForReading, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5))),
                   if (m.complete) Icon(Icons.offline_pin, color: AppColors.emerald),
                 ]),
                 const SizedBox(height: 6),
@@ -214,7 +217,7 @@ class _MushafPagesCard extends StatelessWidget {
                   if (m.downloading)
                     OutlinedButton.icon(onPressed: m.cancel, icon: const Icon(Icons.stop), label: Text(tr.stop))
                   else if (!m.complete)
-                    FilledButton.icon(onPressed: m.downloadAll, icon: const Icon(Icons.download), label: Text(tr.downloadWholeMushaf)),
+                    FilledButton.icon(onPressed: m.downloadAll, icon: const Icon(Icons.download), label: Text(tajweed ? tr.downloadWholeTajweedMushaf : tr.downloadWholeMushaf)),
                   const Spacer(),
                   if (m.savedCount > 0 && !m.downloading)
                     TextButton(onPressed: m.deleteAll, child: Text(tr.deletePages)),

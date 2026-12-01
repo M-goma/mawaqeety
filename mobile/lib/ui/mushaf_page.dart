@@ -9,6 +9,7 @@ import '../data/mushaf.dart';
 import '../main.dart';
 import 'ayah_sheet.dart';
 import 'qiraat_page.dart';
+import 'tajweed_legend.dart';
 import 'quran_pages.dart';
 import 'theme.dart';
 import '../l10n/l10n.dart';
@@ -110,7 +111,7 @@ class _MushafPageState extends State<MushafPage> {
   void _prefetch(int p) {
     if (kIsWeb) return;
     for (final n in [p + 1, p - 1, p + 2]) {
-      if (n >= 1 && n <= MushafIndex.pageCount) app.mushafStore.load(n);
+      if (n >= 1 && n <= MushafIndex.pageCount) app.pageStore.load(n);
     }
   }
 
@@ -449,7 +450,8 @@ class _PageImageState extends State<_PageImage> {
   @override
   void initState() {
     super.initState();
-    if (!kIsWeb) _bytes = app.mushafStore.load(widget.page);
+    if (!kIsWeb) _bytes = app.pageStore.load(widget.page);
+    _tajweed = app.settings.mushafTajweed;
   }
 
   @override
@@ -458,7 +460,10 @@ class _PageImageState extends State<_PageImage> {
     super.dispose();
   }
 
-  void _retry() => setState(() => _bytes = app.mushafStore.load(widget.page));
+  void _retry() => setState(() => _bytes = app.pageStore.load(widget.page));
+
+  /// Which page set [_bytes] holds; reloaded when the tajweed colours are switched on or off.
+  bool _tajweed = false;
 
   void _reportZoom() => widget.onZoom(_tc.value.getMaxScaleOnAxis() > 1.02);
 
@@ -477,17 +482,25 @@ class _PageImageState extends State<_PageImage> {
   @override
   Widget build(BuildContext context) {
     final tone = widget.tone;
-    Widget image(ImageProvider p) => ColorFiltered(
-          colorFilter: tone.filter,
-          child: Image(image: p, fit: BoxFit.contain, gaplessPlayback: true, filterQuality: FilterQuality.medium),
-        );
+    final tajweed = app.settings.mushafTajweed;
+    if (!kIsWeb && tajweed != _tajweed) {
+      _tajweed = tajweed;
+      _bytes = app.pageStore.load(widget.page);
+    }
+    // The tajweed pages are coloured ink on a transparent page: shown on the paper colour as they are (the ink
+    // colours are part of the rules). On a dark Mushaf colour they sit on a cream page, so every colour stays true.
+    Widget tinted(Widget child) => tajweed
+        ? ColoredBox(color: tone.dark ? const Color(0xFFFBF5E6) : tone.bg, child: child)
+        : ColorFiltered(colorFilter: tone.filter, child: child);
+    Widget image(ImageProvider p) =>
+        tinted(Image(image: p, fit: BoxFit.contain, gaplessPlayback: true, filterQuality: FilterQuality.medium));
     final Widget content = kIsWeb
-        ? Image.network(app.mushaf.url(widget.page),
+        ? Image.network(app.pageStore.url(widget.page),
             fit: BoxFit.contain,
             filterQuality: FilterQuality.medium,
             color: null,
             frameBuilder: (c, child, frame, sync) =>
-                frame == null ? _loading(tone) : ColorFiltered(colorFilter: tone.filter, child: child),
+                frame == null ? _loading(tone) : tinted(child),
             errorBuilder: (c, e, s) => _failed(tone))
         : FutureBuilder<Uint8List?>(
             future: _bytes,
@@ -499,7 +512,7 @@ class _PageImageState extends State<_PageImage> {
             },
           );
     final idx = app.mushaf;
-    final boxes = idx.ayahsOn(widget.page);
+    final boxes = idx.ayahsOn(widget.page, tajweed: tajweed);
     final hl = widget.highlight;
     final lit = hl == null ? null : boxes.where((b) => b.surah == hl.surah && b.ayah == hl.ayah).firstOrNull;
     final framed = AspectRatio(
@@ -518,7 +531,7 @@ class _PageImageState extends State<_PageImage> {
               IgnorePointer(
                 child: CustomPaint(
                   painter: _AyahHighlight(lit.rects, k,
-                      tone.dark ? const Color(0xFFE9C75A).withValues(alpha: 0.2) : const Color(0xFF10966A).withValues(alpha: 0.16)),
+                      tone.dark && !tajweed ? const Color(0xFFE9C75A).withValues(alpha: 0.2) : const Color(0xFF10966A).withValues(alpha: 0.16)),
                 ),
               ),
           ]),
@@ -647,6 +660,24 @@ class MushafLookSheet extends StatelessWidget {
                 const Icon(Icons.brightness_high, size: 20),
               ]),
               Text(tr.pageBrightness, style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor)),
+              const Divider(height: 24),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                secondary: const Text('🎨', style: TextStyle(fontSize: 22)),
+                title: Text(tr.tajweedMushaf, style: const TextStyle(fontWeight: FontWeight.w700)),
+                subtitle: Text(tr.tajweedMushafSub, style: const TextStyle(fontSize: 12)),
+                value: s.mushafTajweed,
+                onChanged: (v) => app.update((x) => x.mushafTajweed = v, reschedule: false),
+              ),
+              if (s.mushafTajweed)
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    icon: const Icon(Icons.palette_outlined),
+                    label: Text(tr.tajweedLegendTitle),
+                    onPressed: () => showTajweedLegend(context),
+                  ),
+                ),
               if (qiraat) ...[
                 const Divider(height: 24),
                 ListTile(

@@ -55,6 +55,10 @@ class AppState extends ChangeNotifier {
   final downloads = QuranDownloads();
   final mushaf = MushafIndex();
   final mushafStore = MushafStore();
+  final tajweedStore = MushafStore.tajweed();
+
+  /// The page images the Mushaf shows now: tajweed-coloured or plain (Settings › the Mushaf look sheet).
+  MushafStore get pageStore => settings.mushafTajweed ? tajweedStore : mushafStore;
   final stories = StoryDownloads();
   final ghazawat = GhazwaDownloads();
   late final ghazwaAudio = GhazwaAudio(ghazawat);
@@ -93,6 +97,7 @@ class AppState extends ChangeNotifier {
     await downloads.init();
     await mushaf.load();
     await mushafStore.init(mushaf);
+    await tajweedStore.init(mushaf);
     await narration.loadRecordings();
     await stories.init();
     await ghazawat.init();
