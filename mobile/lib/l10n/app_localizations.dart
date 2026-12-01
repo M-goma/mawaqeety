@@ -9306,6 +9306,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get locRetry;
+
+  /// No description provided for @mosquesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading nearby mosques…'**
+  String get mosquesLoading;
+
+  /// No description provided for @mosquesNearCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Mosques around you (3 km): {n} — tap one for directions'**
+  String mosquesNearCount(Object n);
+
+  /// No description provided for @mosquesShown.
+  ///
+  /// In en, this message translates to:
+  /// **'Mosques on the map: {n}'**
+  String mosquesShown(Object n);
+
+  /// No description provided for @mosqueDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions in Google Maps'**
+  String get mosqueDirections;
 }
 
 class _AppLocalizationsDelegate

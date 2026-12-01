@@ -3113,5 +3113,9 @@
   "locSearching": "Finding your location…",
   "locTurnOn": "Turn on",
   "locOpenSettings": "Open settings",
-  "locRetry": "Try again"
+  "locRetry": "Try again",
+  "mosquesLoading": "Loading nearby mosques…",
+  "mosquesNearCount": "Mosques around you (3 km): {n} — tap one for directions",
+  "mosquesShown": "Mosques on the map: {n}",
+  "mosqueDirections": "Directions in Google Maps"
 }

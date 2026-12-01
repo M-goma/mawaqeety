@@ -5370,4 +5370,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get locRetry => 'إعادة المحاولة';
+
+  @override
+  String get mosquesLoading => 'جارٍ تحميل المساجد القريبة…';
+
+  @override
+  String mosquesNearCount(Object n) {
+    return 'المساجد حولك (٣ كم): $n — اضغط أي مسجد للاتجاهات';
+  }
+
+  @override
+  String mosquesShown(Object n) {
+    return 'المساجد على الخريطة: $n';
+  }
+
+  @override
+  String get mosqueDirections => 'الاتجاهات في خرائط جوجل';
 }

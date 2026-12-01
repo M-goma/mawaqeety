@@ -1563,5 +1563,9 @@
   "locSearching": "جارٍ تحديد موقعك…",
   "locTurnOn": "تشغيل الموقع",
   "locOpenSettings": "فتح الإعدادات",
-  "locRetry": "إعادة المحاولة"
+  "locRetry": "إعادة المحاولة",
+  "mosquesLoading": "جارٍ تحميل المساجد القريبة…",
+  "mosquesNearCount": "المساجد حولك (٣ كم): {n} — اضغط أي مسجد للاتجاهات",
+  "mosquesShown": "المساجد على الخريطة: {n}",
+  "mosqueDirections": "الاتجاهات في خرائط جوجل"
 }

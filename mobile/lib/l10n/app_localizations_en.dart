@@ -5438,4 +5438,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get locRetry => 'Try again';
+
+  @override
+  String get mosquesLoading => 'Loading nearby mosques…';
+
+  @override
+  String mosquesNearCount(Object n) {
+    return 'Mosques around you (3 km): $n — tap one for directions';
+  }
+
+  @override
+  String mosquesShown(Object n) {
+    return 'Mosques on the map: $n';
+  }
+
+  @override
+  String get mosqueDirections => 'Directions in Google Maps';
 }
