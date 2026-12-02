@@ -9384,6 +9384,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Download the whole tajweed Mushaf (about 85 MB)'**
   String get downloadWholeTajweedMushaf;
+
+  /// No description provided for @wnTajweedMushafTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour-coded tajweed Mushaf'**
+  String get wnTajweedMushafTitle;
+
+  /// No description provided for @wnTajweedMushafBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The Mushaf pages with the tajweed rules in colour, with a colour key — from the «Quran» tab.'**
+  String get wnTajweedMushafBody;
 }
 
 class _AppLocalizationsDelegate

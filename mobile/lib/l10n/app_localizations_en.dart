@@ -5485,4 +5485,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get downloadWholeTajweedMushaf =>
       'Download the whole tajweed Mushaf (about 85 MB)';
+
+  @override
+  String get wnTajweedMushafTitle => 'Colour-coded tajweed Mushaf';
+
+  @override
+  String get wnTajweedMushafBody =>
+      'The Mushaf pages with the tajweed rules in colour, with a colour key — from the «Quran» tab.';
 }

@@ -3126,5 +3126,7 @@
   "tajweedMushafSource": "Colours of the «Tajweed Mushaf» by Dar Al-Maarifa (Damascus, Dr. Eng. Subhi Taha), in the King Fahd Quran Printing Complex fonts (QPC V4) as published by Quran.com, with the permission of the Complex and Dar Al-Maarifa.",
   "sourceLink": "Source",
   "tajweedPagesForReading": "Colour-coded tajweed Mushaf pages",
-  "downloadWholeTajweedMushaf": "Download the whole tajweed Mushaf (about 85 MB)"
+  "downloadWholeTajweedMushaf": "Download the whole tajweed Mushaf (about 85 MB)",
+  "wnTajweedMushafTitle": "Colour-coded tajweed Mushaf",
+  "wnTajweedMushafBody": "The Mushaf pages with the tajweed rules in colour, with a colour key — from the «Quran» tab."
 }

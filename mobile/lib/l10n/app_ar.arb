@@ -1576,5 +1576,7 @@
   "tajweedMushafSource": "ألوان «مصحف التجويد» لدار المعرفة (دمشق، د. م. صبحي طه)، في خطوط مجمع الملك فهد لطباعة المصحف الشريف (QPC V4) كما تنشرها Quran.com، بإذن من المجمع ودار المعرفة.",
   "sourceLink": "المصدر",
   "tajweedPagesForReading": "صفحات مصحف التجويد الملوّن",
-  "downloadWholeTajweedMushaf": "تحميل مصحف التجويد كاملًا (نحو ٨٥ م.ب)"
+  "downloadWholeTajweedMushaf": "تحميل مصحف التجويد كاملًا (نحو ٨٥ م.ب)",
+  "wnTajweedMushafTitle": "مصحف التجويد الملوّن",
+  "wnTajweedMushafBody": "صفحات المصحف بألوان أحكام التجويد، مع دليل الألوان — من تبويب «القرآن»."
 }

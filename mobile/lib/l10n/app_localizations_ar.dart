@@ -5416,4 +5416,11 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get downloadWholeTajweedMushaf =>
       'تحميل مصحف التجويد كاملًا (نحو ٨٥ م.ب)';
+
+  @override
+  String get wnTajweedMushafTitle => 'مصحف التجويد الملوّن';
+
+  @override
+  String get wnTajweedMushafBody =>
+      'صفحات المصحف بألوان أحكام التجويد، مع دليل الألوان — من تبويب «القرآن».';
 }
