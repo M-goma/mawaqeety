@@ -16,6 +16,10 @@ import 'companions_page.dart';
 import 'fiqh_page.dart';
 import 'ghazawat_page.dart';
 import 'mushaf_page.dart';
+import 'sahaba_page.dart';
+import 'anbiya_nasab_page.dart';
+import 'tajweed_card.dart';
+import '../data/tajweed.dart';
 import 'prophets_page.dart';
 import 'share_card.dart';
 import 'theme.dart';
@@ -558,5 +562,13 @@ Future<void> openQuizSource(BuildContext context, QuizRef r) async {
       push(const AsmaPage());
     case 'quran':
       if (r.n != null && context.mounted) openMushaf(context, app.mushaf.pageOf(r.n!, 1));
+    case 'sahaba':
+      push(SahabaPage(openId: '${r.id}'));
+    case 'anbiya_nasab':
+      push(AnbiyaNasabPage(openId: '${r.id}'));
+    case 'tajweed':
+      final t = await Tajweed.load();
+      final rule = t.rules.where((x) => x.id == r.id).firstOrNull;
+      if (rule != null && context.mounted) await showTajweedRule(context, t, rule, null);
   }
 }

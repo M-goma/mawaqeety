@@ -5561,7 +5561,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wnSahabaBody =>
-      '313 Companions from al-Dhahabi\'s «Siyar A\'lam al-Nubala» — from More.';
+      '311 Companions from al-Dhahabi\'s «Siyar A\'lam al-Nubala» — from More.';
 
   @override
   String get wnAnbiyaNasabTitle => 'Lineages of the Prophets';

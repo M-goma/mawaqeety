@@ -5491,7 +5491,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get wnSahabaBody =>
-      'تراجم ٣١٣ صحابيًّا وصحابية من «سير أعلام النبلاء» للذهبي — من «المزيد».';
+      'تراجم ٣١١ صحابيًّا وصحابية من «سير أعلام النبلاء» للذهبي — من «المزيد».';
 
   @override
   String get wnAnbiyaNasabTitle => 'أنساب الأنبياء';

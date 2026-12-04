@@ -2028,12 +2028,12 @@
    "where": "المزيد › مسابقات",
    "where_en": "More › Quizzes",
    "steps": [
-    "اختر نوع الأسئلة (السيرة، الفقه، الأنبياء…).",
+    "اختر نوع الأسئلة (السيرة، الفقه، الأنبياء، سير الصحابة، أنساب الأنبياء، أحكام التجويد…).",
     "يمكنك ضبط «المؤقّت» بعدد ثوانٍ لكل سؤال.",
     "بعد الإجابة ترى المصدر و«اقرأ المزيد»، وفي النهاية «مشاركة النتيجة» أو «جولة أخرى»."
    ],
    "steps_en": [
-    "Choose the type of questions (Seerah, fiqh, the Prophets…).",
+    "Choose the type of questions (Seerah, fiqh, the Prophets, the Companions, the prophets' lineages, tajweed…).",
     "You can set the \"Timer\" to a number of seconds per question.",
     "After answering you see the source and \"Read more\"; at the end \"Share the result\" or \"Another round\"."
    ],
@@ -2042,7 +2042,11 @@
     "مسابقة",
     "اسئلة",
     "اختبر معلوماتك",
-    "كويز"
+    "كويز",
+    "سير الصحابة",
+    "أنساب الأنبياء",
+    "أحكام التجويد",
+    "مسابقة تجويد"
    ],
    "keywords_en": [
     "quiz",

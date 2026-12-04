@@ -10,7 +10,8 @@ import '../l10n/l10n.dart';
 /// Each question points back to the item it comes from ([QuizRef]) and keeps the phrase of that item that
 /// supports its answer ([QuizQuestion.proof]); test/quiz_test.dart checks both against the bundled data.
 class QuizRef {
-  /// prophets | ghazawat | companions | companions_islam | arbaeen | fiqh | asma | quran
+  /// prophets | ghazawat | companions | companions_islam | arbaeen | fiqh | asma | quran | sahaba | anbiya_nasab |
+  /// tajweed (a rule id of assets/data/tajweed.json.gz)
   final String src;
 
   /// Item id (prophets, ghazawat, companions, companions_islam, fiqh as a number).

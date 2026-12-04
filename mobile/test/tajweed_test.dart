@@ -136,7 +136,7 @@ void main() {
     }
   });
 
-  test('attribution: data file, TAFSIR_SOURCES.txt, registered as non-content', () {
+  test('attribution: data file, TAFSIR_SOURCES.txt, its rules registered with «سبيل»', () {
     expect(t.data, contains('cpfair/quran-tajweed'));
     expect(t.data, contains('CC BY 4.0'));
     expect(t.dataUrl, 'https://github.com/cpfair/quran-tajweed');
@@ -148,7 +148,7 @@ void main() {
         'CC BY 4.0', 'Tanzil.net', '17:7 and 52:21', 'هداية القاري', 'islamweb.net/ar/library/content/231']) {
       expect(sources, contains(s));
     }
-    expect(SabeelLibrary.notContent, contains(Tajweed.asset));
+    expect(SabeelLibrary.sources.where((s) => s.assets.contains(Tajweed.asset)).map((s) => s.id), ['tajweed']);
     expect(File('pubspec.yaml').readAsStringSync(), contains(Tajweed.asset));
   });
 

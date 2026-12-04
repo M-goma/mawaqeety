@@ -9,6 +9,8 @@ import '../data/asma_en.dart';
 import '../data/atlas.dart';
 import '../data/companions_islam.dart';
 import '../data/sahaba.dart';
+import '../data/tajweed.dart';
+import '../ui/tajweed_card.dart';
 import '../data/anbiya_nasab.dart';
 import '../ui/sahaba_page.dart';
 import '../ui/anbiya_nasab_page.dart';
@@ -181,6 +183,7 @@ class SabeelLibrary {
     const LibrarySource('scholars', 'علماء ودعاة', _scholars, assets: [ScholarsData.asset]),
     const LibrarySource('ruqyah', 'الرقية الشرعية', _ruqyah, assets: [RuqyahData.asset]),
     // Added last, so the sections above keep their place when a search ties (e.g. «رقية»: the Ruqyah page first).
+    const LibrarySource('tajweed', 'أحكام التجويد', _tajweed, assets: [Tajweed.asset]),
     const LibrarySource('sahaba', 'سير الصحابة', _sahaba, assets: [SahabaData.asset]),
     const LibrarySource('anbiya_nasab', 'أنساب الأنبياء', _anbiyaNasab, assets: [AnbiyaNasab.asset]),
     const LibrarySource('features', 'ميزات التطبيق', _features),
@@ -199,9 +202,9 @@ class SabeelLibrary {
   /// the English interface and searched by [Sabeel] for English queries, like the Quran text itself.
   static const translationAssets = {'assets/data/quran_en_sahih.json.gz'};
 
-  /// The tajweed colouring of the ayat and the rules' explanations ([Tajweed.asset]): shown in the ayah sheet's
-  /// «أحكام التجويد» card, not indexed as library entries.
-  static const tajweedAssets = {'assets/data/tajweed.json.gz'};
+  /// The tajweed colouring of the ayat ([Tajweed.asset]): its rules' explanations are indexed by the «tajweed»
+  /// source above (so «ما هو الإخفاء» finds it); the colouring itself is shown in the ayah sheet.
+  static const tajweedAssets = <String>{};
 
   /// Data assets that are not «content» to quote: the Quran text and tafsirs ([tafsirAssets], quoted by [Sabeel]
   /// with each ayah), the two Sahihs (searched by [Sabeel]), the quiz (made from the sections above) and app data.
@@ -498,6 +501,23 @@ Future<List<LibraryEntry>> _companions(Repository repo) async {
         snippet: '${c.title}. ${c.bio}',
         text: c.situations.map((s) => '${s.$1} ${s.$2}').join(' '),
         open: (ctx) => _push(ctx, CompanionPage(c: c, note: d.note)),
+      ),
+  ];
+}
+
+/// The tajweed rules of the colour key, each with its definition quoted from «هداية القاري» (al-Marsafi).
+Future<List<LibraryEntry>> _tajweed(Repository repo) async {
+  final t = await Tajweed.load();
+  return [
+    for (final r in t.rules)
+      LibraryEntry(
+        id: 'tajweed:${r.id}',
+        section: 'أحكام التجويد',
+        title: r.ar,
+        snippet: r.def,
+        keywords: 'تجويد احكام التجويد حكم تعريف',
+        source: t.book,
+        open: (c) => showTajweedRule(c, t, r, null),
       ),
   ];
 }
@@ -833,7 +853,14 @@ Future<List<LibraryEntry>> _features(Repository repo) async {
         () => const AtlasPage()),
     f('downloads', 'الاستماع دون إنترنت', 'نزّل المصحف كاملًا أو سورًا محددة بصوت القارئ لتستمع إليها دون إنترنت.', 'تنزيل تحميل بدون انترنت التلاوات',
         () => const DownloadsPage()),
-    f('qibla', 'اتجاه القبلة', 'البوصلة والخريطة لمعرفة اتجاه القبلة.', 'القبله اتجاه الكعبه بوصله', () => const QiblaPage()),
+    f('qibla', 'اتجاه القبلة والمساجد القريبة',
+        'البوصلة والخريطة لمعرفة اتجاه القبلة، والمساجد القريبة تظهر على الخريطة وحدها بعد تحديد موقعك (اضغط مسجدًا للاتجاهات)، وزر «المساجد القريبة في خرائط جوجل».',
+        'القبله اتجاه الكعبه بوصله المساجد القريبه اقرب مسجد مسجد قريب خرائط جوجل جوجل ماب', () => const QiblaPage(),
+        english: 'qibla compass nearby mosques mosque near me google maps'),
+    f('tajweed_mushaf', 'مصحف التجويد الملوّن ودليل الألوان',
+        'فعّل «مصحف التجويد الملوّن» من تبويب «القرآن» لتظهر صفحات المصحف بألوان أحكام التجويد، واضغط البطاقة لدليل الألوان: المدود، الغنة والإخفاء، الإدغام وما لا يلفظ، التفخيم، القلقلة.',
+        'مصحف التجويد المصحف الملون الوان التجويد دليل الالوان معنى الالوان مصحف ملون الاحمر الاخضر الازرق الرمادي', () => const QuranIndexPage(),
+        english: 'tajweed mushaf colour coded color coded tajweed colors colour key legend'),
     f('tasbeeh', 'السبحة', 'سبحة إلكترونية ووردك اليومي من التسبيح.', 'سبحه تسبيح عداد', () => const TasbeehPage()),
     f('adhkar', 'الأذكار', 'أذكار الصباح والمساء من حصن المسلم.', 'اذكار الصباح المساء', () => const AdhkarPage()),
     f('hisn', 'حصن المسلم', 'أبواب حصن المسلم كاملة: الاستيقاظ والصلاة والنوم والسفر والطعام والكرب وغيرها، بتخريجها.',

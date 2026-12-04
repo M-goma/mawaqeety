@@ -40,6 +40,8 @@ for r in rows:
         keep.append(l); size += len(l)
         if size > 650: cut = True; break
     if size < 60: continue
+    # Listed only to tell apart two people of the same name («ذكرته للتمييز»): not a companion's entry.
+    if any('للتمييز' in l for l in keep): continue
     out.append({'id': f"s{r['n']}", 'name': name, 'head': head, 'bio': keep, 'more': cut, 'group': cats[cat],
                 'url': f"https://www.islamweb.net/ar/library/content/60/{r['n']}/"})
 json.dump(out, open(sys.argv[3], 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

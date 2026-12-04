@@ -9514,7 +9514,7 @@ abstract class AppLocalizations {
   /// No description provided for @wnSahabaBody.
   ///
   /// In en, this message translates to:
-  /// **'313 Companions from al-Dhahabi\'s «Siyar A\'lam al-Nubala» — from More.'**
+  /// **'311 Companions from al-Dhahabi\'s «Siyar A\'lam al-Nubala» — from More.'**
   String get wnSahabaBody;
 
   /// No description provided for @wnAnbiyaNasabTitle.

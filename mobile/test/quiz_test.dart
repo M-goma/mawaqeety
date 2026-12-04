@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mawaqeety/core/arabic.dart';
 import 'package:mawaqeety/data/asma.dart';
 import 'package:mawaqeety/data/companions_islam.dart';
+import 'package:archive/archive.dart';
 import 'package:mawaqeety/data/quiz.dart';
 
 dynamic _json(String name) => jsonDecode(File('assets/data/$name').readAsStringSync());
@@ -23,6 +24,13 @@ void main() {
   final quran = {for (final s in _json('quran.json') as List) s['n']: s};
   final islam = {for (final c in CompanionsIslam.list) c.id: c};
   final asma = {for (final a in asmaAlHusna) a.$1: a.$2};
+  final sahaba = {for (final e in (_json('sahaba.json') as Map)['list'] as List) e['id']: e};
+  final anbiya = {for (final p in (_json('anbiya_nasab.json') as Map)['prophets'] as List) p['id']: p};
+  final tajweed = {
+    for (final r in (jsonDecode(utf8.decode(const GZipDecoder().decodeBytes(File('assets/data/tajweed.json.gz').readAsBytesSync())))
+            as Map)['rules'] as List)
+      r['id']: r,
+  };
 
   /// The text of the item a question points to, or null if the reference does not resolve.
   String? itemText(QuizRef r) {
@@ -64,12 +72,22 @@ void main() {
       case 'quran':
         final s = quran[r.n];
         return s == null ? null : s['name'] as String;
+      case 'sahaba':
+        final e = sahaba[r.id];
+        return e == null ? null : _join([e['name'], e['head'], ...e['bio']]);
+      case 'anbiya_nasab':
+        final p = anbiya[r.id];
+        return p == null ? null : _join([p['name'], p['lineage'], for (final q in p['quran']) q['text']]);
+      case 'tajweed':
+        final t = tajweed[r.id];
+        return t == null ? null : _join([t['ar'], t['def']]);
     }
     return null;
   }
 
-  test('7 categories with 15–30 questions each, unique ids', () {
-    expect(bank.categories.map((c) => c.id), ['prophets', 'ghazawat', 'companions', 'arbaeen', 'fiqh', 'asma', 'quran']);
+  test('10 categories with 15–30 questions each, unique ids', () {
+    expect(bank.categories.map((c) => c.id),
+        ['prophets', 'ghazawat', 'companions', 'arbaeen', 'fiqh', 'asma', 'quran', 'sahaba', 'anbiya_nasab', 'tajweed']);
     for (final c in bank.categories) {
       expect(bank.inCategory(c.id).length, inInclusiveRange(15, 30), reason: c.id);
     }
