@@ -5423,4 +5423,66 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get wnTajweedMushafBody =>
       'صفحات المصحف بألوان أحكام التجويد، مع دليل الألوان — من تبويب «القرآن».';
+
+  @override
+  String get sahabaTitle => 'سير الصحابة';
+
+  @override
+  String get moreSahabaSub =>
+      'تراجم الصحابة رضي الله عنهم من «سير أعلام النبلاء»';
+
+  @override
+  String get sahabaHeroTitle => 'سير الصحابة رضي الله عنهم';
+
+  @override
+  String sahabaHeroSub(Object n) {
+    return '$n ترجمة من «سير أعلام النبلاء» للإمام الذهبي: مطلع كل ترجمة بنصّها، ورابط الترجمة كاملة.';
+  }
+
+  @override
+  String get sahabaSearch => 'ابحث باسم الصحابي أو كنيته';
+
+  @override
+  String get sahabaSenior => 'الصحابة';
+
+  @override
+  String get sahabaYoung => 'صغار الصحابة';
+
+  @override
+  String sahabaCount(Object n) {
+    return '$n صحابي';
+  }
+
+  @override
+  String get sahabaReadFull => 'اقرأ الترجمة كاملة';
+
+  @override
+  String get anbiyaNasabTitle => 'أنساب الأنبياء';
+
+  @override
+  String get moreAnbiyaNasabSub => 'شجرة نسب الأنبياء عليهم السلام من آدم';
+
+  @override
+  String get anbiyaNasabHero => 'أنساب الأنبياء عليهم السلام';
+
+  @override
+  String get anbiyaNasabHeroSub =>
+      'شجرة تبدأ من آدم عليه السلام، ونسب كل نبي بنصّ «البداية والنهاية» لابن كثير، مع الآيات التي تذكر القرابة. اضغط أي نبي.';
+
+  @override
+  String get anbiyaUnlinked => 'لم يُذكر نسبهم متصلًا بالشجرة';
+
+  @override
+  String get anbiyaNasabNote =>
+      'ما فوق إبراهيم عليه السلام وكثير من أنساب أنبياء بني إسرائيل نقلها ابن كثير عن أهل الكتاب والنسّابين، ولذلك ترد بصيغ «ويقال» و«وقيل»؛ والثابت ما ذكره القرآن والسنة الصحيحة.';
+
+  @override
+  String get anbiyaStory => 'قصته';
+
+  @override
+  String get tourProphetsCompanionsTitle => 'الأنبياء والصحابة';
+
+  @override
+  String get tourProphetsCompanionsBody =>
+      'قصص الأنبياء وأنسابهم، وسير الصحابة رضي الله عنهم من «سير أعلام النبلاء».';
 }

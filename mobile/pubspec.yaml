@@ -60,6 +60,8 @@ flutter:
     - assets/data/hisn_en.json
     - assets/data/arbaeen_en.json
     - assets/data/companions.json
+    - assets/data/sahaba.json
+    - assets/data/anbiya_nasab.json
     - assets/data/ghazawat.json
     - assets/data/tafsir_muyassar.json.gz
     - assets/data/tafsir_saadi.json.gz

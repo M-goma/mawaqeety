@@ -9396,6 +9396,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The Mushaf pages with the tajweed rules in colour, with a colour key — from the «Quran» tab.'**
   String get wnTajweedMushafBody;
+
+  /// No description provided for @sahabaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lives of the Companions'**
+  String get sahabaTitle;
+
+  /// No description provided for @moreSahabaSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Biographies of the Companions from «Siyar A\'lam al-Nubala»'**
+  String get moreSahabaSub;
+
+  /// No description provided for @sahabaHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The Companions (may Allah be pleased with them)'**
+  String get sahabaHeroTitle;
+
+  /// No description provided for @sahabaHeroSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} biographies from al-Dhahabi\'s «Siyar A\'lam al-Nubala»: the opening of each, as written, and a link to the full entry.'**
+  String sahabaHeroSub(Object n);
+
+  /// No description provided for @sahabaSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get sahabaSearch;
+
+  /// No description provided for @sahabaSenior.
+  ///
+  /// In en, this message translates to:
+  /// **'Companions'**
+  String get sahabaSenior;
+
+  /// No description provided for @sahabaYoung.
+  ///
+  /// In en, this message translates to:
+  /// **'Younger Companions'**
+  String get sahabaYoung;
+
+  /// No description provided for @sahabaCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} companions'**
+  String sahabaCount(Object n);
+
+  /// No description provided for @sahabaReadFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the full biography'**
+  String get sahabaReadFull;
+
+  /// No description provided for @anbiyaNasabTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lineages of the Prophets'**
+  String get anbiyaNasabTitle;
+
+  /// No description provided for @moreAnbiyaNasabSub.
+  ///
+  /// In en, this message translates to:
+  /// **'The prophets\' family tree from Adam'**
+  String get moreAnbiyaNasabSub;
+
+  /// No description provided for @anbiyaNasabHero.
+  ///
+  /// In en, this message translates to:
+  /// **'Lineages of the Prophets (peace be upon them)'**
+  String get anbiyaNasabHero;
+
+  /// No description provided for @anbiyaNasabHeroSub.
+  ///
+  /// In en, this message translates to:
+  /// **'A tree from Adam (peace be upon him), with each prophet\'s lineage quoted from Ibn Kathir\'s «al-Bidaya wa al-Nihaya» and the verses that state the kinship. Tap a prophet.'**
+  String get anbiyaNasabHeroSub;
+
+  /// No description provided for @anbiyaUnlinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Lineage not given as part of the tree'**
+  String get anbiyaUnlinked;
+
+  /// No description provided for @anbiyaNasabNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Above Ibrahim (peace be upon him), and for many prophets of the Children of Israel, Ibn Kathir reports the lineages from the People of the Book and the genealogists, hence «it is said»; what is established is what the Quran and authentic Sunnah state.'**
+  String get anbiyaNasabNote;
+
+  /// No description provided for @anbiyaStory.
+  ///
+  /// In en, this message translates to:
+  /// **'His story'**
+  String get anbiyaStory;
+
+  /// No description provided for @tourProphetsCompanionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prophets & Companions'**
+  String get tourProphetsCompanionsTitle;
+
+  /// No description provided for @tourProphetsCompanionsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The prophets\' stories and lineages, and the lives of the Companions from «Siyar A\'lam al-Nubala».'**
+  String get tourProphetsCompanionsBody;
 }
 
 class _AppLocalizationsDelegate

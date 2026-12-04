@@ -10,6 +10,8 @@ import 'fiqh_page.dart';
 import 'ghazawat_page.dart';
 import 'hajj_page.dart';
 import 'nasab_page.dart';
+import 'sahaba_page.dart';
+import 'anbiya_nasab_page.dart';
 import 'occasions_page.dart';
 import 'planner_page.dart';
 import 'quiz_page.dart';
@@ -72,6 +74,8 @@ class MorePage extends StatelessWidget {
           item('⚔️', tr.moreGhazawat, tr.moreGhazawatSub, const GhazawatPage()),
           item('🌳', tr.nasabTitle, tr.moreNasabSub, const NasabPage()),
           item('🤝', tr.companionsIslamTitle, tr.moreCompanionsIslamSub, const CompanionsIslamPage()),
+          item('👥', tr.sahabaTitle, tr.moreSahabaSub, const SahabaPage()),
+          item('🌿', tr.anbiyaNasabTitle, tr.moreAnbiyaNasabSub, const AnbiyaNasabPage()),
         ]),
         band(Icons.format_quote_outlined, tr.moreBandHadith),
         grid([

@@ -92,6 +92,8 @@ void main() {
         }
         await l.load();
       }
+      // On Fridays Home shows the Kahf card, which reads the Mushaf page index.
+      await app.mushaf.load();
     });
     tearDown(() => Lang.set('ar'));
 

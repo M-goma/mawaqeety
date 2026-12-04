@@ -19,6 +19,8 @@ import 'hifz_page.dart';
 import 'hisn_page.dart';
 import 'khatma_page.dart';
 import 'nasab_page.dart';
+import 'sahaba_page.dart';
+import 'anbiya_nasab_page.dart';
 import 'occasions_page.dart';
 import 'planner_page.dart';
 import 'prophets_page.dart';
@@ -72,6 +74,8 @@ List<HomeShortcut> get homeShortcuts => <HomeShortcut>[
   HomeShortcut('seerah', '🕌', tr.seerahTitle, () => const SeerahPage()),
   HomeShortcut('ghazawat', '⚔️', tr.ghazawatTitle, () => const GhazawatPage()),
   HomeShortcut('nasab', '🌳', tr.nasabTitle, () => const NasabPage()),
+  HomeShortcut('sahaba', '👥', tr.sahabaTitle, () => const SahabaPage()),
+  HomeShortcut('anbiya_nasab', '🌿', tr.anbiyaNasabTitle, () => const AnbiyaNasabPage()),
   HomeShortcut('companions_islam', '🤝', tr.companionsIslamTitle, () => const CompanionsIslamPage()),
   HomeShortcut('arbaeen', '📜', tr.arbaeenTitle, () => const ArbaeenPage()),
   HomeShortcut('fiqh', '⚖️', tr.fiqhTitle, () => const FiqhPage()),

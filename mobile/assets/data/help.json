@@ -682,6 +682,93 @@
    ]
   },
   {
+   "id": "sahaba",
+   "group": "seerah",
+   "title": "سير الصحابة رضي الله عنهم",
+   "title_en": "Lives of the Companions",
+   "short": "سير الصحابة",
+   "short_en": "Companions",
+   "where": "المزيد › سير الصحابة",
+   "where_en": "More › Lives of the Companions",
+   "steps": [
+    "افتح «سير الصحابة» من «المزيد»: تظهر قائمة بأكثر من ٣٠٠ صحابي وصحابية من «سير أعلام النبلاء» للذهبي.",
+    "اكتب اسم الصحابي أو كنيته في البحث، أو اختر «الصحابة» أو «صغار الصحابة».",
+    "اضغط الاسم لتقرأ مطلع ترجمته بنصّ الكتاب، ثم «اقرأ الترجمة كاملة» لفتحها على إسلام ويب.",
+    "أو اسأل «سبيل» مباشرة، مثل: «مين أبو هريرة؟»."
+   ],
+   "steps_en": [
+    "Open «Lives of the Companions» from «More»: a list of over 300 Companions from al-Dhahabi's «Siyar A'lam al-Nubala».",
+    "Type a name in the search, or choose «Companions» or «Younger Companions».",
+    "Tap a name to read the opening of the biography as written, then «Read the full biography» to open it on Islamweb.",
+    "Or ask «Sabeel» directly, e.g. \"Who was Abu Hurairah?\"."
+   ],
+   "keywords": [
+    "سير الصحابة",
+    "الصحابة",
+    "صحابي",
+    "صحابية",
+    "تراجم الصحابة",
+    "سير أعلام النبلاء",
+    "الذهبي",
+    "مين الصحابي",
+    "حياة الصحابة",
+    "قصص الصحابة"
+   ],
+   "keywords_en": [
+    "companions",
+    "sahaba",
+    "biographies",
+    "siyar",
+    "dhahabi"
+   ],
+   "route": "sahaba",
+   "covers": [
+    "more:سير الصحابة",
+    "shortcut:sahaba"
+   ]
+  },
+  {
+   "id": "anbiya_nasab",
+   "group": "seerah",
+   "title": "أنساب الأنبياء عليهم السلام",
+   "title_en": "Lineages of the Prophets",
+   "short": "أنساب الأنبياء",
+   "short_en": "Prophets' lineages",
+   "where": "المزيد › أنساب الأنبياء",
+   "where_en": "More › Lineages of the Prophets",
+   "steps": [
+    "افتح «أنساب الأنبياء» من «المزيد»: شجرة تبدأ من آدم عليه السلام وتتفرع إلى الأنبياء من نسله.",
+    "اضغط أي نبي لترى نسبه بنصّ «البداية والنهاية» لابن كثير، والآيات التي تذكر القرابة، ورابط المصدر.",
+    "من النافذة نفسها افتح «قصته» في قصص الأنبياء، أو «النسب الشريف» للنبي ﷺ."
+   ],
+   "steps_en": [
+    "Open «Lineages of the Prophets» from «More»: a tree from Adam (peace be upon him) branching to the prophets among his descendants.",
+    "Tap a prophet to see his lineage as quoted in Ibn Kathir's «al-Bidaya wa al-Nihaya», the verses that state the kinship, and the source link.",
+    "From the same sheet open «His story» in the Prophets' stories, or «Noble lineage» for the Prophet ﷺ."
+   ],
+   "keywords": [
+    "أنساب الأنبياء",
+    "نسب الأنبياء",
+    "شجرة الأنبياء",
+    "نسب نبي",
+    "نسب موسى",
+    "نسب إبراهيم",
+    "نسب عيسى",
+    "الانبياء اقارب",
+    "ابو الانبياء"
+   ],
+   "keywords_en": [
+    "prophets lineage",
+    "family tree",
+    "prophets genealogy"
+   ],
+   "route": "anbiya_nasab",
+   "covers": [
+    "more:أنساب الأنبياء",
+    "shortcut:anbiya_nasab"
+   ]
+  },
+  {
    "id": "companions_islam",
    "group": "seerah",
    "img": "companions_islam",

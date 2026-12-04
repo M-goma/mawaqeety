@@ -8,6 +8,10 @@ import '../data/asma.dart';
 import '../data/asma_en.dart';
 import '../data/atlas.dart';
 import '../data/companions_islam.dart';
+import '../data/sahaba.dart';
+import '../data/anbiya_nasab.dart';
+import '../ui/sahaba_page.dart';
+import '../ui/anbiya_nasab_page.dart';
 import '../data/fiqh.dart';
 import '../data/ghazawat.dart';
 import '../data/help.dart';
@@ -176,6 +180,9 @@ class SabeelLibrary {
     const LibrarySource('hajj', 'دليل الحج والعمرة', _hajj, assets: ['assets/data/hajj.json']),
     const LibrarySource('scholars', 'علماء ودعاة', _scholars, assets: [ScholarsData.asset]),
     const LibrarySource('ruqyah', 'الرقية الشرعية', _ruqyah, assets: [RuqyahData.asset]),
+    // Added last, so the sections above keep their place when a search ties (e.g. «رقية»: the Ruqyah page first).
+    const LibrarySource('sahaba', 'سير الصحابة', _sahaba, assets: [SahabaData.asset]),
+    const LibrarySource('anbiya_nasab', 'أنساب الأنبياء', _anbiyaNasab, assets: [AnbiyaNasab.asset]),
     const LibrarySource('features', 'ميزات التطبيق', _features),
   ];
 
@@ -492,6 +499,41 @@ Future<List<LibraryEntry>> _companions(Repository repo) async {
         text: c.situations.map((s) => '${s.$1} ${s.$2}').join(' '),
         open: (ctx) => _push(ctx, CompanionPage(c: c, note: d.note)),
       ),
+  ];
+}
+
+Future<List<LibraryEntry>> _sahaba(Repository repo) async {
+  final d = await SahabaData.load();
+  return [
+    for (final e in d.list)
+      LibraryEntry(
+        id: 'sahaba:${e.id}',
+        section: 'سير الصحابة',
+        title: 'سيرة ${e.name}',
+        snippet: e.bio.join(' '),
+        text: e.head,
+        keywords: 'صحابي صحابية سيرة ترجمة',
+        source: '${d.source} — إسلام ويب',
+        open: (c) => _push(c, SahabaPage(openId: e.id)),
+      ),
+  ];
+}
+
+Future<List<LibraryEntry>> _anbiyaNasab(Repository repo) async {
+  final d = await AnbiyaNasab.load();
+  return [
+    for (final p in d.prophets)
+      if (p.lineage != null || p.quran.isNotEmpty)
+        LibraryEntry(
+          id: 'anbiya_nasab:${p.id}',
+          section: 'أنساب الأنبياء',
+          title: 'نسب ${p.name}',
+          snippet: p.lineage ?? '﴿${p.quran.first.text}﴾ [${p.quran.first.ref}]',
+          text: p.quran.map((q) => q.text).join(' '),
+          keywords: 'نسب النبي ابن ابو والد شجرة الانبياء',
+          source: p.sourceLabel ?? 'القرآن الكريم',
+          open: (c) => _push(c, AnbiyaNasabPage(openId: p.id)),
+        ),
   ];
 }
 

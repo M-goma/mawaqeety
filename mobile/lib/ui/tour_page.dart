@@ -112,14 +112,18 @@ class TourPage extends StatefulWidget {
       TourChip.part('🗺️', () => tr.tourChipMap, 'qibla'),
       TourChip.part('🕌', () => tr.tourChipMosques, 'qibla'),
     ]),
-    TourSlide('🕌', const ['⚔️', '🌳', '🐪'], () => tr.tourSeerahTitle, () => tr.tourSeerahBody, const [
+    TourSlide('🕌', const ['⚔️', '🌳', '🗺️'], () => tr.tourSeerahTitle, () => tr.tourSeerahBody, const [
       TourChip('🕌', 'seerah'),
       TourChip('⚔️', 'ghazawat'),
       TourChip('🌳', 'nasab'),
-      TourChip('🤝', 'companions_islam'),
-      TourChip('🐪', 'prophets'),
-      TourChip('🌟', 'companions'),
       TourChip('🗺️', 'atlas'),
+    ]),
+    TourSlide('🐪', const ['🌿', '👥', '🌟'], () => tr.tourProphetsCompanionsTitle, () => tr.tourProphetsCompanionsBody, const [
+      TourChip('🐪', 'prophets'),
+      TourChip('🌿', 'anbiya_nasab'),
+      TourChip('🌟', 'companions'),
+      TourChip('👥', 'sahaba'),
+      TourChip('🤝', 'companions_islam'),
     ]),
     TourSlide('📜', const ['⚖️', '📚', '💬'], () => tr.tourHadithTitle, () => tr.tourHadithBody, const [
       TourChip('📚', 'hadith'),

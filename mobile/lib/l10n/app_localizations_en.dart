@@ -5492,4 +5492,67 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wnTajweedMushafBody =>
       'The Mushaf pages with the tajweed rules in colour, with a colour key — from the «Quran» tab.';
+
+  @override
+  String get sahabaTitle => 'Lives of the Companions';
+
+  @override
+  String get moreSahabaSub =>
+      'Biographies of the Companions from «Siyar A\'lam al-Nubala»';
+
+  @override
+  String get sahabaHeroTitle =>
+      'The Companions (may Allah be pleased with them)';
+
+  @override
+  String sahabaHeroSub(Object n) {
+    return '$n biographies from al-Dhahabi\'s «Siyar A\'lam al-Nubala»: the opening of each, as written, and a link to the full entry.';
+  }
+
+  @override
+  String get sahabaSearch => 'Search by name';
+
+  @override
+  String get sahabaSenior => 'Companions';
+
+  @override
+  String get sahabaYoung => 'Younger Companions';
+
+  @override
+  String sahabaCount(Object n) {
+    return '$n companions';
+  }
+
+  @override
+  String get sahabaReadFull => 'Read the full biography';
+
+  @override
+  String get anbiyaNasabTitle => 'Lineages of the Prophets';
+
+  @override
+  String get moreAnbiyaNasabSub => 'The prophets\' family tree from Adam';
+
+  @override
+  String get anbiyaNasabHero => 'Lineages of the Prophets (peace be upon them)';
+
+  @override
+  String get anbiyaNasabHeroSub =>
+      'A tree from Adam (peace be upon him), with each prophet\'s lineage quoted from Ibn Kathir\'s «al-Bidaya wa al-Nihaya» and the verses that state the kinship. Tap a prophet.';
+
+  @override
+  String get anbiyaUnlinked => 'Lineage not given as part of the tree';
+
+  @override
+  String get anbiyaNasabNote =>
+      'Above Ibrahim (peace be upon him), and for many prophets of the Children of Israel, Ibn Kathir reports the lineages from the People of the Book and the genealogists, hence «it is said»; what is established is what the Quran and authentic Sunnah state.';
+
+  @override
+  String get anbiyaStory => 'His story';
+
+  @override
+  String get tourProphetsCompanionsTitle => 'Prophets & Companions';
+
+  @override
+  String get tourProphetsCompanionsBody =>
+      'The prophets\' stories and lineages, and the lives of the Companions from «Siyar A\'lam al-Nubala».';
 }
