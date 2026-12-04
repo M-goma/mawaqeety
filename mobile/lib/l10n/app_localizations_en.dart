@@ -5555,4 +5555,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tourProphetsCompanionsBody =>
       'The prophets\' stories and lineages, and the lives of the Companions from «Siyar A\'lam al-Nubala».';
+
+  @override
+  String get wnSahabaTitle => 'Lives of the Companions';
+
+  @override
+  String get wnSahabaBody =>
+      '313 Companions from al-Dhahabi\'s «Siyar A\'lam al-Nubala» — from More.';
+
+  @override
+  String get wnAnbiyaNasabTitle => 'Lineages of the Prophets';
+
+  @override
+  String get wnAnbiyaNasabBody =>
+      'The prophets\' family tree from Adam, quoted from «al-Bidaya wa al-Nihaya» — from More.';
 }

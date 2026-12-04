@@ -5485,4 +5485,18 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get tourProphetsCompanionsBody =>
       'قصص الأنبياء وأنسابهم، وسير الصحابة رضي الله عنهم من «سير أعلام النبلاء».';
+
+  @override
+  String get wnSahabaTitle => 'سير الصحابة';
+
+  @override
+  String get wnSahabaBody =>
+      'تراجم ٣١٣ صحابيًّا وصحابية من «سير أعلام النبلاء» للذهبي — من «المزيد».';
+
+  @override
+  String get wnAnbiyaNasabTitle => 'أنساب الأنبياء';
+
+  @override
+  String get wnAnbiyaNasabBody =>
+      'شجرة نسب الأنبياء عليهم السلام من آدم، بنصّ «البداية والنهاية» — من «المزيد».';
 }

@@ -9504,6 +9504,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The prophets\' stories and lineages, and the lives of the Companions from «Siyar A\'lam al-Nubala».'**
   String get tourProphetsCompanionsBody;
+
+  /// No description provided for @wnSahabaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lives of the Companions'**
+  String get wnSahabaTitle;
+
+  /// No description provided for @wnSahabaBody.
+  ///
+  /// In en, this message translates to:
+  /// **'313 Companions from al-Dhahabi\'s «Siyar A\'lam al-Nubala» — from More.'**
+  String get wnSahabaBody;
+
+  /// No description provided for @wnAnbiyaNasabTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lineages of the Prophets'**
+  String get wnAnbiyaNasabTitle;
+
+  /// No description provided for @wnAnbiyaNasabBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The prophets\' family tree from Adam, quoted from «al-Bidaya wa al-Nihaya» — from More.'**
+  String get wnAnbiyaNasabBody;
 }
 
 class _AppLocalizationsDelegate
