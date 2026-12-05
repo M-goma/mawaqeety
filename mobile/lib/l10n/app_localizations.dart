@@ -9528,6 +9528,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The prophets\' family tree from Adam, quoted from «al-Bidaya wa al-Nihaya» — from More.'**
   String get wnAnbiyaNasabBody;
+
+  /// No description provided for @afterPrayerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'After-prayer adhkar'**
+  String get afterPrayerTitle;
+
+  /// No description provided for @afterPrayerSub.
+  ///
+  /// In en, this message translates to:
+  /// **'The adhkar after the salam of each prayer, from Hisn al-Muslim'**
+  String get afterPrayerSub;
+
+  /// No description provided for @afterPrayerProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'After {prayer} — {done} of {total} done'**
+  String afterPrayerProgress(Object done, Object prayer, Object total);
+
+  /// No description provided for @afterPrayerDone.
+  ///
+  /// In en, this message translates to:
+  /// **'May Allah accept — you completed the adhkar after {prayer}'**
+  String afterPrayerDone(Object prayer);
 }
 
 class _AppLocalizationsDelegate

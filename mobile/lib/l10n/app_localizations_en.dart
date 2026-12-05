@@ -5569,4 +5569,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wnAnbiyaNasabBody =>
       'The prophets\' family tree from Adam, quoted from «al-Bidaya wa al-Nihaya» — from More.';
+
+  @override
+  String get afterPrayerTitle => 'After-prayer adhkar';
+
+  @override
+  String get afterPrayerSub =>
+      'The adhkar after the salam of each prayer, from Hisn al-Muslim';
+
+  @override
+  String afterPrayerProgress(Object done, Object prayer, Object total) {
+    return 'After $prayer — $done of $total done';
+  }
+
+  @override
+  String afterPrayerDone(Object prayer) {
+    return 'May Allah accept — you completed the adhkar after $prayer';
+  }
 }

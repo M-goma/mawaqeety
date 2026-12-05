@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../core/arabic.dart';
+import '../core/prayer_calculator.dart';
 import '../data/hisn.dart';
 import '../main.dart';
 import 'adhkar_page.dart';
@@ -359,4 +360,117 @@ class _HisnCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// «أذكار بعد الصلاة»: the chapter «الأذكار بعد السلام من الصلاة» of Hisn al-Muslim, for the prayer picked above (the
+/// prayer just prayed, by default). Two adhkar of the chapter name their prayers in Hisn al-Muslim's own words:
+/// no. 72 «عَشْرَ مَرّاتٍ بَعْدَ صَلاةِ الْمَغْرِبِ وَالصُّبْحِ» and no. 73 «بَعْدَ السّلامِ مِنْ صَلاَةِ الفَجْرِ»; the others are
+/// for every prayer.
+class AfterPrayerAdhkarPage extends StatefulWidget {
+  const AfterPrayerAdhkarPage({super.key});
+
+  /// The chapter's number in hisn.json.
+  static const chapter = 25;
+
+  /// Adhkar of the chapter said after some prayers only (Hisn numbers → prayers).
+  static const onlyAfter = <int, Set<Prayer>>{
+    72: {Prayer.fajr, Prayer.maghrib},
+    73: {Prayer.fajr},
+  };
+
+  static const prayers = [Prayer.fajr, Prayer.dhuhr, Prayer.asr, Prayer.maghrib, Prayer.isha];
+
+  /// The adhkar to say after [p], in the book's order.
+  static List<HisnDhikr> itemsFor(HisnChapter c, Prayer p) =>
+      [for (final d in c.items) if (onlyAfter[d.number]?.contains(p) ?? true) d];
+
+  @override
+  State<AfterPrayerAdhkarPage> createState() => _AfterPrayerAdhkarPageState();
+}
+
+class _AfterPrayerAdhkarPageState extends State<AfterPrayerAdhkarPage> {
+  late Prayer _prayer = _lastPrayer();
+  final _left = <(Prayer, HisnDhikr), int>{};
+  late final Future<void> _loading = Hisn.load();
+
+  /// The latest prayer whose time has come today (before Fajr: the Isha of the night).
+  static Prayer _lastPrayer() {
+    try {
+      final t = app.day(app.today);
+      final now = DateTime.now().toUtc();
+      var last = Prayer.isha;
+      for (final p in AfterPrayerAdhkarPage.prayers) {
+        if (!now.isBefore(t[p])) last = p;
+      }
+      return last;
+    } catch (_) {
+      return Prayer.fajr;
+    }
+  }
+
+  void _tap(HisnDhikr d) {
+    final k = (_prayer, d);
+    final n = _left[k] ?? d.count;
+    if (n == 0) return;
+    setState(() => _left[k] = n - 1);
+    HapticFeedback.selectionClick();
+    if (n - 1 == 0) HapticFeedback.mediumImpact();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(
+          title: Text(tr.afterPrayerTitle),
+          actions: [
+            IconButton(
+              tooltip: tr.startOver,
+              icon: const Icon(Icons.restart_alt),
+              onPressed: () => setState(() => _left.removeWhere((k, _) => k.$1 == _prayer)),
+            ),
+          ],
+        ),
+        body: FutureBuilder<void>(
+          future: _loading,
+          builder: (context, snap) {
+            final c = Hisn.chapters.where((c) => c.number == AfterPrayerAdhkarPage.chapter).firstOrNull;
+            if (c == null) return const Center(child: CircularProgressIndicator());
+            final items = AfterPrayerAdhkarPage.itemsFor(c, _prayer);
+            final hint = Theme.of(context).hintColor;
+            final finished = items.where((d) => (_left[(_prayer, d)] ?? d.count) == 0).length;
+            return ArabicContent(
+              note: true,
+              translated: items.any((d) => d.english != null),
+              child: ListView(padding: const EdgeInsets.only(top: 6, bottom: 16), children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 4, 12, 6),
+                  child: Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 6, children: [
+                    for (final p in AfterPrayerAdhkarPage.prayers)
+                      ChoiceChip(
+                        label: Text(p.label),
+                        selected: _prayer == p,
+                        onSelected: (_) => setState(() => _prayer = p),
+                      ),
+                  ]),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 2, 20, 6),
+                  child: Text(tr.afterPrayerProgress(Arabic.digits(finished), _prayer.label, Arabic.digits(items.length)) /* (done, prayer, total) */,
+                      textAlign: TextAlign.center, style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)),
+                ),
+                for (final d in items) _HisnCard(dhikr: d, left: _left[(_prayer, d)] ?? d.count, onTap: () => _tap(d)),
+                if (finished == items.length)
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(tr.afterPrayerDone(_prayer.label),
+                        textAlign: TextAlign.center, style: TextStyle(fontSize: 17, color: AppColors.emerald, fontWeight: FontWeight.w700)),
+                  ),
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Text(tr.fromBookTap(Hisn.bookSource), textAlign: TextAlign.center, style: TextStyle(fontSize: 11.5, color: hint)),
+                ),
+              ]),
+            );
+          },
+        ),
+      );
 }

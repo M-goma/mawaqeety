@@ -6,6 +6,7 @@ import '../core/prayer_calculator.dart';
 import '../data/adhkar.dart';
 import '../main.dart';
 import 'share_card.dart';
+import 'hisn_page.dart';
 import 'theme.dart';
 import '../l10n/l10n.dart';
 
@@ -80,6 +81,17 @@ class _AdhkarPageState extends State<AdhkarPage> {
             ],
             selected: {_morning},
             onSelectionChanged: (v) => setState(() => _morning = v.first),
+          ),
+        ),
+        Card3D(
+          margin: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+          child: ListTile(
+            dense: true,
+            leading: const Text('🕌', style: TextStyle(fontSize: 22)),
+            title: Text(tr.afterPrayerTitle, style: const TextStyle(fontWeight: FontWeight.w700)),
+            subtitle: Text(tr.afterPrayerSub),
+            trailing: ChevronIcon(Icons.chevron_left),
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AfterPrayerAdhkarPage())),
           ),
         ),
         Padding(

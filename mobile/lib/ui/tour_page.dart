@@ -103,6 +103,7 @@ class TourPage extends StatefulWidget {
     TourSlide('🤲', const ['📿', '🛡️', '🌅'], () => tr.tourAdhkarTitle, () => tr.tourAdhkarBody, const [
       TourChip('🌅', 'tab_adhkar'),
       TourChip('🤲', 'hisn'),
+      TourChip('🕌', 'after_prayer'),
       TourChip('📿', 'tasbeeh'),
       TourChip('🛡️', 'ruqyah'),
     ]),

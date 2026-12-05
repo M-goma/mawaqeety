@@ -1690,6 +1690,46 @@
    ]
   },
   {
+   "id": "after_prayer",
+   "group": "worship",
+   "title": "أذكار بعد الصلاة",
+   "title_en": "After-prayer Adhkar",
+   "short": "بعد الصلاة",
+   "short_en": "After prayer",
+   "where": "الأذكار › أذكار بعد الصلاة",
+   "where_en": "Adhkar › After-prayer adhkar",
+   "steps": [
+    "في تبويب «الأذكار» اضغط «أذكار بعد الصلاة».",
+    "تُختار الصلاة التي صليتها الآن تلقائيًا، ويمكنك اختيار غيرها: الفجر أو الظهر أو العصر أو المغرب أو العشاء.",
+    "اضغط كل ذكر لتعدّ تكراره حتى يكتمل؛ وما يخص الفجر والمغرب يظهر بعدهما فقط.",
+    "الأذكار من «حصن المسلم» بتخريجها."
+   ],
+   "steps_en": [
+    "In the «Adhkar» tab tap «After-prayer adhkar».",
+    "The prayer you have just prayed is chosen for you; you can pick another: Fajr, Dhuhr, Asr, Maghrib or Isha.",
+    "Tap each dhikr to count it until it is complete; what is for Fajr and Maghrib shows after them only.",
+    "The adhkar are from «Hisn al-Muslim», with their sources."
+   ],
+   "keywords": [
+    "أذكار بعد الصلاة",
+    "اذكار الصلاة",
+    "أذكار بعد السلام",
+    "الذكر بعد الصلاة",
+    "اذكار بعد الفجر",
+    "اذكار بعد المغرب",
+    "التسبيح بعد الصلاة"
+   ],
+   "keywords_en": [
+    "after prayer adhkar",
+    "dhikr after salah",
+    "post prayer"
+   ],
+   "route": "after_prayer",
+   "covers": [
+    "shortcut:after_prayer"
+   ]
+  },
+  {
    "id": "tasbeeh",
    "group": "worship",
    "img": "tasbeeh",

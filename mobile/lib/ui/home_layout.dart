@@ -68,6 +68,7 @@ List<HomeShortcut> get homeShortcuts => <HomeShortcut>[
   HomeShortcut('companions', '🌟', tr.companionsTitle, () => const CompanionsPage()),
   HomeShortcut('hadith', '📜', tr.hadithTitle, () => const HadithPage()),
   HomeShortcut('hisn', '🤲', tr.hisnTitle, () => const HisnPage()),
+  HomeShortcut('after_prayer', '🕌', tr.afterPrayerTitle, () => const AfterPrayerAdhkarPage()),
   HomeShortcut('tasbeeh', '📿', tr.tasbeehTitle, () => const TasbeehPage()),
   HomeShortcut('qibla', '🧭', tr.qiblaTitle, () => const QiblaPage()),
   HomeShortcut('planner', '🗒️', tr.plannerTitle, () => const PlannerPage()),

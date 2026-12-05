@@ -3150,5 +3150,9 @@
   "wnSahabaTitle": "Lives of the Companions",
   "wnSahabaBody": "311 Companions from al-Dhahabi's «Siyar A'lam al-Nubala» — from More.",
   "wnAnbiyaNasabTitle": "Lineages of the Prophets",
-  "wnAnbiyaNasabBody": "The prophets' family tree from Adam, quoted from «al-Bidaya wa al-Nihaya» — from More."
+  "wnAnbiyaNasabBody": "The prophets' family tree from Adam, quoted from «al-Bidaya wa al-Nihaya» — from More.",
+  "afterPrayerTitle": "After-prayer adhkar",
+  "afterPrayerSub": "The adhkar after the salam of each prayer, from Hisn al-Muslim",
+  "afterPrayerProgress": "After {prayer} — {done} of {total} done",
+  "afterPrayerDone": "May Allah accept — you completed the adhkar after {prayer}"
 }

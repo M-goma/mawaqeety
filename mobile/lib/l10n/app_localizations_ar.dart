@@ -5499,4 +5499,20 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get wnAnbiyaNasabBody =>
       'شجرة نسب الأنبياء عليهم السلام من آدم، بنصّ «البداية والنهاية» — من «المزيد».';
+
+  @override
+  String get afterPrayerTitle => 'أذكار بعد الصلاة';
+
+  @override
+  String get afterPrayerSub => 'الأذكار بعد السلام من كل صلاة، من حصن المسلم';
+
+  @override
+  String afterPrayerProgress(Object done, Object prayer, Object total) {
+    return 'بعد صلاة $prayer — أتممت $done من $total';
+  }
+
+  @override
+  String afterPrayerDone(Object prayer) {
+    return 'تقبّل الله — أتممت أذكار ما بعد صلاة $prayer';
+  }
 }
