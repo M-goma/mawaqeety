@@ -9552,6 +9552,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'May Allah accept — you completed the adhkar after {prayer}'**
   String afterPrayerDone(Object prayer);
+
+  /// No description provided for @wnAfterPrayerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'After-prayer adhkar'**
+  String get wnAfterPrayerTitle;
+
+  /// No description provided for @wnAfterPrayerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The adhkar after the salam of each prayer, from «Hisn al-Muslim», with counters — from the «Adhkar» tab.'**
+  String get wnAfterPrayerBody;
 }
 
 class _AppLocalizationsDelegate

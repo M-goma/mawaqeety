@@ -5586,4 +5586,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String afterPrayerDone(Object prayer) {
     return 'May Allah accept — you completed the adhkar after $prayer';
   }
+
+  @override
+  String get wnAfterPrayerTitle => 'After-prayer adhkar';
+
+  @override
+  String get wnAfterPrayerBody =>
+      'The adhkar after the salam of each prayer, from «Hisn al-Muslim», with counters — from the «Adhkar» tab.';
 }

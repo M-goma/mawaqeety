@@ -1604,5 +1604,7 @@
   "afterPrayerTitle": "أذكار بعد الصلاة",
   "afterPrayerSub": "الأذكار بعد السلام من كل صلاة، من حصن المسلم",
   "afterPrayerProgress": "بعد صلاة {prayer} — أتممت {done} من {total}",
-  "afterPrayerDone": "تقبّل الله — أتممت أذكار ما بعد صلاة {prayer}"
+  "afterPrayerDone": "تقبّل الله — أتممت أذكار ما بعد صلاة {prayer}",
+  "wnAfterPrayerTitle": "أذكار بعد الصلاة",
+  "wnAfterPrayerBody": "أذكار ما بعد السلام لكل صلاة من «حصن المسلم»، بعدّاد — من تبويب «الأذكار»."
 }

@@ -3154,5 +3154,7 @@
   "afterPrayerTitle": "After-prayer adhkar",
   "afterPrayerSub": "The adhkar after the salam of each prayer, from Hisn al-Muslim",
   "afterPrayerProgress": "After {prayer} — {done} of {total} done",
-  "afterPrayerDone": "May Allah accept — you completed the adhkar after {prayer}"
+  "afterPrayerDone": "May Allah accept — you completed the adhkar after {prayer}",
+  "wnAfterPrayerTitle": "After-prayer adhkar",
+  "wnAfterPrayerBody": "The adhkar after the salam of each prayer, from «Hisn al-Muslim», with counters — from the «Adhkar» tab."
 }

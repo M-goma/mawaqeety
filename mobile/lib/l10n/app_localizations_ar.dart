@@ -5515,4 +5515,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String afterPrayerDone(Object prayer) {
     return 'تقبّل الله — أتممت أذكار ما بعد صلاة $prayer';
   }
+
+  @override
+  String get wnAfterPrayerTitle => 'أذكار بعد الصلاة';
+
+  @override
+  String get wnAfterPrayerBody =>
+      'أذكار ما بعد السلام لكل صلاة من «حصن المسلم»، بعدّاد — من تبويب «الأذكار».';
 }

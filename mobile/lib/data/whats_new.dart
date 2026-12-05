@@ -13,9 +13,10 @@ class WhatsNewItem {
 /// release's version. The sheet opens by itself only for users whose last launch was on a version below [release],
 /// so a release that leaves this list alone does not show the same list again.
 class WhatsNew {
-  static const release = '1.35.0';
+  static const release = '1.36.0';
 
   static final items = <WhatsNewItem>[
+    WhatsNewItem('🕌', () => tr.wnAfterPrayerTitle, () => tr.wnAfterPrayerBody),
     WhatsNewItem('👥', () => tr.wnSahabaTitle, () => tr.wnSahabaBody),
     WhatsNewItem('🌿', () => tr.wnAnbiyaNasabTitle, () => tr.wnAnbiyaNasabBody),
     WhatsNewItem('🎨', () => tr.wnTajweedMushafTitle, () => tr.wnTajweedMushafBody),
@@ -29,6 +30,5 @@ class WhatsNew {
     WhatsNewItem('📘', () => tr.wnTranslationsTitle, () => tr.wnTranslationsBody),
     WhatsNewItem('🎙️', () => tr.wnScholarsTitle, () => tr.wnScholarsBody),
     WhatsNewItem('📚', () => tr.wnShaarawiTitle, () => tr.wnShaarawiBody),
-    WhatsNewItem('🔊', () => tr.wnVoiceTitle, () => tr.wnVoiceBody),
   ];
 }
