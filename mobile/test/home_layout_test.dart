@@ -21,4 +21,11 @@ void main() {
     expect(r.homeSections, ['ask', 'prayer', 'planner']);
     expect(r.homeShortcuts, ['planner', 'seerah']);
   });
+
+  test('choosing a Home shortcut adds it, choosing again removes it', () {
+    expect(toggleShortcut([], 'prophets', true), ['prophets']);
+    expect(toggleShortcut(['qibla'], 'seerah', true), ['qibla', 'seerah']);
+    expect(toggleShortcut(['qibla', 'seerah'], 'qibla', false), ['seerah']);
+    expect(toggleShortcut(['qibla'], 'qibla', true), ['qibla']); // no doubles
+  });
 }

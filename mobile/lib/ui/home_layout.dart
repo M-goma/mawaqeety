@@ -99,6 +99,11 @@ List<HomeShortcut> get homeShortcuts => <HomeShortcut>[
   HomeShortcut('adhan_guide', '🔋', tr.batteryTitle, () => const BatteryGuidePage()),
 ];
 
+/// [ids] with [id] added at the end ([on]) or removed. (Written out: `on ? [...a, id] : [...a]..remove(id)` would
+/// cascade `remove` over both branches and undo every addition.)
+List<String> toggleShortcut(List<String> ids, String id, bool on) =>
+    on ? [...ids.where((x) => x != id), id] : [for (final x in ids) if (x != id) x];
+
 HomeShortcut? shortcutById(String id) {
   for (final s in homeShortcuts) {
     if (s.id == id) return s;
@@ -203,7 +208,7 @@ class HomeCustomizePage extends StatelessWidget {
                             SnackBar(content: Text(tr.shortcutsMax)));
                         return;
                       }
-                      save((x) => x.homeShortcuts = on ? [...x.homeShortcuts, sc.id] : [...x.homeShortcuts]..remove(sc.id));
+                      save((x) => x.homeShortcuts = toggleShortcut(x.homeShortcuts, sc.id, on));
                     },
                   ),
               ]),
