@@ -380,9 +380,61 @@ class AfterPrayerAdhkarPage extends StatefulWidget {
 
   static const prayers = [Prayer.fajr, Prayer.dhuhr, Prayer.asr, Prayer.maghrib, Prayer.isha];
 
-  /// The adhkar to say after [p], in the book's order.
+  /// The adhkar to say after [p], in the book's order, each said on its own (see [split]).
   static List<HisnDhikr> itemsFor(HisnChapter c, Prayer p) =>
-      [for (final d in c.items) if (onlyAfter[d.number]?.contains(p) ?? true) d];
+      [for (final d in c.items) if (onlyAfter[d.number]?.contains(p) ?? true) ...split(d)];
+
+  /// Hisn al-Muslim writes some adhkar of this chapter together with their counts inside the text: «أستغفر الله
+  /// (ثلاثاً) اللهم أنت السلام…», «لا إله إلا الله… قدير [ثلاثاً]، اللهم لا مانع…», «سبحان الله، والحمد لله، والله أكبر
+  /// (ثلاثاً وثلاثين) لا إله إلا الله…», and the three surahs in one item. Each is cut out of the book's own text at
+  /// those markers (no word is added or changed) and counted on its own; the first keeps the dhikr's number, the
+  /// last its virtue.
+  static List<HisnDhikr> split(HisnDhikr d) {
+    HisnDhikr piece(String text, int count, {bool first = false, bool last = false, List<HisnPart> parts = const []}) =>
+        HisnDhikr(d.chapter, first ? d.number : null, text.trim(), count, last ? d.virtue : '', d.takhrij, d.grade, parts,
+            first ? d.refs : const []);
+    (String, String)? cut(String marker) {
+      final i = d.text.indexOf(marker);
+      if (i < 0) return null;
+      return (d.text.substring(0, i), d.text.substring(i + marker.length).replaceFirst(RegExp(r'^[\s،,]+'), ''));
+    }
+
+    switch (d.number) {
+      case 66:
+        if (cut('(ثَلاَثَاً)') case (final a, final b)) return [piece(a, 3, first: true), piece(b, 1, last: true)];
+      case 67:
+        if (cut('[ثلاثاً]') case (final a, final b)) return [piece(a, 3, first: true), piece(b, 1, last: true)];
+      case 69:
+        if (cut('(ثلاثاً وثلاثين)') case (final a, final b)) {
+          final three = a.split('،').map((x) => x.trim()).where((x) => x.isNotEmpty).toList();
+          if (three.length == 3) {
+            return [
+              piece(three[0], 33, first: true),
+              piece(three[1], 33),
+              piece(three[2], 33),
+              piece(b, 1, last: true),
+            ];
+          }
+        }
+      case 70:
+        // «بسم الله الرحمن الرحيم» + a surah, three times; the closing «بعد كل صلاة» is the chapter's subject.
+        final surahs = [for (var i = 0; i < d.parts.length; i++) if (d.parts[i].quran != null) i];
+        if (surahs.length == 3) {
+          return [
+            for (final (k, i) in surahs.indexed)
+              piece(d.parts.sublist(i > 0 && d.parts[i - 1].quran == null ? i - 1 : i, i + 1).map((p) => p.text).join(), 1,
+                  first: k == 0,
+                  last: k == 2,
+                  parts: [
+                    if (i > 0 && d.parts[i - 1].quran == null)
+                      HisnPart(d.parts[i - 1].text.replaceFirst(RegExp(r'^[\s،,]+'), ''), null, false),
+                    d.parts[i],
+                  ]),
+          ];
+        }
+    }
+    return [d];
+  }
 
   @override
   State<AfterPrayerAdhkarPage> createState() => _AfterPrayerAdhkarPageState();
