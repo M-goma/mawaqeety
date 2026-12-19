@@ -5709,4 +5709,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fastingRemindersSettings => 'تنبيهات السحور والإفطار';
+
+  @override
+  String get wnAdhanScreenTitle => 'شاشة كاملة وقت الأذان';
+
+  @override
+  String get wnAdhanScreenBody =>
+      'تظهر حتى والهاتف مقفول: الصلاة ودعاء ما بعد الأذان وزرّا «إيقاف» و«صلّيت». من الإعدادات › الأذان.';
+
+  @override
+  String get wnFastingTitle => 'مواقيت الصيام';
+
+  @override
+  String get wnFastingBody =>
+      'في أيام الصيام: نهاية السحور والإفطار ومدة الصيام وعدّ تنازلي، مع تنبيه للسحور وللإفطار بدعائه.';
+
+  @override
+  String get wnDhikrRemindTitle => 'التذكير بالذكر';
+
+  @override
+  String get wnDhikrRemindBody =>
+      'تذكير بالصلاة على النبي ﷺ كل مدة تختارها، وأذكار من حصن المسلم بالتناوب. من المزيد.';
 }

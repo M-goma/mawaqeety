@@ -5784,4 +5784,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fastingRemindersSettings => 'Suhoor and iftar reminders';
+
+  @override
+  String get wnAdhanScreenTitle => 'Full screen at adhan time';
+
+  @override
+  String get wnAdhanScreenBody =>
+      'Shows even when the phone is locked: the prayer, the dua after the adhan, and Stop / «I prayed». In Settings › Adhan.';
+
+  @override
+  String get wnFastingTitle => 'Fasting times';
+
+  @override
+  String get wnFastingBody =>
+      'On fasting days: end of suhoor, iftar, the length of the fast and a countdown, with suhoor and iftar reminders.';
+
+  @override
+  String get wnDhikrRemindTitle => 'Dhikr reminders';
+
+  @override
+  String get wnDhikrRemindBody =>
+      'A reminder to send salawat on the Prophet ﷺ as often as you choose, and adhkar from Hisn al-Muslim in turn. In More.';
 }

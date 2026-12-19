@@ -9891,6 +9891,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Suhoor and iftar reminders'**
   String get fastingRemindersSettings;
+
+  /// No description provided for @wnAdhanScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Full screen at adhan time'**
+  String get wnAdhanScreenTitle;
+
+  /// No description provided for @wnAdhanScreenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows even when the phone is locked: the prayer, the dua after the adhan, and Stop / «I prayed». In Settings › Adhan.'**
+  String get wnAdhanScreenBody;
+
+  /// No description provided for @wnFastingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting times'**
+  String get wnFastingTitle;
+
+  /// No description provided for @wnFastingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On fasting days: end of suhoor, iftar, the length of the fast and a countdown, with suhoor and iftar reminders.'**
+  String get wnFastingBody;
+
+  /// No description provided for @wnDhikrRemindTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhikr reminders'**
+  String get wnDhikrRemindTitle;
+
+  /// No description provided for @wnDhikrRemindBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder to send salawat on the Prophet ﷺ as often as you choose, and adhkar from Hisn al-Muslim in turn. In More.'**
+  String get wnDhikrRemindBody;
 }
 
 class _AppLocalizationsDelegate
