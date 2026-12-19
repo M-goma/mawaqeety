@@ -41,6 +41,21 @@ class MainActivity : AudioServiceActivity() {
                     result.success(null)
                 }
                 "stop" -> { startService(Intent(applicationContext, AdhanService::class.java).setAction(AdhanService.STOP)); result.success(null) }
+                // The full adhan screen (AdhanScreen.kt): Android 14+ lets the user allow it per app.
+                "canFullScreen" -> result.success(AdhanScreen.allowed(applicationContext))
+                "requestFullScreen" -> {
+                    if (Build.VERSION.SDK_INT >= 34) {
+                        try {
+                            startActivity(Intent(android.provider.Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,
+                                android.net.Uri.parse("package:$packageName")))
+                        } catch (e: Exception) {
+                            startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                android.net.Uri.parse("package:$packageName")))
+                        }
+                    }
+                    result.success(null)
+                }
+                "takePrayed" -> result.success(AdhanScreen.takePrayed(applicationContext))
                 // Battery & permissions guide (الأذان لا يعمل؟).
                 "batteryUnrestricted" -> {
                     if (Build.VERSION.SDK_INT >= 23) {

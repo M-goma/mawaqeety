@@ -10,6 +10,7 @@ import 'atlas_page.dart';
 import 'battery_guide_page.dart';
 import 'calendar_page.dart';
 import 'companions_islam_page.dart';
+import 'dhikr_reminders_page.dart';
 import 'companions_page.dart';
 import 'fiqh_page.dart';
 import 'ghazawat_page.dart';
@@ -51,6 +52,7 @@ List<HomeSection> get homeSections => <HomeSection>[
   HomeSection('harvest', tr.secHarvest, Icons.donut_large),
   HomeSection('planner', tr.secPlanner, Icons.checklist),
   HomeSection('kahf', tr.secKahf, Icons.menu_book_outlined),
+  HomeSection('fasting', tr.fastingTimes, Icons.nights_stay_outlined),
   HomeSection('hadith', tr.secHadith, Icons.format_quote),
   HomeSection('shortcuts', tr.secShortcuts, Icons.apps),
   HomeSection('ask', tr.askSabeel, Icons.search),
@@ -98,6 +100,7 @@ List<HomeShortcut> get homeShortcuts => <HomeShortcut>[
   HomeShortcut('quiz', '🏆', tr.quizTitle, () => const QuizPage()),
   HomeShortcut('stats', '📊', tr.statsTitle, () => const StatsPage()),
   HomeShortcut('adhan_guide', '🔋', tr.batteryTitle, () => const BatteryGuidePage()),
+  HomeShortcut('dhikr_reminders', '💚', tr.dhikrRemindersTitle, () => const DhikrRemindersPage()),
 ];
 
 /// [ids] with [id] added at the end ([on]) or removed. (Written out: `on ? [...a, id] : [...a]..remove(id)` would

@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -9564,6 +9561,336 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The adhkar after the salam of each prayer, from «Hisn al-Muslim», with counters — from the «Adhkar» tab.'**
   String get wnAfterPrayerBody;
+
+  /// No description provided for @adhanFullScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Full screen at adhan time'**
+  String get adhanFullScreen;
+
+  /// No description provided for @adhanFullScreenSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows over the lock screen when the phone is locked, with Stop and «I prayed»; while you use the phone it stays a small banner'**
+  String get adhanFullScreenSub;
+
+  /// No description provided for @adhanFullScreenNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs «Full-screen notifications» allowed in the phone settings'**
+  String get adhanFullScreenNeeded;
+
+  /// No description provided for @duaAfterAdhan.
+  ///
+  /// In en, this message translates to:
+  /// **'The dua after the adhan'**
+  String get duaAfterAdhan;
+
+  /// No description provided for @duaAfterAdhanSrc.
+  ///
+  /// In en, this message translates to:
+  /// **'Hisn al-Muslim ({n})'**
+  String duaAfterAdhanSrc(Object n);
+
+  /// No description provided for @iPrayed.
+  ///
+  /// In en, this message translates to:
+  /// **'I prayed'**
+  String get iPrayed;
+
+  /// No description provided for @fastingTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Fasting times'**
+  String get fastingTimes;
+
+  /// No description provided for @fastManualReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Voluntary fast'**
+  String get fastManualReason;
+
+  /// No description provided for @fastMonday.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday fast'**
+  String get fastMonday;
+
+  /// No description provided for @fastThursday.
+  ///
+  /// In en, this message translates to:
+  /// **'Thursday fast'**
+  String get fastThursday;
+
+  /// No description provided for @fastNotToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today is not one of the usual fasting days'**
+  String get fastNotToday;
+
+  /// No description provided for @fastIamFasting.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m fasting today'**
+  String get fastIamFasting;
+
+  /// No description provided for @fastNotFasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Not fasting today'**
+  String get fastNotFasting;
+
+  /// No description provided for @fastSuhoorUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Suhoor until (Fajr adhan)'**
+  String get fastSuhoorUntil;
+
+  /// No description provided for @fastIftarAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Iftar (Maghrib adhan)'**
+  String get fastIftarAt;
+
+  /// No description provided for @fastLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Length of the fast'**
+  String get fastLength;
+
+  /// No description provided for @hoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{h} h {m} min'**
+  String hoursMinutes(Object h, Object m);
+
+  /// No description provided for @fastUntilFajr.
+  ///
+  /// In en, this message translates to:
+  /// **'Until the Fajr adhan (end of suhoor)'**
+  String get fastUntilFajr;
+
+  /// No description provided for @fastUntilIftar.
+  ///
+  /// In en, this message translates to:
+  /// **'Until iftar'**
+  String get fastUntilIftar;
+
+  /// No description provided for @fastAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'May Allah accept your fast'**
+  String get fastAccepted;
+
+  /// No description provided for @duaIftarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The iftar dua'**
+  String get duaIftarTitle;
+
+  /// No description provided for @hisnRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Hisn al-Muslim ({n})'**
+  String hisnRef(Object n);
+
+  /// No description provided for @suhoorReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Suhoor reminder {m} before Fajr'**
+  String suhoorReminder(Object m);
+
+  /// No description provided for @iftarReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Iftar reminder with the iftar dua'**
+  String get iftarReminder;
+
+  /// No description provided for @suhoorNotifTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'🌙 {m} to the Fajr adhan — time for suhoor'**
+  String suhoorNotifTitle(Object m);
+
+  /// No description provided for @suhoorNotifBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason} • Fajr {time}'**
+  String suhoorNotifBody(Object reason, Object time);
+
+  /// No description provided for @iftarNotifTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'🌅 It\'s time for iftar — may Allah accept your fast'**
+  String get iftarNotifTitle;
+
+  /// No description provided for @dhikrRemindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhikr reminders'**
+  String get dhikrRemindersTitle;
+
+  /// No description provided for @moreDhikrRemindersSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Salawat on the Prophet ﷺ and adhkar through the day'**
+  String get moreDhikrRemindersSub;
+
+  /// No description provided for @dhikrRemindersSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders of the salawat on the Prophet ﷺ and adhkar during the day'**
+  String get dhikrRemindersSettings;
+
+  /// No description provided for @salawatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Salawat on the Prophet ﷺ'**
+  String get salawatTitle;
+
+  /// No description provided for @remindEvery.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me every'**
+  String get remindEvery;
+
+  /// No description provided for @everyHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} h'**
+  String everyHours(Object n);
+
+  /// No description provided for @salawatFriday.
+  ///
+  /// In en, this message translates to:
+  /// **'On Friday: at least every 30 minutes'**
+  String get salawatFriday;
+
+  /// No description provided for @salawatFridaySub.
+  ///
+  /// In en, this message translates to:
+  /// **'To send more salawat on the Prophet ﷺ on Friday'**
+  String get salawatFridaySub;
+
+  /// No description provided for @dhikrOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Other adhkar from Hisn al-Muslim'**
+  String get dhikrOthers;
+
+  /// No description provided for @dhikrOthersSub.
+  ///
+  /// In en, this message translates to:
+  /// **'They come in turn, with the text as in Hisn al-Muslim'**
+  String get dhikrOthersSub;
+
+  /// No description provided for @dhikrWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder hours'**
+  String get dhikrWindow;
+
+  /// No description provided for @dhikrFromTo.
+  ///
+  /// In en, this message translates to:
+  /// **'From {from} to {to}'**
+  String dhikrFromTo(Object from, Object to);
+
+  /// No description provided for @dhikrSkipPrayer.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminder within 15 minutes of a prayer'**
+  String get dhikrSkipPrayer;
+
+  /// No description provided for @dhikrSound.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder sound'**
+  String get dhikrSound;
+
+  /// No description provided for @dhikrSoundVibrate.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrate'**
+  String get dhikrSoundVibrate;
+
+  /// No description provided for @dhikrSoundSoft.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft sound'**
+  String get dhikrSoundSoft;
+
+  /// No description provided for @dhikrSoundSilent.
+  ///
+  /// In en, this message translates to:
+  /// **'Silent'**
+  String get dhikrSoundSilent;
+
+  /// No description provided for @dhikrNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next reminders'**
+  String get dhikrNext;
+
+  /// No description provided for @dhikrNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No reminder is on — choose how often for the salawat or pick a dhikr'**
+  String get dhikrNone;
+
+  /// No description provided for @salawatNotifTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'💚 Send salawat on the Prophet ﷺ'**
+  String get salawatNotifTitle;
+
+  /// No description provided for @dhikrNotifTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'📿 {name}'**
+  String dhikrNotifTitle(Object name);
+
+  /// No description provided for @dhikr254.
+  ///
+  /// In en, this message translates to:
+  /// **'Subhan Allah wa bihamdih'**
+  String get dhikr254;
+
+  /// No description provided for @dhikr256.
+  ///
+  /// In en, this message translates to:
+  /// **'Two words light on the tongue'**
+  String get dhikr256;
+
+  /// No description provided for @dhikr260.
+  ///
+  /// In en, this message translates to:
+  /// **'La hawla wa la quwwata illa billah'**
+  String get dhikr260;
+
+  /// No description provided for @dhikr253.
+  ///
+  /// In en, this message translates to:
+  /// **'Seeking forgiveness'**
+  String get dhikr253;
+
+  /// No description provided for @dhikr255.
+  ///
+  /// In en, this message translates to:
+  /// **'Tahlil ten times'**
+  String get dhikr255;
+
+  /// No description provided for @dhikr257.
+  ///
+  /// In en, this message translates to:
+  /// **'Subhan Allah wal-hamdu lillah'**
+  String get dhikr257;
+
+  /// No description provided for @fastingRemindersSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Suhoor and iftar reminders'**
+  String get fastingRemindersSettings;
 }
 
 class _AppLocalizationsDelegate

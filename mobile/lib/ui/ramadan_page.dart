@@ -4,6 +4,7 @@ import '../core/arabic.dart';
 import '../main.dart';
 import '../services/app_state.dart';
 import 'format.dart';
+import 'fasting_card.dart';
 import 'theme.dart';
 import '../l10n/l10n.dart';
 
@@ -83,6 +84,7 @@ class RamadanPage extends StatelessWidget {
         return Scaffold(
           appBar: _Bar(tr.ramadan),
           body: ListView(padding: const EdgeInsets.only(bottom: 24), children: [
+            const FastingCard(always: true),
             Container(
               margin: const EdgeInsets.fromLTRB(16, 8, 16, 6),
               padding: const EdgeInsets.all(18),

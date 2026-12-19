@@ -5593,4 +5593,195 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wnAfterPrayerBody =>
       'The adhkar after the salam of each prayer, from «Hisn al-Muslim», with counters — from the «Adhkar» tab.';
+
+  @override
+  String get adhanFullScreen => 'Full screen at adhan time';
+
+  @override
+  String get adhanFullScreenSub =>
+      'Shows over the lock screen when the phone is locked, with Stop and «I prayed»; while you use the phone it stays a small banner';
+
+  @override
+  String get adhanFullScreenNeeded =>
+      'Needs «Full-screen notifications» allowed in the phone settings';
+
+  @override
+  String get duaAfterAdhan => 'The dua after the adhan';
+
+  @override
+  String duaAfterAdhanSrc(Object n) {
+    return 'Hisn al-Muslim ($n)';
+  }
+
+  @override
+  String get iPrayed => 'I prayed';
+
+  @override
+  String get fastingTimes => 'Fasting times';
+
+  @override
+  String get fastManualReason => 'Voluntary fast';
+
+  @override
+  String get fastMonday => 'Monday fast';
+
+  @override
+  String get fastThursday => 'Thursday fast';
+
+  @override
+  String get fastNotToday => 'Today is not one of the usual fasting days';
+
+  @override
+  String get fastIamFasting => 'I\'m fasting today';
+
+  @override
+  String get fastNotFasting => 'Not fasting today';
+
+  @override
+  String get fastSuhoorUntil => 'Suhoor until (Fajr adhan)';
+
+  @override
+  String get fastIftarAt => 'Iftar (Maghrib adhan)';
+
+  @override
+  String get fastLength => 'Length of the fast';
+
+  @override
+  String hoursMinutes(Object h, Object m) {
+    return '$h h $m min';
+  }
+
+  @override
+  String get fastUntilFajr => 'Until the Fajr adhan (end of suhoor)';
+
+  @override
+  String get fastUntilIftar => 'Until iftar';
+
+  @override
+  String get fastAccepted => 'May Allah accept your fast';
+
+  @override
+  String get duaIftarTitle => 'The iftar dua';
+
+  @override
+  String hisnRef(Object n) {
+    return 'Hisn al-Muslim ($n)';
+  }
+
+  @override
+  String suhoorReminder(Object m) {
+    return 'Suhoor reminder $m before Fajr';
+  }
+
+  @override
+  String get iftarReminder => 'Iftar reminder with the iftar dua';
+
+  @override
+  String suhoorNotifTitle(Object m) {
+    return '🌙 $m to the Fajr adhan — time for suhoor';
+  }
+
+  @override
+  String suhoorNotifBody(Object reason, Object time) {
+    return '$reason • Fajr $time';
+  }
+
+  @override
+  String get iftarNotifTitle =>
+      '🌅 It\'s time for iftar — may Allah accept your fast';
+
+  @override
+  String get dhikrRemindersTitle => 'Dhikr reminders';
+
+  @override
+  String get moreDhikrRemindersSub =>
+      'Salawat on the Prophet ﷺ and adhkar through the day';
+
+  @override
+  String get dhikrRemindersSettings =>
+      'Reminders of the salawat on the Prophet ﷺ and adhkar during the day';
+
+  @override
+  String get salawatTitle => 'Salawat on the Prophet ﷺ';
+
+  @override
+  String get remindEvery => 'Remind me every';
+
+  @override
+  String everyHours(Object n) {
+    return '$n h';
+  }
+
+  @override
+  String get salawatFriday => 'On Friday: at least every 30 minutes';
+
+  @override
+  String get salawatFridaySub =>
+      'To send more salawat on the Prophet ﷺ on Friday';
+
+  @override
+  String get dhikrOthers => 'Other adhkar from Hisn al-Muslim';
+
+  @override
+  String get dhikrOthersSub =>
+      'They come in turn, with the text as in Hisn al-Muslim';
+
+  @override
+  String get dhikrWindow => 'Reminder hours';
+
+  @override
+  String dhikrFromTo(Object from, Object to) {
+    return 'From $from to $to';
+  }
+
+  @override
+  String get dhikrSkipPrayer => 'No reminder within 15 minutes of a prayer';
+
+  @override
+  String get dhikrSound => 'Reminder sound';
+
+  @override
+  String get dhikrSoundVibrate => 'Vibrate';
+
+  @override
+  String get dhikrSoundSoft => 'Soft sound';
+
+  @override
+  String get dhikrSoundSilent => 'Silent';
+
+  @override
+  String get dhikrNext => 'Next reminders';
+
+  @override
+  String get dhikrNone =>
+      'No reminder is on — choose how often for the salawat or pick a dhikr';
+
+  @override
+  String get salawatNotifTitle => '💚 Send salawat on the Prophet ﷺ';
+
+  @override
+  String dhikrNotifTitle(Object name) {
+    return '📿 $name';
+  }
+
+  @override
+  String get dhikr254 => 'Subhan Allah wa bihamdih';
+
+  @override
+  String get dhikr256 => 'Two words light on the tongue';
+
+  @override
+  String get dhikr260 => 'La hawla wa la quwwata illa billah';
+
+  @override
+  String get dhikr253 => 'Seeking forgiveness';
+
+  @override
+  String get dhikr255 => 'Tahlil ten times';
+
+  @override
+  String get dhikr257 => 'Subhan Allah wal-hamdu lillah';
+
+  @override
+  String get fastingRemindersSettings => 'Suhoor and iftar reminders';
 }

@@ -10,6 +10,7 @@ import 'planner_page.dart';
 import 'prayer_page.dart';
 import 'radio_page.dart';
 import 'sabeel_page.dart';
+import 'fasting_card.dart';
 import 'theme.dart';
 import 'tile_grid.dart';
 import '../l10n/l10n.dart';
@@ -55,6 +56,7 @@ class HomePage extends StatelessWidget {
                 'harvest' => const TodayHarvest(),
                 'planner' => const PlannerHomeCard(),
                 'kahf' => const KahfCard(),
+                'fasting' => const FastingCard(),
                 'hadith' => const _HadithOfDay(),
                 'shortcuts' => const _Sections(),
                 'ask' => const _AskBar(),

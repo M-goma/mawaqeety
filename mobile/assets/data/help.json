@@ -1858,6 +1858,105 @@
    ]
   },
   {
+   "id": "fasting_times",
+   "group": "worship",
+   "title": "مواقيت الصيام والسحور والإفطار",
+   "title_en": "Fasting, Suhoor & Iftar Times",
+   "short": "مواقيت الصيام",
+   "short_en": "Fasting times",
+   "where": "المواقيت (في أيام الصيام) أو المزيد › رمضان",
+   "where_en": "Prayer Times (on fasting days) or More › Ramadan",
+   "steps": [
+    "في أيام الصيام (رمضان، عرفة، عاشوراء، الأيام البيض، والاثنين والخميس إن فعّلت تذكيرهما) تظهر بطاقة «مواقيت الصيام» في تبويب المواقيت.",
+    "تعرض نهاية السحور (أذان الفجر) ووقت الإفطار (أذان المغرب) ومدة الصيام وعدًّا تنازليًا.",
+    "صائم تطوعًا في يوم آخر؟ من المزيد › رمضان اضغط «أنا صائم اليوم».",
+    "فعّل تنبيه السحور واختر قبل الفجر بكم دقيقة، وتنبيه الإفطار ومعه دعاء الإفطار من حصن المسلم.",
+    "يمكنك إضافة البطاقة للرئيسية من «تخصيص الصفحة الرئيسية»."
+   ],
+   "steps_en": [
+    "On fasting days (Ramadan, Arafah, Ashura, the White Days, and Monday/Thursday if their reminder is on) a «Fasting times» card shows in the Prayer Times tab.",
+    "It shows the end of suhoor (the Fajr adhan), iftar time (the Maghrib adhan), the length of the fast and a countdown.",
+    "Fasting voluntarily on another day? In More › Ramadan tap «I'm fasting today».",
+    "Turn on the suhoor reminder and choose how many minutes before Fajr, and the iftar reminder with the iftar dua from Hisn al-Muslim.",
+    "You can add the card to Home from «Customize Home»."
+   ],
+   "keywords": [
+    "مواقيت الصيام",
+    "موعد السحور",
+    "موعد الافطار",
+    "الامساك",
+    "امتى الفطار",
+    "امتى السحور",
+    "تنبيه السحور",
+    "منبه السحور",
+    "دعاء الافطار",
+    "انا صايم",
+    "صيام تطوع",
+    "كام ساعة صيام"
+   ],
+   "keywords_en": [
+    "fasting times",
+    "suhoor",
+    "iftar",
+    "imsak",
+    "suhoor reminder",
+    "iftar dua",
+    "fasting today"
+   ],
+   "route": "tab:prayer",
+   "covers": [
+    "section:fasting"
+   ]
+  },
+  {
+   "id": "dhikr_reminders",
+   "group": "worship",
+   "title": "التذكير بالذكر والصلاة على النبي ﷺ",
+   "title_en": "Dhikr & Salawat Reminders",
+   "short": "التذكير بالذكر",
+   "short_en": "Dhikr reminders",
+   "where": "المزيد › التذكير بالذكر أو الإعدادات › التنبيهات",
+   "where_en": "More › Dhikr reminders or Settings › Notifications",
+   "steps": [
+    "افتح المزيد › «التذكير بالذكر».",
+    "اختر كل كم دقيقة يذكّرك بالصلاة على النبي ﷺ (١٥ أو ٣٠ دقيقة أو ساعة أو ساعتين)، ويوم الجمعة يكون كل ٣٠ دقيقة على الأقل إن أردت.",
+    "اختر أذكارًا أخرى من حصن المسلم لتأتيك بالتناوب، وكل كم تأتي.",
+    "حدّد وقت التذكير (من ساعة إلى ساعة)، وتخطّي وقت الصلاة، والصوت: اهتزاز أو صوت هادئ أو صامت.",
+    "ترى التذكيرات القادمة أسفل الصفحة."
+   ],
+   "steps_en": [
+    "Open More › «Dhikr reminders».",
+    "Choose how often to be reminded to send salawat on the Prophet ﷺ (15 or 30 minutes, 1 or 2 hours); on Friday at least every 30 minutes if you want.",
+    "Pick other adhkar from Hisn al-Muslim to come in turn, and how often.",
+    "Set the reminder hours (from–to), skipping prayer times, and the sound: vibrate, soft or silent.",
+    "The next reminders show at the bottom of the page."
+   ],
+   "keywords": [
+    "الصلاة على النبي",
+    "تذكير بالصلاة على النبي",
+    "صلي على النبي",
+    "ذكر مستمر",
+    "تذكير بالذكر",
+    "تذكير بالاستغفار",
+    "تذكير بالتسبيح",
+    "اذكار طول اليوم",
+    "منبه ذكر",
+    "الصلاه على النبي كل ساعه"
+   ],
+   "keywords_en": [
+    "salawat reminder",
+    "dhikr reminder",
+    "remind me to pray upon the prophet",
+    "istighfar reminder",
+    "tasbeeh reminder"
+   ],
+   "route": "dhikr_reminders",
+   "covers": [
+    "more:التذكير بالذكر",
+    "shortcut:dhikr_reminders"
+   ]
+  },
+  {
    "id": "white_days",
    "group": "worship",
    "title": "الأيام البيض",
@@ -2516,13 +2615,15 @@
     "فعّل «الأذان أو التنبيه الصوتي في وقت كل صلاة».",
     "اضغط «صوت الأذان» لتختار المؤذن (الافتراضي المنشاوي)، و«أذان الفجر» لأذان خاص بالفجر.",
     "اختر «الأذان حتى والهاتف صامت» إن أردت ذلك.",
-    "للإسكات: اقلب الهاتف على وجهه أو اضغط زر التشغيل (Power) إن فعّلتهما."
+    "للإسكات: اقلب الهاتف على وجهه أو اضغط زر التشغيل (Power) إن فعّلتهما.",
+    "«شاشة كاملة وقت الأذان» تُظهر شاشة فيها الصلاة ودعاء ما بعد الأذان وزرّي الإيقاف و«صلّيت» حتى والهاتف مقفول (أندرويد ١٤ فأحدث يطلب إذنك)."
    ],
    "steps_en": [
     "Turn on \"Adhan or voice alert at each prayer time\".",
     "Tap \"Adhan voice\" to choose the muezzin (Minshawi by default), and \"Fajr adhan\" for a separate Fajr adhan.",
     "Choose \"Adhan even when the phone is silent\" if you want that.",
-    "To silence it: turn the phone face down or press the power button, if you turned those on."
+    "To silence it: turn the phone face down or press the power button, if you turned those on.",
+    "\"Full screen at adhan time\" shows a screen with the prayer, the dua after the adhan and Stop / «I prayed» buttons even when the phone is locked (Android 14+ asks your permission)."
    ],
    "keywords": [
     "الاذان",
@@ -2533,7 +2634,10 @@
     "اذان الفجر",
     "المنشاوي",
     "اسكات الاذان",
-    "اوقف الاذان"
+    "اوقف الاذان",
+    "شاشة الاذان",
+    "شاشه كامله وقت الاذان",
+    "الاذان شاشة كاملة"
    ],
    "keywords_en": [
     "adhan",
@@ -2542,7 +2646,9 @@
     "change adhan",
     "muezzin",
     "fajr adhan",
-    "silence adhan"
+    "silence adhan",
+    "full screen adhan",
+    "adhan screen"
    ],
    "route": "settings:الأذان",
    "covers": [

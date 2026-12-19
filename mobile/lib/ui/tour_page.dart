@@ -139,6 +139,8 @@ class TourPage extends StatefulWidget {
       TourChip('📅', 'calendar'),
       TourChip('💰', 'zakat'),
       TourChip('🕋', 'hajj'),
+      TourChip('🍽️', 'fasting_times'),
+      TourChip('💚', 'dhikr_reminders'),
     ]),
     TourSlide('💬', const ['❓', '📚', '✨'], () => tr.tourSabeelTitle, () => tr.tourSabeelBody, [
       const TourChip('💬', 'sabeel'),

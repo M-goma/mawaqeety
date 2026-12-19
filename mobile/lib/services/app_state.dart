@@ -30,6 +30,7 @@ import 'quran_downloads.dart';
 import 'story_downloads.dart';
 import 'ghazwa_audio.dart';
 import 'ghazwa_downloads.dart';
+import '../data/occasions.dart';
 import 'tracker.dart';
 import 'radio.dart';
 import 'recitation.dart';
@@ -259,6 +260,33 @@ class AppState extends ChangeNotifier {
   /// The instant (UTC) of a minute of a local day, as used by the planner.
   DateTime utcAt(DateTime date, int minute) =>
       tz.TZDateTime(location, date.year, date.month, date.day).add(Duration(minutes: minute)).toUtc();
+
+  /// Why [day] is a fasting day, or null: the user's own «أنا صائم اليوم», Ramadan, Arafah, Ashura, Tasu'a, the
+  /// white days (13–15), and Mondays/Thursdays when their reminder is on. Never on the Eids or the days of tashreeq.
+  String? fastingReason(DateTime day) {
+    final h = hijriOf(day);
+    final m = h.hMonth, d = h.hDay;
+    if ((m == 10 && d == 1) || (m == 12 && d >= 10 && d <= 13)) return null;
+    if (settings.fastingToday == dayKey(day)) return tr.fastManualReason;
+    if (m == 9) return tr.ramadan;
+    for (final o in occasions) {
+      if (o.isFast && o.days == 1 && o.month == m && o.day == d) return o.name;
+    }
+    if (d >= 13 && d <= 15) return tr.whiteDays;
+    if (settings.monThuReminder && (day.weekday == DateTime.monday || day.weekday == DateTime.thursday)) {
+      return day.weekday == DateTime.monday ? tr.fastMonday : tr.fastThursday;
+    }
+    return null;
+  }
+
+  /// Prayers marked «صلّيت» on the full adhan screen (Android) go into the prayer tracker.
+  Future<void> syncPrayedFromAdhan() async {
+    for (final (at, p) in await notifications.takePrayed()) {
+      final l = local(at);
+      final day = DateTime(l.year, l.month, l.day);
+      if (tracker.day(day).prayers[p] == null) await tracker.setPrayer(day, p, PrayerLog.alone);
+    }
+  }
 
   Future<void> reschedule() async {
     await notifications.schedule(this);

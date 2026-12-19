@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform, TargetPlatform;
 import 'dart:convert';
 
 import 'package:file_picker/file_picker.dart';
@@ -13,6 +14,7 @@ import '../core/settings.dart';
 import '../data/help.dart' show HelpData;
 import '../main.dart';
 import 'battery_guide_page.dart';
+import 'dhikr_reminders_page.dart';
 import 'quran_pages.dart' show EnglishAudioTile, ReciterTile;
 import 'home_layout.dart';
 import 'qiraat_page.dart';
@@ -200,6 +202,25 @@ class _SettingsPageState extends State<SettingsPage> {
                   value: s.fridayHour,
                   onChanged: (v) => app.update((x) => x.fridayHour = v),
                 ),
+                ListTile(
+                  leading: const Text('💚', style: TextStyle(fontSize: 22)),
+                  title: Text(tr.dhikrRemindersTitle),
+                  subtitle: Text(tr.dhikrRemindersSettings, style: TextStyle(fontSize: 12)),
+                  trailing: const Icon(Icons.chevron_left),
+                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const DhikrRemindersPage()))
+                      .then((_) => setState(() {})),
+                ),
+                SwitchListTile(
+                  title: Text(tr.suhoorReminder(Arabic.minutes(s.suhoorMinutes))),
+                  subtitle: Text(tr.fastingRemindersSettings, style: TextStyle(fontSize: 12)),
+                  value: s.suhoorReminder,
+                  onChanged: (v) => app.update((x) => x.suhoorReminder = v),
+                ),
+                SwitchListTile(
+                  title: Text(tr.iftarReminder),
+                  value: s.iftarReminder,
+                  onChanged: (v) => app.update((x) => x.iftarReminder = v),
+                ),
                 if (Theme.of(context).platform == TargetPlatform.android)
                   _Dropdown<String>(
                     label: tr.widgetStyle,
@@ -291,6 +312,16 @@ class _SettingsPageState extends State<SettingsPage> {
                     value: s.adhanPower,
                     onChanged: s.adhanEnabled ? (v) => app.update((x) => x.adhanPower = v) : null,
                   ),
+                  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) ...[
+                    SwitchListTile(
+                      secondary: const Icon(Icons.fullscreen),
+                      title: Text(tr.adhanFullScreen),
+                      subtitle: Text(tr.adhanFullScreenSub, style: TextStyle(fontSize: 12)),
+                      value: s.adhanFullScreen,
+                      onChanged: s.adhanEnabled ? (v) => app.update((x) => x.adhanFullScreen = v) : null,
+                    ),
+                    if (s.adhanEnabled && s.adhanFullScreen) const _FullScreenPermission(),
+                  ],
                   SwitchListTile(
                     secondary: const Icon(Icons.menu_book_outlined),
                     title: Text(tr.flipStopsAudio),
@@ -815,4 +846,47 @@ class BackupPage extends StatelessWidget {
           ),
         ]),
       );
+}
+
+/// Android 14+: the full adhan screen needs «الإشعارات بملء الشاشة»; shown only while it is not allowed.
+class _FullScreenPermission extends StatefulWidget {
+  const _FullScreenPermission();
+  @override
+  State<_FullScreenPermission> createState() => _FullScreenPermissionState();
+}
+
+class _FullScreenPermissionState extends State<_FullScreenPermission> with WidgetsBindingObserver {
+  bool _allowed = true;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _check();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _check();
+  }
+
+  Future<void> _check() async {
+    final ok = await app.notifications.canFullScreen();
+    if (mounted) setState(() => _allowed = ok);
+  }
+
+  @override
+  Widget build(BuildContext context) => _allowed
+      ? const SizedBox.shrink()
+      : ListTile(
+          leading: const Icon(Icons.warning_amber_rounded, color: Colors.orangeAccent),
+          title: Text(tr.adhanFullScreenNeeded),
+          trailing: TextButton(onPressed: app.notifications.requestFullScreen, child: Text(tr.allow)),
+        );
 }

@@ -165,11 +165,14 @@ class AdhanService : Service() {
     private var silenceHint = "اقلب الهاتف على وجهه أو اضغط زر التشغيل لإسكات الأذان."
     private val flip = FaceDown { stopAdhan() }
     private var wake: PowerManager.WakeLock? = null
+    private var item: JSONObject? = null
+    // The full-screen adhan turns the screen on by itself: that is not the power button.
+    private var screenGraceMs = 2500L
 
     private val screen = object : BroadcastReceiver() {
         override fun onReceive(c: Context, i: Intent) {
             // Power button: the screen turns off, or on (if it was off when the adhan started).
-            if (i.action == Intent.ACTION_SCREEN_OFF || SystemClock.elapsedRealtime() - startedAt > 2500) stopAdhan()
+            if (i.action == Intent.ACTION_SCREEN_OFF || SystemClock.elapsedRealtime() - startedAt > screenGraceMs) stopAdhan()
         }
     }
 
@@ -179,6 +182,8 @@ class AdhanService : Service() {
         if (intent?.action == STOP) { stopAdhan(); return START_NOT_STICKY }
         val o = JSONObject(intent?.getStringExtra(AdhanAlarms.EXTRA) ?: return START_NOT_STICKY.also { stopSelf() })
         ensureChannel()
+        item = o
+        if (o.optBoolean("full", false) && AdhanScreen.allowed(this)) screenGraceMs = 8000L
         stopLabel = o.optString("stop", "").ifEmpty { "إيقاف الأذان" }
         silenceHint = o.optString("hint", "").ifEmpty { "اقلب الهاتف على وجهه أو اضغط زر التشغيل لإسكات الأذان." }
         val note = notification(o.optString("title", "حان وقت الصلاة"), o.optString("body", ""))
@@ -239,6 +244,7 @@ class AdhanService : Service() {
         sensors = null
         try { unregisterReceiver(screen) } catch (_: Exception) {}
         wake?.let { if (it.isHeld) it.release() }
+        sendBroadcast(Intent(AdhanScreen.DONE).setPackage(packageName))
         stopForegroundCompat(true)
         stopSelf()
     }
@@ -275,6 +281,15 @@ class AdhanService : Service() {
             .setCategory(Notification.CATEGORY_ALARM)
             .setContentIntent(open)
             .setAutoCancel(!playing)
+        // The full adhan screen over the lock screen (Android shows it only when the phone is locked or asleep).
+        val o = item
+        if (playing && o != null && o.optBoolean("full", false) && AdhanScreen.allowed(this)) {
+            val full = PendingIntent.getActivity(this, 2, Intent(this, AdhanScreen::class.java)
+                .putExtra(AdhanAlarms.EXTRA, o.toString())
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION),
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+            b.setFullScreenIntent(full, true)
+        }
         if (playing) b.setStyle(Notification.BigTextStyle().bigText("$body\n$silenceHint"))
             .setDeleteIntent(stop)
             .setOngoing(true)

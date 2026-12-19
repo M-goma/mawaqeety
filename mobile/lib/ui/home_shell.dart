@@ -57,7 +57,8 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      app.tracker.load(); // a notification button may have logged a prayer meanwhile
+      // A notification button may have logged a prayer meanwhile, or «صلّيت» on the adhan screen.
+      app.tracker.load().then((_) => app.syncPrayedFromAdhan());
       app.reschedule(); // keep the next days scheduled
     }
   }

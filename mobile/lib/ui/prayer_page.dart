@@ -6,6 +6,7 @@ import '../core/prayer_calculator.dart';
 import '../core/arabic.dart';
 import '../main.dart';
 import '../services/tracker.dart';
+import 'fasting_card.dart';
 import 'format.dart';
 import 'calendar_page.dart';
 import 'monthly_page.dart';
@@ -79,6 +80,7 @@ class PrayerPage extends StatelessWidget {
                   ),
                 ),
               const ExactAlarmBanner(),
+              const FastingCard(),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                 child: Row(children: [

@@ -5522,4 +5522,191 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get wnAfterPrayerBody =>
       'أذكار ما بعد السلام لكل صلاة من «حصن المسلم»، بعدّاد — من تبويب «الأذكار».';
+
+  @override
+  String get adhanFullScreen => 'شاشة كاملة وقت الأذان';
+
+  @override
+  String get adhanFullScreenSub =>
+      'تظهر فوق شاشة القفل والهاتف مغلق، بزر إيقاف الأذان و«صلّيت»؛ وأثناء استخدام الهاتف يبقى تنبيهًا صغيرًا';
+
+  @override
+  String get adhanFullScreenNeeded =>
+      'يحتاج إذن «الإشعارات بملء الشاشة» في إعدادات الهاتف';
+
+  @override
+  String get duaAfterAdhan => 'الدعاء بعد الأذان';
+
+  @override
+  String duaAfterAdhanSrc(Object n) {
+    return 'حصن المسلم ($n)';
+  }
+
+  @override
+  String get iPrayed => 'صلّيت';
+
+  @override
+  String get fastingTimes => 'مواقيت الصيام';
+
+  @override
+  String get fastManualReason => 'صيام تطوّع';
+
+  @override
+  String get fastMonday => 'صيام الاثنين';
+
+  @override
+  String get fastThursday => 'صيام الخميس';
+
+  @override
+  String get fastNotToday => 'اليوم ليس من أيام الصيام المعتادة';
+
+  @override
+  String get fastIamFasting => 'أنا صائم اليوم';
+
+  @override
+  String get fastNotFasting => 'لست صائمًا اليوم';
+
+  @override
+  String get fastSuhoorUntil => 'السحور حتى (أذان الفجر)';
+
+  @override
+  String get fastIftarAt => 'الإفطار (أذان المغرب)';
+
+  @override
+  String get fastLength => 'مدة الصيام';
+
+  @override
+  String hoursMinutes(Object h, Object m) {
+    return '$h س $m د';
+  }
+
+  @override
+  String get fastUntilFajr => 'باقٍ على أذان الفجر (انتهاء السحور)';
+
+  @override
+  String get fastUntilIftar => 'باقٍ على الإفطار';
+
+  @override
+  String get fastAccepted => 'تقبّل الله صيامك';
+
+  @override
+  String get duaIftarTitle => 'دعاء الإفطار';
+
+  @override
+  String hisnRef(Object n) {
+    return 'حصن المسلم ($n)';
+  }
+
+  @override
+  String suhoorReminder(Object m) {
+    return 'تنبيه السحور قبل الفجر بـ $m';
+  }
+
+  @override
+  String get iftarReminder => 'تنبيه الإفطار مع دعاء الإفطار';
+
+  @override
+  String suhoorNotifTitle(Object m) {
+    return '🌙 باقٍ $m على أذان الفجر — وقت السحور';
+  }
+
+  @override
+  String suhoorNotifBody(Object reason, Object time) {
+    return '$reason • الفجر $time';
+  }
+
+  @override
+  String get iftarNotifTitle => '🌅 حان وقت الإفطار — تقبّل الله صيامك';
+
+  @override
+  String get dhikrRemindersTitle => 'التذكير بالذكر';
+
+  @override
+  String get moreDhikrRemindersSub => 'الصلاة على النبي ﷺ وأذكار اليوم';
+
+  @override
+  String get dhikrRemindersSettings =>
+      'تذكير بالصلاة على النبي ﷺ وبالأذكار في أثناء اليوم';
+
+  @override
+  String get salawatTitle => 'الصلاة على النبي ﷺ';
+
+  @override
+  String get remindEvery => 'ذكّرني كل';
+
+  @override
+  String everyHours(Object n) {
+    return '$n س';
+  }
+
+  @override
+  String get salawatFriday => 'يوم الجمعة: كل ٣٠ دقيقة على الأقل';
+
+  @override
+  String get salawatFridaySub => 'للإكثار من الصلاة على النبي ﷺ يوم الجمعة';
+
+  @override
+  String get dhikrOthers => 'أذكار أخرى من حصن المسلم';
+
+  @override
+  String get dhikrOthersSub => 'تأتي بالتناوب، ونصّها كما في حصن المسلم';
+
+  @override
+  String get dhikrWindow => 'وقت التذكير';
+
+  @override
+  String dhikrFromTo(Object from, Object to) {
+    return 'من $from إلى $to';
+  }
+
+  @override
+  String get dhikrSkipPrayer => 'لا تذكير قبل الصلاة أو بعدها بـ١٥ دقيقة';
+
+  @override
+  String get dhikrSound => 'صوت التذكير';
+
+  @override
+  String get dhikrSoundVibrate => 'اهتزاز';
+
+  @override
+  String get dhikrSoundSoft => 'صوت هادئ';
+
+  @override
+  String get dhikrSoundSilent => 'صامت';
+
+  @override
+  String get dhikrNext => 'التذكيرات القادمة';
+
+  @override
+  String get dhikrNone =>
+      'لا تذكير مفعّل — اختر مدة الصلاة على النبي ﷺ أو ذكرًا آخر';
+
+  @override
+  String get salawatNotifTitle => '💚 صلِّ على النبي ﷺ';
+
+  @override
+  String dhikrNotifTitle(Object name) {
+    return '📿 $name';
+  }
+
+  @override
+  String get dhikr254 => 'سبحان الله وبحمده';
+
+  @override
+  String get dhikr256 => 'كلمتان خفيفتان على اللسان';
+
+  @override
+  String get dhikr260 => 'لا حول ولا قوة إلا بالله';
+
+  @override
+  String get dhikr253 => 'الاستغفار';
+
+  @override
+  String get dhikr255 => 'التهليل عشر مرات';
+
+  @override
+  String get dhikr257 => 'سبحان الله والحمد لله';
+
+  @override
+  String get fastingRemindersSettings => 'تنبيهات السحور والإفطار';
 }

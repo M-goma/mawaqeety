@@ -72,13 +72,28 @@ object NoteAlarms {
                 description = "التذكير قبل الصلاة وعند دخول وقتها"
             })
         }
+        // «التذكير بالذكر» has its own quieter channels: vibrate only, a soft sound, or silent.
+        val ch = when (o.optString("ch")) {
+            "dhikr_vibrate", "dhikr_soft", "dhikr_silent" -> o.optString("ch")
+            else -> CHANNEL
+        }
+        if (Build.VERSION.SDK_INT >= 26 && ch != CHANNEL && nm.getNotificationChannel(ch) == null) {
+            val imp = if (ch == "dhikr_silent") NotificationManager.IMPORTANCE_LOW else NotificationManager.IMPORTANCE_DEFAULT
+            val name = when (ch) { "dhikr_vibrate" -> "التذكير بالذكر (اهتزاز)"; "dhikr_soft" -> "التذكير بالذكر (صوت هادئ)"; else -> "التذكير بالذكر (صامت)" }
+            nm.createNotificationChannel(NotificationChannel(ch, name, imp).apply {
+                description = "الصلاة على النبي ﷺ والأذكار في أثناء اليوم"
+                if (ch == "dhikr_vibrate") { setSound(null, null); enableVibration(true) }
+                if (ch == "dhikr_silent") { setSound(null, null); enableVibration(false) }
+            })
+        }
         val open = ctx.packageManager.getLaunchIntentForPackage(ctx.packageName)
         val tap = PendingIntent.getActivity(ctx, 0, open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         @Suppress("DEPRECATION")
-        val n = (if (Build.VERSION.SDK_INT >= 26) Notification.Builder(ctx, CHANNEL) else Notification.Builder(ctx).setPriority(Notification.PRIORITY_HIGH))
+        val n = (if (Build.VERSION.SDK_INT >= 26) Notification.Builder(ctx, ch) else Notification.Builder(ctx).setPriority(Notification.PRIORITY_HIGH))
             .setSmallIcon(R.drawable.ic_stat_notify)
             .setContentTitle(o.optString("title"))
             .setContentText(o.optString("body"))
+            .setStyle(Notification.BigTextStyle().bigText(o.optString("body")))
             .setContentIntent(tap)
             .setAutoCancel(true)
             .setCategory(Notification.CATEGORY_REMINDER)

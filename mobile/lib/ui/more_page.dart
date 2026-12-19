@@ -6,6 +6,7 @@ import 'asbab_page.dart';
 import 'asma_page.dart';
 import 'battery_guide_page.dart';
 import 'companions_islam_page.dart';
+import 'dhikr_reminders_page.dart';
 import 'fiqh_page.dart';
 import 'ghazawat_page.dart';
 import 'hajj_page.dart';
@@ -96,6 +97,7 @@ class MorePage extends StatelessWidget {
           item('🗓️', tr.occasionsTitle, tr.moreOccasionsSub, const OccasionsPage()),
           item('💰', tr.zakatTitle, tr.moreZakatSub, const ZakatPage()),
           item('🕋', tr.hajjTitle, tr.moreHajjSub, const HajjPage()),
+          item('💚', tr.dhikrRemindersTitle, tr.moreDhikrRemindersSub, const DhikrRemindersPage()),
         ]),
         band(Icons.emoji_events_outlined, tr.moreBandLearn),
         grid([

@@ -1,4 +1,8 @@
+import 'dart:convert';
 import 'package:flutter/foundation.dart';
+
+import '../data/hisn.dart';
+import 'dhikr_plan.dart';
 import 'package:flutter/services.dart' show MethodChannel;
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
@@ -149,6 +153,38 @@ class NotificationService {
     }
   }
 
+  /// Android 14+: whether the adhan may open its full screen over the lock screen.
+  Future<bool> canFullScreen() async {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return true;
+    try {
+      return await _adhan.invokeMethod<bool>('canFullScreen') ?? true;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  /// Opens the system page where the user allows full-screen notifications for the app.
+  Future<void> requestFullScreen() async {
+    try {
+      await _adhan.invokeMethod('requestFullScreen');
+    } catch (_) {}
+  }
+
+  /// The prayers marked «صلّيت» on the adhan screen since the last call: (time of the adhan, prayer).
+  Future<List<(DateTime, Prayer)>> takePrayed() async {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return const [];
+    try {
+      final raw = await _adhan.invokeMethod<String>('takePrayed') ?? '[]';
+      return [
+        for (final o in jsonDecode(raw) as List)
+          if (Prayer.values.where((p) => p.name == o['prayer']).firstOrNull case final p?)
+            (DateTime.fromMillisecondsSinceEpoch(o['at'] as int, isUtc: true), p),
+      ];
+    } catch (_) {
+      return const [];
+    }
+  }
+
   /// Opens the system page where the user allows exact alarms for the app.
   Future<void> requestExactAlarms() async {
     try {
@@ -181,6 +217,31 @@ class NotificationService {
 
   /// The pending test alert (Android), kept in every re-plan until its time has passed.
   Map<String, Object>? _test;
+
+  /// What the full adhan screen (Android, AdhanScreen.kt) shows with an adhan at prayer time: the time and place,
+  /// «الدعاء بعد الأذان» quoted from Hisn al-Muslim (no. 25), and the «صلّيت» button for [p].
+  Future<Map<String, Object>> _screen(AppState app, Prayer p, String timeText) async {
+    final s = app.settings;
+    if (!s.adhanFullScreen) return const {'full': false};
+    var dua = '';
+    try {
+      await Hisn.load();
+      final d = Hisn.chapters.expand((c) => c.items).where((d) => d.number == 25).firstOrNull;
+      final t = d?.text ?? '';
+      final a = t.indexOf('«'), b = t.lastIndexOf('»');
+      dua = a >= 0 && b > a ? t.substring(a, b + 1) : t;
+    } catch (_) {}
+    return {
+      'full': true,
+      'prayer': p.name,
+      'time': timeText,
+      'place': s.place.nameLabel,
+      'dua': dua,
+      'duaTitle': tr.duaAfterAdhan,
+      'duaSrc': tr.duaAfterAdhanSrc(Arabic.digits(25)),
+      'prayedLabel': tr.iPrayed,
+    };
+  }
 
   /// The adhans of the coming month, as sent to the native AdhanAlarms list.
   Future<List<Map<String, Object>>> _fullAdhanItems(AppState app) async {
@@ -237,6 +298,7 @@ class NotificationService {
           'silent': s.adhanSilent,
           'stop': tr.stopAdhan,
           'hint': tr.adhanSilenceHint,
+          ...await _screen(app, p, timeText),
         });
       }
     }
@@ -280,6 +342,7 @@ class NotificationService {
         'silent': s.adhanSilent,
         'stop': tr.stopAdhan,
         'hint': tr.adhanSilenceHint,
+        ...await _screen(app, prayer, _fmt(app.local(at.toUtc()), s.use24h)),
       };
       _test = test;
       await _adhan.invokeMethod('schedule', [...items, test]);
@@ -471,6 +534,85 @@ class NotificationService {
         for (var i = 0; i < 7; i++) {
           final d = app.today.add(Duration(days: i));
           extra.add((app.day(d)[Prayer.fajr].add(const Duration(minutes: 30)), tr.khatmaNotifTitle, tr.khatmaNotifBody(pages)));
+        }
+      }
+      // Fasting days (Ramadan, Arafah, Ashura, the white days, Mon/Thu when chosen, «أنا صائم اليوم»): the suhoor
+      // reminder before Fajr and the iftar at Maghrib with the iftar dua of Hisn al-Muslim (no. 176).
+      if (s.suhoorReminder || s.iftarReminder) {
+        var dua = '';
+        try {
+          await Hisn.load();
+          dua = Hisn.chapters.expand((c) => c.items).where((d) => d.number == 176).firstOrNull?.text ?? '';
+        } catch (_) {}
+        var fid = 8800;
+        for (var i = 0; i < 14; i++) {
+          final d = app.today.add(Duration(days: i));
+          final reason = app.fastingReason(d);
+          if (reason == null) continue;
+          final t = app.day(d);
+          final fasts = <(DateTime, String, String, int, int)>[
+            if (s.suhoorReminder)
+              (t[Prayer.fajr].subtract(Duration(minutes: s.suhoorMinutes)), tr.suhoorNotifTitle(Arabic.minutes(s.suhoorMinutes)),
+                  tr.suhoorNotifBody(reason, _fmt(app.local(t[Prayer.fajr]), s.use24h)), 10 * 60000, s.suhoorMinutes * 60000),
+            if (s.iftarReminder) (t[Prayer.maghrib], tr.iftarNotifTitle, dua.isEmpty ? reason : dua, 30 * 60000, 2 * 3600000),
+          ];
+          for (final (at, title, body, late, ttl) in fasts) {
+            if (!at.isAfter(nowUtc)) continue;
+            if (native) {
+              notes.add({'at': at.millisecondsSinceEpoch, 'title': title, 'body': body, 'late': late, 'ttl': ttl});
+            } else {
+              await _plugin.zonedSchedule(
+                id: fid++,
+                scheduledDate: tz.TZDateTime.from(at, tz.UTC),
+                notificationDetails: _details,
+                androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+                title: title,
+                body: body,
+              );
+            }
+          }
+        }
+      }
+      // «التذكير بالذكر»: the salawat on the Prophet ﷺ (with the virtue in Hisn al-Muslim no. 219) and the other
+      // chosen adhkar of Hisn al-Muslim, in turn, in the daily window; the next 3 days (refreshed on each reschedule).
+      if (s.salawatEvery > 0 || (s.dhikrItems.isNotEmpty && s.dhikrEvery > 0)) {
+        final texts = <int, String>{};
+        try {
+          await Hisn.load();
+          for (final d in Hisn.chapters.expand((c) => c.items)) {
+            if (d.number == salawatHisn || s.dhikrItems.contains(d.number)) texts[d.number!] = d.text;
+          }
+        } catch (_) {}
+        final plan = dhikrPlan(
+          now: nowUtc,
+          days: [for (var i = 0; i < 3; i++) app.today.add(Duration(days: i))],
+          at: (d, m) => tz.TZDateTime(app.location, d.year, d.month, d.day, m ~/ 60, m % 60).toUtc(),
+          prayers: (d) => [for (final p in Prayer.values) app.day(d)[p]],
+          salawatEvery: s.salawatEvery,
+          salawatFriday: s.salawatFriday,
+          items: [for (final n in s.dhikrItems) if (texts.containsKey(n)) n],
+          dhikrEvery: s.dhikrEvery,
+          from: s.dhikrFrom,
+          to: s.dhikrTo,
+          skipPrayer: s.dhikrSkipPrayer,
+          cap: native ? 80 : 20,
+        );
+        var did = 8900;
+        for (final r in plan) {
+          final title = r.salawat ? tr.salawatNotifTitle : tr.dhikrNotifTitle(dhikrLabel(r.number!));
+          final body = texts[r.number ?? salawatHisn] ?? '';
+          if (native) {
+            notes.add({'at': r.at.millisecondsSinceEpoch, 'title': title, 'body': body, 'late': 10 * 60000, 'ttl': 30 * 60000, 'ch': 'dhikr_${s.dhikrSound}'});
+          } else {
+            await _plugin.zonedSchedule(
+              id: did++,
+              scheduledDate: tz.TZDateTime.from(r.at, tz.UTC),
+              notificationDetails: _details,
+              androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+              title: title,
+              body: body,
+            );
+          }
         }
       }
       var xid = 8700;
