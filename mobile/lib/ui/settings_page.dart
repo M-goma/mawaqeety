@@ -123,6 +123,27 @@ class _SettingsPageState extends State<SettingsPage> {
                 onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CityPickerPage())),
               ),
             ),
+            if (!kIsWeb)
+              Card3D(
+                child: SwitchListTile(
+                  secondary: const Icon(Icons.my_location),
+                  title: Text(tr.autoLocation),
+                  subtitle: Text(tr.autoLocationSub, style: TextStyle(fontSize: 12)),
+                  value: s.autoLocation,
+                  onChanged: (v) async {
+                    await app.update((x) => x.autoLocation = v, reschedule: false);
+                    if (!v) return;
+                    // Turning it on asks for the permission once and takes the current location now.
+                    final err = await app.detectLocation();
+                    if (!context.mounted) return;
+                    if (err != null) {
+                      await app.update((x) => x.autoLocation = false, reschedule: false);
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(err)));
+                    }
+                  },
+                ),
+              ),
             _h('طريقة الحساب', Icons.calculate_outlined),
             Card3D(
               child: Column(children: [

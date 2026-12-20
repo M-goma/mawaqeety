@@ -5730,4 +5730,16 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get wnDhikrRemindBody =>
       'تذكير بالصلاة على النبي ﷺ كل مدة تختارها، وأذكار من حصن المسلم بالتناوب. من المزيد.';
+
+  @override
+  String get autoLocation => 'تحديث الموقع تلقائيًا';
+
+  @override
+  String get autoLocationSub =>
+      'عند فتح التطبيق، إن انتقلت ١٥ كم أو أكثر يُحدَّث موقعك والمواقيت (دون تتبّع في الخلفية)';
+
+  @override
+  String autoLocationMoved(Object place) {
+    return '📍 تم تحديث موقعك إلى $place وضبط المواقيت';
+  }
 }

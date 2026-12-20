@@ -2380,13 +2380,15 @@
     "افتح الإعدادات واضغط اسم مدينتك في قسم «الموقع».",
     "اكتب اسم المدينة أو الدولة واخترها من القائمة،",
     "أو اضغط «تحديد موقعي تلقائيًا» ليحدد موقعك التقريبي.",
-    "تُعاد حساب المواقيت والقبلة فورًا على جهازك."
+    "تُعاد حساب المواقيت والقبلة فورًا على جهازك.",
+    "فعّل «تحديث الموقع تلقائيًا» ليتبعك الموقع والمواقيت عند السفر: يُحدَّث عند فتح التطبيق إن انتقلت ١٥ كم أو أكثر."
    ],
    "steps_en": [
     "Open Settings and tap your city's name in the \"Location\" group.",
     "Type the city or country name and choose it from the list,",
     "or tap \"Detect my location automatically\" to set your approximate location.",
-    "The prayer times and the Qibla are recalculated immediately on your device."
+    "The prayer times and the Qibla are recalculated immediately on your device.",
+    "Turn on \"Update location automatically\" so your location and times follow you when you travel: it updates when you open the app if you've moved 15 km or more."
    ],
    "keywords": [
     "المدينة",
@@ -2396,7 +2398,11 @@
     "تحديد الموقع",
     "سافرت",
     "المواقيت غلط",
-    "GPS"
+    "GPS",
+    "تحديث الموقع تلقائيا",
+    "الموقع يتغير لوحده",
+    "الموقع التلقائي",
+    "لما اسافر"
    ],
    "keywords_en": [
     "city",
@@ -2404,7 +2410,10 @@
     "location",
     "country",
     "gps",
-    "my location"
+    "my location",
+    "auto location",
+    "update location automatically",
+    "travel"
    ],
    "route": "city",
    "covers": [

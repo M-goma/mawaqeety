@@ -5805,4 +5805,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wnDhikrRemindBody =>
       'A reminder to send salawat on the Prophet ﷺ as often as you choose, and adhkar from Hisn al-Muslim in turn. In More.';
+
+  @override
+  String get autoLocation => 'Update location automatically';
+
+  @override
+  String get autoLocationSub =>
+      'When you open the app, if you\'ve moved 15 km or more your location and prayer times are updated (no background tracking)';
+
+  @override
+  String autoLocationMoved(Object place) {
+    return '📍 Your location is now $place; prayer times updated';
+  }
 }

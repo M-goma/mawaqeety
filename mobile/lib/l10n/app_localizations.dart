@@ -9927,6 +9927,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A reminder to send salawat on the Prophet ﷺ as often as you choose, and adhkar from Hisn al-Muslim in turn. In More.'**
   String get wnDhikrRemindBody;
+
+  /// No description provided for @autoLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Update location automatically'**
+  String get autoLocation;
+
+  /// No description provided for @autoLocationSub.
+  ///
+  /// In en, this message translates to:
+  /// **'When you open the app, if you\'ve moved 15 km or more your location and prayer times are updated (no background tracking)'**
+  String get autoLocationSub;
+
+  /// No description provided for @autoLocationMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'📍 Your location is now {place}; prayer times updated'**
+  String autoLocationMoved(Object place);
 }
 
 class _AppLocalizationsDelegate

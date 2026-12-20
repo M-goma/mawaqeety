@@ -584,6 +584,42 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  /// «تحديث الموقع تلقائيًا»: when the app opens or comes back, if the user turned it on and the location permission
+  /// is already granted (never asked here), the place follows the phone once it is [autoLocationKm] or more away.
+  /// At most every 20 minutes; low accuracy, the last known position first. Returns the new place, or null.
+  static const autoLocationKm = 15.0;
+  DateTime _autoLocatedAt = DateTime.fromMillisecondsSinceEpoch(0);
+  Future<Place?> autoLocate() async {
+    if (kIsWeb || !settings.autoLocation) return null;
+    final now = DateTime.now();
+    if (now.difference(_autoLocatedAt) < const Duration(minutes: 20)) return null;
+    _autoLocatedAt = now;
+    try {
+      if (!await Geolocator.isLocationServiceEnabled()) return null;
+      final perm = await Geolocator.checkPermission();
+      if (perm != LocationPermission.always && perm != LocationPermission.whileInUse) return null;
+      var pos = await Geolocator.getLastKnownPosition();
+      if (pos == null || now.difference(pos.timestamp) > const Duration(minutes: 30)) {
+        pos = await Geolocator.getCurrentPosition(
+            locationSettings: const LocationSettings(accuracy: LocationAccuracy.low, timeLimit: Duration(seconds: 15)));
+      }
+      final old = settings.place;
+      if (!placeMoved(old, pos.latitude, pos.longitude)) return null;
+      final near = repo.nearestCity(pos.latitude, pos.longitude);
+      final p = Place(
+          nameAr: near.nameAr, nameEn: near.nameEn, countryAr: near.countryAr, countryCode: near.countryCode,
+          lat: pos.latitude, lng: pos.longitude, tz: near.tz);
+      await setPlace(p);
+      return p;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Whether a position is far enough from [old] to move the place (prayer times shift about a minute per 25 km).
+  static bool placeMoved(Place old, double lat, double lng) =>
+      Geolocator.distanceBetween(old.lat, old.lng, lat, lng) >= autoLocationKm * 1000;
+
   Future<void> setPlace(Place p) async {
     final countryChanged = p.countryCode != settings.place.countryCode;
     await update((s) {
