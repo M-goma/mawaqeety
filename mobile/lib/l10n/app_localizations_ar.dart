@@ -5742,4 +5742,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String autoLocationMoved(Object place) {
     return '📍 تم تحديث موقعك إلى $place وضبط المواقيت';
   }
+
+  @override
+  String get wnAutoLocationTitle => 'تحديث الموقع تلقائيًا';
+
+  @override
+  String get wnAutoLocationBody =>
+      'عند السفر يتبعك الموقع والمواقيت والأذان عند فتح التطبيق، دون تتبّع في الخلفية. فعّله من الإعدادات › الموقع.';
 }

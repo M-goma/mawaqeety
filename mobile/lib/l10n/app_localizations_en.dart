@@ -5817,4 +5817,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String autoLocationMoved(Object place) {
     return '📍 Your location is now $place; prayer times updated';
   }
+
+  @override
+  String get wnAutoLocationTitle => 'Automatic location';
+
+  @override
+  String get wnAutoLocationBody =>
+      'When you travel, your location, prayer times and adhan follow you when you open the app — no background tracking. Turn it on in Settings › Location.';
 }

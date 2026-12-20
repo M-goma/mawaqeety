@@ -9945,6 +9945,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'📍 Your location is now {place}; prayer times updated'**
   String autoLocationMoved(Object place);
+
+  /// No description provided for @wnAutoLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic location'**
+  String get wnAutoLocationTitle;
+
+  /// No description provided for @wnAutoLocationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When you travel, your location, prayer times and adhan follow you when you open the app — no background tracking. Turn it on in Settings › Location.'**
+  String get wnAutoLocationBody;
 }
 
 class _AppLocalizationsDelegate

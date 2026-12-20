@@ -3220,5 +3220,7 @@
   "wnDhikrRemindBody": "A reminder to send salawat on the Prophet ﷺ as often as you choose, and adhkar from Hisn al-Muslim in turn. In More.",
   "autoLocation": "Update location automatically",
   "autoLocationSub": "When you open the app, if you've moved 15 km or more your location and prayer times are updated (no background tracking)",
-  "autoLocationMoved": "📍 Your location is now {place}; prayer times updated"
+  "autoLocationMoved": "📍 Your location is now {place}; prayer times updated",
+  "wnAutoLocationTitle": "Automatic location",
+  "wnAutoLocationBody": "When you travel, your location, prayer times and adhan follow you when you open the app — no background tracking. Turn it on in Settings › Location."
 }
