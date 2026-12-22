@@ -266,7 +266,8 @@ class _MushafPageState extends State<MushafPage> {
         final (hizb, quarter) = idx.hizbOf(_page);
         final info = TextStyle(color: tone.muted, fontSize: 13, fontWeight: FontWeight.w600);
         return AnnotatedRegion<SystemUiOverlayStyle>(
-          value: tone.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+          value: (tone.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
+              .copyWith(systemNavigationBarColor: Colors.transparent), // edge-to-edge
           child: Scaffold(
             backgroundColor: tone.bg,
             bottomNavigationBar: rec.active ? _RecitationBar(tone: tone) : null,

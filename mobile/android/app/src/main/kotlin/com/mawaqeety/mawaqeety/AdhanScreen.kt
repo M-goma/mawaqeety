@@ -15,6 +15,7 @@ import android.os.Bundle
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
+import android.view.WindowInsets
 import android.view.WindowManager
 import android.widget.Button
 import android.widget.LinearLayout
@@ -61,7 +62,23 @@ class AdhanScreen : Activity() {
         }
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         val o = try { JSONObject(intent.getStringExtra(AdhanAlarms.EXTRA) ?: "{}") } catch (_: Exception) { JSONObject() }
-        setContentView(build(o))
+        val root = build(o)
+        // Edge-to-edge (Android 15+ always draws behind the bars): keep the texts and buttons clear of the status bar,
+        // the navigation bar and a display cutout, on top of the layout's own padding.
+        val base = intArrayOf(root.paddingLeft, root.paddingTop, root.paddingRight, root.paddingBottom)
+        root.setOnApplyWindowInsetsListener { v, insets ->
+            val (l, t, r, b) = if (Build.VERSION.SDK_INT >= 30) {
+                val i = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+                listOf(i.left, i.top, i.right, i.bottom)
+            } else {
+                @Suppress("DEPRECATION")
+                listOf(insets.systemWindowInsetLeft, insets.systemWindowInsetTop, insets.systemWindowInsetRight, insets.systemWindowInsetBottom)
+            }
+            v.setPadding(base[0] + l, base[1] + t, base[2] + r, base[3] + b)
+            insets
+        }
+        if (Build.VERSION.SDK_INT >= 30) window.setDecorFitsSystemWindows(false)
+        setContentView(root)
         val f = IntentFilter(DONE)
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(done, f, RECEIVER_NOT_EXPORTED) else registerReceiver(done, f)
     }
