@@ -231,6 +231,9 @@ class NotificationService {
       final a = t.indexOf('«'), b = t.lastIndexOf('»');
       dua = a >= 0 && b > a ? t.substring(a, b + 1) : t;
     } catch (_) {}
+    // The animated screen: when each phrase of this recording starts (it shows the words of the adhan in time
+    // with them; none for the short voice alert). The screen reads the words themselves from the app's data.
+    final v = s.adhanMode == 'voice' ? null : app.repo.voice(p == Prayer.fajr ? s.fajrAdhanId : s.adhanId) ?? app.repo.voices.first;
     return {
       'full': true,
       'prayer': p.name,
@@ -240,6 +243,10 @@ class NotificationService {
       'duaTitle': tr.duaAfterAdhan,
       'duaSrc': tr.duaAfterAdhanSrc(Arabic.digits(25)),
       'prayedLabel': tr.iPrayed,
+      'anim': s.adhanAnimated,
+      'close': tr.adhanSceneClose,
+      'rtl': !Lang.isEn,
+      'cues': v?.cues ?? const <double>[],
     };
   }
 

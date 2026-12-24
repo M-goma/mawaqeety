@@ -72,6 +72,19 @@
             android:launchMode="singleTask"
             android:taskAffinity="com.mawaqeety.adhan"
             android:theme="@android:style/Theme.Material.NoActionBar"/>
+        <!-- The animated adhan screen (AdhanScene.kt): Flutter draws it, with its own engine. -->
+        <activity
+            android:name=".AdhanScene"
+            android:exported="false"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.mawaqeety.adhan"
+            android:hardwareAccelerated="true"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:windowSoftInputMode="adjustResize"
+            android:theme="@style/AdhanSceneTheme"/>
         <service android:name=".AdhanService" android:exported="false" android:foregroundServiceType="mediaPlayback"/>
         <service android:name="com.ryanheise.audioservice.AudioService"
             android:foregroundServiceType="mediaPlayback"

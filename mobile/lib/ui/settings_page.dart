@@ -13,6 +13,7 @@ import '../core/prayer_calculator.dart';
 import '../core/settings.dart';
 import '../data/help.dart' show HelpData;
 import '../main.dart';
+import 'adhan_preview_page.dart';
 import 'battery_guide_page.dart';
 import 'dhikr_reminders_page.dart';
 import 'quran_pages.dart' show EnglishAudioTile, ReciterTile;
@@ -342,7 +343,20 @@ class _SettingsPageState extends State<SettingsPage> {
                       onChanged: s.adhanEnabled ? (v) => app.update((x) => x.adhanFullScreen = v) : null,
                     ),
                     if (s.adhanEnabled && s.adhanFullScreen) const _FullScreenPermission(),
+                    SwitchListTile(
+                      secondary: const Text('🕋', style: TextStyle(fontSize: 22)),
+                      title: Text(tr.adhanAnimated),
+                      subtitle: Text(tr.adhanAnimatedSub, style: TextStyle(fontSize: 12)),
+                      value: s.adhanAnimated,
+                      onChanged: s.adhanEnabled && s.adhanFullScreen ? (v) => app.update((x) => x.adhanAnimated = v) : null,
+                    ),
                   ],
+                  ListTile(
+                    leading: const Icon(Icons.play_circle_outline),
+                    title: Text(tr.adhanPreview),
+                    subtitle: Text(tr.adhanPreviewSub, style: TextStyle(fontSize: 12)),
+                    onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AdhanPreviewPage())),
+                  ),
                   SwitchListTile(
                     secondary: const Icon(Icons.menu_book_outlined),
                     title: Text(tr.flipStopsAudio),

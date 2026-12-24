@@ -38,6 +38,14 @@ class AdhanScreen : Activity() {
         fun allowed(ctx: Context): Boolean =
             Build.VERSION.SDK_INT < 34 || ctx.getSystemService(NotificationManager::class.java).canUseFullScreenIntent()
 
+        /** Keeps a «صلّيت» tap on the adhan [o] for the app (also from the animated screen, AdhanScene). */
+        fun markPrayed(ctx: Context, o: JSONObject) {
+            val p = ctx.getSharedPreferences(PRAYED_PREFS, Context.MODE_PRIVATE)
+            val arr = JSONArray(p.getString("items", "[]"))
+            arr.put(JSONObject().put("at", o.optLong("at")).put("prayer", o.optString("prayer")))
+            p.edit().putString("items", arr.toString()).apply()
+        }
+
         /** «صلّيت» taps not yet seen by the app: [{at, prayer}], cleared once read. */
         fun takePrayed(ctx: Context): String {
             val p = ctx.getSharedPreferences(PRAYED_PREFS, Context.MODE_PRIVATE)

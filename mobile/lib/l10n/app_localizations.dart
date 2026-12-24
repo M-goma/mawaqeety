@@ -9580,6 +9580,36 @@ abstract class AppLocalizations {
   /// **'Needs «Full-screen notifications» allowed in the phone settings'**
   String get adhanFullScreenNeeded;
 
+  /// No description provided for @adhanAnimated.
+  ///
+  /// In en, this message translates to:
+  /// **'Animated adhan screen'**
+  String get adhanAnimated;
+
+  /// No description provided for @adhanAnimatedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Scenes of the Haram in Makkah, the Prophet\'s Mosque and mosques outside and inside, with the words of the adhan in gold as the muezzin calls'**
+  String get adhanAnimatedSub;
+
+  /// No description provided for @adhanPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview the adhan screen'**
+  String get adhanPreview;
+
+  /// No description provided for @adhanPreviewSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch the animated screen now with the muezzin you chose'**
+  String get adhanPreviewSub;
+
+  /// No description provided for @adhanSceneClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get adhanSceneClose;
+
   /// No description provided for @duaAfterAdhan.
   ///
   /// In en, this message translates to:

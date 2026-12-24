@@ -73,7 +73,10 @@ class Reciter {
 class AdhanVoice {
   final String id, nameAr, nameEn, file;
   final bool fajr;
-  AdhanVoice(this.id, this.nameAr, this.file, this.fajr, [this.nameEn = '']);
+  /// When each sung phrase starts (seconds), for the animated adhan screen; empty when not known
+  /// (see tools/adhan_cues.py).
+  final List<double> cues;
+  AdhanVoice(this.id, this.nameAr, this.file, this.fajr, [this.nameEn = '', this.cues = const []]);
 
   /// The muezzin's name in the interface language.
   String get label => Lang.isEn && nameEn.isNotEmpty ? nameEn : nameAr;
@@ -117,7 +120,10 @@ class Repository {
         .toList();
 
     final v = jsonDecode(await rootBundle.loadString('assets/data/adhan_voices.json')) as List;
-    voices = v.map((e) => AdhanVoice(e['id'], e['ar'], e['file'], e['fajr'] == true, e['en'] ?? '')).toList();
+    voices = v
+        .map((e) => AdhanVoice(e['id'], e['ar'], e['file'], e['fajr'] == true, e['en'] ?? '',
+            [for (final c in (e['cues'] as List? ?? const [])) (c as num).toDouble()]))
+        .toList();
 
     final r = jsonDecode(await rootBundle.loadString('assets/data/reciters.json')) as List;
     reciters = r.map((e) => Reciter(e['id'], e['name'])).toList();

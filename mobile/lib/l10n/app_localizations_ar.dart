@@ -5535,6 +5535,23 @@ class AppLocalizationsAr extends AppLocalizations {
       'يحتاج إذن «الإشعارات بملء الشاشة» في إعدادات الهاتف';
 
   @override
+  String get adhanAnimated => 'شاشة أذان متحركة';
+
+  @override
+  String get adhanAnimatedSub =>
+      'مشاهد للحرم المكي والمسجد النبوي والمساجد من الخارج والداخل، وكلمات الأذان بخط ذهبي مع صوت المؤذن';
+
+  @override
+  String get adhanPreview => 'معاينة شاشة الأذان';
+
+  @override
+  String get adhanPreviewSub =>
+      'شاهد الشاشة المتحركة الآن بصوت المؤذن الذي اخترته';
+
+  @override
+  String get adhanSceneClose => 'إغلاق';
+
+  @override
   String get duaAfterAdhan => 'الدعاء بعد الأذان';
 
   @override

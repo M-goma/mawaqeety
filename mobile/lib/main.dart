@@ -1,13 +1,17 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform, TargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
+import 'core/arabic.dart';
 import 'core/settings.dart';
 import 'data/sabeel_library.dart';
 import 'services/app_state.dart';
 import 'services/media_controls.dart';
+import 'ui/adhan_scene.dart';
 import 'ui/home_shell.dart';
 import 'l10n/l10n.dart';
 import 'ui/theme.dart';
@@ -31,6 +35,60 @@ Future<void> main() async {
   runApp(const MawaqeetyApp());
   await MediaControls.init();
   await app.init();
+}
+
+/// The animated adhan screen over the lock screen (android/.../AdhanScene.kt): its own Flutter engine, without the
+/// app's plugins (the app's engine keeps them), so it only draws the screen and talks to the adhan service.
+@pragma('vm:entry-point')
+Future<void> adhanScreenMain() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    systemNavigationBarColor: Colors.transparent,
+    statusBarIconBrightness: Brightness.light,
+    systemNavigationBarIconBrightness: Brightness.light,
+  ));
+  const ch = MethodChannel('mawaqeety/adhanScreen');
+  var o = <String, dynamic>{};
+  try {
+    o = jsonDecode(await ch.invokeMethod<String>('payload') ?? '{}') as Map<String, dynamic>;
+  } catch (_) {}
+  try {
+    // The words of the adhan for this recording's phrases (assets/data/adhan_words.json).
+    final cues = [for (final x in (o['cues'] as List? ?? const [])) (x as num).toDouble()];
+    o = {...o, ...(await AdhanWords.load()).payload(cues, o['rtl'] == false ? (x) => x : Arabic.digitsAr)};
+  } catch (_) {}
+  final data = AdhanSceneData.fromJson(o);
+  // The adhan has ended (AdhanScene.kt): the dua after the adhan, or close when there is none.
+  final done = ValueNotifier(false);
+  ch.setMethodCallHandler((c) async {
+    if (c.method != 'done') return;
+    if (data.dua.isEmpty) {
+      await ch.invokeMethod('close');
+    } else {
+      done.value = true;
+    }
+  });
+  runApp(MaterialApp(
+    debugShowCheckedModeBanner: false,
+    theme: ThemeData(brightness: Brightness.dark, fontFamily: 'Cairo'),
+    home: AdhanScene(
+      data: data,
+      clock: () async {
+        try {
+          final p = await ch.invokeListMethod<int>('position');
+          if (p == null || p.length < 2 || p[0] < 0) return null;
+          return (p[0] / 1000, p[1] / 1000);
+        } catch (_) {
+          return null;
+        }
+      },
+      onStop: () => ch.invokeMethod('stop'),
+      onPrayed: data.prayed.isEmpty ? null : () => ch.invokeMethod('prayed'),
+      finished: done,
+    ),
+  ));
 }
 
 class MawaqeetyApp extends StatelessWidget {

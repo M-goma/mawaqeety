@@ -50,6 +50,7 @@ flutter:
     - assets/data/prophets.json
     - assets/data/cities.json
     - assets/data/adhan_voices.json
+    - assets/data/adhan_words.json
     - assets/data/reciters.json
     - assets/data/story_audio.json
     - assets/data/hisn.json
@@ -130,3 +131,7 @@ flutter:
     - family: ScheherazadeNew
       fonts:
         - asset: assets/fonts/ScheherazadeNew-Regular.ttf
+    # The animated adhan screen's calligraphy (SIL OFL, assets/fonts/OFL-ArefRuqaa.txt).
+    - family: ArefRuqaa
+      fonts:
+        - asset: assets/fonts/ArefRuqaa-Bold.ttf

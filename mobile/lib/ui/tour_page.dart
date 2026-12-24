@@ -70,6 +70,7 @@ class TourPage extends StatefulWidget {
     TourSlide('🔊', const ['🔔', '🎙️', '🔋'], () => tr.tourAdhanTitle, () => tr.tourAdhanBody, [
       const TourChip('🕌', 'adhan'),
       const TourChip('🎙️', 'voice_alert'),
+      const TourChip('🕋', 'adhan_scene'),
       TourChip.part('▶️', () => tr.tourChipTestAdhan, 'adhan_guide'),
       const TourChip('🔋', 'faq_adhan'),
       const TourChip('🔔', 'notifications'),

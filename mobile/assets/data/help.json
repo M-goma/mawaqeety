@@ -2705,6 +2705,57 @@
    "covers": []
   },
   {
+   "id": "adhan_scene",
+   "group": "app",
+   "img": "adhan_scene",
+   "title": "شاشة الأذان المتحركة",
+   "title_en": "The Animated Adhan Screen",
+   "short": "شاشة أذان متحركة",
+   "short_en": "Animated adhan",
+   "where": "الإعدادات › الأذان › شاشة أذان متحركة",
+   "where_en": "Settings › Adhan › Animated adhan screen",
+   "steps": [
+    "فعّل «شاشة كاملة وقت الأذان» ثم «شاشة أذان متحركة» (مفعّلة من البداية).",
+    "وقت الأذان والهاتف مقفول تظهر مشاهد تتغيّر مع كل جملة: الحرم المكي والكعبة والطواف، والمسجد النبوي، والمسجد من الخارج والداخل، والقبة والمئذنة والمحراب.",
+    "تظهر كلمات الأذان بخط ذهبي مع صوت المؤذن، وتحتها مصدرها؛ وبعد انتهاء الأذان يظهر دعاء ما بعد الأذان.",
+    "اضغط «معاينة شاشة الأذان» لتشاهدها الآن بصوت المؤذن الذي اخترته، و«إيقاف الأذان» للخروج.",
+    "إن لم تكن جمل المؤذن الذي اخترته معروفة تظهر «الله أكبر» وحدها مع المشاهد."
+   ],
+   "steps_en": [
+    "Turn on \"Full screen at adhan time\", then \"Animated adhan screen\" (on by default).",
+    "At adhan time on the lock screen, scenes change with each phrase: the Haram in Makkah with the Kaaba and tawaf, the Prophet's Mosque, a mosque outside and inside, the dome, the minaret and the mihrab.",
+    "The words of the adhan appear in gold as the muezzin calls, with their source; when the adhan ends, the dua after the adhan appears.",
+    "Tap \"Preview the adhan screen\" to watch it now with the muezzin you chose, and \"Stop the adhan\" to leave.",
+    "If the phrases of your muezzin's recording are not known, \"Allahu Akbar\" is shown alone with the scenes."
+   ],
+   "keywords": [
+    "شاشة الاذان المتحركة",
+    "شاشه متحركه",
+    "الاذان زي التليفزيون",
+    "اذان التلفزيون",
+    "كلمات الاذان",
+    "مشاهد المسجد",
+    "الحرم المكي",
+    "الكعبة",
+    "معاينة الاذان",
+    "اشوف شاشة الاذان",
+    "شاشة الأذان المتحركة",
+    "معاينة شاشة الأذان"
+   ],
+   "keywords_en": [
+    "animated adhan",
+    "adhan animation",
+    "adhan scenes",
+    "adhan words",
+    "kaaba",
+    "haram",
+    "adhan preview",
+    "preview adhan screen"
+   ],
+   "route": "settings:الأذان",
+   "covers": []
+  },
+  {
    "id": "appearance",
    "group": "app",
    "img": "appearance",

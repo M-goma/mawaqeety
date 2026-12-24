@@ -155,6 +155,16 @@ class AdhanService : Service() {
         const val CHANNEL = "adhan_full_v1"
         const val STOP = "com.mawaqeety.ADHAN_STOP"
         private const val NOTE_ID = 7299
+
+        /** The adhan playing now, for the animated screen (AdhanScene). */
+        @Volatile private var current: MediaPlayer? = null
+
+        /** [position, duration] in ms of the adhan playing now, or [-1, -1]. */
+        fun position(): List<Int> = try {
+            current?.let { listOf(it.currentPosition, it.duration) }
+        } catch (_: Exception) {
+            null
+        } ?: listOf(-1, -1)
     }
 
     private var player: MediaPlayer? = null
@@ -231,12 +241,14 @@ class AdhanService : Service() {
             p.prepare()
             p.start()
             player = p
+            current = p
         } catch (e: Exception) {
             stopAdhan()
         }
     }
 
     private fun stopAdhan() {
+        current = null
         try { player?.stop() } catch (_: Exception) {}
         player?.release()
         player = null
@@ -284,7 +296,9 @@ class AdhanService : Service() {
         // The full adhan screen over the lock screen (Android shows it only when the phone is locked or asleep).
         val o = item
         if (playing && o != null && o.optBoolean("full", false) && AdhanScreen.allowed(this)) {
-            val full = PendingIntent.getActivity(this, 2, Intent(this, AdhanScreen::class.java)
+            // The animated screen (scenes and the words of the adhan), or the plain one when it is turned off.
+            val screen = if (o.optBoolean("anim", false)) AdhanScene::class.java else AdhanScreen::class.java
+            val full = PendingIntent.getActivity(this, 2, Intent(this, screen)
                 .putExtra(AdhanAlarms.EXTRA, o.toString())
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)

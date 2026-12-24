@@ -62,6 +62,7 @@ class Settings {
   bool adhanPower = true; // the power button silences the adhan
   bool autoLocation = false; // update the place from the phone's location when the app opens (no background location)
   bool adhanFullScreen = true; // Android: the adhan opens a full screen over the lock screen
+  bool adhanAnimated = true; // …the animated one (scenes of mosques and the words of the adhan), or the plain one
   // Fasting times (السحور والإفطار) on fasting days: Ramadan, the white days, Mondays/Thursdays, Arafah, Ashura…
   bool suhoorReminder = true; // a reminder before Fajr on fasting days
   int suhoorMinutes = 45; // how long before Fajr
@@ -168,7 +169,7 @@ class Settings {
         'highLat': highLat.name, 'customFajr': customFajr, 'customIsha': customIsha,
         'adjust': {for (final e in adjust.entries) e.key.name: e.value},
         'notify': {for (final e in notify.entries) e.key.name: e.value},
-        'preAlert': preAlertMinutes, 'adhanEnabled': adhanEnabled, 'adhanMode': adhanMode, 'adhanFlip': adhanFlip, 'adhanPower': adhanPower, 'adhanFullScreen': adhanFullScreen, 'autoLocation': autoLocation, 'suhoorReminder': suhoorReminder, 'suhoorMinutes': suhoorMinutes, 'iftarReminder': iftarReminder, 'fastingToday': fastingToday, 'salawatEvery': salawatEvery, 'salawatFriday': salawatFriday, 'dhikrItems': dhikrItems, 'dhikrEvery': dhikrEvery, 'dhikrFrom': dhikrFrom, 'dhikrTo': dhikrTo, 'dhikrSkipPrayer': dhikrSkipPrayer, 'dhikrSound': dhikrSound, 'adhanSilent': adhanSilent, 'whiteDaysReminder': whiteDaysReminder, 'flipStopsAudio': flipStopsAudio, 'adhanId': adhanId, 'fajrAdhanId': fajrAdhanId,
+        'preAlert': preAlertMinutes, 'adhanEnabled': adhanEnabled, 'adhanMode': adhanMode, 'adhanFlip': adhanFlip, 'adhanPower': adhanPower, 'adhanFullScreen': adhanFullScreen, 'adhanAnimated': adhanAnimated, 'autoLocation': autoLocation, 'suhoorReminder': suhoorReminder, 'suhoorMinutes': suhoorMinutes, 'iftarReminder': iftarReminder, 'fastingToday': fastingToday, 'salawatEvery': salawatEvery, 'salawatFriday': salawatFriday, 'dhikrItems': dhikrItems, 'dhikrEvery': dhikrEvery, 'dhikrFrom': dhikrFrom, 'dhikrTo': dhikrTo, 'dhikrSkipPrayer': dhikrSkipPrayer, 'dhikrSound': dhikrSound, 'adhanSilent': adhanSilent, 'whiteDaysReminder': whiteDaysReminder, 'flipStopsAudio': flipStopsAudio, 'adhanId': adhanId, 'fajrAdhanId': fajrAdhanId,
         'hijriAdjust': hijriAdjust, 'use24h': use24h, 'theme': theme.name, 'palette': palette, 'quranFontSize': quranFontSize, 'reciterId': reciterId, 'enAudio': enAudio, 'tafsirId': tafsirId, 'continueNextSurah': continueNextSurah, 'narrationVoice': narrationVoice, 'voiceMale': voiceMale, 'voiceFemale': voiceFemale,
         'pitchMale': pitchMale, 'pitchFemale': pitchFemale, 'rateMale': rateMale, 'rateFemale': rateFemale,
         'language': language, 'ongoingCountdown': ongoingCountdown, 'widgetStyle': widgetStyle, 'storyAutoplay': storyAutoplay, 'homeSections': homeSections, 'homeShortcuts': homeShortcuts,
@@ -243,6 +244,7 @@ class Settings {
       r.mushafHint = j['mushafHint'] ?? false;
       r.mushafTajweed = j['mushafTajweed'] ?? false;
       r.adhanFullScreen = j['adhanFullScreen'] ?? true;
+      r.adhanAnimated = j['adhanAnimated'] ?? true;
       r.autoLocation = j['autoLocation'] ?? false;
       r.suhoorReminder = j['suhoorReminder'] ?? true;
       r.suhoorMinutes = ((j['suhoorMinutes'] ?? 45) as num).toInt().clamp(10, 180);

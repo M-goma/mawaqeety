@@ -5606,6 +5606,23 @@ class AppLocalizationsEn extends AppLocalizations {
       'Needs «Full-screen notifications» allowed in the phone settings';
 
   @override
+  String get adhanAnimated => 'Animated adhan screen';
+
+  @override
+  String get adhanAnimatedSub =>
+      'Scenes of the Haram in Makkah, the Prophet\'s Mosque and mosques outside and inside, with the words of the adhan in gold as the muezzin calls';
+
+  @override
+  String get adhanPreview => 'Preview the adhan screen';
+
+  @override
+  String get adhanPreviewSub =>
+      'Watch the animated screen now with the muezzin you chose';
+
+  @override
+  String get adhanSceneClose => 'Close';
+
+  @override
   String get duaAfterAdhan => 'The dua after the adhan';
 
   @override

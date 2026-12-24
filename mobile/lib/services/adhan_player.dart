@@ -27,6 +27,13 @@ class AdhanPlayer extends ChangeNotifier {
 
   bool get isPlaying => playingId != null;
 
+  /// Where the playing recording is, and its length (seconds), for the adhan screen's preview.
+  (double, double)? get position {
+    if (playingId == null) return null;
+    final d = _player.duration;
+    return (_player.position.inMilliseconds / 1000, d == null ? 0.0 : d.inMilliseconds / 1000);
+  }
+
   /// Where the recording of [v] is kept on the phone (null on web).
   Future<String?> localPath(AdhanVoice v) => _localPath(v);
 

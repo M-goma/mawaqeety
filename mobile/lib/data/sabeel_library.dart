@@ -226,6 +226,8 @@ class SabeelLibrary {
     // Their published English (English interface): searched by [Sabeel] with the Arabic, not indexed as entries.
     'assets/data/hadith_bukhari_en.json.gz', 'assets/data/hadith_muslim_en.json.gz',
     'assets/data/quiz.json', 'assets/data/cities.json', 'assets/data/reciters.json', 'assets/data/adhan_voices.json',
+    // The adhan's words for the animated adhan screen (quoted from Sahih Muslim, already a source).
+    'assets/data/adhan_words.json',
     'assets/data/story_audio.json', 'assets/data/QURAN_TEXT_LICENSE.txt', 'assets/data/TAFSIR_SOURCES.txt',
     'assets/data/TRANSLATIONS_EN.txt',
   };
