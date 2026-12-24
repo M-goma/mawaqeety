@@ -5818,6 +5818,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Shows even when the phone is locked: the prayer, the dua after the adhan, and Stop / «I prayed». In Settings › Adhan.';
 
   @override
+  String get wnAnimatedAdhanTitle => 'Animated adhan screen';
+
+  @override
+  String get wnAnimatedAdhanBody =>
+      'Real photos of the Kaaba, the Grand Mosque and the Prophet\'s Mosque, mosque scenes, and the words of the adhan in gold as the muezzin calls. Try it in Settings › Adhan › \"Preview the adhan screen\".';
+
+  @override
   String get wnFastingTitle => 'Fasting times';
 
   @override

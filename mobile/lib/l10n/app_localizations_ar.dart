@@ -5742,6 +5742,13 @@ class AppLocalizationsAr extends AppLocalizations {
       'تظهر حتى والهاتف مقفول: الصلاة ودعاء ما بعد الأذان وزرّا «إيقاف» و«صلّيت». من الإعدادات › الأذان.';
 
   @override
+  String get wnAnimatedAdhanTitle => 'شاشة أذان متحركة';
+
+  @override
+  String get wnAnimatedAdhanBody =>
+      'صور حقيقية للكعبة والمسجد الحرام والمسجد النبوي ومشاهد للمساجد، وكلمات الأذان بخط ذهبي مع صوت المؤذن. جرّبها من الإعدادات › الأذان › «معاينة شاشة الأذان».';
+
+  @override
   String get wnFastingTitle => 'مواقيت الصيام';
 
   @override
