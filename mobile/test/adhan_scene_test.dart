@@ -51,15 +51,35 @@ void main() {
     expect(adhanMoment(cues, 1).take, 0);
     expect(adhanMoment(cues, 20).take, 1);
     expect(adhanMoment(cues, 999).take, 11);
-    final shots = [for (final c in cues) adhanMoment(cues, c + 1).shot];
-    expect(shots.toSet().length, greaterThanOrEqualTo(6), reason: 'outside, inside, the Haram…');
-    expect(shots.contains(Shot.haram), isTrue);
+    final shots = [for (final c in cues) adhanMoment(cues, c + 1).scene];
+    expect(shots.map((s) => s.$1).toSet().length, greaterThanOrEqualTo(6), reason: 'outside, inside, the Haram…');
+    expect(shots.where((s) => s.$1 == Shot.haram).length, greaterThanOrEqualTo(3));
+    expect(shots.where((s) => s.$1 == Shot.nabawi).length, greaterThanOrEqualTo(3));
     for (var i = 1; i < shots.length; i++) {
       expect(shots[i], isNot(shots[i - 1]), reason: 'take $i');
       expect(adhanMoment(cues, cues[i] + 1).previous, shots[i - 1]);
     }
     // no cues: the scenes change by time
-    expect(adhanMoment(const [], 0).shot, isNot(adhanMoment(const [], shotSeconds + 1.0).shot));
+    expect(adhanMoment(const [], 0).scene, isNot(adhanMoment(const [], shotSeconds + 1.0).scene));
+  });
+
+  test('photos of the Two Holy Mosques: free licences, author and page, file in the app', () {
+    final j = jsonDecode(File('assets/data/adhan_photos.json').readAsStringSync()) as Map<String, dynamic>;
+    final photos = j['photos'] as List;
+    const free = {'CC0 1.0', 'CC BY 2.0', 'CC BY 3.0', 'CC BY 4.0', 'CC BY-SA 2.0', 'CC BY-SA 3.0', 'CC BY-SA 4.0'};
+    final pubspec = File('pubspec.yaml').readAsStringSync();
+    for (final p in photos) {
+      expect(free.contains(p['license']), isTrue, reason: p['id']);
+      expect((p['author'] as String).trim(), isNotEmpty, reason: p['id']);
+      expect(p['page'], startsWith('https://commons.wikimedia.org/wiki/File:'), reason: p['id']);
+      expect(p['licenseUrl'], startsWith('https://creativecommons.org/'), reason: p['id']);
+      expect(File(p['file']).existsSync(), isTrue, reason: p['file']);
+      expect(File(p['file']).lengthSync(), lessThan(900 * 1024), reason: p['file']);
+      expect(pubspec.contains('assets/images/adhan/'), isTrue);
+    }
+    // every photo the plans ask for exists (4 of the Haram, 5 of the Prophet's Mosque)
+    expect(photos.where((p) => p['place'] == 'haram').length, greaterThanOrEqualTo(4));
+    expect(photos.where((p) => p['place'] == 'nabawi').length, greaterThanOrEqualTo(5));
   });
 
   testWidgets('the screen draws every shot and the words', (t) async {

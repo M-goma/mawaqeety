@@ -5623,6 +5623,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adhanSceneClose => 'Close';
 
   @override
+  String get adhanPhotos =>
+      'Photos of the Two Holy Mosques: photographers and licences';
+
+  @override
+  String get adhanPhotosSub =>
+      'Real photos from Wikimedia Commons under free licences; tap one to open its page';
+
+  @override
   String get duaAfterAdhan => 'The dua after the adhan';
 
   @override

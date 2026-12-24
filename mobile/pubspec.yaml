@@ -51,6 +51,7 @@ flutter:
     - assets/data/cities.json
     - assets/data/adhan_voices.json
     - assets/data/adhan_words.json
+    - assets/data/adhan_photos.json
     - assets/data/reciters.json
     - assets/data/story_audio.json
     - assets/data/hisn.json
@@ -89,6 +90,9 @@ flutter:
     - assets/data/qiraat/bazzi.json.gz
     - assets/data/qiraat/qumbul.json.gz
     - assets/images/logo.png
+    # Photos of the Two Holy Mosques for the animated adhan screen (Wikimedia Commons, free licences:
+    # authors and licences in assets/data/adhan_photos.json).
+    - assets/images/adhan/
     - assets/sounds/chime.wav
     - assets/sounds/alerts/
   fonts:

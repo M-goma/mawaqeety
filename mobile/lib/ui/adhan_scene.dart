@@ -49,6 +49,51 @@ class AdhanWords {
   }
 }
 
+/// Photos of the Two Holy Mosques (assets/data/adhan_photos.json): Wikimedia Commons, free licences, each shown
+/// with its author and licence.
+class AdhanPhoto {
+  final String id, file, place, time, nameAr, nameEn, title, author, license, licenseUrl, page;
+  final double focus; // the part of a wide photo to keep in view (0 left … 1 right)
+  const AdhanPhoto(this.id, this.file, this.place, this.time, this.focus, this.nameAr, this.nameEn, this.title,
+      this.author, this.license, this.licenseUrl, this.page);
+}
+
+class AdhanPhotos {
+  final List<AdhanPhoto> all;
+  final String site, siteAr;
+  AdhanPhotos(this.all, this.site, this.siteAr);
+
+  static AdhanPhotos? _cache;
+  static Future<AdhanPhotos> load() async {
+    if (_cache != null) return _cache!;
+    final j = jsonDecode(await rootBundle.loadString('assets/data/adhan_photos.json')) as Map<String, dynamic>;
+    return _cache = AdhanPhotos([
+      for (final o in j['photos'] as List)
+        AdhanPhoto(o['id'], o['file'], o['place'], o['time'] ?? 'day', (o['focus'] as num).toDouble(), o['name_ar'],
+            o['name_en'], o['title'], o['author'], o['license'], o['licenseUrl'], o['page']),
+    ], j['site'] as String, j['site_ar'] as String);
+  }
+
+  /// The [i]th photo of [place] ('haram' or 'nabawi') for [prayer]: the night photos first at Fajr, Maghrib
+  /// and Isha, the day ones first otherwise. Null when there is none.
+  AdhanPhoto? of(String place, int i, [String prayer = 'dhuhr']) {
+    final night = const {'fajr', 'maghrib', 'isha'}.contains(prayer);
+    final l = all.where((p) => p.place == place).toList();
+    final first = [...l.where((p) => (p.time == 'night') == night), ...l.where((p) => (p.time == 'night') != night)];
+    return first.isEmpty || i < 0 ? null : first[i % first.length];
+  }
+
+  /// The photo of [scene] at [prayer], if it has one.
+  AdhanPhoto? forScene(Scene scene, [String prayer = 'dhuhr']) => switch (scene.$1) {
+        Shot.haram => of('haram', scene.$2, prayer),
+        Shot.nabawi => of('nabawi', scene.$2, prayer),
+        _ => null,
+      };
+
+  /// The line under a photo: its author, licence and where it is from.
+  String credit(AdhanPhoto p, bool rtl) => '📷 ${p.author} • ${p.license} • ${rtl ? siteAr : site}';
+}
+
 /// Everything the screen shows (sent with the adhan item from the app, see NotificationService._screen).
 class AdhanSceneData {
   final String prayer, place, time, title, dua, duaTitle, duaSrc, stop, prayed, hint, takbir, takbirSrc, close;
@@ -111,32 +156,50 @@ typedef AdhanClock = Future<(double, double)?> Function();
 /// The shot (camera angle) of every take: 12 takes, or 14 with «الصلاة خير من النوم».
 enum Shot { exterior, haram, hall, dome, nabawi, minaret, mihrab, arcade }
 
-const _plan12 = [
-  Shot.exterior, Shot.haram, Shot.hall, Shot.dome, Shot.nabawi, Shot.minaret, //
-  Shot.mihrab, Shot.arcade, Shot.haram, Shot.exterior, Shot.dome, Shot.haram,
+/// A shot and, for the Haram and the Prophet's Mosque, which of their photos (-1: drawn).
+typedef Scene = (Shot, int);
+
+const _plan12 = <Scene>[
+  (Shot.haram, 0), (Shot.haram, 1), (Shot.hall, -1), (Shot.dome, -1), (Shot.nabawi, 0), (Shot.nabawi, 1), //
+  (Shot.mihrab, -1), (Shot.haram, 2), (Shot.nabawi, 2), (Shot.minaret, -1), (Shot.nabawi, 3), (Shot.haram, 3),
 ];
-const _plan14 = [
-  Shot.exterior, Shot.haram, Shot.hall, Shot.dome, Shot.nabawi, Shot.minaret, Shot.mihrab, //
-  Shot.arcade, Shot.haram, Shot.exterior, Shot.hall, Shot.nabawi, Shot.dome, Shot.haram,
+const _plan14 = <Scene>[
+  (Shot.haram, 0), (Shot.haram, 1), (Shot.hall, -1), (Shot.dome, -1), (Shot.nabawi, 0), (Shot.nabawi, 1), //
+  (Shot.mihrab, -1), (Shot.haram, 2), (Shot.nabawi, 2), (Shot.minaret, -1), (Shot.arcade, -1), (Shot.nabawi, 3),
+  (Shot.nabawi, 4), (Shot.haram, 3),
 ];
 
 /// Seconds per shot when the phrases of a recording are not known.
 const shotSeconds = 14.0;
 
-/// What the screen shows at [t] seconds into the adhan: the take (-1 before the first), its shot, when the shot
-/// began, and the shot before it (for the cross-fade).
-({int take, Shot shot, double start, Shot? previous}) adhanMoment(List<double> cues, double t) {
+/// What the screen shows at [t] seconds into the adhan: the take (-1 before the first), its scene, when the
+/// scene began, the scene before it (for the cross-fade) and the next one (its photo is made ready).
+({int take, Scene scene, double start, Scene? previous, Scene next}) adhanMoment(List<double> cues, double t) {
   if (cues.isEmpty) {
     final k = (t / shotSeconds).floor().clamp(0, 1 << 20);
-    return (take: -1, shot: _plan12[k % _plan12.length], start: k * shotSeconds, previous: k == 0 ? null : _plan12[(k - 1) % _plan12.length]);
+    final n = _plan12.length;
+    return (
+      take: -1,
+      scene: _plan12[k % n],
+      start: k * shotSeconds,
+      previous: k == 0 ? null : _plan12[(k - 1) % n],
+      next: _plan12[(k + 1) % n],
+    );
   }
   final plan = cues.length == 14 ? _plan14 : _plan12;
+  final n = plan.length;
   var take = -1;
   for (var i = 0; i < cues.length; i++) {
     if (t >= cues[i] - 0.2) take = i;
   }
-  if (take < 0) return (take: -1, shot: plan[0], start: 0, previous: null);
-  return (take: take, shot: plan[take % plan.length], start: cues[take] - 0.2, previous: take == 0 ? plan[0] : plan[(take - 1) % plan.length]);
+  if (take < 0) return (take: -1, scene: plan[0], start: 0, previous: null, next: plan[1 % n]);
+  return (
+    take: take,
+    scene: plan[take % n],
+    start: cues[take] - 0.2,
+    previous: take == 0 ? plan[0] : plan[(take - 1) % n],
+    next: plan[(take + 1) % n],
+  );
 }
 
 class AdhanScene extends StatefulWidget {
@@ -165,6 +228,15 @@ class _AdhanSceneState extends State<AdhanScene> with SingleTickerProviderStateM
   double _pos = 0, _posAt = 0, _asked = -1;
   bool _asking = false, _known = false;
 
+  // The photos of the Two Holy Mosques: the ones the screen shows now, before and next are decoded, the rest let go.
+  AdhanPhotos? _photos;
+  bool _noPhotos = false;
+  final _images = <String, ui.Image>{};
+  final _loading = <String>{}, _failed = <String>{};
+  final _loaded = ValueNotifier(0);
+  final _credit = ValueNotifier('');
+  int _sceneTake = -2;
+
   @override
   void initState() {
     super.initState();
@@ -172,6 +244,59 @@ class _AdhanSceneState extends State<AdhanScene> with SingleTickerProviderStateM
     _ticker = createTicker(_tick);
     if (widget.at == null) _ticker.start();
     widget.finished?.addListener(_ended);
+    AdhanPhotos.load().then((p) {
+      if (!mounted) return;
+      _photos = p;
+      _sceneTake = -2;
+      _scenes();
+    }, onError: (_) => _noPhotos = true);
+  }
+
+  /// Keeps the photos of the scenes around now decoded, and the credit line of the one on screen.
+  void _scenes() {
+    final p = _photos;
+    if (p == null) return;
+    final m = adhanMoment(widget.data.cues, _t.value);
+    final key = widget.data.cues.isEmpty ? (_t.value / shotSeconds).floor() : m.take;
+    if (key == _sceneTake) return;
+    _sceneTake = key;
+    final want = {
+      for (final s in [m.scene, m.previous, m.next])
+        if (s != null) p.forScene(s, widget.data.prayer)?.id,
+    }..remove(null);
+    for (final id in _images.keys.where((k) => !want.contains(k)).toList()) {
+      _images.remove(id)?.dispose();
+    }
+    for (final id in want) {
+      if (_images.containsKey(id) || _loading.contains(id) || _failed.contains(id)) continue;
+      _decode(p.all.firstWhere((x) => x.id == id));
+    }
+    final now = p.forScene(m.scene, widget.data.prayer);
+    _credit.value = now == null || _failed.contains(now.id) ? '' : p.credit(now, widget.data.rtl);
+  }
+
+  Future<void> _decode(AdhanPhoto ph) async {
+    _loading.add(ph.id);
+    try {
+      final bytes = await rootBundle.load(ph.file);
+      final codec = await ui.instantiateImageCodec(bytes.buffer.asUint8List(), targetHeight: 1500);
+      final img = (await codec.getNextFrame()).image;
+      if (!mounted) {
+        img.dispose();
+        return;
+      }
+      _images[ph.id]?.dispose();
+      _images[ph.id] = img;
+    } catch (_) {
+      _failed.add(ph.id);
+      _sceneTake = -2;
+    } finally {
+      _loading.remove(ph.id);
+      if (mounted) {
+        _loaded.value++;
+        _scenes();
+      }
+    }
   }
 
   void _ended() => setState(() {});
@@ -202,12 +327,19 @@ class _AdhanSceneState extends State<AdhanScene> with SingleTickerProviderStateM
     }
     // Before the recording plays (still downloading, say) the words wait at its start.
     _t.value = clock == null ? now : _known ? _pos + (now - _posAt) : 0;
+    _scenes();
   }
 
   @override
   void dispose() {
     widget.finished?.removeListener(_ended);
     _ticker.dispose();
+    for (final i in _images.values) {
+      i.dispose();
+    }
+    _images.clear();
+    _loaded.dispose();
+    _credit.dispose();
     _t.dispose();
     super.dispose();
   }
@@ -227,7 +359,18 @@ class _AdhanSceneState extends State<AdhanScene> with SingleTickerProviderStateM
         child: ColoredBox(
         color: const Color(0xFF07111F),
         child: Stack(fit: StackFit.expand, children: [
-          RepaintBoundary(child: CustomPaint(painter: _ScenePainter(_t, d, still))),
+          RepaintBoundary(
+            child: CustomPaint(
+              painter: _ScenePainter(_t, d, still, _loaded, (s) {
+                // A scene's photo: decoded (draw it), on its way (wait on the sky) or none (draw the scene).
+                final ph = _photos?.forScene(s, d.prayer);
+                if (ph == null) return _noPhotos || _photos != null ? null : (null, 0.0);
+                final img = _images[ph.id];
+                if (img != null) return (img, ph.focus);
+                return _failed.contains(ph.id) ? null : (null, 0.0);
+              }),
+            ),
+          ),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(18, 10, 18, 10),
@@ -243,7 +386,20 @@ class _AdhanSceneState extends State<AdhanScene> with SingleTickerProviderStateM
                       ? Center(child: SingleChildScrollView(child: _duaCard(d, hint)))
                       : RepaintBoundary(child: CustomPaint(painter: _PhrasePainter(_t, d, total), size: Size.infinite)),
                 ),
-                const SizedBox(height: 10),
+                // Who took the photo on screen, and its licence (Wikimedia Commons).
+                SizedBox(
+                  height: 18,
+                  child: ValueListenableBuilder<String>(
+                    valueListenable: _credit,
+                    builder: (_, c, _) => c.isEmpty || ended
+                        ? const SizedBox.shrink()
+                        : Text(c,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(color: Color(0xCCD7E0EE), fontSize: 10.5, shadows: shadow)),
+                  ),
+                ),
+                const SizedBox(height: 4),
                 Row(children: [
                   Expanded(
                     child: _button(ended ? (d.close.isEmpty ? '✕' : d.close) : (d.stop.isEmpty ? '■' : d.stop), gold,
@@ -546,11 +702,15 @@ class _World {
 
 final _world = _World();
 
+/// The photo of a scene: (the decoded photo, its focus), (null, 0) while it is decoded, or null for a drawn scene.
+typedef _PhotoOf = (ui.Image?, double)? Function(Scene s);
+
 class _ScenePainter extends CustomPainter {
   final ValueNotifier<double> t;
   final AdhanSceneData d;
   final bool still;
-  _ScenePainter(this.t, this.d, this.still) : super(repaint: t);
+  final _PhotoOf photo;
+  _ScenePainter(this.t, this.d, this.still, Listenable loaded, this.photo) : super(repaint: Listenable.merge([t, loaded]));
 
   late _Sky sky;
   late double w, h, u;
@@ -565,13 +725,13 @@ class _ScenePainter extends CustomPainter {
     final m = adhanMoment(d.cues, now);
     final ts = now - m.start;
     final fade = still ? 1.0 : (ts / 1.4).clamp(0.0, 1.0);
-    if (fade < 1 && m.previous != null && m.previous != m.shot) {
-      _shot(canvas, m.previous!, now, ts + 14);
+    if (fade < 1 && m.previous != null && m.previous != m.scene) {
+      _scene(canvas, m.previous!, now, ts + 14);
       canvas.saveLayer(Offset.zero & size, Paint()..color = Color.fromRGBO(0, 0, 0, _ease(fade)));
-      _shot(canvas, m.shot, now, ts);
+      _scene(canvas, m.scene, now, ts);
       canvas.restore();
     } else {
-      _shot(canvas, m.shot, now, ts);
+      _scene(canvas, m.scene, now, ts);
     }
     _motes(canvas, now);
     // darker at the top and bottom, so the texts and buttons read on every scene
@@ -582,6 +742,40 @@ class _ScenePainter extends CustomPainter {
         Color(0x00000000),
         Color(0xA6000000),
       ], const [0, 0.24, 0.66, 1]));
+  }
+
+  /// A scene: its photo (the Haram, the Prophet's Mosque), or its drawing.
+  void _scene(Canvas c, Scene s, double t, double ts) {
+    final p = photo(s);
+    if (p == null) return _shot(c, s.$1, t, ts);
+    final img = p.$1;
+    if (img == null) return _sky(c, t, h); // its photo is on its way
+    _photo(c, img, p.$2, ts, s.$2);
+  }
+
+  /// A photo slowly moving, like a camera: closer or further, across a wide photo; in the light of the prayer.
+  void _photo(Canvas c, ui.Image img, double focus, double ts, int n) {
+    final iw = img.width.toDouble(), ih = img.height.toDouble();
+    final k = still ? 0.5 : _ease((ts / 20).clamp(0.0, 1.0)) * 0.6 + (ts / 20).clamp(0.0, 1.0) * 0.4;
+    final z = n.isEven ? 1.03 + 0.09 * k : 1.12 - 0.09 * k;
+    final sc = math.max(w / iw, h / ih) * z;
+    final dw = iw * sc, dh = ih * sc;
+    final spareX = dw - w, spareY = dh - h;
+    final drift = (n % 3 == 1 ? -1 : 1) * 0.10 * (k - 0.5);
+    final px = spareX <= 0 ? 0.5 : ((focus * dw - w / 2) / spareX + drift).clamp(0.0, 1.0);
+    final py = (0.5 + 0.12 * (k - 0.5)).clamp(0.0, 1.0);
+    c.drawImageRect(img, Rect.fromLTWH(0, 0, iw, ih), Rect.fromLTWH(-spareX * px, -spareY * py, dw, dh),
+        Paint()..filterQuality = FilterQuality.medium);
+    // a little darker, and the light of the prayer's time over it
+    c.drawRect(Rect.fromLTWH(0, 0, w, h), Paint()..color = const Color(0x2E000000));
+    final tint = switch (d.prayer) {
+      'fajr' => const Color(0x30102050),
+      'asr' => const Color(0x1AC08040),
+      'maghrib' => const Color(0x2EB0502A),
+      'isha' => const Color(0x40061230),
+      _ => const Color(0x00000000),
+    };
+    if (tint.a > 0) c.drawRect(Rect.fromLTWH(0, 0, w, h), Paint()..color = tint);
   }
 
   void _shot(Canvas c, Shot s, double t, double ts) {

@@ -5552,6 +5552,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get adhanSceneClose => 'إغلاق';
 
   @override
+  String get adhanPhotos => 'صور الحرمين: المصوّرون والتراخيص';
+
+  @override
+  String get adhanPhotosSub =>
+      'صور حقيقية من ويكيميديا كومنز بتراخيص حرة؛ اضغط صورة لتفتح صفحتها';
+
+  @override
   String get duaAfterAdhan => 'الدعاء بعد الأذان';
 
   @override

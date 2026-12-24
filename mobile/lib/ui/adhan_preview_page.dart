@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../core/arabic.dart';
 import '../core/prayer_calculator.dart';
@@ -96,4 +97,34 @@ class _AdhanPreviewPageState extends State<AdhanPreviewPage> {
       ),
     );
   }
+}
+
+/// Settings › الأذان › «صور الحرمين»: who took each photo of the animated screen, its licence and its page.
+Future<void> showAdhanPhotoCredits(BuildContext context) async {
+  final photos = await AdhanPhotos.load();
+  if (!context.mounted) return;
+  await showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (ctx) => SafeArea(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: MediaQuery.of(ctx).size.height * 0.8),
+        child: ListView(shrinkWrap: true, children: [
+          ListTile(title: Text(tr.adhanPhotos, style: const TextStyle(fontWeight: FontWeight.bold)), subtitle: Text(tr.adhanPhotosSub)),
+          for (final p in photos.all)
+            ListTile(
+              leading: ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.asset(p.file, width: 56, height: 56, fit: BoxFit.cover, cacheWidth: 168),
+              ),
+              title: Text(Lang.isEn ? p.nameEn : p.nameAr),
+              subtitle: Text('${p.author} • ${p.license} • ${Lang.isEn ? photos.site : photos.siteAr}'),
+              trailing: const Icon(Icons.open_in_new, size: 18),
+              onTap: () => launchUrl(Uri.parse(p.page), mode: LaunchMode.externalApplication),
+            ),
+        ]),
+      ),
+    ),
+  );
 }

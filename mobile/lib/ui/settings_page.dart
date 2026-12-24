@@ -357,6 +357,12 @@ class _SettingsPageState extends State<SettingsPage> {
                     subtitle: Text(tr.adhanPreviewSub, style: TextStyle(fontSize: 12)),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AdhanPreviewPage())),
                   ),
+                  ListTile(
+                    leading: const Icon(Icons.photo_library_outlined),
+                    title: Text(tr.adhanPhotos),
+                    subtitle: Text(tr.adhanPhotosSub, style: TextStyle(fontSize: 12)),
+                    onTap: () => showAdhanPhotoCredits(context),
+                  ),
                   SwitchListTile(
                     secondary: const Icon(Icons.menu_book_outlined),
                     title: Text(tr.flipStopsAudio),

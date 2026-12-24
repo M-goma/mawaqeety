@@ -9610,6 +9610,18 @@ abstract class AppLocalizations {
   /// **'Close'**
   String get adhanSceneClose;
 
+  /// No description provided for @adhanPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos of the Two Holy Mosques: photographers and licences'**
+  String get adhanPhotos;
+
+  /// No description provided for @adhanPhotosSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Real photos from Wikimedia Commons under free licences; tap one to open its page'**
+  String get adhanPhotosSub;
+
   /// No description provided for @duaAfterAdhan.
   ///
   /// In en, this message translates to:
