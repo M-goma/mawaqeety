@@ -118,8 +118,9 @@ public class TrackerTests
     [Fact]
     public void MorningAndEveningAdhkarMatchHisnAlMuslim()
     {
-        // Hisn al-Muslim: 31 morning and 30 evening remembrances (al-Mu'awwidhat counted one by one).
+        // Hisn al-Muslim: 31 morning and 30 evening remembrances (al-Mu'awwidhat counted one by one),
+        // and in the evening the last two verses of al-Baqarah («in a night»: al-Bukhari 5009, Muslim 807).
         Assert.Equal(31, Mawaqeety.Core.Content.Dhikr.All.Count(d => d.AvailableAt(true)));
-        Assert.Equal(30, Mawaqeety.Core.Content.Dhikr.All.Count(d => d.AvailableAt(false)));
+        Assert.Equal(31, Mawaqeety.Core.Content.Dhikr.All.Count(d => d.AvailableAt(false)));
     }
 }

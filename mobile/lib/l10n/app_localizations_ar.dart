@@ -692,6 +692,74 @@ class AppLocalizationsAr extends AppLocalizations {
   String get repeatOnce => 'مرة واحدة';
 
   @override
+  String get adhkarModeAll => 'كل الأذكار';
+
+  @override
+  String get adhkarModeMine => 'أذكاري';
+
+  @override
+  String get adhkarMineEdit => 'تعديل أذكاري';
+
+  @override
+  String get adhkarMineTitle => 'أذكاري الخاصة';
+
+  @override
+  String get adhkarMineIntro =>
+      'اختر ما تقرؤه من أذكار الصباح والمساء، وأضف أذكارًا من عندك. تظهر في تبويب «الأذكار» عند اختيار «أذكاري».';
+
+  @override
+  String get adhkarFromApp => 'من أذكار التطبيق';
+
+  @override
+  String get adhkarSelectAll => 'الكل';
+
+  @override
+  String get adhkarSelectNone => 'لا شيء';
+
+  @override
+  String get adhkarWritten => 'أذكار أضفتها';
+
+  @override
+  String get adhkarWrittenNone => 'لم تضف أذكارًا لهذا الوقت بعد.';
+
+  @override
+  String get adhkarAddCustom => 'إضافة ذكر';
+
+  @override
+  String get adhkarEditCustom => 'تعديل الذكر';
+
+  @override
+  String get adhkarCustomText => 'نص الذكر';
+
+  @override
+  String get adhkarCustomCount => 'عدد المرات';
+
+  @override
+  String get adhkarCustomWhen => 'وقته';
+
+  @override
+  String get adhkarWhenMorning => 'الصباح';
+
+  @override
+  String get adhkarWhenEvening => 'المساء';
+
+  @override
+  String get adhkarWhenBoth => 'الصباح والمساء';
+
+  @override
+  String get adhkarCustomHint =>
+      'اكتب الذكر كما ورد في مصدره. يظهر لك وحدك، ولا يُشارك ولا يستشهد به «سبيل».';
+
+  @override
+  String get adhkarMineLabel => '✍️ ذكر أضفته';
+
+  @override
+  String get adhkarMineEmpty => 'لم تختر أذكارًا لهذا الوقت.';
+
+  @override
+  String get adhkarDeleted => 'حُذف الذكر';
+
+  @override
   String pageShort(Object page) {
     return 'ص $page';
   }

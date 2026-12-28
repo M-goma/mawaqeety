@@ -711,6 +711,74 @@ class AppLocalizationsEn extends AppLocalizations {
   String get repeatOnce => 'Once';
 
   @override
+  String get adhkarModeAll => 'All adhkar';
+
+  @override
+  String get adhkarModeMine => 'My adhkar';
+
+  @override
+  String get adhkarMineEdit => 'Edit my adhkar';
+
+  @override
+  String get adhkarMineTitle => 'My own adhkar';
+
+  @override
+  String get adhkarMineIntro =>
+      'Choose which morning and evening adhkar you read, and add your own. They show in the Adhkar tab when you pick \"My adhkar\".';
+
+  @override
+  String get adhkarFromApp => 'From the app\'s adhkar';
+
+  @override
+  String get adhkarSelectAll => 'All';
+
+  @override
+  String get adhkarSelectNone => 'None';
+
+  @override
+  String get adhkarWritten => 'Adhkar you added';
+
+  @override
+  String get adhkarWrittenNone => 'You haven\'t added any for this time yet.';
+
+  @override
+  String get adhkarAddCustom => 'Add a dhikr';
+
+  @override
+  String get adhkarEditCustom => 'Edit the dhikr';
+
+  @override
+  String get adhkarCustomText => 'The dhikr';
+
+  @override
+  String get adhkarCustomCount => 'Times';
+
+  @override
+  String get adhkarCustomWhen => 'When';
+
+  @override
+  String get adhkarWhenMorning => 'Morning';
+
+  @override
+  String get adhkarWhenEvening => 'Evening';
+
+  @override
+  String get adhkarWhenBoth => 'Morning and evening';
+
+  @override
+  String get adhkarCustomHint =>
+      'Write the dhikr as it is in its source. Only you see it; it isn\'t shared or quoted by Sabeel.';
+
+  @override
+  String get adhkarMineLabel => '✍️ Added by you';
+
+  @override
+  String get adhkarMineEmpty => 'You haven\'t chosen any adhkar for this time.';
+
+  @override
+  String get adhkarDeleted => 'Dhikr deleted';
+
+  @override
   String pageShort(Object page) {
     return 'p. $page';
   }

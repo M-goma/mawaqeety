@@ -1730,6 +1730,50 @@
    ]
   },
   {
+   "id": "my_adhkar",
+   "group": "worship",
+   "title": "أذكاري الخاصة",
+   "title_en": "My Own Adhkar",
+   "short": "أذكاري",
+   "short_en": "My adhkar",
+   "where": "الأذكار › «أذكاري» › تعديل أذكاري",
+   "where_en": "Adhkar › «My adhkar» › Edit my adhkar",
+   "steps": [
+    "في تبويب «الأذكار» اختر «أذكاري» بدل «كل الأذكار».",
+    "اضغط «تعديل أذكاري» واختر الصباح أو المساء، ثم علّم الأذكار التي تقرؤها من أذكار التطبيق أو ألغِ ما لا تريده.",
+    "اضغط «إضافة ذكر» واكتب نصه وعدد مرات تكراره، واختر وقته: الصباح أو المساء أو كليهما.",
+    "اضغط الذكر المضاف لتعديله، وزر الحذف لحذفه. ترجع للقائمة الكاملة في أي وقت باختيار «كل الأذكار»."
+   ],
+   "steps_en": [
+    "In the «Adhkar» tab choose «My adhkar» instead of «All adhkar».",
+    "Tap «Edit my adhkar», choose morning or evening, then tick the app's adhkar you read or untick those you don't want.",
+    "Tap «Add a dhikr», write it and how many times to repeat it, and choose when: morning, evening or both.",
+    "Tap a dhikr you added to edit it, or the delete button to remove it. Go back to the full list any time with «All adhkar»."
+   ],
+   "keywords": [
+    "أذكاري",
+    "اذكاري",
+    "أذكار خاصة",
+    "اذكار خاصه",
+    "ذكر مخصص",
+    "اضيف ذكر",
+    "إضافة ذكر",
+    "اختار الاذكار",
+    "اخفي ذكر",
+    "تخصيص اذكار الصباح والمساء"
+   ],
+   "keywords_en": [
+    "my adhkar",
+    "custom dhikr",
+    "add dhikr",
+    "choose adhkar",
+    "hide dhikr",
+    "personal adhkar"
+   ],
+   "route": "tab:adhkar",
+   "covers": []
+  },
+  {
    "id": "tasbeeh",
    "group": "worship",
    "img": "tasbeeh",

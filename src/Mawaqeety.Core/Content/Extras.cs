@@ -38,7 +38,8 @@ public sealed record Dhikr(string? Morning, string? Evening, int Count, string S
     public static IReadOnlyList<Dhikr> All => _all.Value;
 
     public string? TextFor(bool morning) => morning ? Morning : Evening;
-    public bool AvailableAt(bool morning) => Quran.Count > 0 || TextFor(morning) is not null;
+    /// <summary>A Qur'anic passage with no wording for either time is read at both; otherwise the wording says when.</summary>
+    public bool AvailableAt(bool morning) => TextFor(morning) is not null || (Quran.Count > 0 && Morning is null && Evening is null);
 }
 
 /// <summary>Occasion duas from Hisn al-Muslim (duas.json, built by tools/build_duas.py; same file as the mobile app).</summary>

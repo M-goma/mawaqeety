@@ -1373,6 +1373,138 @@ abstract class AppLocalizations {
   /// **'Once'**
   String get repeatOnce;
 
+  /// No description provided for @adhkarModeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All adhkar'**
+  String get adhkarModeAll;
+
+  /// No description provided for @adhkarModeMine.
+  ///
+  /// In en, this message translates to:
+  /// **'My adhkar'**
+  String get adhkarModeMine;
+
+  /// No description provided for @adhkarMineEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit my adhkar'**
+  String get adhkarMineEdit;
+
+  /// No description provided for @adhkarMineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My own adhkar'**
+  String get adhkarMineTitle;
+
+  /// No description provided for @adhkarMineIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which morning and evening adhkar you read, and add your own. They show in the Adhkar tab when you pick \"My adhkar\".'**
+  String get adhkarMineIntro;
+
+  /// No description provided for @adhkarFromApp.
+  ///
+  /// In en, this message translates to:
+  /// **'From the app\'s adhkar'**
+  String get adhkarFromApp;
+
+  /// No description provided for @adhkarSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get adhkarSelectAll;
+
+  /// No description provided for @adhkarSelectNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get adhkarSelectNone;
+
+  /// No description provided for @adhkarWritten.
+  ///
+  /// In en, this message translates to:
+  /// **'Adhkar you added'**
+  String get adhkarWritten;
+
+  /// No description provided for @adhkarWrittenNone.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t added any for this time yet.'**
+  String get adhkarWrittenNone;
+
+  /// No description provided for @adhkarAddCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a dhikr'**
+  String get adhkarAddCustom;
+
+  /// No description provided for @adhkarEditCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit the dhikr'**
+  String get adhkarEditCustom;
+
+  /// No description provided for @adhkarCustomText.
+  ///
+  /// In en, this message translates to:
+  /// **'The dhikr'**
+  String get adhkarCustomText;
+
+  /// No description provided for @adhkarCustomCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Times'**
+  String get adhkarCustomCount;
+
+  /// No description provided for @adhkarCustomWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When'**
+  String get adhkarCustomWhen;
+
+  /// No description provided for @adhkarWhenMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning'**
+  String get adhkarWhenMorning;
+
+  /// No description provided for @adhkarWhenEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get adhkarWhenEvening;
+
+  /// No description provided for @adhkarWhenBoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning and evening'**
+  String get adhkarWhenBoth;
+
+  /// No description provided for @adhkarCustomHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the dhikr as it is in its source. Only you see it; it isn\'t shared or quoted by Sabeel.'**
+  String get adhkarCustomHint;
+
+  /// No description provided for @adhkarMineLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'✍️ Added by you'**
+  String get adhkarMineLabel;
+
+  /// No description provided for @adhkarMineEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t chosen any adhkar for this time.'**
+  String get adhkarMineEmpty;
+
+  /// No description provided for @adhkarDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhikr deleted'**
+  String get adhkarDeleted;
+
   /// No description provided for @pageShort.
   ///
   /// In en, this message translates to:

@@ -4,9 +4,11 @@ import 'package:flutter/services.dart';
 import '../core/arabic.dart';
 import '../core/prayer_calculator.dart';
 import '../data/adhkar.dart';
+import '../data/my_adhkar.dart';
 import '../main.dart';
 import 'share_card.dart';
 import 'hisn_page.dart';
+import 'my_adhkar_page.dart';
 import 'theme.dart';
 import '../l10n/l10n.dart';
 
@@ -18,8 +20,10 @@ class AdhkarPage extends StatefulWidget {
 
 class _AdhkarPageState extends State<AdhkarPage> {
   late bool _morning = _isMorningNow();
-  // Remaining counts per list, kept while the app is open (reset each new day).
-  final _left = <bool, List<int>>{};
+  // Remaining counts per list (morning/evening, all/«أذكاري»), kept while the app is open (reset each new day).
+  final _left = <String, List<int>>{};
+  bool get _mine => app.settings.adhkarMine;
+  String get _list => '$_morning|$_mine';
   String _day = '';
 
   static bool _isMorningNow() {
@@ -32,7 +36,8 @@ class _AdhkarPageState extends State<AdhkarPage> {
     }
   }
 
-  List<Dhikr> get _items => adhkar.where((d) => d.availableAt(_morning)).toList();
+  List<Dhikr> get _items =>
+      _mine ? MyAdhkar.list(app.settings, _morning) : adhkar.where((d) => d.availableAt(_morning)).toList();
 
   List<int> _counts() {
     final today = DateTime.now().toIso8601String().substring(0, 10);
@@ -40,7 +45,10 @@ class _AdhkarPageState extends State<AdhkarPage> {
       _day = today;
       _left.clear();
     }
-    return _left.putIfAbsent(_morning, () => _items.map((d) => d.count).toList());
+    final items = _items;
+    final c = _left[_list];
+    if (c != null && c.length == items.length) return c;
+    return _left[_list] = items.map((d) => d.count).toList();
   }
 
   void _tap(int i) {
@@ -51,6 +59,11 @@ class _AdhkarPageState extends State<AdhkarPage> {
     if (c[i] == 0) HapticFeedback.mediumImpact();
     // All done: counts toward today's statistics.
     if (c.every((n) => n == 0)) app.tracker.setAdhkar(app.today, morning: _morning);
+  }
+
+  Future<void> _editMine() async {
+    await Navigator.push(context, MaterialPageRoute(builder: (_) => MyAdhkarPage(morning: _morning)));
+    if (mounted) setState(() {}); // a changed list starts its counts afresh (see _counts)
   }
 
   @override
@@ -67,7 +80,7 @@ class _AdhkarPageState extends State<AdhkarPage> {
           IconButton(
             tooltip: tr.startOver,
             icon: const Icon(Icons.restart_alt),
-            onPressed: () => setState(() => _left.remove(_morning)),
+            onPressed: () => setState(() => _left.remove(_list)),
           ),
         ],
       ),
@@ -82,6 +95,26 @@ class _AdhkarPageState extends State<AdhkarPage> {
             selected: {_morning},
             onSelectionChanged: (v) => setState(() => _morning = v.first),
           ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 8, 6),
+          child: Row(children: [
+            for (final mine in const [false, true]) ...[
+              ChoiceChip(
+                avatar: Icon(mine ? Icons.edit_note : Icons.format_list_bulleted, size: 18),
+                label: Text(mine ? tr.adhkarModeMine : tr.adhkarModeAll),
+                selected: _mine == mine,
+                onSelected: (_) async {
+                  await app.update((x) => x.adhkarMine = mine);
+                  if (mounted) setState(() {});
+                },
+              ),
+              const SizedBox(width: 8),
+            ],
+            const Spacer(),
+            if (_mine)
+              TextButton.icon(icon: const Icon(Icons.tune, size: 18), label: Text(tr.adhkarMineEdit), onPressed: _editMine),
+          ]),
         ),
         Card3D(
           margin: const EdgeInsets.fromLTRB(16, 0, 16, 8),
@@ -109,7 +142,17 @@ class _AdhkarPageState extends State<AdhkarPage> {
           ]),
         ),
         const SizedBox(height: 6),
-        Expanded(
+        if (items.isEmpty)
+          Expanded(
+            child: Center(
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                Text(tr.adhkarMineEmpty, style: TextStyle(color: Theme.of(context).hintColor)),
+                const SizedBox(height: 10),
+                FilledButton.tonalIcon(icon: const Icon(Icons.tune), label: Text(tr.adhkarMineEdit), onPressed: _editMine),
+              ]),
+            ),
+          ),
+        if (items.isNotEmpty) Expanded(
           child: ListView.builder(
             padding: const EdgeInsets.only(bottom: 24),
             itemCount: items.length + (finished == items.length ? 1 : 0),
@@ -179,8 +222,9 @@ class _DhikrCard extends StatelessWidget {
               ],
               const SizedBox(height: 10),
               Row(children: [
-                Expanded(child: Text(dhikr.source, style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor))),
-                IconButton(
+                Expanded(child: Text(dhikr.mine ? tr.adhkarMineLabel : dhikr.source,
+                    style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor))),
+                if (!dhikr.mine) IconButton(
                   tooltip: tr.shareAsImage,
                   visualDensity: VisualDensity.compact,
                   icon: Icon(Icons.share_outlined, size: 19, color: Theme.of(context).hintColor),

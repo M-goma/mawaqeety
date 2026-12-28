@@ -72,6 +72,9 @@ class Settings {
   int salawatEvery = 0; // minutes between salawat reminders; 0 = off
   bool salawatFriday = true; // on Fridays twice as often (at least every 30 minutes)
   List<int> dhikrItems = []; // Hisn al-Muslim numbers of the other adhkar to remind of, in turn
+  bool adhkarMine = false; // the Adhkar tab shows «أذكاري» (the user's own list) instead of all the adhkar
+  List<String> adhkarHidden = []; // «m:<key>» / «e:<key>» (Dhikr.key): the app's adhkar left out of «أذكاري»
+  List<Map<String, Object?>> adhkarCustom = []; // the adhkar the user wrote: {text, count, m, e}
   int dhikrEvery = 120; // minutes between the other adhkar
   int dhikrFrom = 7, dhikrTo = 23; // the window (hours, local)
   bool dhikrSkipPrayer = true; // no reminder within 15 minutes of a prayer
@@ -169,7 +172,7 @@ class Settings {
         'highLat': highLat.name, 'customFajr': customFajr, 'customIsha': customIsha,
         'adjust': {for (final e in adjust.entries) e.key.name: e.value},
         'notify': {for (final e in notify.entries) e.key.name: e.value},
-        'preAlert': preAlertMinutes, 'adhanEnabled': adhanEnabled, 'adhanMode': adhanMode, 'adhanFlip': adhanFlip, 'adhanPower': adhanPower, 'adhanFullScreen': adhanFullScreen, 'adhanAnimated': adhanAnimated, 'autoLocation': autoLocation, 'suhoorReminder': suhoorReminder, 'suhoorMinutes': suhoorMinutes, 'iftarReminder': iftarReminder, 'fastingToday': fastingToday, 'salawatEvery': salawatEvery, 'salawatFriday': salawatFriday, 'dhikrItems': dhikrItems, 'dhikrEvery': dhikrEvery, 'dhikrFrom': dhikrFrom, 'dhikrTo': dhikrTo, 'dhikrSkipPrayer': dhikrSkipPrayer, 'dhikrSound': dhikrSound, 'adhanSilent': adhanSilent, 'whiteDaysReminder': whiteDaysReminder, 'flipStopsAudio': flipStopsAudio, 'adhanId': adhanId, 'fajrAdhanId': fajrAdhanId,
+        'preAlert': preAlertMinutes, 'adhanEnabled': adhanEnabled, 'adhanMode': adhanMode, 'adhanFlip': adhanFlip, 'adhanPower': adhanPower, 'adhanFullScreen': adhanFullScreen, 'adhanAnimated': adhanAnimated, 'autoLocation': autoLocation, 'suhoorReminder': suhoorReminder, 'suhoorMinutes': suhoorMinutes, 'iftarReminder': iftarReminder, 'fastingToday': fastingToday, 'salawatEvery': salawatEvery, 'salawatFriday': salawatFriday, 'dhikrItems': dhikrItems, 'adhkarMine': adhkarMine, 'adhkarHidden': adhkarHidden, 'adhkarCustom': adhkarCustom, 'dhikrEvery': dhikrEvery, 'dhikrFrom': dhikrFrom, 'dhikrTo': dhikrTo, 'dhikrSkipPrayer': dhikrSkipPrayer, 'dhikrSound': dhikrSound, 'adhanSilent': adhanSilent, 'whiteDaysReminder': whiteDaysReminder, 'flipStopsAudio': flipStopsAudio, 'adhanId': adhanId, 'fajrAdhanId': fajrAdhanId,
         'hijriAdjust': hijriAdjust, 'use24h': use24h, 'theme': theme.name, 'palette': palette, 'quranFontSize': quranFontSize, 'reciterId': reciterId, 'enAudio': enAudio, 'tafsirId': tafsirId, 'continueNextSurah': continueNextSurah, 'narrationVoice': narrationVoice, 'voiceMale': voiceMale, 'voiceFemale': voiceFemale,
         'pitchMale': pitchMale, 'pitchFemale': pitchFemale, 'rateMale': rateMale, 'rateFemale': rateFemale,
         'language': language, 'ongoingCountdown': ongoingCountdown, 'widgetStyle': widgetStyle, 'storyAutoplay': storyAutoplay, 'homeSections': homeSections, 'homeShortcuts': homeShortcuts,
@@ -253,6 +256,12 @@ class Settings {
       r.salawatEvery = ((j['salawatEvery'] ?? 0) as num).toInt();
       r.salawatFriday = j['salawatFriday'] ?? true;
       r.dhikrItems = [for (final x in (j['dhikrItems'] as List?) ?? const []) if (x is int) x];
+      r.adhkarMine = j['adhkarMine'] ?? false;
+      r.adhkarHidden = [for (final x in (j['adhkarHidden'] as List?) ?? const []) if (x is String) x];
+      r.adhkarCustom = [
+        for (final x in (j['adhkarCustom'] as List?) ?? const [])
+          if (x is Map && x['text'] is String) {for (final e in x.entries) '${e.key}': e.value},
+      ];
       r.dhikrEvery = ((j['dhikrEvery'] ?? 120) as num).toInt();
       r.dhikrFrom = ((j['dhikrFrom'] ?? 7) as num).toInt().clamp(0, 23);
       r.dhikrTo = ((j['dhikrTo'] ?? 23) as num).toInt().clamp(1, 24);
