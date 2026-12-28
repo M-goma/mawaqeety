@@ -10078,6 +10078,30 @@ abstract class AppLocalizations {
   /// **'Shows even when the phone is locked: the prayer, the dua after the adhan, and Stop / «I prayed». In Settings › Adhan.'**
   String get wnAdhanScreenBody;
 
+  /// No description provided for @wnMyAdhkarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My own adhkar'**
+  String get wnMyAdhkarTitle;
+
+  /// No description provided for @wnMyAdhkarBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which morning and evening adhkar you read, and add your own with their count and time. In the «Adhkar» tab › «My adhkar».'**
+  String get wnMyAdhkarBody;
+
+  /// No description provided for @wnBaqarahEveningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The last verses of al-Baqarah'**
+  String get wnBaqarahEveningTitle;
+
+  /// No description provided for @wnBaqarahEveningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Verses 285–286 in the evening adhkar after Ayat al-Kursi, with their virtue from Sahih al-Bukhari and Muslim.'**
+  String get wnBaqarahEveningBody;
+
   /// No description provided for @wnAnimatedAdhanTitle.
   ///
   /// In en, this message translates to:

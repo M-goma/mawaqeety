@@ -5810,6 +5810,20 @@ class AppLocalizationsAr extends AppLocalizations {
       'تظهر حتى والهاتف مقفول: الصلاة ودعاء ما بعد الأذان وزرّا «إيقاف» و«صلّيت». من الإعدادات › الأذان.';
 
   @override
+  String get wnMyAdhkarTitle => 'أذكاري الخاصة';
+
+  @override
+  String get wnMyAdhkarBody =>
+      'اختر من أذكار الصباح والمساء ما تقرؤه، وأضف أذكارك بعددها ووقتها. من تبويب «الأذكار» › «أذكاري».';
+
+  @override
+  String get wnBaqarahEveningTitle => 'خواتيم سورة البقرة';
+
+  @override
+  String get wnBaqarahEveningBody =>
+      'الآيتان ٢٨٥–٢٨٦ في أذكار المساء بعد آية الكرسي، مع فضلهما من صحيحي البخاري ومسلم.';
+
+  @override
   String get wnAnimatedAdhanTitle => 'شاشة أذان متحركة';
 
   @override
